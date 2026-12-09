@@ -1,0 +1,12 @@
+# Large source downloads and built database (rebuild with R/ scripts, see README)
+raw/
+data/
+
+# R / editor clutter
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+.DS_Store
+Thumbs.db
+.claude/

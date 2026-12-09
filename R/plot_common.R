@@ -1,0 +1,52 @@
+# Shared loading + theme for plot scripts. Run scripts from the project root.
+suppressPackageStartupMessages({
+  library(data.table); library(arrow); library(ggplot2); library(scales); library(patchwork)
+})
+dir.create("plots", showWarnings = FALSE)
+dir.create("intermediate", showWarnings = FALSE)
+
+load_tbl <- function(n) as.data.table(read_parquet(sprintf("data/%s.parquet", n)))
+
+# "Active" player-year: present in that year's first list and not flagged inactive.
+active_panel <- function() {
+  y <- load_tbl("ratings_yearly")[inactive == FALSE]
+  p <- load_tbl("players")[, .(player_id, sex, birth_year, federation)]
+  merge(y, p, by = "player_id")[, age := year - birth_year][]
+}
+
+theme_set(theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title.position = "plot",
+        plot.title = element_text(face = "bold"), legend.position = "bottom"))
+
+# Light Lexis grid every `grid` units: ages (horizontal), periods (vertical) and birth
+# cohorts (diagonals, year - age = cohort), drawn over the surface and clipped to it.
+# Cohort diagonals are labelled every `step` years where they leave the plot: on the
+# right edge, or on the top edge for older cohorts.
+lexis_cohort_layers <- function(years, ages, step = 10, colour = "grey50", grid = 5) {
+  x0 <- min(years) - 0.5; x1 <- max(years) + 0.5; y0 <- min(ages) - 0.5; y1 <- max(ages) + 0.5
+  co <- data.table(cohort = seq(ceiling((x0 - y1) / grid) * grid, floor((x1 - y0) / grid) * grid, grid))
+  co[, `:=`(xs = pmax(x0, cohort + y0), xe = pmin(x1, cohort + y1))][, `:=`(ys = xs - cohort, ye = xe - cohort)]
+  co <- co[xe > xs]
+  lab <- co[cohort %% step == 0]
+  right <- lab[xe == x1]; top <- lab[xe < x1]
+  hl <- data.table(y = seq(ceiling(y0 / grid) * grid, y1, grid))
+  vl <- data.table(x = seq(ceiling(x0 / grid) * grid, x1, grid))
+  list(
+    geom_segment(data = hl, aes(x = x0, xend = x1, y = y, yend = y), inherit.aes = FALSE,
+                 colour = colour, alpha = 0.3, linewidth = 0.25),
+    geom_segment(data = vl, aes(x = x, xend = x, y = y0, yend = y1), inherit.aes = FALSE,
+                 colour = colour, alpha = 0.3, linewidth = 0.25),
+    geom_segment(data = co, aes(x = xs, y = ys, xend = xe, yend = ye), inherit.aes = FALSE,
+                 colour = colour, alpha = 0.3, linewidth = 0.25),
+    geom_text(data = right, aes(x = xe + 0.6, y = ye + 0.6, label = cohort), inherit.aes = FALSE,
+              hjust = 0, vjust = 0, angle = 45, size = 2.7, colour = "grey25"),
+    geom_text(data = top, aes(x = xe, y = ye + 0.8, label = cohort), inherit.aes = FALSE,
+              vjust = 0, angle = 45, hjust = 0, size = 2.7, colour = "grey25"),
+    coord_equal(clip = "off", expand = FALSE)
+  )
+}
+
+save_plot <- function(p, file, w = 9, h = 6) {
+  ggsave(file.path("plots", file), p, width = w, height = h, dpi = 150, bg = "white")
+  message("saved plots/", file)
+}
