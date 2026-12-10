@@ -23,6 +23,7 @@ Rscript R/check_fide.R         # optional: field coverage of every FIDE list
 Rscript R/build_age_period.R   # data/age_period_elo
 Rscript R/build_catalan.R      # data/catalan_*
 Rscript R/fetch_population.R   # raw/worldbank/population.csv (for world maps)
+Rscript R/build_twic.R         # raw/twic/ -> data/twic_games, twic_player_games (game level, 2012+)
 ```
 Then any plot or model script from the table below. `R/parse_fide.R` (FIDE fixed-width list parser) and `R/plot_common.R` (shared loading, "active player" definition, ggplot theme) are helpers sourced by the others.
 
@@ -42,6 +43,11 @@ Packages: `data.table`, `arrow`, `stringi`, `readxl`, `WDI`, `ggplot2`, `scales`
 - **ratings_all_lists** — every list observation used (all OlimpBase lists 1967–2001 + FIDE Januaries).
 
 - **age_period_elo** — master age × year table (`sex` = all/M/F): `n`, `mean_elo`, `sd_elo`, `median_elo`, `p10`, `p90`, `min_elo`, `max_elo`, `cohort`. Active players with known birth year; age = year − birth year. Built by `R/build_age_period.R`.
+
+### Games — The Week in Chess (`R/build_twic.R [from=920] [to=latest] [download=TRUE]`)
+Source: TWIC weekly PGN zips (theweekinchess.com/zips/twicNNNNg.zip), issue 920 (Jun 2012) onward; earlier issues are ChessBase-only. Nearly every game carries both players' FIDE IDs, so games join to `players` (birth year, sex, federation). Downloads are cached in `raw/twic/`, parsed headers in `raw/twic/hdr/`.
+- **twic_games** — one row per game: event, site, date, round, players, FIDE IDs, titles, Elo, result, number of moves, ECO, `tc` (standard / rapid / blitz / bullet / chess960 / unknown, guessed from the event name), `online` (Site "… INT"), and each player's birth year, sex and federation.
+- **twic_player_games** — one row per player × game: `elo`, `opp_elo`, `score`, `expected` (Elo formula), `surplus` = score − expected, `age`, `cohort`. For classical OTB games use `tc == "standard" & !online`; online blitz (Titled Tuesday etc.) is about half of TWIC since 2020.
 
 ### Catalan Federation (FCE) Elo — separate files (`R/build_catalan.R`)
 Source: escacs.cat archive (`raw/fce/`): 2–3 lists/year 2004–2014, monthly from Sep 2015. Catalan Elo is a different scale: it correlates 0.95 with FIDE but runs higher at lower levels (≈ +250 around FIDE 1400, ≈ +100 around 2000, ≈ 0 above 2500).
@@ -70,6 +76,7 @@ Source: escacs.cat archive (`raw/fce/`): 2–3 lists/year 2004–2014, monthly f
 | `Rscript R/fit_apc_fe_spline.R [year_min=2005] [B=200] [min_mean=0]` | (`min_mean=2000`: players averaging 2000+, files `_mean2000`) Within-player model (player fixed effects + spline age + spline period), all active players 2005-2026, 2024 reform undone; `data/apc_fe_{effects,fit}.csv`, then `plot_apc_fe.R` → `apc_fe_total.png`, `apc_fe_sex.png` |
 | `Rscript R/plot_apc_toprank_robust.R` (after the variants `tag=qhalf` [q x0.5], `q2x`, `q5x`, `smooth`, `inactive`, `wyear`) | `apc_toprank_robust.png` — top-rank APC main fit vs. its six variants, with a drift forest plot; `data/apc_toprank_robust_drift.csv` |
 | `Rscript R/plot_age_curves_compare.R` | `apc_age_curves_compare.png` — age curves (Elo relative to age 30) from the top-rank APC, within-player all, within-player 2000+ |
+| `Rscript R/fit_apc_surplus.R [age_min=8] [age_max=85] [df_age=8] [df_cohort=8] [df_gap=8] [ref_age=25] [control_elo=0] [B=100]` (after `build_twic.R`) | Do players beat their rating? Game-level model on classical over-the-board TWIC games (2012+): White's score minus Elo expectation ~ Elo-gap calibration spline (absorbs White's edge and the formula's under-prediction of underdogs) + White-minus-Black age and cohort splines + women-vs-men term (optionally + rating level, `control_elo=1`). Period effects cancel within a game; as in the Elo models only age − cohort slope and the curvatures are identified. 95% bands from a Poisson bootstrap over events. `apc_surplus[_eloctl].png` (calibration curve, age × year Lexis surface of the gap-adjusted surplus, age effect for All/Women/Men, detrended cohort effect; right axes in Elo equivalents, 1 point ≈ 695 Elo), `data/apc_surplus_effects*.csv`, `data/apc_surplus_fit*.csv`, `intermediate/lexis_surplus.csv`. Caveat: the March 2024 FIDE rating reform (low ratings raised) shows as a drop in the youngest players' surplus from 2024 and is partly absorbed by the youngest cohorts (born ≥ ~2008) |
 | `Rscript R/plot_region.R USA RUS ESP CAT` | `region_<code>.png` — active players by sex, share of women, Elo ridges, Elo by age, age pyramid, top 15. Any FIDE federation code works; `RUS` includes USSR before 1992; `CAT` = FIDE players on that year's Catalan Federation list (linked by FIDE ID, 2004+, young players under-linked; most were flagged inactive in FIDE's 2015–16 lists) |
 | `Rscript R/plot_age_structures.R [from=1980] [to=2025] [by=5]` | `age_structures.png` — age pyramids in proportions (men left, women right; each pyramid sums to 100%), plus `intermediate/age_structures.csv` |
 | `Rscript R/plot_age_lines.R [from=1980] [to=2025] [min_n=100]` | `age_lines.png` — age distribution (share by single-year age), one line per year, darker = more recent; panels All / Women / Men; years with < `min_n` players in a panel omitted |
