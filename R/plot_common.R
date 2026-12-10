@@ -14,6 +14,14 @@ active_panel <- function() {
   merge(y, p, by = "player_id")[, age := year - birth_year][]
 }
 
+# Optional rating floor passed as a named argument `floor=2200` to the Lexis scripts.
+# Positional arguments exclude named ones. `floor_tag` / `floor_label` mark outputs.
+positional_args <- function() grep("=", commandArgs(TRUE), value = TRUE, invert = TRUE)
+floor_elo <- local({ f <- grep("^floor=", commandArgs(TRUE), value = TRUE)
+                     if (length(f)) as.numeric(sub("^floor=", "", f[1])) else 0 })
+floor_tag <- if (floor_elo > 0) sprintf("_floor%d", as.integer(floor_elo)) else ""
+floor_label <- if (floor_elo > 0) sprintf(", rated %d+", as.integer(floor_elo)) else ""
+
 theme_set(theme_minimal(base_size = 11) +
   theme(panel.grid.minor = element_blank(), plot.title.position = "plot",
         plot.title = element_text(face = "bold"), legend.position = "bottom"))

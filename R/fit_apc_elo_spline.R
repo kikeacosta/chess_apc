@@ -22,17 +22,18 @@
 #
 # Output: plots/apc_elo_spline[_floorXXXX].png, data/apc_elo_spline_effects[_floorXXXX].csv,
 #         data/apc_elo_spline_fit[_floorXXXX].csv
-# Usage: Rscript R/fit_apc_elo_spline.R [floor=2200] [age_min=8] [age_max=85] [min_cohort_n=200] [min_n=100]
-#        [df_age=10] [df_period=12] [df_cohort=12] [B=200] [seed=1]
+# Usage: Rscript R/fit_apc_elo_spline.R [floor=2200] [year_min=0] [age_min=8] [age_max=85] [min_cohort_n=200] [min_n=100]
+#        [df_age=10] [df_period=12] [df_cohort=12] [df_women=6] [B=200] [seed=1]
 source("R/plot_common.R")
 suppressPackageStartupMessages(library(splines))
-opt <- list(floor = 2200, age_min = 8, age_max = 85, min_cohort_n = 200, min_n = 100,
-            df_age = 10, df_period = 12, df_cohort = 12, B = 200, seed = 1)
+opt <- list(floor = 2200, year_min = 0, age_min = 8, age_max = 85, min_cohort_n = 200, min_n = 100,
+            df_age = 10, df_period = 12, df_cohort = 12, df_women = 6, B = 200, seed = 1)   # df_women: df for all three splines for women (sparse sample)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- as.numeric(sub(".*=", "", x))
-tag <- if (opt$floor > 0) sprintf("_floor%d", as.integer(opt$floor)) else ""
+tag <- paste0(sprintf("_floor%d", as.integer(opt$floor)), if (opt$year_min > 0) sprintf("_from%d", as.integer(opt$year_min)) else "")
+# year_min: keep only years >= year_min, for a threshold that is not consistent earlier (2000+ from 1993).
 set.seed(opt$seed)
 
-panel <- active_panel()[!is.na(age) & between(age, opt$age_min, opt$age_max) & rating >= opt$floor]
+panel <- active_panel()[!is.na(age) & between(age, opt$age_min, opt$age_max) & rating >= opt$floor & year >= opt$year_min]
 panel[, cohort := year - age]
 groups <- c(all = "All", F = "Women", M = "Men")
 
@@ -51,7 +52,8 @@ fit_group <- function(s) {
   # Also drop years and ages with fewer than min_n player-years (nearly unidentified, e.g. 2200+ women in the 1970s).
   d <- d[year %in% d[, .N, by = year][N >= opt$min_n, year] & age %in% d[, .N, by = age][N >= opt$min_n, age]]
   ages <- sort(unique(d$age)); yrs <- sort(unique(d$year)); cos <- sort(unique(d$cohort))
-  Ua <- nl_basis(ages, opt$df_age); Up <- nl_basis(yrs, opt$df_period); Uc <- nl_basis(cos, opt$df_cohort)
+  dfs <- if (s == "F") rep(opt$df_women, 3) else c(opt$df_age, opt$df_period, opt$df_cohort)
+  Ua <- nl_basis(ages, dfs[1]); Up <- nl_basis(yrs, dfs[2]); Uc <- nl_basis(cos, dfs[3])
 
   cells <- unique(d[, .(age, year, cohort)])[order(age, year)][, cell := .I]
   d <- merge(d[, .(player_id, age, year, rating)], cells, by = c("age", "year"))
@@ -100,7 +102,8 @@ fit_group <- function(s) {
   key <- data.table(dim = rep(c("Age", "Period", "Cohort"), c(na, npd, nc)), x = c(ages, yrs, cos))
   k <- nrow(key)
   eff <- cbind(key, value = est[1:k], lo = lo[1:k], hi = hi[1:k])
-  eff[dim == "Cohort", `:=`(rel_pct = est[k + 1:nc], rel_lo = lo[k + 1:nc], rel_hi = hi[k + 1:nc],
+  rel_e <- est[k + 1:nc]; rel_l <- lo[k + 1:nc]; rel_h <- hi[k + 1:nc]   # (avoid clash with the lo/hi columns)
+  eff[dim == "Cohort", `:=`(rel_pct = rel_e, rel_lo = rel_l, rel_hi = rel_h,
                             n = n_coh, mean_elo = mean_elo)]
   eff[, group := groups[[s]]]
   j <- k + nc
@@ -120,29 +123,7 @@ eff[, `:=`(dim = factor(dim, c("Age", "Period", "Cohort")), group = factor(group
 fwrite(eff, sprintf("data/apc_elo_spline_effects%s.csv", tag))
 fwrite(fit, sprintf("data/apc_elo_spline_fit%s.csv", tag))
 
-pal <- c(All = "grey15", Women = "#C4456B", Men = "#3B6FB6")
-mk <- function(dm, ttl, ylab, zero = TRUE) ggplot(eff[dim == dm], aes(x, value, colour = group, fill = group)) +
-  (if (zero) geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3)) +
-  geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.18, colour = NA) +
-  geom_line(linewidth = 0.8) +
-  scale_colour_manual(values = pal, name = NULL, aesthetics = c("colour", "fill")) +
-  labs(title = ttl, x = NULL, y = ylab)
-
-ci <- function(e, l, h) sprintf("%+.3f%% [%+.3f, %+.3f]", e, l, h)
-slope_txt <- paste0("Drift (linear period + cohort trend), % of mean Elo per year, 95% CI:  ",
-                    paste(fit[, sprintf("%s %s", group, ci(net_drift_pct, drift_pct_lo, drift_pct_hi))], collapse = "  |  "))
-p <- (mk("Age", "Age (Elo values)", "Elo", zero = FALSE) |
-      mk("Period", "Period (detrended)", "Elo points") |
-      mk("Cohort", "Cohort (detrended)", "Elo points")) +
-  plot_layout(guides = "collect") +
-  plot_annotation(
-    title = sprintf("Age-period-cohort spline model of FIDE Elo, active players%s",
-                    if (opt$floor > 0) sprintf(" rated %d+", as.integer(opt$floor)) else ""),
-    subtitle = paste0(sprintf("Natural splines (df: age %d, period %d, cohort %d); ages %d-%d; cohorts with >= %d player-years. ",
-                              opt$df_age, opt$df_period, opt$df_cohort, opt$age_min, opt$age_max, opt$min_cohort_n),
-                      sprintf("Bands: 95%% player bootstrap (B = %d). ", opt$B),
-                      paste(fit[, sprintf("%s R2 = %.3f", group, r2)], collapse = ", "), ".\n", slope_txt),
-    theme = theme(plot.title = element_text(face = "bold", size = 16))) &
-  theme(legend.position = "bottom")
-save_plot(p, sprintf("apc_elo_spline%s.png", tag), w = 16, h = 6.5)
 print(fit[, lapply(.SD, function(x) if (is.numeric(x)) round(x, 3) else x)])
+
+# Final labelled figure (age in Elo, detrended period/cohort, drift labels) from the saved results.
+system2(file.path(R.home("bin"), "Rscript"), c("R/plot_apc_models.R", sprintf("floor=%d", as.integer(opt$floor)), sprintf("year_min=%d", as.integer(opt$year_min))))

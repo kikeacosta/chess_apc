@@ -9,13 +9,13 @@
 # Output: plots/lexis_elo_smooth.png (+ intermediate/lexis_elo_smooth_<all|F|M>.csv)
 # Usage: Rscript R/plot_lexis_elo_smooth.R [bw_age = 2] [bw_year = 2] [min_n = 20]
 source("R/plot_common.R")
-a <- as.numeric(commandArgs(TRUE))
+a <- as.numeric(positional_args())
 bw_age  <- if (length(a) >= 1) a[1] else 2
 bw_year <- if (length(a) >= 2) a[2] else 2
 min_n   <- if (length(a) >= 3) a[3] else 20
-cap <- 60   # change colour limits (+/- Elo points); beyond is squished
+cap <- if (floor_elo > 0) 20 else 60   # change colour limits (+/- Elo points); beyond is squished
 
-panel <- active_panel()[!is.na(age) & between(age, 0, 99)]
+panel <- active_panel()[!is.na(age) & between(age, 0, 99) & rating >= floor_elo]
 years <- min(panel$year):max(panel$year); ages <- 0:99
 groups <- c(all = "All", F = "Women", M = "Men")
 
@@ -36,7 +36,7 @@ smooth_cells <- function(s) {
                     n_smooth = as.vector(Ns), mean_elo = as.vector(M))
   setorder(out, age, year)
   out[, change := mean_elo - shift(mean_elo), by = age]
-  fwrite(out, sprintf("intermediate/lexis_elo_smooth_%s.csv", s))
+  fwrite(out, sprintf("intermediate/lexis_elo_smooth%s_%s.csv", floor_tag, s))
   out
 }
 
@@ -61,7 +61,7 @@ level_plot <- function(cell, title) ggplot(cell[!is.na(mean_elo)], aes(year, age
 change_plot <- function(cell, title) ggplot(cell[!is.na(change)], aes(year, age, fill = change)) +
   geom_raster() +
   scale_fill_gradientn(colours = c("#67001F", "#D6604D", "#F7F7F7", "#4393C3", "#053061"),
-                       limits = c(-cap, cap), oob = squish, breaks = seq(-cap, cap, 10),
+                       limits = c(-cap, cap), oob = squish, breaks = seq(-cap, cap, if (floor_elo > 0) cap / 4 else 10),
                        labels = function(x) paste0(ifelse(x > 0, "+", ""), x),
                        name = "Annual change in smoothed mean Elo (points)", guide = guide_top) +
   lexis_cohort_layers(years, ages) + base(title) +
@@ -72,7 +72,7 @@ top <- wrap_plots(lapply(names(groups), function(s) level_plot(cl[[s]], paste(gr
 bottom <- wrap_plots(lapply(names(groups), function(s) change_plot(cl[[s]], paste(groups[[s]], "- annual change"))), nrow = 1) +
   plot_layout(guides = "collect")
 p <- (top / bottom) +
-  plot_annotation(title = sprintf("Smoothed Lexis surfaces of mean FIDE Elo, active players (Gaussian kernel, sd = %g ages x %g years)", bw_age, bw_year),
+  plot_annotation(title = sprintf("Smoothed Lexis surfaces of mean FIDE Elo, active players%s (Gaussian kernel, sd = %g ages x %g years)", floor_label, bw_age, bw_year),
                   theme = theme(plot.title = element_text(face = "bold", size = 18))) &
   theme(legend.position = "bottom")
-save_plot(p, "lexis_elo_smooth.png", w = 21, h = 21)
+save_plot(p, paste0("lexis_elo_smooth", floor_tag, ".png"), w = 21, h = 21)

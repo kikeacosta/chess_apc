@@ -1,14 +1,18 @@
-# Plots for the APC models of Elo, drawn from their saved results (no refitting):
-#   spline APC (R/fit_apc_elo_spline.R) -> plots/apc_elo_spline_floorXXXX.png
-#   hierarchical APC (R/fit_hapc_elo.R)  -> plots/hapc_elo_floorXXXX.png
-# Layout (Carstensen-style): age effect in Elo values, detrended period and cohort effects,
-# and one drift per group (linear period + cohort trend, % of mean Elo per year) printed in
-# large coloured labels inside the period panel.
-# Usage: Rscript R/plot_apc_models.R [floor=2200] [which=both|spline|hapc]
+# Plot for the spline APC model of Elo, drawn from its saved results (no refitting):
+#   spline APC (R/fit_apc_elo_spline.R) -> plots/apc_elo_spline_total_floorXXXX.png (all players)
+#                                          plots/apc_elo_spline_sex_floorXXXX.png (women and men rows)
+# Layout (Carstensen-style), one row per group (All, Women, Men): age effect in Elo values,
+# detrended period and cohort effects, and the group's drift (linear period + cohort trend,
+# % of mean Elo per year) in a large coloured label inside its period panel.
+# model=toprank draws the fixed-population-rank model (R/fit_apc_toprank_spline.R) instead:
+#   plots/apc_toprank_total.png and plots/apc_toprank_sex.png
+# Usage: Rscript R/plot_apc_models.R [floor=2200] [year_min=0] [model=elo|toprank]
 source("R/plot_common.R")
-opt <- list(floor = "2200", which = "both")
+opt <- list(floor = "2200", year_min = "0", model = "elo")
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
-tag <- sprintf("_floor%d", as.integer(opt$floor))
+tag <- paste0(sprintf("_floor%d", as.integer(opt$floor)), if (as.integer(opt$year_min) > 0) sprintf("_from%d", as.integer(opt$year_min)) else "")
+win <- if (as.integer(opt$year_min) > 0) sprintf(", %s-2026", opt$year_min) else ""
+toprank <- opt$model == "toprank"
 groups <- c("All", "Women", "Men")
 pal <- c(All = "grey15", Women = "#C4456B", Men = "#3B6FB6")
 
@@ -25,54 +29,65 @@ panel_plot <- function(e, ttl, ylab, zero = TRUE) {
 # Drift labels stacked in the top-right corner of a panel, one line per group in its colour.
 drift_labels <- function(dr) {
   dr <- dr[match(groups, group)][!is.na(group)]
-  dr[, `:=`(lab = sprintf("%s drift %+.3f%%/yr [%+.3f, %+.3f]", group, pct, pct_lo, pct_hi),
+  if (!"lab" %in% names(dr)) dr[, lab := sprintf("%s drift %+.3f%%/yr [%+.3f, %+.3f]", group, pct, pct_lo, pct_hi)]
+  dr[, `:=`(
             rank = .I, group = factor(group, groups))]
   list(
     geom_label(data = dr, aes(x = Inf, y = Inf, label = lab, colour = group),
                inherit.aes = FALSE, hjust = 1.02, vjust = 1.3 + (dr$rank - 1) * 1.55,
-               size = 4.6, fontface = "bold", fill = alpha("white", 0.85), label.size = 0, show.legend = FALSE))
+               size = 4.6, fontface = "bold", fill = alpha("white", 0.85), linewidth = 0, show.legend = FALSE))
 }
 
-three_panels <- function(eff, dr, age_title, per_title, coh_title) {
+# One row per group (All, Women, Men), each with its own y scales; x ranges shared within
+# each column so rows line up. The group's drift is printed in the period panel.
+three_panels <- function(eff, dr, age_title, per_title, coh_title, rows_of = groups) {
   eff[, group := factor(group, groups)]
-  pa <- panel_plot(eff[dim == "Age"], age_title, "Elo", zero = FALSE)
-  pp <- panel_plot(eff[dim == "Period"], per_title, "Elo points") + drift_labels(dr)
-  pc <- panel_plot(eff[dim == "Cohort"], coh_title, "Elo points")
-  (pa | pp | pc) + plot_layout(guides = "collect")
+  xl <- eff[, .(lo = min(x), hi = max(x)), by = dim]
+  xlim_of <- function(dm) unlist(xl[dim == dm, .(lo, hi)])
+  rows <- lapply(rows_of, function(g) {
+    e <- eff[group == g]
+    pa <- panel_plot(e[dim == "Age"], paste(g, "-", age_title), "Elo", zero = FALSE) +
+      scale_x_continuous(limits = xlim_of("Age"), breaks = seq(10, 90, 10))
+    pp <- panel_plot(e[dim == "Period"], paste(g, "-", per_title), "Elo points") +
+      scale_x_continuous(limits = xlim_of("Period")) + drift_labels(dr[group == g])
+    pc <- panel_plot(e[dim == "Cohort"], paste(g, "-", coh_title), "Elo points") +
+      scale_x_continuous(limits = xlim_of("Cohort"))
+    (pa | pp | pc)
+  })
+  wrap_plots(rows, ncol = 1) & theme(legend.position = "none")
 }
 
-if (opt$which %in% c("both", "spline")) {
-  eff <- fread(sprintf("data/apc_elo_spline_effects%s.csv", tag))
-  fit <- fread(sprintf("data/apc_elo_spline_fit%s.csv", tag))
-  dr <- fit[, .(group, pct = net_drift_pct, pct_lo = drift_pct_lo, pct_hi = drift_pct_hi)]
-  p <- three_panels(eff, dr, "Age (Elo values)", "Period (detrended)", "Cohort (detrended)") +
-    plot_annotation(
-      title = sprintf("Age-period-cohort spline model of FIDE Elo, active players rated %s+", opt$floor),
-      subtitle = paste0("Natural splines for age, period and cohort; weighted by players. Bands: 95% player bootstrap. ",
-                        paste(fit[, sprintf("%s R2 = %.3f", group, r2)], collapse = ", "),
-                        ".\nDrift = linear period + cohort trend (not separable), % of mean Elo per year."),
-      theme = theme(plot.title = element_text(face = "bold", size = 16))) &
-    theme(legend.position = "bottom")
-  save_plot(p, sprintf("apc_elo_spline%s.png", tag), w = 16, h = 6.5)
+eff <- fread(if (toprank) "data/apc_toprank_effects.csv" else sprintf("data/apc_elo_spline_effects%s.csv", tag))
+fit <- fread(if (toprank) "data/apc_toprank_fit.csv" else sprintf("data/apc_elo_spline_fit%s.csv", tag))
+dr <- fit[, .(group, pct = net_drift_pct, pct_lo = drift_pct_lo, pct_hi = drift_pct_hi)]
+if (toprank) dr[, lab := fit[, sprintf("%s drift %+.2f Elo/yr [%+.2f, %+.2f]", group, drift_elo, drift_elo_lo, drift_elo_hi)]]
+r2_of <- function(gs) paste(fit[group %in% gs, sprintf("%s R2 = %.3f", group, r2)], collapse = ", ")
+ttl <- theme(plot.title = element_text(face = "bold", size = 16))
+if (toprank) {
+  q_of <- function(gs) paste(fit[group %in% gs, sprintf("%s: best %s per million", group,
+                                                         format(q_per_million, drop0trailing = TRUE))], collapse = "; ")
+  title_all <- "APC model of the Elo of the top players per head of population, all players"
+  title_sex <- "APC model of the Elo of the top players per head of population, by sex"
+  sub_of <- function(gs) paste0(
+    "Outcome: rating of the k-th best active player of each age and year, k = fixed number per million people (player-weighted WPP 2024 population). ",
+    q_of(gs), ".\nCells where that player would be below 2200 are censored and dropped. Natural splines (women: 6 df each). ", r2_of(gs),
+    ".\nDrift = linear period + cohort trend (not separable), Elo per year. Bands: 95% player bootstrap.")
+  out_total <- "apc_toprank_total.png"; out_sex <- "apc_toprank_sex.png"
+} else {
+  note <- "\nDrift = linear period + cohort trend (not separable), % of mean Elo per year. Bands: 95% player bootstrap."
+  title_all <- sprintf("Age-period-cohort spline model of FIDE Elo, all active players rated %s+%s", opt$floor, win)
+  title_sex <- sprintf("Age-period-cohort spline model of FIDE Elo by sex, active players rated %s+%s", opt$floor, win)
+  sub_of <- function(gs) paste0("Natural splines for age, period and cohort", if (length(gs) > 1) " (women: stiffer, 6 df each)" else "",
+                                "; weighted by players. ", r2_of(gs), ".", note)
+  out_total <- sprintf("apc_elo_spline_total%s.png", tag); out_sex <- sprintf("apc_elo_spline_sex%s.png", tag)
 }
 
-if (opt$which %in% c("both", "hapc")) {
-  eff <- fread(sprintf("data/hapc_elo_effects%s.csv", tag))
-  setnames(eff, "est", "value")
-  dr <- fread(sprintf("data/hapc_elo_drift%s.csv", tag))
-  vc <- fread(sprintf("data/hapc_elo_variance%s.csv", tag))
-  vc_txt <- paste(vc[, .(txt = sprintf("%s: player %.0f%%, period %.1f%%, cohort %.1f%%, residual %.0f%%",
-                                       group[1], 100 * share[component == "Player"], 100 * share[component == "Period"],
-                                       100 * share[component == "Cohort"], 100 * share[component == "Residual"])),
-                     by = group]$txt, collapse = "  |  ")
-  fem <- vc[group == "All", female_coef[1]]
-  p <- three_panels(eff, dr, "Age (Elo values)", "Period (random intercepts, detrended)", "Cohort (random intercepts, detrended)") +
-    plot_annotation(
-      title = sprintf("Hierarchical APC model of FIDE Elo, active players rated %s+", opt$floor),
-      subtitle = paste0(sprintf("Elo ~ ns(age) + (1|year) + (1|cohort) + (1|player); All also has a sex effect (women %+.0f). ", fem),
-                        "Bands: 95% CI (age), +/- 1.96 conditional SD (period, cohort).\nVariance shares - ", vc_txt,
-                        "\nDrift = linear period + cohort trend (not separable), % of mean Elo per year."),
-      theme = theme(plot.title = element_text(face = "bold", size = 16))) &
-    theme(legend.position = "bottom")
-  save_plot(p, sprintf("hapc_elo%s.png", tag), w = 16, h = 7)
-}
+# 1. Total (all players).
+p <- three_panels(eff, dr, "Age (Elo values)", "Period (detrended)", "Cohort (detrended)", rows_of = "All") +
+  plot_annotation(title = title_all, subtitle = sub_of("All"), theme = ttl)
+save_plot(p, out_total, w = 16, h = 6)
+
+# 2. Women and men, one row each.
+p <- three_panels(eff, dr, "Age (Elo values)", "Period (detrended)", "Cohort (detrended)", rows_of = c("Women", "Men")) +
+  plot_annotation(title = title_sex, subtitle = sub_of(c("Women", "Men")), theme = ttl)
+save_plot(p, out_sex, w = 16, h = 11)

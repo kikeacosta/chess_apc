@@ -5,7 +5,7 @@
 # Usage: Rscript R/plot_lexis.R
 source("R/plot_common.R")
 
-panel <- active_panel()[!is.na(age) & between(age, 0, 99)]
+panel <- active_panel()[!is.na(age) & between(age, 0, 99) & rating >= floor_elo]
 years <- min(panel$year):max(panel$year); ages <- 0:99
 groups <- c(all = "All", F = "Women", M = "Men")
 
@@ -13,7 +13,7 @@ lexis_counts <- function(s) {
   d <- if (s == "all") panel else panel[sex == s]
   lex <- d[, .N, by = .(year, age)][CJ(year = years, age = ages), on = .(year, age)]
   lex[is.na(N), N := 0L]   # complete grid (0 = empty cell)
-  fwrite(dcast(lex, age ~ year, value.var = "N", fill = 0), sprintf("intermediate/lexis_counts_%s.csv", s))
+  fwrite(dcast(lex, age ~ year, value.var = "N", fill = 0), sprintf("intermediate/lexis_counts%s_%s.csv", floor_tag, s))
   lex
 }
 
@@ -36,6 +36,6 @@ lex <- lapply(names(groups), lexis_counts); names(lex) <- names(groups)
 lim <- c(1, max(sapply(lex, function(x) max(x$N))))
 p <- wrap_plots(lapply(names(groups), function(s) lexis_plot(lex[[s]], groups[[s]], lim)), nrow = 1) +
   plot_layout(guides = "collect") +
-  plot_annotation(title = "Lexis surface of active FIDE-rated players",
+  plot_annotation(title = paste0("Lexis surface of active FIDE-rated players", floor_label),
                   theme = theme(plot.title = element_text(face = "bold", size = 18), legend.position = "bottom"))
-save_plot(p, "lexis.png", w = 21, h = 10.5)
+save_plot(p, paste0("lexis", floor_tag, ".png"), w = 21, h = 10.5)

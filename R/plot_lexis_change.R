@@ -9,12 +9,12 @@
 # Output: plots/lexis_change.png (+ intermediate/lexis_change_<all|F|M>.csv)
 # Usage: Rscript R/plot_lexis_change.R [k = 3] [min_n = 20]
 source("R/plot_common.R")
-a <- commandArgs(TRUE)
+a <- positional_args()
 k <- if (length(a) >= 1) as.integer(a[1]) else 3L
 min_n <- if (length(a) >= 2) as.integer(a[2]) else 20L
 cap <- 40   # colour scale limits (+/- %); values beyond are squished
 
-panel <- active_panel()[!is.na(age) & between(age, 0, 99)]
+panel <- active_panel()[!is.na(age) & between(age, 0, 99) & rating >= floor_elo]
 years <- min(panel$year):max(panel$year); ages <- 0:99
 groups <- c(all = "All", F = "Women", M = "Men")
 
@@ -29,7 +29,7 @@ lexis_change <- function(s) {
   lex[, Ns_prev := shift(Ns), by = age]
   lex[, r := fifelse(Ns >= min_n & Ns_prev >= min_n, 100 * log(Ns / Ns_prev), NA_real_)]
   chg <- lex[!is.na(r)]
-  fwrite(dcast(chg, age ~ year, value.var = "r"), sprintf("intermediate/lexis_change_%s.csv", s))
+  fwrite(dcast(chg, age ~ year, value.var = "r"), sprintf("intermediate/lexis_change%s_%s.csv", floor_tag, s))
   chg
 }
 
@@ -52,6 +52,6 @@ change_plot <- function(chg, title) {
 
 p <- wrap_plots(lapply(names(groups), function(s) change_plot(lexis_change(s), groups[[s]])), nrow = 1) +
   plot_layout(guides = "collect") +
-  plot_annotation(title = "Change in active FIDE-rated players by age and year",
+  plot_annotation(title = paste0("Change in active FIDE-rated players by age and year", floor_label),
                   theme = theme(plot.title = element_text(face = "bold", size = 18), legend.position = "bottom"))
-save_plot(p, "lexis_change.png", w = 21, h = 10.5)
+save_plot(p, paste0("lexis_change", floor_tag, ".png"), w = 21, h = 10.5)
