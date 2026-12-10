@@ -25,6 +25,7 @@
   <li><a href="#within">Within-player model</a></li>
   <li><a href="#age">Age curves compared</a></li>
   <li><a href="#drifts">Trends over time and sensitivity</a></li>
+  <li><a href="#interpret">How to interpret each analysis</a></li>
 </ol>
 </nav>
 
@@ -245,6 +246,74 @@ These are the age, period and cohort patterns the APC models decompose.</figcapt
 <tr><td>2000+, 1993&ndash;2026</td><td class="num">&minus;0.113 [&minus;0.117, &minus;0.109]</td><td class="num">+0.023 [+0.009, +0.037]</td><td class="num">&minus;0.124 [&minus;0.127, &minus;0.119]</td></tr>
 </tbody></table></div>
 <figure><img src="../plots/apc_sensitivity.png" alt="Threshold sensitivity of the mean-Elo APC"><figcaption><strong>Figure 18.</strong> Threshold sensitivity of the mean-Elo APC: the three fits overlaid for All, Women and Men. Age is shown relative to age 30, period and cohort are detrended, and each fit's drift is labelled.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="interpret">10. How to interpret each analysis</h2>
+<p>Each analysis answers a different question, and none answers all of them. Three rules apply to all of them:</p>
+<ol>
+  <li><strong>Curvature is identified; straight-line trends are not.</strong> Bumps, peaks and breaks in the period and cohort effects are estimates. Their overall slope is not: it is absorbed into the drift, and the drift cannot be split into a period part and a cohort part.</li>
+  <li><strong>No result measures absolute playing strength over time.</strong> Elo is relative to the pool of players, so a rise or fall over the years can be real change in strength, a shift in the rating scale, or both. No analysis here can tell them apart.</li>
+  <li><strong>Every result describes rated, active players.</strong> People who never played rated chess, or who stopped, are not observed. Statements about "chess players" mean FIDE-rated active players, and for the APCs those rated 2200+.</li>
+</ol>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Analysis</th><th>What it measures</th><th>What can be said</th><th>What cannot be said</th></tr></thead>
+<tbody>
+<tr><td><strong>Descriptives, whole population</strong> (section 2)</td>
+<td>Counts, mean Elo, age and sex of everyone on the lists</td>
+<td>How the rated population changed in size and make-up; when the floor changed; how long careers last.</td>
+<td>Anything about strength over time. The fall in mean Elo from about 2,450 to 1,660 reflects who was admitted to the lists, not players getting weaker.</td></tr>
+<tr><td><strong>Descriptives, 2200+ sample</strong> (section 2)</td>
+<td>The same summaries above a fixed threshold</td>
+<td>Who the strong players are, and how their number, age and sex mix changed under a consistent definition.</td>
+<td>Whether the elite got stronger. A stable mean above 2200 is compatible with a stronger or weaker top.</td></tr>
+<tr><td><strong>Lexis surfaces</strong> (section 3)</td>
+<td>Counts and mean Elo in each age &times; year cell</td>
+<td>Where patterns lie: vertical bands point to period, diagonals to cohort, horizontal gradients to age. They also show list artefacts.</td>
+<td>Which of the three causes a pattern. A diagonal streak looks like a cohort effect but can also arise from an age effect combined with a period effect. They are exploratory, not estimates.</td></tr>
+<tr><td><strong>Mean-Elo APC</strong> (section 4)</td>
+<td>Average rating of players at or above 2200, by age, period and cohort</td>
+<td>The shape of the age curve for strong players (peak around 30). Periods and cohorts that sit above or below their trend: the early 1970s high, the mid-1980s low, the low point for cohorts born around 1957.</td>
+<td>How strong a cohort or period really was. A cohort with many players just above 2200 has a lower mean even if its best players are stronger. Its age curve understates decline, because only players still above 2200 count. Its drift sign is not robust (section 9.1).</td></tr>
+<tr><td><strong>Rate APC</strong> (section 5)</td>
+<td>Number of 2200+ players per head of the player-producing population</td>
+<td>How many strong players each age, period and cohort produces per head, and how fast that number grew (about 4% per year). It also shows when growth ran ahead of or behind trend.</td>
+<td>How strong those players are. More players crossing 2200 can come from more participation, better training or rating inflation. Results also depend on mapping federations to countries and on the UN population data.</td></tr>
+<tr><td><strong>Top-rank APC</strong> (section 6)</td>
+<td>Rating of the best player per fixed number of people of the same age and sex</td>
+<td>How strong the top of each age group is, independent of how many people are rated. The age at which the best players are strongest. That the top rose relative to the rating scale by about 3 Elo per year, robustly across variants.</td>
+<td>Whether that rise is real improvement or inflation at the top of the scale. How individuals age: the best 70-year-olds are those who stayed strong, so individual decline is understated. Results depend on the chosen rank depth (checked in 6.1).</td></tr>
+<tr><td><strong>Within-player model</strong> (section 7)</td>
+<td>Change in a player's own rating as they age, 2005&ndash;2026</td>
+<td>The average career trajectory, free of changes in who enters or leaves the lists. This is the closest estimate of individual ageing.</td>
+<td>The trajectory free of the rating scale: any steady inflation or deflation over 2005&ndash;2026 is counted as ageing. Decline of players who quit is not seen, so late-career decline may be understated. Cohort differences are absorbed by the player effects and cannot be estimated.</td></tr>
+<tr><td><strong>Age curves compared</strong> (section 8)</td>
+<td>Top-rank and within-player age curves on one scale</td>
+<td>A plausible range for the career curve. The top-rank curve gives an upper bound on strength at older ages and the within-player curves a lower bound. The peak around 28&ndash;31 (23&ndash;25 for women) holds in all of them.</td>
+<td>The exact decline at a given age. The bounds are qualitative: each curve is biased in a known direction by an unknown amount.</td></tr>
+<tr><td><strong>Drifts</strong> (section 9)</td>
+<td>The linear period-plus-cohort trend of each model</td>
+<td>The direction of each outcome's overall trend: more strong players per head, a stronger top relative to the scale, a flat average above 2200.</td>
+<td>How much of a trend is due to period and how much to cohort, or how much is real change rather than a change in the scale. Drifts from different models are in different units and cannot be compared directly.</td></tr>
+</tbody></table></div>
+
+<h3>10.1 Women</h3>
+<p>The same rules apply, with less precision. Women are about 3.5% of 2200+ player-years and 1,206&ndash;1,594 players depending on the model. Their fits use simpler splines, cover fewer ages and years, and have wide bands. Differences between women and men in peak age and decline are consistent across models. Detrended period and cohort effects for women are mostly not distinguishable from zero.</p>
+
+<h3>10.2 Statements the results support</h3>
+<ul>
+  <li>Rated chess strength peaks around age 30 for men and in the mid-20s for women, and declines slowly into the 50s and faster after 60.</li>
+  <li>Relative to population, there are many more players rated 2200+ today than in the 1970s, although their number has been falling since the late 2000s.</li>
+  <li>The best players per head of population are rated higher now than in the 1970s, by about 3 Elo per year on the rating scale.</li>
+  <li>The early 1970s, the mid-1980s and cohorts born in the 1950s stand out against the long-run trends.</li>
+</ul>
+<h3>10.3 Statements the results do not support</h3>
+<ul>
+  <li>"Players today are X Elo stronger than players in 1975." This would need a fixed rating scale.</li>
+  <li>"Cohort Y was the strongest generation." Only deviations from a linear cohort trend are identified, and the mean-Elo cohort effect also depends on how many players crossed 2200.</li>
+  <li>"Rating inflation explains the trend," or "There is no rating inflation." The data cannot separate the two.</li>
+  <li>"A player loses N Elo per year after 40." This holds only as a range between the bounding curves, and only for players who keep playing.</li>
+</ul>
 
 </main>
 </body>
