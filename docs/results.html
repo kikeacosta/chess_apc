@@ -25,6 +25,7 @@
   <li><a href="#within">Within-player model</a></li>
   <li><a href="#age">Age curves compared</a></li>
   <li><a href="#drifts">Trends over time and sensitivity</a></li>
+  <li><a href="#country">APC by country</a></li>
   <li><a href="#interpret">How to interpret each analysis</a></li>
 </ol>
 </nav>
@@ -248,7 +249,28 @@ These are the age, period and cohort patterns the APC models decompose.</figcapt
 <figure><img src="../plots/apc_sensitivity.png" alt="Threshold sensitivity of the mean-Elo APC"><figcaption><strong>Figure 18.</strong> Threshold sensitivity of the mean-Elo APC: the three fits overlaid for All, Women and Men. Age is shown relative to age 30, period and cohort are detrended, and each fit's drift is labelled.</figcaption></figure>
 
 <!-- ============================================================ -->
-<h2 id="interpret">10. How to interpret each analysis</h2>
+<h2 id="country">10. APC by country</h2>
+<p>The mean-Elo and rate APCs were fitted separately for the five federations with the most players: Russia, Germany, India, Spain and France (<code>R/fit_apc_country.R</code>). Samples are active players rated 2200+, with sexes pooled. Country is the player's current federation, applied to the whole career. The rate model uses each country's own population (WPP 2024) as exposure. The splines are stiffer than in the pooled models (8/10/10 df), and years, ages and cohorts with fewer than 50 player-years are dropped. So the windows differ: India starts in 1986&ndash;88, and Spain and France in the early 1980s.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Federation</th><th class="num">Players</th><th class="num">Player-years</th><th class="num">Mean Elo</th><th class="num">Mean-Elo R&sup2;</th><th class="num">Mean-Elo drift, %/yr [95% CI]</th><th class="num">Peak age (Elo)</th><th class="num">Rate drift, %/yr [95% CI]</th><th class="num">Peak rate per million (age)</th></tr></thead>
+<tbody>
+<tr><td>RUS</td><td class="num">5,510</td><td class="num">46,055</td><td class="num">2,333</td><td class="num">0.620</td><td class="num">&minus;0.085 [&minus;0.099, &minus;0.071]</td><td class="num">33 (2,383)</td><td class="num">+4.18 [3.79, 4.73]</td><td class="num">8.5 (22)</td></tr>
+<tr><td>GER</td><td class="num">4,167</td><td class="num">52,499</td><td class="num">2,295</td><td class="num">0.429</td><td class="num">+0.001 [&minus;0.010, +0.014]</td><td class="num">28 (2,312)</td><td class="num">+5.36 [4.94, 5.84]</td><td class="num">16.6 (27)</td></tr>
+<tr><td>IND</td><td class="num">749</td><td class="num">6,380</td><td class="num">2,335</td><td class="num">0.513</td><td class="num">+0.145 [+0.122, +0.170]</td><td class="num">26 (2,340)</td><td class="num">+1.63 [1.01, 2.37]</td><td class="num">0.44 (26)</td></tr>
+<tr><td>ESP</td><td class="num">1,690</td><td class="num">18,922</td><td class="num">2,302</td><td class="num">0.244</td><td class="num">&minus;0.006 [&minus;0.026, +0.011]</td><td class="num">34 (2,313)</td><td class="num">+4.35 [3.81, 5.02]</td><td class="num">19.6 (26)</td></tr>
+<tr><td>FRA</td><td class="num">1,237</td><td class="num">14,379</td><td class="num">2,304</td><td class="num">0.222</td><td class="num">+0.026 [+0.009, +0.045]</td><td class="num">38 (2,309)</td><td class="num">+2.41 [1.85, 3.21]</td><td class="num">12.9 (28)</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Age.</strong> Russia's 2200+ players have the highest mean Elo at every age, about 70 points above Germany, Spain and France at 30. Its curve also declines slowly: 2,380 at 30 and 2,359 at 60. Germany, Spain and France have nearly identical, flat curves. India's peaks youngest (26) and its curve ends at 45 for lack of older players. Per head, Spain and Germany produce the most 2200+ players (17&ndash;20 per million at the peak ages), Russia about half as many, and India about 0.4.</li>
+  <li><strong>Period.</strong> The detrended mean-Elo period curves are much alike in the five countries. All have a low point around 1996&ndash;2006, deepest for Russia (&minus;33 [&minus;37, &minus;28] in 2001), and a recovery since. A common shape points to the rating system (the floor, inflation or deflation) rather than to country-specific change. The rate ratios also share one shape: above trend from the 1990s to the mid-2000s, and below trend since. Russia's fall is the steepest (0.16 by 2026).</li>
+  <li><strong>Cohort.</strong> The detrended cohort effects have wide bands and no shared pattern beyond the pooled model's: high values for the oldest cohorts and a dip for cohorts born around 1960. India's cohort curve is noisy.</li>
+  <li><strong>Drifts.</strong> India's mean Elo above 2200 is rising (+0.15% per year) and Russia's falling (&minus;0.09%). Germany's and Spain's are flat. Only Russia and Germany cover the same years (1972&ndash;2026). The other drifts start later, so they are not directly comparable.</li>
+</ul>
+<p><strong>Caveats.</strong> Current federation is applied to the whole career. Soviet-era players now registered for Russia count as Russian, and players who switched federation (such as Russians who moved after 2022) are removed from their old country for every year. This can produce part of Russia's recent fall in the rate. With sexes pooled, a country's share of women (15% of Russian player-years, 5% of Spanish) can shift its mean Elo.</p>
+<figure><img src="../plots/apc_country_floor2200.png" alt="APC models by country"><figcaption><strong>Figure 19.</strong> APC by country, active players rated 2200+. Top row, mean Elo: age in Elo values, detrended period and cohort effects (Elo points). Bottom row, rate per million of the country's own population: age (log scale), detrended period and cohort rate ratios. Each country's drift is labelled in its row's period panel. Bands: 95% player bootstrap.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="interpret">11. How to interpret each analysis</h2>
 <p>Each analysis answers a different question, and none answers all of them. Three rules apply to all of them:</p>
 <ol>
   <li><strong>Curvature is identified; straight-line trends are not.</strong> Bumps, peaks and breaks in the period and cohort effects are estimates. Their overall slope is not: it is absorbed into the drift, and the drift cannot be split into a period part and a cohort part.</li>
@@ -291,23 +313,27 @@ These are the age, period and cohort patterns the APC models decompose.</figcapt
 <td>Top-rank and within-player age curves on one scale</td>
 <td>A plausible range for the career curve. The top-rank curve gives an upper bound on strength at older ages and the within-player curves a lower bound. The peak around 28&ndash;31 (23&ndash;25 for women) holds in all of them.</td>
 <td>The exact decline at a given age. The bounds are qualitative: each curve is biased in a known direction by an unknown amount.</td></tr>
+<tr><td><strong>APC by country</strong> (section 10)</td>
+<td>Mean-Elo and rate APCs fitted separately for the five largest federations</td>
+<td>How the age curve and the number of strong players per head differ between countries, and which period patterns all of them share (and so are likely rating-system effects).</td>
+<td>Why countries differ. Federation is the current one, applied backwards, so emigration and federation changes move players between countries. Drifts cover different years in different countries and cannot be compared directly, except Russia with Germany.</td></tr>
 <tr><td><strong>Drifts</strong> (section 9)</td>
 <td>The linear period-plus-cohort trend of each model</td>
 <td>The direction of each outcome's overall trend: more strong players per head, a stronger top relative to the scale, a flat average above 2200.</td>
 <td>How much of a trend is due to period and how much to cohort, or how much is real change rather than a change in the scale. Drifts from different models are in different units and cannot be compared directly.</td></tr>
 </tbody></table></div>
 
-<h3>10.1 Women</h3>
+<h3>11.1 Women</h3>
 <p>The same rules apply, with less precision. Women are about 3.5% of 2200+ player-years and 1,206&ndash;1,594 players depending on the model. Their fits use simpler splines, cover fewer ages and years, and have wide bands. Differences between women and men in peak age and decline are consistent across models. Detrended period and cohort effects for women are mostly not distinguishable from zero.</p>
 
-<h3>10.2 Statements the results support</h3>
+<h3>11.2 Statements the results support</h3>
 <ul>
   <li>Rated chess strength peaks around age 30 for men and in the mid-20s for women, and declines slowly into the 50s and faster after 60.</li>
   <li>Relative to population, there are many more players rated 2200+ today than in the 1970s, although their number has been falling since the late 2000s.</li>
   <li>The best players per head of population are rated higher now than in the 1970s, by about 3 Elo per year on the rating scale.</li>
   <li>The early 1970s, the mid-1980s and cohorts born in the 1950s stand out against the long-run trends.</li>
 </ul>
-<h3>10.3 Statements the results do not support</h3>
+<h3>11.3 Statements the results do not support</h3>
 <ul>
   <li>"Players today are X Elo stronger than players in 1975." This would need a fixed rating scale.</li>
   <li>"Cohort Y was the strongest generation." Only deviations from a linear cohort trend are identified, and the mean-Elo cohort effect also depends on how many players crossed 2200.</li>
