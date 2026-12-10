@@ -19,6 +19,7 @@
   <li><a href="#key">Key findings</a></li>
   <li><a href="#world">The world in 2026</a></li>
   <li><a href="#regions">Five regions over time</a></li>
+  <li><a href="#apc">APC by country</a></li>
   <li><a href="#interpret">How to interpret</a></li>
   <li><a href="#repro">Reproducibility</a></li>
 </ol>
@@ -32,6 +33,7 @@
   <li><strong>Mass and strength are different things.</strong> Germany has the most 2200+ players (906). India has fewer (310) but the most 2500+ players (44), with the USA (42).</li>
   <li><strong>Federations have very different age profiles.</strong> The median active player is 16 in India and Russia, 21 in the USA, and 45&ndash;53 in Spain, the Czech Republic, Serbia and the Netherlands. A low mean Elo often reflects many young players, not weak chess.</li>
   <li><strong>The top of each country moves differently.</strong> The 10th-best rating rose steadily in the USA and Spain. In Russia it peaked at about 2,710 in the 2010s and fell to about 2,600 after 2022.</li>
+  <li><strong>APCs by country share their period shape.</strong> Fitted separately for Russia, Germany, India, Spain and France, the mean-Elo period curves all dip around 1996&ndash;2006 and recover since, which points to the rating system rather than to national change. Russia's 2200+ players have the highest mean Elo at every age. Spain and Germany produce the most 2200+ players per head; India's mean Elo above 2200 is rising.</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -88,7 +90,29 @@
 <figure><img src="../plots/region_ALL.png" alt="Profile: all federations"><figcaption><strong>Figure 8.</strong> All federations, for reference.</figcaption></figure>
 
 <!-- ============================================================ -->
-<h2 id="interpret">4. How to interpret</h2>
+<h2 id="apc">4. APC by country</h2>
+<p>The mean-Elo and rate APCs were fitted separately for the five federations with the most players: Russia, Germany, India, Spain and France (<code>R/fit_apc_country.R</code>). Samples are active players rated 2200+, with sexes pooled. Country is the player's current federation, applied to the whole career. The rate model uses each country's own population (WPP 2024) as exposure. The splines are stiffer than in the pooled models (8/10/10 df), and years, ages and cohorts with fewer than 50 player-years are dropped. So the windows differ: India starts in 1986&ndash;88, and Spain and France in the early 1980s.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Federation</th><th class="num">Players</th><th class="num">Player-years</th><th class="num">Mean Elo</th><th class="num">Mean-Elo R&sup2;</th><th class="num">Mean-Elo drift, %/yr [95% CI]</th><th class="num">Peak age (Elo)</th><th class="num">Rate drift, %/yr [95% CI]</th><th class="num">Peak rate per million (age)</th></tr></thead>
+<tbody>
+<tr><td>RUS</td><td class="num">5,510</td><td class="num">46,055</td><td class="num">2,333</td><td class="num">0.620</td><td class="num">&minus;0.085 [&minus;0.099, &minus;0.071]</td><td class="num">33 (2,383)</td><td class="num">+4.18 [3.79, 4.73]</td><td class="num">8.5 (22)</td></tr>
+<tr><td>GER</td><td class="num">4,167</td><td class="num">52,499</td><td class="num">2,295</td><td class="num">0.429</td><td class="num">+0.001 [&minus;0.010, +0.014]</td><td class="num">28 (2,312)</td><td class="num">+5.36 [4.94, 5.84]</td><td class="num">16.6 (27)</td></tr>
+<tr><td>IND</td><td class="num">749</td><td class="num">6,380</td><td class="num">2,335</td><td class="num">0.513</td><td class="num">+0.145 [+0.122, +0.170]</td><td class="num">26 (2,340)</td><td class="num">+1.63 [1.01, 2.37]</td><td class="num">0.44 (26)</td></tr>
+<tr><td>ESP</td><td class="num">1,690</td><td class="num">18,922</td><td class="num">2,302</td><td class="num">0.244</td><td class="num">&minus;0.006 [&minus;0.026, +0.011]</td><td class="num">34 (2,313)</td><td class="num">+4.35 [3.81, 5.02]</td><td class="num">19.6 (26)</td></tr>
+<tr><td>FRA</td><td class="num">1,237</td><td class="num">14,379</td><td class="num">2,304</td><td class="num">0.222</td><td class="num">+0.026 [+0.009, +0.045]</td><td class="num">38 (2,309)</td><td class="num">+2.41 [1.85, 3.21]</td><td class="num">12.9 (28)</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Age.</strong> Russia's 2200+ players have the highest mean Elo at every age, about 70 points above Germany, Spain and France at 30. Its curve also declines slowly: 2,380 at 30 and 2,359 at 60. Germany, Spain and France have nearly identical, flat curves. India's peaks youngest (26) and its curve ends at 45 for lack of older players. Per head, Spain and Germany produce the most 2200+ players (17&ndash;20 per million at the peak ages), Russia about half as many, and India about 0.4.</li>
+  <li><strong>Period.</strong> The detrended mean-Elo period curves are much alike in the five countries. All have a low point around 1996&ndash;2006, deepest for Russia (&minus;33 [&minus;37, &minus;28] in 2001), and a recovery since. A common shape points to the rating system (the floor, inflation or deflation) rather than to country-specific change. The rate ratios also share one shape: above trend from the 1990s to the mid-2000s, and below trend since. Russia's fall is the steepest (0.16 by 2026).</li>
+  <li><strong>Cohort.</strong> The detrended cohort effects have wide bands and no shared pattern beyond the pooled model's: high values for the oldest cohorts and a dip for cohorts born around 1960. India's cohort curve is noisy.</li>
+  <li><strong>Drifts.</strong> India's mean Elo above 2200 is rising (+0.15% per year) and Russia's falling (&minus;0.09%). Germany's and Spain's are flat. Only Russia and Germany cover the same years (1972&ndash;2026). The other drifts start later, so they are not directly comparable.</li>
+</ul>
+<p><strong>Caveats.</strong> Current federation is applied to the whole career. Soviet-era players now registered for Russia count as Russian, and players who switched federation (such as Russians who moved after 2022, see section 3) are removed from their old country for every year. This can produce part of Russia's recent fall in the rate. With sexes pooled, a country's share of women (15% of Russian player-years, 5% of Spanish) can shift its mean Elo.</p>
+<figure><img src="../plots/apc_country_floor2200.png" alt="APC models by country"><figcaption><strong>Figure 9.</strong> APC by country, active players rated 2200+. Top row, mean Elo: age in Elo values, detrended period and cohort effects (Elo points). Bottom row, rate per million of the country's own population: age (log scale), detrended period and cohort rate ratios. Each country's drift is labelled in its row's period panel. Bands: 95% player bootstrap.</figcaption></figure>
+
+
+<!-- ============================================================ -->
+<h2 id="interpret">5. How to interpret</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>What can be said</th><th>What cannot be said</th></tr></thead>
 <tbody>
@@ -97,19 +121,22 @@
 <tr><td>How strong each country's top players are, through counts at 2200+ and 2500+ and the 10th-best rating.</td>
 <td>Which country plays the strongest chess on average. Mean and median Elo depend mostly on how far down the federation rates players and how young they are. India's low mean comes with the most 2500+ players.</td></tr>
 <tr><td>Changes over time inside one federation, read against the common floor changes (C6 in <a href="data_challenges.html">Data Challenges</a>).</td>
-<td>Country-level age, period or cohort effects. No country APC model has been fitted; federation results are descriptive.</td></tr>
+<td>Country-level age, period or cohort effects from these descriptives. Those come only from the country APCs (section 4), and only for five federations.</td></tr>
+<tr><td>From the country APCs: how the age curve and the number of strong players per head differ between countries, and which period patterns all five share (and so are likely rating-system effects).</td>
+<td>Why countries differ. Federation is the current one, applied backwards, so emigration and federation changes move players between countries. Drifts cover different years in different countries and cannot be compared directly, except Russia with Germany. Sexes are pooled, so countries with more women among 2200+ players can have a lower mean Elo.</td></tr>
 <tr><td>Federation of registration in each year.</td>
 <td>Residence or nationality. Players transfer between federations, and since 2022 many Russian and Belarusian players play under the FIDE flag. Federation splits (USSR, Yugoslavia, Czechoslovakia) break long series.</td></tr>
 </tbody></table></div>
-<p>Per-capita rates use World Bank population, for the maps only. In the APC models, country enters only as a weight in the population exposure (<a href="data_and_methods.html#models">Data and Methods, section 7.2</a>).</p>
+<p>Per-capita rates in sections 2&ndash;3 use World Bank population, for the maps only. The country APCs use each country's own UN WPP population. In the pooled APC models, country enters only as a weight in the population exposure (<a href="data_and_methods.html#models">Data and Methods, section 7.2</a>), and the general interpretation rules are in <a href="results_apc.html#interpret">APC Results, section 8</a>.</p>
 
 <!-- ============================================================ -->
-<h2 id="repro">5. Reproducibility</h2>
+<h2 id="repro">6. Reproducibility</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>Output</th></tr></thead>
 <tbody>
 <tr><td><code>Rscript R/plot_world_maps.R</code></td><td><code>plots/world_maps_2026.png</code></td></tr>
 <tr><td><code>Rscript R/plot_region.R USA RUS ESP CAT COL</code> (any FIDE federation code; <code>RUS</code> includes the USSR before 1992; <code>CAT</code> needs <code>R/build_catalan.R</code>)</td><td><code>plots/region_&lt;code&gt;.png</code>, <code>plots/regions_compare.png</code></td></tr>
+<tr><td><code>Rscript R/fit_apc_country.R [feds=RUS,GER,IND,ESP,FRA] [floor=2200] [year_min=1971] [B=200]</code> (needs <code>data/wpp_pop.parquet</code>), then <code>Rscript R/plot_apc_country.R</code></td><td><code>plots/apc_country_floor2200.png</code>, <code>data/apc_country_{effects,fit}_floor2200.csv</code></td></tr>
 </tbody></table></div>
 
 </main>
