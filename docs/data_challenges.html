@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Elo APC: Data Challenges</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<h1>Chess Elo across age, period and cohort: Data Challenges</h1>
+<div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; draft of 10 December 2026</div>
+<div class="docs"><a href="data_and_methods.html">Data and Methods</a><a href="results.html">Results</a><strong>Data Challenges</strong></div>
+
+<p>Sixty years of rating lists were never designed to form a panel. The table lists each problem, its effect on an age&ndash;period&ndash;cohort analysis, and the step in the code that handles it.</p>
+<p>The two problems with the largest effect on the estimates are the changing rating floor (C6) and the fact that Elo is not a fixed scale (C10). The 2200+ restriction answers C6. Reporting only the identified quantities answers C10.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Challenge</th><th>Why it matters</th><th>How it is handled</th></tr></thead>
+<tbody>
+<tr><td>C1</td><td><strong>Heterogeneous formats.</strong> OlimpBase is delimited Latin-1 text. FIDE files are fixed-width, their column layout changed several times, and the 2002&ndash;2005 headers are misaligned with the data (2004 has no header at all).</td>
+<td>Parsing fixed-width files at the wrong offsets silently corrupts ratings, birth years and flags.</td>
+<td><code>R/parse_fide.R</code> finds column starts from each file's own header and pulls numbers out of a widened window. For 2002&ndash;2005 it parses each row with a regular expression instead. <code>R/check_fide.R</code> prints field coverage and rating range for every list.</td></tr>
+<tr><td>C2</td><td><strong>No IDs before July 1990.</strong> Pre-1990 lists identify players only by name. The January 1990 list uses an older, incompatible ID numbering.</td>
+<td>Without linkage there are no careers, so no within-player age trajectories.</td>
+<td>The January 1990 IDs are dropped. Rows are linked through OlimpBase's canonical name, and a player borrows a later FIDE ID when the canonical name maps to exactly one ID. The 5,486 players who never received an ID get a synthetic <code>OB:&lt;name&gt;</code> key.</td></tr>
+<tr><td>C3</td><td><strong>ID reuse.</strong> FIDE has reassigned some IDs: an ID held by a 1970s&ndash;90s player can belong to someone else in later lists, and this also happens inside FIDE's own lists.</td>
+<td>A reused ID splices two careers together, producing impossible ages and rating jumps.</td>
+<td>Three checks: (i) the OlimpBase and FIDE identities of an ID are compared, with a conflict being a different surname prefix and first initial, or birth years more than 2 years apart; (ii) any OlimpBase rating that would make the player younger than 8 is detached; (iii) each ID's history is walked in date order and split at birth-year jumps above 2 years or simultaneous name changes. This creates 4,778 split segments (<code>&lt;id&gt;~k</code>). The register record is ignored when it clearly belongs to a different person.</td></tr>
+<tr><td>C4</td><td><strong>Duplicate people.</strong> A player who received a new FIDE ID (for example after a federation change, as with Gelfand) appears twice.</td>
+<td>Careers are cut short, which slightly understates career length and adds spurious entries.</td>
+<td>Known limitation, not corrected. Such cases are rare among 2200+ players.</td></tr>
+<tr><td>C5</td><td><strong>Varying list frequency.</strong> 1&ndash;4 lists per year before 2002, and a single January list per year in the downloaded FIDE series.</td>
+<td>Mixing list months would put players at different points within a year and change the meaning of age.</td>
+<td>One rating per player-year: the <em>first</em> published list of the year (January from 1975; May or July before then).</td></tr>
+<tr><td>C6</td><td><strong>Changing rating floor.</strong> Only players above a minimum rating appear. The floor was 2200 in 1971 and fell step by step: about 2000 around 2001&ndash;2002, 1400 around 2008, 1200 in 2012 and 1000 in 2013. The 2024 reform raised it to 1400 (first visible in the January 2025 list) and adjusted low ratings upward. Women's lists had lower floors in the 1970s and 1980s.</td>
+<td>The single largest threat. Whole-population mean Elo falls from about 2,450 (1960s) to about 1,660 (2020s) mostly because weaker players were admitted, not because players got weaker. That composition change loads onto the period and cohort effects.</td>
+<td>The APC models use only ratings &ge; 2200, so every year is truncated at the same threshold. The within-player model starts in 2005, when the lists reach well below 2000, and undoes the 2024 adjustment.</td></tr>
+<tr><td>C7</td><td><strong>Inactive players keep frozen ratings.</strong> 47% of all player-years are flagged inactive. Kasparov, for example, is still listed at 2812.</td>
+<td>Frozen ratings would put strong old ratings into later periods and older ages.</td>
+<td>A player-year is <em>active</em> when the player is on that year's first list and not flagged inactive (<code>active_panel()</code> in <code>R/plot_common.R</code>). All analysis uses active player-years; one top-rank robustness variant includes inactive players.</td></tr>
+<tr><td>C8</td><td><strong>Birth year missing or inconsistent.</strong> Birth year is known for 97.8% of players; a full birth date only for 9.4%. Sources sometimes disagree.</td>
+<td>Age and cohort both come from birth year, so errors move observations along the Lexis diagonals.</td>
+<td>Precedence order: current register, then the player's modal historic value, then the year of the birth date. A birth date that contradicts the chosen year is dropped. Player-years with no birth year (1.7% of active player-years) are excluded.</td></tr>
+<tr><td>C9</td><td><strong>Sex coding.</strong> Before 2013 sex comes only from the <code>w</code> flag, so any unflagged player defaults to male.</td>
+<td>Separate models for women would misclassify some players, mainly among players no longer in the register.</td>
+<td>The current register's sex field overrides the flag whenever the player is still registered (96.9% of players).</td></tr>
+<tr><td>C10</td><td><strong>Elo is not a fixed scale.</strong> Ratings are relative to the pool, and the pool's level can drift through inflation or deflation, rule changes (K-factors, floors) and the 2024 adjustment.</td>
+<td>A linear period trend cannot be told apart from a change in the scale. This is part of why APC slopes are unidentified.</td>
+<td>The models report the linear period-plus-cohort trend only as an identified "drift". Period effects are read as deviations from a line, not as level changes.</td></tr>
+<tr><td>C11</td><td><strong>List artefacts.</strong> The January 2002 list was limited to 2000+; active flags dropped in 2009; COVID-19 caused a wave of inactivity in 2022; the 2024 reform changed low ratings. In 1974 the first list contains no women, so the share of women drops to zero for that year.</td>
+<td>One-year jumps in counts or means that reflect list rules, not chess.</td>
+<td>Flagged in the Lexis change plots (red bands). The 2200+ sample is not affected by the low-rating reforms. The splines smooth isolated breaks over neighbouring years.</td></tr>
+<tr><td>C12</td><td><strong>Selection by survival.</strong> Players enter when they reach the floor and leave when they stop playing or drop below it. Stronger players stay longer: the median is 8 active years in the 2200+ sample against 3 in the whole population.</td>
+<td>The mean Elo at older ages is computed over survivors, so age effects mix true ageing with selective attrition.</td>
+<td>The within-player model uses player fixed effects, so its age curve comes only from change inside careers. The APC age curves are read against it.</td></tr>
+<tr><td>C13</td><td><strong>Federation history.</strong> Federations split or merged (the USSR in 1992, Yugoslavia, Czechoslovakia, Germany).</td>
+<td>Affects regional descriptives and the country weights of the population exposure.</td>
+<td>Federation at each list is kept. For the exposure, defunct federations map to their main successor (<code>fed_iso3()</code> in <code>R/apc_common.R</code>).</td></tr>
+</tbody></table></div>
+
+</main>
+</body>
+</html>

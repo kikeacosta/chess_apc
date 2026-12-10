@@ -4,68 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chess Elo APC: Data and Methods</title>
+<link rel="stylesheet" href="style.css">
 <script>
   window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-<style>
-  :root {
-    --bg: #ffffff; --fg: #1d1d1f; --muted: #5f6368; --rule: #e3e3e3;
-    --accent: #3B6FB6; --women: #C4456B; --tbl-head: #f4f5f7; --note-bg: #f7f8fa;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #16171a; --fg: #e8e8ea; --muted: #a0a3a8; --rule: #33353a;
-            --accent: #7fa6e0; --tbl-head: #202227; --note-bg: #1d1f23; }
-    img { background: #fff; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg);
-         font: 16px/1.6 Georgia, "Times New Roman", serif; }
-  main { max-width: 860px; margin: 0 auto; padding: 40px 16px 80px; }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 6px; }
-  h2 { font-size: 1.4rem; margin: 48px 0 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
-  h3 { font-size: 1.1rem; margin: 28px 0 8px; }
-  h1, h2, h3, .byline, table, figcaption, nav, .note { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .byline { color: var(--muted); font-size: .9rem; margin-bottom: 24px; }
-  p { margin: 0 0 14px; }
-  a { color: var(--accent); }
-  code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; }
-  nav { background: var(--note-bg); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 18px; font-size: .9rem; }
-  nav ol { margin: 4px 0; padding-left: 20px; columns: 2; }
-  .table-wrap { overflow-x: auto; margin: 12px 0 20px; }
-  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
-  th, td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-  th { background: var(--tbl-head); font-weight: 600; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  tr.hl td { font-weight: 600; }
-  figure { margin: 20px 0 28px; }
-  figure img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
-  figcaption { font-size: .82rem; color: var(--muted); margin-top: 6px; }
-  .note { background: var(--note-bg); border-left: 3px solid var(--accent); padding: 10px 14px; font-size: .9rem; margin: 16px 0; }
-  .eq { overflow-x: auto; }
-  ol li, ul li { margin-bottom: 6px; }
-  @media (max-width: 600px) { nav ol { columns: 1; } h1 { font-size: 1.6rem; } }
-</style>
 </head>
 <body>
 <main>
 
 <h1>Chess Elo across age, period and cohort: Data and Methods</h1>
 <div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; analytic sample: active players rated 2200+ &middot; draft of 10 December 2026</div>
+<div class="docs"><strong>Data and Methods</strong><a href="results.html">Results</a><a href="data_challenges.html">Data Challenges</a></div>
 
 <nav>
 <strong>Contents</strong>
 <ol>
   <li><a href="#overview">Overview</a></li>
   <li><a href="#sources">Data sources</a></li>
-  <li><a href="#challenges">Data challenges and how they are handled</a></li>
   <li><a href="#sample">Analytic sample: the 2200+ panel</a></li>
   <li><a href="#variables">Variables</a></li>
-  <li><a href="#descriptive">Descriptive analysis: population and sample</a></li>
-  <li><a href="#lexis">Lexis surfaces: from description to APC</a></li>
+  <li><a href="#descriptive">Descriptive methods</a></li>
   <li><a href="#identification">The identification problem</a></li>
-  <li><a href="#models">APC models</a></li>
-  <li><a href="#limitations">Limitations and robustness</a></li>
+  <li><a href="#models">APC and within-player models</a></li>
+  <li><a href="#limitations">Limitations</a></li>
   <li><a href="#repro">Reproducibility</a></li>
 </ol>
 </nav>
@@ -77,13 +39,14 @@
 <ol>
   <li><strong>Build</strong> one player-level panel from three sources: OlimpBase's digitized lists (1967&ndash;2001), FIDE's official lists (2002&ndash;2026) and the current FIDE register (<code>R/build.R</code>).</li>
   <li><strong>Describe</strong> the whole rated population and the 2200+ sample side by side: size, Elo distribution, age, sex, career length and how each changed over time.</li>
-  <li><strong>Map</strong> mean Elo on age &times; period Lexis surfaces, where birth cohorts appear as diagonals. This shows the raw pattern before any model is fitted.</li>
-  <li><strong>Model</strong> Elo with age&ndash;period&ndash;cohort (APC) models: single-year dummies, natural splines with a player bootstrap, and a hierarchical cross-classified random-effects model. Because cohort = period &minus; age, every model reports only what the data identify: the curvature in each dimension and two combinations of the linear slopes.</li>
+  <li><strong>Map</strong> player counts and mean Elo on age &times; period Lexis surfaces, where birth cohorts appear as diagonals.</li>
+  <li><strong>Model</strong> the 2200+ population with three spline APC models: mean Elo, the number of strong players per population, and the Elo of the top player per head of population. A within-player model with player fixed effects adds the individual career curve. Because cohort = period &minus; age, every APC model reports only what the data identify: the curvature in each dimension and two combinations of the linear slopes.</li>
 </ol>
+<p>The results are in <a href="results.html">Results</a>. The problems met in building the panel, and how each is handled, are listed in <a href="data_challenges.html">Data Challenges</a>.</p>
 
 <!-- ============================================================ -->
 <h2 id="sources">2. Data sources</h2>
-<p>No single source covers 1967&ndash;2026. The database joins three sources: two rating-list series for the history and the FIDE register for player attributes. The Catalan Federation lists are kept separate and are not used in the APC analysis.</p>
+<p>No single source covers 1967&ndash;2026. The database joins two rating-list series for the history and the FIDE register for player attributes. The population data serve as exposure in two of the models.</p>
 
 <div class="table-wrap"><table>
 <thead><tr><th>Source</th><th>Coverage</th><th class="num">Lists</th><th class="num">Observations</th><th>Content and format</th><th>Role</th></tr></thead>
@@ -97,10 +60,12 @@
 <tr><td><strong>FIDE register</strong> <code>players_list.zip</code></td><td>Snapshot, Dec 2026</td><td class="num">1</td><td class="num">&mdash;</td>
 <td>Every registered player, rated or not: ID, name, sex, birth year, federation, titles, inactivity flag.</td>
 <td>Main source for sex, birth year, federation and title</td></tr>
+<tr><td><strong>UN World Population Prospects 2024</strong> (population.un.org/wpp)</td><td>1967&ndash;2026 (estimates to 2023, medium projection after)</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+<td>Population by country, single year of age (0&ndash;100+) and sex. Compacted by <code>R/prep_wpp.R</code> to <code>data/wpp_pop.parquet</code>.</td><td>Exposure for the rate and top-rank APC models</td></tr>
 <tr><td>World Bank <code>SP.POP.TOTL</code></td><td>Latest year</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
-<td>Country population, via the <code>WDI</code> package.</td><td>Denominators for players per 100,000 inhabitants (maps only)</td></tr>
+<td>Country population, via the <code>WDI</code> package.</td><td>Players per 100,000 inhabitants (world maps only)</td></tr>
 <tr><td>Catalan Federation (escacs.cat)</td><td>2004 &ndash; 2026</td><td class="num">2&ndash;3/yr, monthly from Sep 2015</td><td class="num">&mdash;</td>
-<td>National Elo, a different scale: it correlates 0.95 with FIDE but sits about 250 points higher near FIDE 1400.</td><td>Regional descriptives only; not used in the APC models</td></tr>
+<td>National Elo, a different scale: it correlates 0.95 with FIDE but sits about 250 points higher near FIDE 1400.</td><td>Regional descriptives only; not used in the models</td></tr>
 </tbody></table></div>
 
 <p>The built database (<code>data/</code>) holds 554,002 players and 6,204,259 list observations. Reduced to one rating per player per year, it has 5,809,160 player-years, of which 3,059,776 are active.</p>
@@ -110,58 +75,11 @@
   <li><code>ratings_all_lists</code>: every list observation.</li>
   <li><code>age_period_elo</code>: Elo summaries for each age &times; year cell (<code>R/build_age_period.R</code>).</li>
 </ul>
+<p>Building this panel meant solving thirteen problems, among them missing IDs before 1990, ID reuse, frozen ratings of inactive players, the changing rating floor and a rating scale that is not fixed. Each is described with its handling in <a href="data_challenges.html">Data Challenges</a>. Below, C1&ndash;C13 refer to that list.</p>
 
 <!-- ============================================================ -->
-<h2 id="challenges">3. Data challenges and how they are handled</h2>
-<p>Sixty years of rating lists were never designed to form a panel. The table lists each problem, its effect on an APC analysis, and the step that handles it. The two problems with the largest effect on the estimates are the changing rating floor (C6) and the non-fixed Elo scale (C10). The 2200+ restriction answers C6; the identified-quantities reporting answers C10.</p>
-
-<div class="table-wrap"><table>
-<thead><tr><th>#</th><th>Challenge</th><th>Why it matters</th><th>How it is handled</th></tr></thead>
-<tbody>
-<tr><td>C1</td><td><strong>Heterogeneous formats.</strong> OlimpBase is delimited Latin-1 text. FIDE files are fixed-width, their column layout changed several times, and the 2002&ndash;2005 headers are misaligned with the data (2004 has no header at all).</td>
-<td>Parsing fixed-width files at the wrong offsets silently corrupts ratings, birth years and flags.</td>
-<td><code>R/parse_fide.R</code> finds column starts from each file's own header and pulls numbers out of a widened window. For 2002&ndash;2005 it parses each row with a regular expression instead. <code>R/check_fide.R</code> prints field coverage and rating range for every list.</td></tr>
-<tr><td>C2</td><td><strong>No IDs before July 1990.</strong> Pre-1990 lists identify players only by name. The January 1990 list uses an older, incompatible ID numbering.</td>
-<td>Without linkage there are no careers, so no within-player age trajectories.</td>
-<td>The January 1990 IDs are dropped. Rows are linked through OlimpBase's canonical name, and a player borrows a later FIDE ID when the canonical name maps to exactly one ID. The 5,486 players who never received an ID get a synthetic <code>OB:&lt;name&gt;</code> key.</td></tr>
-<tr><td>C3</td><td><strong>ID reuse.</strong> FIDE has reassigned some IDs: an ID held by a 1970s&ndash;90s player can belong to someone else in later lists, and this also happens inside FIDE's own lists.</td>
-<td>A reused ID splices two careers together, producing impossible ages and rating jumps.</td>
-<td>Three checks: (i) the OlimpBase and FIDE identities of an ID are compared, with a conflict being a different surname prefix and first initial, or birth years more than 2 years apart; (ii) any OlimpBase rating that would make the player younger than 8 is detached; (iii) each ID's history is walked in date order and split at birth-year jumps above 2 years or simultaneous name changes. This creates 4,778 split segments (<code>&lt;id&gt;~k</code>). The register record is ignored when it clearly belongs to a different person.</td></tr>
-<tr><td>C4</td><td><strong>Duplicate people.</strong> A player who received a new FIDE ID (for example after a federation change, as with Gelfand) appears twice.</td>
-<td>Careers are cut short, which slightly understates career length and adds spurious entries.</td>
-<td>Known limitation, not corrected. Such cases are rare among 2200+ players.</td></tr>
-<tr><td>C5</td><td><strong>Varying list frequency.</strong> 1&ndash;4 lists per year before 2002, and a single January list per year in the downloaded FIDE series.</td>
-<td>Mixing list months would put players at different points within a year and change the meaning of age.</td>
-<td>One rating per player-year: the <em>first</em> published list of the year (January from 1975; May or July before then).</td></tr>
-<tr><td>C6</td><td><strong>Changing rating floor.</strong> Only players above a minimum rating appear. The floor was 2200 in 1971 and fell step by step: about 2000 around 2001&ndash;2002, 1400 around 2008, 1200 in 2012 and 1000 in 2013. The 2024 reform raised it to 1400 (first visible in the January 2025 list) and adjusted low ratings upward. Women's lists had lower floors in the 1970s and 1980s.</td>
-<td>The single largest threat. Whole-population mean Elo falls from about 2,450 (1960s) to about 1,660 (2020s) mostly because weaker players were admitted, not because players got weaker. That composition change loads onto the period and cohort effects.</td>
-<td>The models use only ratings &ge; 2200, so every year is truncated at the same threshold. The descriptive section shows the whole population alongside for comparison (<a href="#desc-floor">table 6.2</a>).</td></tr>
-<tr><td>C7</td><td><strong>Inactive players keep frozen ratings.</strong> 47% of all player-years are flagged inactive. Kasparov, for example, is still listed at 2812.</td>
-<td>Frozen ratings would put strong old ratings into later periods and older ages.</td>
-<td>A player-year is <em>active</em> when the player is on that year's first list and not flagged inactive (<code>active_panel()</code> in <code>R/plot_common.R</code>). All analysis uses active player-years only.</td></tr>
-<tr><td>C8</td><td><strong>Birth year missing or inconsistent.</strong> Birth year is known for 97.8% of players; a full birth date only for 9.4%. Sources sometimes disagree.</td>
-<td>Age and cohort both come from birth year, so errors move observations along the Lexis diagonals.</td>
-<td>Precedence order: current register, then the player's modal historic value, then the year of the birth date. A birth date that contradicts the chosen year is dropped. Player-years with no birth year (1.7% of active player-years) are excluded.</td></tr>
-<tr><td>C9</td><td><strong>Sex coding.</strong> Before 2013 sex comes only from the <code>w</code> flag, so any unflagged player defaults to male.</td>
-<td>Separate models for women would misclassify some players, mainly among players no longer in the register.</td>
-<td>The current register's sex field overrides the flag whenever the player is still registered (96.9% of players).</td></tr>
-<tr><td>C10</td><td><strong>Elo is not a fixed scale.</strong> Ratings are relative to the pool, and the pool's level can drift through inflation or deflation, rule changes (K-factors, floors) and the 2024 adjustment.</td>
-<td>A linear period trend cannot be told apart from a change in the scale. This is part of why APC slopes are unidentified.</td>
-<td>The models report the linear period-plus-cohort trend only as an identified "net drift". Period effects are read as deviations from a line, not as level changes.</td></tr>
-<tr><td>C11</td><td><strong>List artefacts.</strong> The January 2002 list was limited to 2000+; active flags dropped in 2009; COVID-19 caused a wave of inactivity in 2022; the 2024 reform changed low ratings. In 1974 the first list contains no women, so the share of women drops to zero for that year.</td>
-<td>One-year jumps in counts or means that reflect list rules, not chess.</td>
-<td>Flagged in the Lexis change plots (red bands). The 2200+ sample is not affected by the low-rating reforms. The splines smooth isolated breaks over neighbouring years.</td></tr>
-<tr><td>C12</td><td><strong>Selection by survival.</strong> Players enter when they reach the floor and leave when they stop playing or drop below it. Stronger players stay longer: the median is 8 active years in the 2200+ sample against 3 in the whole population.</td>
-<td>The mean Elo at older ages is computed over survivors, so age effects mix true ageing with selective attrition.</td>
-<td>The hierarchical model adds a player random intercept, so its age curve is identified mostly from within-player change. The other models describe the population of active rated players.</td></tr>
-<tr><td>C13</td><td><strong>Federation history.</strong> Federations split or merged (the USSR in 1992, Yugoslavia, and others).</td>
-<td>Affects regional descriptives only.</td>
-<td>Federation at each list is kept. In regional plots <code>RUS</code> includes the USSR before 1992.</td></tr>
-</tbody></table></div>
-
-<!-- ============================================================ -->
-<h2 id="sample">4. Analytic sample: the 2200+ panel</h2>
-<p>The analytic sample is built from the active panel in five filters. Each step drops few player-years except the 2200 floor, which keeps 15% of active player-years and 7% of players.</p>
+<h2 id="sample">3. Analytic sample: the 2200+ panel</h2>
+<p>The analytic sample is built from the active panel in six filters. Each step drops few player-years except the 2200 floor, which keeps 15% of active player-years and 7% of players.</p>
 
 <div class="table-wrap"><table>
 <thead><tr><th>Step</th><th class="num">Player-years</th><th class="num">Players</th><th>Years</th></tr></thead>
@@ -174,10 +92,16 @@
 <tr><td>+ birth cohorts with &ge; 200 player-years (1921&ndash;2010)</td><td class="num">446,785</td><td class="num">39,314</td><td>1967&ndash;2026</td></tr>
 <tr class="hl"><td>+ years and ages with &ge; 100 player-years = <strong>analytic sample</strong></td><td class="num">446,347</td><td class="num">39,303</td><td>1969&ndash;2026</td></tr>
 </tbody></table></div>
-<p>The last two filters drop sparse edges of the Lexis surface: the 1967&ndash;68 lists, the oldest and youngest cohorts, and extreme ages. Those cells would otherwise be nearly unidentified. The final ages run from 11 to 81. The same filters are applied separately to women (11,352 player-years, 1,206 players) and men (430,542 player-years, 37,556 players). The hierarchical model uses a looser cohort threshold of &ge; 50 player-years.</p>
+<p>The last two filters drop sparse edges of the Lexis surface: the 1967&ndash;68 lists, the oldest and youngest cohorts, and extreme ages. Those cells would otherwise be nearly unidentified. The final ages run from 11 to 81.</p>
+<ul>
+  <li>The same filters are applied separately to women (11,352 player-years, 1,206 players) and men (430,542 player-years, 37,556 players).</li>
+  <li>This is the sample of the mean-Elo APC.</li>
+  <li>The rate and top-rank APCs start in 1971, keep cohorts with &ge; 50 player-years, and need a country for each player-year.</li>
+  <li>The within-player model uses its own sample (section 7.4).</li>
+</ul>
 
 <!-- ============================================================ -->
-<h2 id="variables">5. Variables</h2>
+<h2 id="variables">4. Variables</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Variable</th><th>Definition</th></tr></thead>
 <tbody>
@@ -185,167 +109,129 @@
 <tr><td><strong>Period</strong> <em>P</em></td><td>Calendar year of the list.</td></tr>
 <tr><td><strong>Age</strong> <em>A</em></td><td>Period &minus; birth year, the age reached during the year. Integer, one-year groups.</td></tr>
 <tr><td><strong>Cohort</strong> <em>C</em></td><td>Birth year, so C = P &minus; A exactly. This identity is the root of the identification problem.</td></tr>
-<tr><td><strong>Sex</strong></td><td>M / F (see C9). Models are fitted for All, Women and Men; the hierarchical All model adds a female fixed effect.</td></tr>
-<tr><td><strong>Player</strong></td><td>Person identifier after linkage and splitting (C2&ndash;C3); used as a random intercept and as the bootstrap unit.</td></tr>
+<tr><td><strong>Sex</strong></td><td>M / F (C9). All models are fitted separately for All, Women and Men.</td></tr>
+<tr><td><strong>Player</strong></td><td>Person identifier after linkage and splitting (C2&ndash;C3). It is the bootstrap unit in every model and the fixed effect in the within-player model.</td></tr>
+<tr><td><strong>Country</strong></td><td>ISO3 country of the player's federation in that year (<code>fed_iso3()</code>), used to weight the population exposure.</td></tr>
+<tr><td><strong>Exposure</strong> <em>E</em></td><td>Player-weighted population by single-year age, sex and year, from UN WPP 2024 (section 7.2).</td></tr>
 <tr><td>Federation, title, games</td><td>Descriptive and regional analysis only.</td></tr>
 </tbody></table></div>
 
 <!-- ============================================================ -->
-<h2 id="descriptive">6. Descriptive analysis: population and sample</h2>
-<p>The whole rated population and the 2200+ sample tell different stories. The population grew about 70-fold in size and its mean Elo fell by roughly 800 points as the floor dropped. The 2200+ sample peaked in size in the 2000s, and its mean Elo stayed within 2,300&ndash;2,365 after the 1960s. The sample has also aged: its median age rose from 32 in the 1970s to 37&ndash;38 since the 2010s.</p>
-
-<h3>6.1 Summary by decade</h3>
-<p>Active player-years. "Players" counts distinct players active at least once in the decade. The 2020s cover 2020&ndash;2026.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr><th rowspan="2">Decade</th><th colspan="5">Whole active population</th><th colspan="5">2200+ analytic sample</th></tr>
-<tr><th class="num">Player-years</th><th class="num">Players</th><th class="num">Mean Elo</th><th class="num">Median age</th><th class="num">% women</th>
-    <th class="num">Player-years</th><th class="num">Players</th><th class="num">Mean Elo</th><th class="num">Median age</th><th class="num">% women</th></tr>
-</thead>
-<tbody>
-<tr><td>1960s</td><td class="num">544</td><td class="num">379</td><td class="num">2,456</td><td class="num">35</td><td class="num">0.2</td><td class="num">298</td><td class="num">298</td><td class="num">2,428</td><td class="num">33</td><td class="num">0.3</td></tr>
-<tr><td>1970s</td><td class="num">14,137</td><td class="num">3,258</td><td class="num">2,316</td><td class="num">32</td><td class="num">13.6</td><td class="num">10,431</td><td class="num">2,134</td><td class="num">2,363</td><td class="num">32</td><td class="num">2.3</td></tr>
-<tr><td>1980s</td><td class="num">49,628</td><td class="num">9,579</td><td class="num">2,268</td><td class="num">31</td><td class="num">13.9</td><td class="num">37,697</td><td class="num">6,863</td><td class="num">2,313</td><td class="num">31</td><td class="num">1.6</td></tr>
-<tr><td>1990s</td><td class="num">160,622</td><td class="num">35,201</td><td class="num">2,243</td><td class="num">32</td><td class="num">8.4</td><td class="num">102,647</td><td class="num">20,272</td><td class="num">2,304</td><td class="num">33</td><td class="num">2.6</td></tr>
-<tr><td>2000s</td><td class="num">441,750</td><td class="num">98,521</td><td class="num">2,116</td><td class="num">36</td><td class="num">7.1</td><td class="num">130,859</td><td class="num">23,898</td><td class="num">2,308</td><td class="num">36</td><td class="num">3.9</td></tr>
-<tr><td>2010s</td><td class="num">1,149,051</td><td class="num">304,076</td><td class="num">1,787</td><td class="num">36</td><td class="num">9.3</td><td class="num">104,368</td><td class="num">20,281</td><td class="num">2,322</td><td class="num">38</td><td class="num">4.2</td></tr>
-<tr><td>2020s</td><td class="num">1,244,044</td><td class="num">389,859</td><td class="num">1,664</td><td class="num">32</td><td class="num">10.2</td><td class="num">60,047</td><td class="num">14,034</td><td class="num">2,329</td><td class="num">37</td><td class="num">4.5</td></tr>
-<tr class="hl"><td>All years</td><td class="num">3,059,776</td><td class="num">549,446</td><td class="num">1,819</td><td class="num">&mdash;</td><td class="num">9.4</td><td class="num">446,347</td><td class="num">39,303</td><td class="num">2,315</td><td class="num">&mdash;</td><td class="num">3.5</td></tr>
-</tbody></table></div>
-<p>Two contrasts matter for the models. First, women were 13&ndash;14% of the population in the 1970s and 1980s, when women's lists had lower floors, but only 2&ndash;3% of the 2200+ sample. Models for women therefore rest on about 11,000 player-years and have wide uncertainty. Second, a player in the sample is observed for a median of 8 active years, against 3 in the whole population. That length of observation is what lets the hierarchical model use within-player change.</p>
-
-<h3 id="desc-floor">6.2 The rating floor and the share of the population that is 2200+</h3>
-<p>Active players on the first list of selected years. The minimum rating marks the effective floor. The 2200+ share falls from 100% in 1971 to 4% in 2026: the sample is a fixed elite slice inside a population that expanded downward.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Year</th><th class="num">Active players</th><th class="num">Lowest rating</th><th class="num">2200+ players</th><th class="num">% 2200+</th></tr></thead>
-<tbody>
-<tr><td>1971</td><td class="num">595</td><td class="num">2,200</td><td class="num">595</td><td class="num">100.0</td></tr>
-<tr><td>1980</td><td class="num">3,033</td><td class="num">1,800</td><td class="num">2,573</td><td class="num">84.8</td></tr>
-<tr><td>1990</td><td class="num">9,937</td><td class="num">2,005</td><td class="num">8,931</td><td class="num">89.9</td></tr>
-<tr><td>2000</td><td class="num">28,600</td><td class="num">&mdash;</td><td class="num">12,986</td><td class="num">45.4</td></tr>
-<tr><td>2002</td><td class="num">28,984</td><td class="num">2,001</td><td class="num">12,805</td><td class="num">44.2</td></tr>
-<tr><td>2010</td><td class="num">63,862</td><td class="num">&mdash;</td><td class="num">10,775</td><td class="num">16.9</td></tr>
-<tr><td>2013</td><td class="num">90,783</td><td class="num">1,006</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
-<tr><td>2020</td><td class="num">173,542</td><td class="num">1,001</td><td class="num">9,710</td><td class="num">5.6</td></tr>
-<tr><td>2024</td><td class="num">174,450</td><td class="num">1,001</td><td class="num">7,991</td><td class="num">4.6</td></tr>
-<tr><td>2026</td><td class="num">211,925</td><td class="num">1,400</td><td class="num">8,175</td><td class="num">3.9</td></tr>
-</tbody></table></div>
-<p>In absolute numbers, active 2200+ players rose to about 14,000 in 2005&ndash;2008 and have fallen since, to about 8,000 in 2026. Part of the decline may reflect C10, a downward drift of the scale at the top, which is one reason the drift estimates in section 9 matter.</p>
-
-<h3>6.3 Descriptive figures</h3>
-<p>Each figure comes from a script in <code>R/</code>, with the table behind it saved in <code>intermediate/</code>. Figure 1 compares the population and the sample directly. The other figures show the whole active population.</p>
-<figure><img src="../plots/sample_vs_population.png" alt="Whole population vs 2200+ sample by year"><figcaption><strong>Figure 1.</strong> Whole active population (grey) vs the 2200+ analytic sample (blue), by year: active players, mean Elo, median age and share of women (<code>plot_sample_vs_population.R</code>). The two series match until the early 1970s, when the floor was 2200, and then diverge. The population's mean Elo falls to about 1,600 and jumps in 2025 with the rating reform, while the sample's stays near 2,300. The population has become younger since the mid-2010s, as juniors entered below the old floor; the sample has not.</figcaption></figure>
-<figure><img src="../plots/elo_ridges.png" alt="Ridge plot of Elo distributions by year"><figcaption><strong>Figure 2.</strong> Elo distribution of active players in selected years (<code>plot_elo_ridges.R</code>). The left edge follows the floor; the part above 2200 is the analytic sample.</figcaption></figure>
-<figure><img src="../plots/active_years.png" alt="Distribution of active years per player"><figcaption><strong>Figure 3.</strong> Number of active years per player, with careers still active in 2026 marked as right-censored, and the cumulative distribution by sex (<code>plot_active_years.R</code>).</figcaption></figure>
-<figure><img src="../plots/age_structures.png" alt="Age pyramids"><figcaption><strong>Figure 4.</strong> Age pyramids in proportions, men left and women right, every 5 years from 1980 (<code>plot_age_structures.R</code>). Companion: <code>age_lines.png</code>, the share at each single-year age, one line per year.</figcaption></figure>
-<figure><img src="../plots/lexis.png" alt="Lexis surface of player counts"><figcaption><strong>Figure 5.</strong> Lexis surface of active players by age and year, All / Women / Men, log colour scale; diagonals are birth cohorts (<code>plot_lexis.R</code>). <code>lexis_change.png</code> shows the annual growth 100&middot;log(N<sub>a,t</sub>/N<sub>a,t&minus;1</sub>), with list artefacts (C11) marked.</figcaption></figure>
-<p>Further descriptives cover geography and the regional context: world maps of mean Elo, players and players per 100,000 inhabitants in 2026 (<code>plot_world_maps.R</code>), and country profiles and comparisons for USA, Russia/USSR, Spain and Catalonia (<code>plot_region.R</code>).</p>
-
-<!-- ============================================================ -->
-<h2 id="lexis">7. Lexis surfaces: from description to APC</h2>
-<p>The step between description and modelling is the Lexis surface of <em>mean Elo</em>: one cell per single-year age &times; year. Each of the three APC dimensions has a direction on it. Vertical lines are periods, horizontal lines are ages, and 45&deg; diagonals are cohorts. A period effect shows as a vertical band, a cohort effect as a diagonal streak, and an age effect as a horizontal gradient.</p>
+<h2 id="descriptive">5. Descriptive methods</h2>
+<p>All descriptives use active player-years (C7). The whole active population and the 2200+ sample are summarised side by side: by decade, by year, and against the rating floor.</p>
 <ul>
-  <li><strong>Player counts</strong> (<code>plot_lexis.R</code>): active players per cell, on a log scale.</li>
-  <li><strong>Change in player counts</strong> (<code>plot_lexis_change.R</code>): 100&middot;log(N<sub>a,t</sub>/N<sub>a,t&minus;1</sub>), counts smoothed over 3 ages.</li>
-  <li><strong>Raw mean Elo</strong> (<code>plot_lexis_elo.R</code>): cell means for All / Women / Men, with the annual change at the same age, mean(a, t) &minus; mean(a, t&minus;1), in a second row.</li>
+  <li><strong>Population vs sample</strong> (<code>plot_sample_vs_population.R</code>): active players, mean Elo, median age and share of women per year. The sample here applies the core filters only: birth year known, age 8&ndash;85 and rating &ge; 2200.</li>
+  <li><strong>Distributions</strong>: Elo distributions by year (<code>plot_elo_ridges.R</code>), active years per player with right-censoring of current careers (<code>plot_active_years.R</code>), and age pyramids and single-age distributions (<code>plot_age_structures.R</code>, <code>plot_age_lines.R</code>).</li>
+  <li><strong>Geography</strong>: world maps and regional profiles (<code>plot_world_maps.R</code>, <code>plot_region.R</code>).</li>
+</ul>
+
+<h3>5.1 Lexis surfaces</h3>
+<p>A Lexis surface has one cell per single-year age &times; year. Vertical lines are periods, horizontal lines are ages, and 45&deg; diagonals are cohorts. A period effect therefore shows as a vertical band, a cohort effect as a diagonal streak, and an age effect as a horizontal gradient. Four surfaces are drawn for All, Women and Men:</p>
+<ul>
+  <li><strong>Player counts</strong> (<code>plot_lexis.R</code>): active players per cell, log scale.</li>
+  <li><strong>Change in player counts</strong> (<code>plot_lexis_change.R</code>): 100&middot;log(N<sub>a,t</sub>/N<sub>a,t&minus;1</sub>), with counts smoothed over 3 ages.</li>
+  <li><strong>Raw mean Elo</strong> (<code>plot_lexis_elo.R</code>): cell means, with the annual change at the same age, mean(a, t) &minus; mean(a, t&minus;1).</li>
   <li><strong>Smoothed mean Elo</strong> (<code>plot_lexis_elo_smooth.R</code>): a 2-D Gaussian kernel over age and year (sd = 2 for each), weighted by players. The smoothed mean is K&middot;(sum of ratings) / K&middot;(count), so sparse cells borrow from their neighbours instead of dominating.</li>
 </ul>
-<p>Every script takes <code>floor=2200</code> to restrict the surface to the analytic sample; the output files then end in <code>_floor2200</code>. The whole-population surfaces blank cells with fewer than 20 players. The 2200+ surfaces use a minimum of 5, because otherwise almost all women's cells would be blank, and they use a narrower colour scale for change (&plusmn;40 Elo raw, &plusmn;20 smoothed).</p>
-
-<h3>7.1 Whole active population</h3>
-<figure><img src="../plots/lexis_elo_smooth.png" alt="Smoothed Lexis surface of mean Elo, whole population"><figcaption><strong>Figure 6.</strong> Smoothed mean Elo by age and year (top) and its annual change (bottom), whole active population. The floor changes show as vertical bands.</figcaption></figure>
-<p>On the whole population the surface is dominated by the floor changes, which look like period effects (C6). This motivates the 2200+ restriction.</p>
-
-<h3>7.2 Analytic sample: players rated 2200+</h3>
-<p>Restricted to 2200+, the floor bands disappear and the three APC directions become visible. The surfaces below are what the models summarise.</p>
-<figure><img src="../plots/lexis_floor2200.png" alt="Lexis surface of player counts, 2200+"><figcaption><strong>Figure 7.</strong> Active 2200+ players by age and year (log scale). The sample is concentrated at ages 20&ndash;50 from the 1990s on. Large cohorts born in the 1960s&ndash;70s show as a bright band moving up the diagonal, and the mass shifts to older ages after 2010. Women's cells are sparse before the late 1980s.</figcaption></figure>
-<figure><img src="../plots/lexis_change_floor2200.png" alt="Change in 2200+ player counts"><figcaption><strong>Figure 8.</strong> Annual change in the number of 2200+ players at each age. Growth (blue) dominates until the late 1990s, and decline (red) at most ages after about 2005. Vertical bands in 1990, 2002, 2009 and 2022 hit all ages at once. These are list and activity-flag artefacts (C11), and they remain even with the 2200 floor.</figcaption></figure>
-<figure><img src="../plots/lexis_elo_floor2200.png" alt="Raw Lexis surface of mean Elo, 2200+"><figcaption><strong>Figure 9.</strong> Raw mean Elo of 2200+ players by age and year (top) and its annual change at the same age (bottom). Means are highest in the early 1970s, when the lists held only the elite, and at ages around 25&ndash;40. The change surface is noisy, but its streaks run along the diagonals: cohort-like patterns.</figcaption></figure>
-<figure><img src="../plots/lexis_elo_smooth_floor2200.png" alt="Smoothed Lexis surface of mean Elo, 2200+"><figcaption><strong>Figure 10.</strong> Smoothed mean Elo of 2200+ players (top) and its annual change (bottom). The surface has three features:
-<ul>
-  <li>Strong early-1970s cohorts declining as they age, shown as a red diagonal band in the change panel.</li>
-  <li>A ridge of higher Elo around age 30 in the 2010s&ndash;2020s.</li>
-  <li>Lower means for teenagers and players over 60.</li>
-</ul>
-These are the age (horizontal), period (vertical) and cohort (diagonal) patterns the APC models decompose.</figcaption></figure>
-<p>The models summarise these surfaces with a small number of smooth, identified components instead of reading them cell by cell.</p>
+<p>Each script draws the whole population by default and the 2200+ sample with <code>floor=2200</code>. The whole-population surfaces blank cells with fewer than 20 players. The 2200+ surfaces use a minimum of 5, so that women's cells are not mostly blank, and a narrower colour scale for change (&plusmn;40 Elo raw, &plusmn;20 smoothed).</p>
 
 <!-- ============================================================ -->
-<h2 id="identification">8. The identification problem</h2>
+<h2 id="identification">6. The identification problem</h2>
 <p>Because cohort = period &minus; age, the three linear trends cannot be estimated separately. For any constant \(t\), the reparametrisation</p>
 <div class="eq">\[ \alpha_a \to \alpha_a + t\,a, \qquad \beta_p \to \beta_p - t\,p, \qquad \gamma_c \to \gamma_c + t\,c \]</div>
 <p>fits the data equally well, since \(t\,a - t\,p + t\,c = t\,(a - p + c) = 0\). The data identify:</p>
 <ol>
   <li>the <strong>detrended effects</strong> of age, period and cohort, meaning each one's deviations from a straight line (curvature, bumps, breaks);</li>
-  <li>two <strong>slope combinations</strong>: the age slope minus the cohort slope, and the <strong>net drift</strong>, the period slope plus the cohort slope.</li>
+  <li>two <strong>slope combinations</strong>: the age slope minus the cohort slope, and the <strong>drift</strong>, the period slope plus the cohort slope.</li>
 </ol>
-<p>All models report these quantities. A full decomposition needs one outside assumption. The dummy model shows one for illustration only: no linear period drift, which treats Elo as a stable scale. Given C10, that assumption is debatable, and it is labelled as an assumption, not an estimate. Following Carstensen, the spline and hierarchical figures show the age effect in Elo values, \(\mu + a\,(\text{age} - \overline{\text{age}}) + f_A(\text{age})\), the period and cohort effects detrended, and the net drift as one number per group, in Elo points and in % of mean Elo per year.</p>
+<p>All APC models report only these quantities. A full decomposition would need one outside assumption, such as no linear period drift (treating Elo as a stable scale); given C10 that is debatable, so none is imposed. Following Carstensen, the figures show the age effect on the outcome scale, \(\mu + a\,(\text{age} - \overline{\text{age}}) + f_A(\text{age})\), the period and cohort effects detrended, and the drift as one number per group.</p>
+<p>The within-player model (section 7.4) faces the same problem in another form. Inside one career, age and year rise together, so only the sum of the linear age and period slopes is identified. It is placed in the age curve, which is equivalent to assuming no linear rating inflation over the window.</p>
 
 <!-- ============================================================ -->
-<h2 id="models">9. APC models</h2>
-<p>Three models are fitted, each for All, Women and Men, on the 2200+ sample. They share the identification logic above but differ in how they smooth and how they handle repeated observations of the same player.</p>
+<h2 id="models">7. APC and within-player models</h2>
+<p>Four models are fitted, each for All, Women and Men. They answer different questions about the 2200+ population.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Model</th><th>Outcome</th><th>Question</th><th>Sample</th></tr></thead>
+<tbody>
+<tr><td>7.1 Mean-Elo APC</td><td>Mean Elo of 2200+ players in each age &times; year cell</td><td>How strong is the average 2200+ player by age, period and cohort?</td><td>2200+, 1969&ndash;2026</td></tr>
+<tr><td>7.2 Rate APC</td><td>Number of 2200+ players per population</td><td>How many strong players does each age, period and cohort produce?</td><td>2200+, 1971&ndash;2026, with UN population</td></tr>
+<tr><td>7.3 Top-rank APC</td><td>Elo of the k-th best player per million people</td><td>How strong is the top of each age group, independent of how many people are rated?</td><td>2200+ (censoring point), 1971&ndash;2026</td></tr>
+<tr><td>7.4 Within-player</td><td>Elo change inside each career</td><td>How does an individual's rating change with age?</td><td>All active players, 2005&ndash;2026</td></tr>
+</tbody></table></div>
+<p>The models share three elements:</p>
+<ul>
+  <li><strong>Splines.</strong> Natural cubic splines, with the shared code in <code>R/apc_common.R</code>. Each basis is projected orthogonal to a constant and a line over its grid of single-year values and orthonormalised by SVD, so each \(f\) is exactly the detrended, identified effect. Default df are 10 (age), 12 (period) and 12 (cohort). Women's fits use 6 df for every spline because their sample is sparse.</li>
+  <li><strong>Uncertainty.</strong> A Poisson bootstrap over players (B = 200, seed 1). Each player gets one Poisson(1) weight, so all of a player's years move together and the dependence between them is respected. Bands are 95% percentile intervals.</li>
+  <li><strong>Smoothing.</strong> The splines smooth sharp period breaks, such as list reforms, across neighbouring years.</li>
+</ul>
 
-<h3>9.1 Model 1: single-year dummies (<code>R/fit_apc_elo.R</code>)</h3>
-<div class="eq">\[ \text{Elo}_{it} = \mu + \alpha_{A_{it}} + \beta_{P_t} + \gamma_{C_i} + \varepsilon_{it} \]</div>
-<p>There is one dummy per age, year and cohort, and cohorts with fewer than 200 player-years are dropped. The model is fitted by weighted least squares on age &times; year &times; cohort cell means, with player counts as weights; this gives the same point estimates as OLS on player-years. One aliased column is set to zero, and the effects are then detrended by regressing each on its index. The script also reports the usual nested comparison (A, A+P, A+C, A+P+C) with weighted R&sup2; and RMSE. No standard errors are shown: players repeat across years, so naive OLS errors would be far too small. Run with <code>floor=2200</code> &rarr; <code>apc_elo_floor2200.png</code>.</p>
-
-<h3>9.2 Model 2: natural-spline APC with player bootstrap (<code>R/fit_apc_elo_spline.R</code>), main model</h3>
+<h3>7.1 Mean-Elo APC (<code>R/fit_apc_elo_spline.R</code>)</h3>
 <div class="eq">\[ \text{Elo}_{it} = \mu + a\,(A_{it}-\bar A) + p\,(P_t-\bar P) + f_A(A_{it}) + f_P(P_t) + f_C(C_i) + \varepsilon_{it} \]</div>
 <ul>
-  <li>\(f_A, f_P, f_C\) are natural cubic splines with 10, 12 and 12 degrees of freedom. Their constant and linear parts are projected out over the grid of single-year values, and the bases are orthonormalised by SVD. Each \(f\) is therefore exactly the detrended, identified effect.</li>
-  <li>\(a\) = age slope &minus; cohort slope, and \(p\) = net drift, the period slope plus the cohort slope.</li>
-  <li>The model is estimated by WLS on age &times; year cell means weighted by players.</li>
-  <li><strong>Uncertainty</strong> comes from a Poisson bootstrap over players, with B = 200 and seed 1. Each player gets one Poisson(1) weight, so all of a player's years move together and the within-player dependence is respected. Bands are 95% percentile intervals. Draws in which a sparse column loses all its weight are discarded.</li>
-  <li>Splines smooth sharp period breaks, such as list reforms, across neighbouring years.</li>
+  <li>\(a\) = age slope &minus; cohort slope, and \(p\) = drift, the period slope plus the cohort slope. The drift is reported in Elo per year and in % of mean Elo per year.</li>
+  <li>The model is estimated by weighted least squares on age &times; year cell means, with player counts as weights.</li>
+  <li>The outcome mixes two things: how strong players are, and how many weaker players sit just above 2200. A cohort that sends many players over the threshold can look weaker on average. The next two models address that.</li>
 </ul>
-<p>Fit on the 2200+ sample (<code>data/apc_elo_spline_fit_floor2200.csv</code>):</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Group</th><th class="num">Players</th><th class="num">Player-years</th><th class="num">Cells</th><th class="num">Weighted R&sup2;</th><th class="num">Mean Elo</th><th class="num">Net drift, Elo/yr [95% CI]</th><th class="num">Age &minus; cohort slope, Elo/yr [95% CI]</th></tr></thead>
-<tbody>
-<tr><td>All</td><td class="num">39,303</td><td class="num">446,347</td><td class="num">3,455</td><td class="num">0.840</td><td class="num">2,315</td><td class="num">&minus;0.68 [&minus;0.79, &minus;0.54]</td><td class="num">&minus;0.38 [&minus;0.48, &minus;0.25]</td></tr>
-<tr><td>Women</td><td class="num">1,206</td><td class="num">11,352</td><td class="num">834</td><td class="num">0.362</td><td class="num">2,300</td><td class="num">+0.99 [+0.34, +1.54]</td><td class="num">+0.73 [+0.10, +1.42]</td></tr>
-<tr><td>Men</td><td class="num">37,556</td><td class="num">430,542</td><td class="num">3,419</td><td class="num">0.842</td><td class="num">2,316</td><td class="num">&minus;0.67 [&minus;0.80, &minus;0.52]</td><td class="num">&minus;0.49 [&minus;0.62, &minus;0.39]</td></tr>
-</tbody></table></div>
-<figure><img src="../plots/apc_elo_spline_floor2200.png" alt="Spline APC model results, 2200+"><figcaption><strong>Figure 11.</strong> Spline APC model, 2200+: age effect in Elo values, detrended period and cohort effects with 95% player-bootstrap bands, and drift as % of mean Elo per year. <code>plot_apc_cohort.R</code> re-expresses the cohort effects relative to the player-weighted average cohort, in % of mean Elo (<code>apc_cohort_curvature.png</code>).</figcaption></figure>
 
-<h3>9.3 Model 3: hierarchical APC, HAPC (<code>R/fit_hapc_elo.R</code>)</h3>
-<div class="eq">\[ \text{Elo}_{it} = b_0 + f(A_{it}) \;[+\, b_F\,\text{female}_i] + u_{P_t} + v_{C_i} + w_i + \varepsilon_{it} \]</div>
-<div class="eq">\[ u \sim N(0,\sigma^2_P),\quad v \sim N(0,\sigma^2_C),\quad w \sim N(0,\sigma^2_I),\quad \varepsilon \sim N(0,\sigma^2_e) \]</div>
+<h3>7.2 Rate APC: strong players per population (<code>R/fit_apc_rate_spline.R</code>)</h3>
+<div class="eq">\[ D(a,t) \sim \text{Poisson}(\mu), \qquad \log \mu = \log E(a,t) + b_0 + a_1(a-\bar a) + d\,(t-\bar t) + f_A(a) + f_P(t) + f_C(c) \]</div>
 <ul>
-  <li>This is a cross-classified random-effects model in the style of Yang and Land, fitted by REML in <code>lme4</code> on player-years (not cell means). \(f\) is a natural spline of age with 6 df, and cohorts need at least 50 player-years.</li>
-  <li>The <strong>player random intercept</strong> \(w_i\) absorbs stable differences between players, so the age curve is identified mostly from within-player trajectories. This addresses the survival selection in C12.</li>
-  <li>Period and cohort BLUPs are detrended with a precision-weighted line. The removed slopes are combined into one drift, \(s_P + s_C\), whose standard error assumes independence. The cohort slope is folded into the age curve, so the reporting is Carstensen-style, as in model 2.</li>
-  <li>Outputs: the age curve with a 95% CI from the fixed-effect covariance; period and cohort effects &plusmn; 1.96 conditional SD; variance shares for player, period, cohort and residual; and the female coefficient (All).</li>
+  <li>\(D(a,t)\) is the number of active 2200+ players of single-year age \(a\) in year \(t\), from 1971 on (cohorts with &ge; 50 player-years).</li>
+  <li><strong>Exposure</strong> \(E(a,t)\) is a player-weighted population: \(E = S \sum_c w_c\,\text{Pop}_c(a,t)\), with \(w_c\) the country's share of the group's player-years, fixed over time.
+    <ul>
+      <li>It follows the age structure and growth of the countries that produce players, without absorbing shifts in where players come from.</li>
+      <li>\(S\) rescales \(E\) to the total population of those countries, so the age curve reads as players per million people.</li>
+    </ul></li>
+  <li>Federations are mapped to ISO3 countries (<code>fed_iso3()</code>). Defunct federations go to their main successor: USSR &rarr; Russia, Yugoslavia &rarr; Serbia, Czechoslovakia &rarr; Czechia, East and West Germany &rarr; Germany.</li>
+  <li>Reported as the age rate per million at the average period and cohort, detrended period and cohort <em>rate ratios</em>, and the drift in % per year. The model is fitted with <code>glm.fit</code>, and each bootstrap draw refits it.</li>
 </ul>
-<div class="note"><strong>Caveat.</strong> HAPC does not solve the identification problem. Random intercepts shrink any linear trend in period and cohort toward zero, which pushes those trends into the fixed age curve (Bell &amp; Jones 2014; Luo &amp; Hodges 2016). Read its period and cohort effects as deviations around a flat line, and its age curve as conditional on that.</div>
-<figure><img src="../plots/hapc_elo_floor2200.png" alt="HAPC model results, 2200+"><figcaption><strong>Figure 12.</strong> HAPC model, 2200+: age curve, detrended period and cohort random effects, variance shares and drift. <code>plot_apc_models.R</code> redraws figures 11 and 12 from the saved results without refitting.</figcaption></figure>
 
-<h3>9.4 How the models relate</h3>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>Dummies (M1)</th><th>Splines (M2)</th><th>HAPC (M3)</th></tr></thead>
-<tbody>
-<tr><td>Unit of fit</td><td>A&times;P&times;C cell means, weighted</td><td>A&times;P cell means, weighted</td><td>Player-years</td></tr>
-<tr><td>Smoothing</td><td>None (one effect per year)</td><td>Natural splines, 10/12/12 df</td><td>Age spline (6 df); P, C shrunk as random effects</td></tr>
-<tr><td>Repeated players</td><td>Ignored (no SEs)</td><td>Player bootstrap</td><td>Player random intercept</td></tr>
-<tr><td>Uncertainty</td><td>&mdash;</td><td>95% bootstrap percentile bands</td><td>Fixed-effect CI; conditional SD</td></tr>
-<tr><td>Linear trends</td><td>Identified combinations, plus an illustrative zero-period-drift decomposition</td><td>Identified combinations (a, p)</td><td>Detrended BLUPs; drift recombined</td></tr>
-<tr><td>Purpose</td><td>Benchmark, nested model comparison</td><td>Main results</td><td>Within-player age curve, variance decomposition</td></tr>
-</tbody></table></div>
+<h3>7.3 Top-rank APC: the strength of the best per head (<code>R/fit_apc_toprank_spline.R</code>)</h3>
+<div class="eq">\[ \text{Elo}_{k}(a,t) = b_0 + a_1(a-\bar a) + d\,(t-\bar t) + f_A(a) + f_P(t) + f_C(c) + \varepsilon, \qquad k = q\,E(a,t)/10^6 \]</div>
+<ul>
+  <li>The outcome is the rating of the <em>k-th best</em> active player in each sex, age and year, where k scales with the player-weighted population. With q = 0.2 per million (women 0.1), this is the best player per 5 million men, or per 10 million women, of that age.</li>
+  <li>Because the rank is fixed per head of population, the outcome does not depend on how many people are rated or on the rating floor. Cells where the k-th player would fall below 2200 are treated as censored and dropped.</li>
+  <li>Fitted by least squares over age &times; year cells with equal weights. In every bootstrap draw the k-th player is recomputed from the reweighted players.</li>
+  <li><strong>Robustness variants</strong> (<code>R/plot_apc_toprank_robust.R</code>):
+    <ul>
+      <li>rank depth &times;0.5, &times;2 and &times;5;</li>
+      <li>the mean of ranks k..2k instead of the single k-th player;</li>
+      <li>inactive players included in the ranking;</li>
+      <li>country weights from each year's player-years.</li>
+    </ul></li>
+</ul>
+
+<h3>7.4 Within-player model (<code>R/fit_apc_fe_spline.R</code>)</h3>
+<div class="eq">\[ \text{Elo}_{it} = \alpha_i + b\,(A_{it}-\bar A) + f_A(A_{it}) + f_P(P_t) + \varepsilon_{it} \]</div>
+<ul>
+  <li>\(\alpha_i\) is a <strong>player fixed effect</strong>. It absorbs everything constant for a player: talent, cohort, country and sex. The age and period curves therefore come only from changes within careers, and entry into or exit from the lists does not move them. This answers the survival selection in C12, except for dropout of players who decline.</li>
+  <li>Cohort effects are not estimated, because \(\alpha_i\) absorbs them. \(b\) is the identified sum of the linear age and period slopes, and it is shown in the age curve. The age curve is shown relative to age 30.</li>
+  <li>The sample is all active players of any rating in 2005&ndash;2026, when the lists reach well below 2000, so careers are not truncated by the floor. Players with only one year are dropped. The 2024 reform is undone for 2025&ndash;26: R = (R&prime; &minus; 800)/0.6 when R&prime; &lt; 2000.</li>
+  <li>The model is estimated by within-player demeaning, with 10 df for age and 8 for period.</li>
+  <li>A second run keeps only players averaging 2000+ over the window (<code>min_mean=2000</code>). Selecting on the average slightly favours players who rose.</li>
+</ul>
+
+<h3>7.5 Comparing age curves and checking sensitivity</h3>
+<ul>
+  <li><strong>Age curves.</strong> The age curves of the top-rank APC and the two within-player fits are compared on one scale, Elo relative to age 30 (<code>R/plot_age_curves_compare.R</code>). The top-rank curve understates individual decline, because the strongest old players are the ones still active. The within-player curves overstate it, because any linear deflation over 2005&ndash;2026 is counted as ageing. The two therefore bracket the career curve.</li>
+  <li><strong>Threshold sensitivity.</strong> The mean-Elo APC is refitted for 2200+ over 1993&ndash;2026 and for 2000+ over 1993&ndash;2026 (2000 is a consistent cut only from 1993). The curves and drifts are compared with the 1971&ndash;2026 reference (<code>R/plot_apc_sensitivity.R</code>).</li>
+</ul>
 
 <!-- ============================================================ -->
-<h2 id="limitations">10. Limitations and robustness</h2>
+<h2 id="limitations">8. Limitations</h2>
 <ul>
-  <li><strong>Truncation is conditioning, not correction.</strong> The 2200+ sample removes the changing floor, but results describe players <em>above</em> 2200. A cohort that sends more players over 2200 can look weaker on average because its marginal entrants sit near the threshold.</li>
-  <li><strong>Drift depends on the window.</strong> In a sensitivity run (<code>data/apc_sensitivity_drift.csv</code>), the 2200+ net drift is &minus;0.029% of mean Elo per year over 1971&ndash;2026 and +0.041% per year over 1993&ndash;2026. With a 2000 floor over 1993&ndash;2026 it is &minus;0.113% per year. The sign of the linear trend is therefore not robust and should not be read as inflation or deflation. The script version that produced the 1993 start is not yet in the repository.</li>
-  <li><strong>Women.</strong> The 2200+ sample includes 1,206 women. Their models fit poorly (R&sup2; 0.36), their bands are wide, and the 1970s cells are dropped as sparse.</li>
-  <li><strong>Survival selection</strong> (C12) affects models 1 and 2 directly. Only model 3 separates within-player change from changes in who remains active.</li>
+  <li><strong>Truncation is conditioning, not correction.</strong> The 2200+ sample removes the changing floor, but the mean-Elo results describe players <em>above</em> 2200. A cohort that sends more players over 2200 can look weaker on average because its marginal entrants sit near the threshold.</li>
+  <li><strong>Drifts are not inflation-free.</strong> No drift separates real improvement from a shift in the rating scale (C10). The drifts of the different models also measure different things and have to be read together.</li>
+  <li><strong>Women.</strong> The 2200+ samples of women are small: 1,206 players in the mean-Elo model. Their fits use 6-df splines, and their bands are wide.</li>
+  <li><strong>Survival selection</strong> (C12) affects the three APC models. The within-player model removes changes in who is active, but it may still understate late-career decline, because players who decline more tend to stop playing.</li>
+  <li><strong>Exposure assumptions.</strong> The rate and top-rank models depend on mapping federations to countries, on fixed country weights (the top-rank model is also run with yearly weights), and on the WPP population estimates.</li>
   <li><strong>Unhandled linkage errors</strong> (C4), and possible residual ID splicing, add noise to careers.</li>
-  <li><strong>Annual resolution.</strong> One list per year discards within-year change, and peak ratings come from these lists, not from FIDE's monthly series.</li>
-  <li><strong>Tuning choices</strong> to vary in robustness checks: floor (2000/2200/2300), start year, spline df, minimum cell counts, and bootstrap size B.</li>
+  <li><strong>Annual resolution.</strong> One list per year discards within-year change.</li>
+  <li><strong>Tuning choices</strong> not yet varied: spline df, minimum cell counts, the bootstrap size B, and a 2300 threshold.</li>
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="repro">11. Reproducibility</h2>
+<h2 id="repro">9. Reproducibility</h2>
 <p>Run all scripts from the project root with R; the packages are listed in <code>README.md</code>. Raw files (about 1.3 GB) and built data (about 220 MB) are not in git. They are re-downloaded and rebuilt with the commands below.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
@@ -353,9 +239,13 @@ These are the age (horizontal), period (vertical) and cohort (diagonal) patterns
 <tr><td>1. Build database</td><td><code>Rscript R/build.R</code> (&asymp; 7 min)</td><td><code>data/players</code>, <code>ratings_yearly</code>, <code>ratings_all_lists</code>, <code>ratings_wide</code></td></tr>
 <tr><td>2. Validate</td><td><code>Rscript R/validate.R</code>; <code>Rscript R/check_fide.R</code></td><td>Coverage summary, spot checks (Kasparov, Carlsen, J. Polgar, Nakamura)</td></tr>
 <tr><td>3. Age&ndash;period table</td><td><code>Rscript R/build_age_period.R</code></td><td><code>data/age_period_elo</code></td></tr>
-<tr><td>4. Descriptives</td><td><code>plot_sample_vs_population.R</code>, <code>plot_elo_ridges.R</code>, <code>plot_active_years.R</code>, <code>plot_age_structures.R</code>, <code>plot_age_lines.R</code>, <code>plot_lexis.R</code>, <code>plot_lexis_change.R</code>, <code>plot_region.R</code>, <code>plot_world_maps.R</code></td><td><code>plots/*.png</code>, <code>intermediate/*.csv</code></td></tr>
+<tr><td>4. Descriptives</td><td><code>plot_sample_vs_population.R</code>, <code>plot_elo_ridges.R</code>, <code>plot_active_years.R</code>, <code>plot_age_structures.R</code>, <code>plot_age_lines.R</code>, <code>plot_region.R</code>, <code>plot_world_maps.R</code></td><td><code>plots/*.png</code>, <code>intermediate/*.csv</code></td></tr>
 <tr><td>5. Lexis surfaces</td><td>Whole population: <code>plot_lexis.R</code>, <code>plot_lexis_change.R</code>, <code>plot_lexis_elo.R</code>, <code>plot_lexis_elo_smooth.R</code><br>2200+: <code>Rscript R/plot_lexis.R floor=2200</code><br><code>Rscript R/plot_lexis_change.R 3 5 floor=2200</code><br><code>Rscript R/plot_lexis_elo.R 5 floor=2200</code><br><code>Rscript R/plot_lexis_elo_smooth.R 2 2 5 floor=2200</code></td><td><code>lexis*.png</code>, <code>lexis*_floor2200.png</code></td></tr>
-<tr><td>6. APC models (2200+)</td><td><code>Rscript R/fit_apc_elo.R 2200</code><br><code>Rscript R/fit_apc_elo_spline.R floor=2200</code><br><code>Rscript R/fit_hapc_elo.R floor=2200</code><br><code>Rscript R/plot_apc_cohort.R 2200</code></td><td><code>data/apc_*</code>, <code>data/hapc_*</code>, <code>plots/apc_*</code>, <code>plots/hapc_*</code></td></tr>
+<tr><td>6. Population exposure</td><td><code>Rscript R/prep_wpp.R</code> (needs the two WPP 2024 single-age CSVs in <code>raw/wpp/</code>)</td><td><code>data/wpp_pop.parquet</code></td></tr>
+<tr><td>7. Mean-Elo APC and sensitivity</td><td><code>Rscript R/fit_apc_elo_spline.R floor=2200</code><br><code>Rscript R/fit_apc_elo_spline.R floor=2200 year_min=1993</code><br><code>Rscript R/fit_apc_elo_spline.R floor=2000 year_min=1993</code><br><code>Rscript R/plot_apc_sensitivity.R</code><br><code>Rscript R/plot_apc_cohort.R 2200</code></td><td><code>apc_elo_spline_{total,sex}_floor*.png</code>, <code>apc_sensitivity.png</code>, <code>apc_cohort_curvature.png</code></td></tr>
+<tr><td>8. Rate APC</td><td><code>Rscript R/fit_apc_rate_spline.R floor=2200</code> (calls <code>plot_apc_rate.R</code>)</td><td><code>apc_rate_{total,sex}_floor2200.png</code></td></tr>
+<tr><td>9. Top-rank APC</td><td><code>Rscript R/fit_apc_toprank_spline.R</code>, then <code>Rscript R/plot_apc_models.R model=toprank</code><br>Variants: the same script with <code>tag=&lt;name&gt;</code> and the variant's option (rank depth, <code>smooth=1</code>, <code>inactive=1</code>, <code>wyear=1</code>; see the script header); then <code>Rscript R/plot_apc_toprank_robust.R</code></td><td><code>apc_toprank_{total,sex}.png</code>, <code>apc_toprank_robust.png</code></td></tr>
+<tr><td>10. Within-player</td><td><code>Rscript R/fit_apc_fe_spline.R</code><br><code>Rscript R/fit_apc_fe_spline.R min_mean=2000</code><br><code>Rscript R/plot_age_curves_compare.R</code></td><td><code>apc_fe_{total,sex}[_mean2000].png</code>, <code>apc_age_curves_compare.png</code></td></tr>
 </tbody></table></div>
 
 </main>

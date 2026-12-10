@@ -1,0 +1,40 @@
+/* Shared style for the docs/ pages. */
+:root {
+  --bg: #ffffff; --fg: #1d1d1f; --muted: #5f6368; --rule: #e3e3e3;
+  --accent: #3B6FB6; --women: #C4456B; --tbl-head: #f4f5f7; --note-bg: #f7f8fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16171a; --fg: #e8e8ea; --muted: #a0a3a8; --rule: #33353a;
+          --accent: #7fa6e0; --tbl-head: #202227; --note-bg: #1d1f23; }
+  img { background: #fff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+       font: 16px/1.6 Georgia, "Times New Roman", serif; }
+main { max-width: 860px; margin: 0 auto; padding: 40px 16px 80px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 6px; }
+h2 { font-size: 1.4rem; margin: 48px 0 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.1rem; margin: 28px 0 8px; }
+h1, h2, h3, .byline, .docs, table, figcaption, nav, .note { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.byline { color: var(--muted); font-size: .9rem; margin-bottom: 12px; }
+.docs { font-size: .85rem; margin-bottom: 24px; }
+.docs a { margin-right: 14px; }
+.docs strong { margin-right: 14px; }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; }
+nav { background: var(--note-bg); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 18px; font-size: .9rem; }
+nav ol { margin: 4px 0; padding-left: 20px; columns: 2; }
+.table-wrap { overflow-x: auto; margin: 12px 0 20px; }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+th { background: var(--tbl-head); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hl td { font-weight: 600; }
+figure { margin: 20px 0 28px; }
+figure img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
+figcaption { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.note { background: var(--note-bg); border-left: 3px solid var(--accent); padding: 10px 14px; font-size: .9rem; margin: 16px 0; }
+.eq { overflow-x: auto; }
+ol li, ul li { margin-bottom: 6px; }
+@media (max-width: 600px) { nav ol { columns: 1; } h1 { font-size: 1.6rem; } }
