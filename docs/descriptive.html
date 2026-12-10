@@ -3,23 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chess Elo APC: Descriptive Results</title>
+<title>Chess Elo: Descriptive analysis</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
 
-<h1>Chess Elo across age, period and cohort: Descriptive Results</h1>
+<h1>Chess Elo across age, period and cohort: Descriptive analysis</h1>
 <div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; whole active population and the 2200+ analytic sample &middot; draft of 10 December 2026</div>
-<div class="docs"><a href="data_and_methods.html">Data and Methods</a><strong>Descriptive Results</strong><a href="results_apc.html">APC Results</a><a href="results_games.html">Games Results</a><a href="results_country.html">Results by Country</a><a href="data_challenges.html">Data Challenges</a></div>
+<div class="docs"><a href="data.html">Data</a><strong>Descriptive analysis</strong><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline.html">Decline after 40</a></div>
 
 <nav>
 <strong>Contents</strong>
 <ol>
   <li><a href="#key">Key findings</a></li>
+  <li><a href="#methods">Methods</a></li>
   <li><a href="#population">Population and sample</a></li>
   <li><a href="#lexis">Lexis surfaces</a></li>
   <li><a href="#interpret">How to read the descriptives</a></li>
+  <li><a href="#repro">Reproducibility</a></li>
 </ol>
 </nav>
 
@@ -33,13 +35,32 @@
   <li><strong>Long careers at the top.</strong> A player in the sample is active a median of 8 years, against 3 in the whole population.</li>
   <li><strong>Lexis surfaces show all three dimensions.</strong> On the whole population, floor changes dominate as vertical bands. Restricted to 2200+, cohort diagonals and an age ridge around 30 become visible.</li>
 </ul>
-<p>Model-based results are in <a href="results_apc.html">APC Results</a>.</p>
+<p>Model-based results are in <a href="apc.html">APC models</a>.</p>
 
 <!-- ============================================================ -->
-<h2 id="population">2. Population and sample</h2>
+<h2 id="methods">2. Methods</h2>
+<p>All descriptives use active player-years (C7). The whole active population and the 2200+ sample are summarised side by side: by decade, by year, and against the rating floor.</p>
+<ul>
+  <li><strong>Population vs sample</strong> (<code>plot_sample_vs_population.R</code>): active players, mean Elo, median age and share of women per year. The sample here applies the core filters only: birth year known, age 8&ndash;85 and rating &ge; 2200.</li>
+  <li><strong>Distributions</strong>: Elo distributions by year (<code>plot_elo_ridges.R</code>), active years per player with right-censoring of current careers (<code>plot_active_years.R</code>), and age pyramids and single-age distributions (<code>plot_age_structures.R</code>, <code>plot_age_lines.R</code>).</li>
+  <li><strong>Geography</strong>: world maps and regional profiles (<code>plot_world_maps.R</code>, <code>plot_region.R</code>).</li>
+</ul>
+
+<h3>2.1 Lexis surfaces</h3>
+<p>A Lexis surface has one cell per single-year age &times; year. Vertical lines are periods, horizontal lines are ages, and 45&deg; diagonals are cohorts. A period effect therefore shows as a vertical band, a cohort effect as a diagonal streak, and an age effect as a horizontal gradient. Four surfaces are drawn for All, Women and Men:</p>
+<ul>
+  <li><strong>Player counts</strong> (<code>plot_lexis.R</code>): active players per cell, log scale.</li>
+  <li><strong>Change in player counts</strong> (<code>plot_lexis_change.R</code>): 100&middot;log(N<sub>a,t</sub>/N<sub>a,t&minus;1</sub>), with counts smoothed over 3 ages.</li>
+  <li><strong>Raw mean Elo</strong> (<code>plot_lexis_elo.R</code>): cell means, with the annual change at the same age, mean(a, t) &minus; mean(a, t&minus;1).</li>
+  <li><strong>Smoothed mean Elo</strong> (<code>plot_lexis_elo_smooth.R</code>): a 2-D Gaussian kernel over age and year (sd = 2 for each), weighted by players. The smoothed mean is K&middot;(sum of ratings) / K&middot;(count), so sparse cells borrow from their neighbours instead of dominating.</li>
+</ul>
+<p>Each script draws the whole population by default and the 2200+ sample with <code>floor=2200</code>. The whole-population surfaces blank cells with fewer than 20 players. The 2200+ surfaces use a minimum of 5, so that women's cells are not mostly blank, and a narrower colour scale for change (&plusmn;40 Elo raw, &plusmn;20 smoothed).</p>
+
+<!-- ============================================================ -->
+<h2 id="population">3. Population and sample</h2>
 <p>The whole rated population and the 2200+ sample tell different stories. The population grew about 70-fold and its mean Elo fell by roughly 800 points as the floor dropped. The 2200+ sample peaked in size around 2005&ndash;2008, and its mean Elo stayed within 2,300&ndash;2,365 after the 1960s. The sample has also aged: its median age rose from 32 in the 1970s to 37&ndash;38 since the 2010s.</p>
 
-<h3>2.1 Summary by decade</h3>
+<h3>3.1 Summary by decade</h3>
 <p>Active player-years. "Players" counts distinct players active at least once in the decade. The 2020s cover 2020&ndash;2026.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -63,7 +84,7 @@
   <li>A player in the sample is observed for a median of 8 active years, against 3 in the whole population. These long careers are what make within-player change informative.</li>
 </ul>
 
-<h3>2.2 The rating floor and the share of the population that is 2200+</h3>
+<h3>3.2 The rating floor and the share of the population that is 2200+</h3>
 <p>Active players on the first list of selected years. The lowest rating marks the effective floor. The 2200+ share falls from 100% in 1971 to 4% in 2026: the sample is a fixed elite slice inside a population that expanded downward.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Year</th><th class="num">Active players</th><th class="num">Lowest rating</th><th class="num">2200+ players</th><th class="num">% 2200+</th></tr></thead>
@@ -81,7 +102,7 @@
 </tbody></table></div>
 <p>In absolute numbers, active 2200+ players rose to about 14,000 in 2005&ndash;2008 and have fallen since, to about 8,000 in 2026.</p>
 
-<h3>2.3 Figures</h3>
+<h3>3.3 Figures</h3>
 <figure><img src="../plots/sample_vs_population.png" alt="Whole population vs 2200+ sample by year"><figcaption><strong>Figure 1.</strong> Whole active population (grey) vs the 2200+ analytic sample (blue), by year: active players, mean Elo, median age and share of women. The two series match until the early 1970s, when the floor was 2200, and then diverge. The population's mean Elo falls to about 1,600 and jumps in 2025 with the rating reform, while the sample's stays near 2,300. The population has become younger since the mid-2010s, as juniors entered below the old floor; the sample has not.</figcaption></figure>
 <figure><img src="../plots/elo_ridges.png" alt="Ridge plot of Elo distributions by year"><figcaption><strong>Figure 2.</strong> Elo distribution of active players in selected years. The left edge follows the floor; the part above 2200 is the analytic sample.</figcaption></figure>
 <figure><img src="../plots/active_years.png" alt="Distribution of active years per player"><figcaption><strong>Figure 3.</strong> Number of active years per player, with careers still active in 2026 marked as right-censored, and the cumulative distribution by sex.</figcaption></figure>
@@ -89,14 +110,14 @@
 <p>Further descriptives cover geography: world maps of mean Elo, players and players per 100,000 inhabitants in 2026 (<code>world_maps_2026.png</code>), and country profiles for USA, Russia/USSR, Spain and Catalonia (<code>region_*.png</code>, <code>regions_compare.png</code>).</p>
 
 <!-- ============================================================ -->
-<h2 id="lexis">3. Lexis surfaces</h2>
+<h2 id="lexis">4. Lexis surfaces</h2>
 <p>On the Lexis surfaces, vertical bands are period effects, diagonal streaks are cohort effects and horizontal gradients are age effects. On the whole population the floor changes dominate. Restricted to 2200+, all three directions become visible.</p>
 
-<h3>3.1 Whole active population</h3>
+<h3>4.1 Whole active population</h3>
 <figure><img src="../plots/lexis.png" alt="Lexis surface of player counts"><figcaption><strong>Figure 5.</strong> Active players by age and year, All / Women / Men, log colour scale; diagonals are birth cohorts. <code>lexis_change.png</code> shows the annual growth, with list artefacts marked.</figcaption></figure>
 <figure><img src="../plots/lexis_elo_smooth.png" alt="Smoothed Lexis surface of mean Elo, whole population"><figcaption><strong>Figure 6.</strong> Smoothed mean Elo by age and year (top) and its annual change (bottom), whole active population. The floor changes show as vertical bands that look like period effects, which is why the models use the 2200+ sample.</figcaption></figure>
 
-<h3>3.2 Players rated 2200+</h3>
+<h3>4.2 Players rated 2200+</h3>
 <figure><img src="../plots/lexis_floor2200.png" alt="Lexis surface of player counts, 2200+"><figcaption><strong>Figure 7.</strong> Active 2200+ players by age and year (log scale). The sample is concentrated at ages 20&ndash;50 from the 1990s on. Large cohorts born in the 1960s&ndash;70s show as a bright band moving up the diagonal, and the mass shifts to older ages after 2010. Women's cells are sparse before the late 1980s.</figcaption></figure>
 <figure><img src="../plots/lexis_change_floor2200.png" alt="Change in 2200+ player counts"><figcaption><strong>Figure 8.</strong> Annual change in the number of 2200+ players at each age. Growth (blue) dominates until the late 1990s, and decline (red) at most ages after about 2005. Vertical bands in 1990, 2002, 2009 and 2022 hit all ages at once. These are list and activity-flag artefacts, and they remain even with the 2200 floor.</figcaption></figure>
 <figure><img src="../plots/lexis_elo_floor2200.png" alt="Raw Lexis surface of mean Elo, 2200+"><figcaption><strong>Figure 9.</strong> Raw mean Elo of 2200+ players by age and year (top) and its annual change at the same age (bottom). Means are highest in the early 1970s, when the lists held only the elite, and at ages around 25&ndash;40. The change surface is noisy, but its streaks run along the diagonals: cohort-like patterns.</figcaption></figure>
@@ -109,24 +130,36 @@
 These are the age, period and cohort patterns the APC models decompose.</figcaption></figure>
 
 <!-- ============================================================ -->
-<h2 id="interpret">4. How to read the descriptives</h2>
-<p>The descriptives say <em>who</em> is rated and how that changed. On their own they say nothing reliable about how strong players are over time: Elo is relative to the pool, and the pool changed with the floor. The full guide for every analysis is in <a href="results_apc.html#interpret">APC Results, section 8</a>.</p>
+<h2 id="interpret">5. How to read the descriptives</h2>
+<p>The descriptives say <em>who</em> is rated and how that changed. On their own they say nothing reliable about how strong players are over time: Elo is relative to the pool, and the pool changed with the floor. The full guide for every analysis is in <a href="apc.html#interpret">APC models, section 10</a>.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Analysis</th><th>What it measures</th><th>What can be said</th><th>What cannot be said</th></tr></thead>
 <tbody>
-<tr><td><strong>Descriptives, whole population</strong> (section 2)</td>
+<tr><td><strong>Descriptives, whole population</strong> (section 3)</td>
 <td>Counts, mean Elo, age and sex of everyone on the lists</td>
 <td>How the rated population changed in size and make-up; when the floor changed; how long careers last.</td>
 <td>Anything about strength over time. The fall in mean Elo from about 2,450 to 1,660 reflects who was admitted to the lists, not players getting weaker.</td></tr>
-<tr><td><strong>Descriptives, 2200+ sample</strong> (section 2)</td>
+<tr><td><strong>Descriptives, 2200+ sample</strong> (section 3)</td>
 <td>The same summaries above a fixed threshold</td>
 <td>Who the strong players are, and how their number, age and sex mix changed under a consistent definition.</td>
 <td>Whether the elite got stronger. A stable mean above 2200 is compatible with a stronger or weaker top.</td></tr>
-<tr><td><strong>Lexis surfaces</strong> (section 3)</td>
+<tr><td><strong>Lexis surfaces</strong> (section 4)</td>
 <td>Counts and mean Elo in each age &times; year cell</td>
 <td>Where patterns lie: vertical bands point to period, diagonals to cohort, horizontal gradients to age. They also show list artefacts.</td>
 <td>Which of the three causes a pattern. A diagonal streak looks like a cohort effect but can also arise from an age effect combined with a period effect. They are exploratory, not estimates.</td></tr>
 </tbody></table></div>
+
+
+<!-- ============================================================ -->
+<h2 id="repro">6. Reproducibility</h2>
+<p>After building the database (<a href="data.html#repro">Data, section 7</a>):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>Population and sample</td><td><code>plot_sample_vs_population.R</code>, <code>plot_elo_ridges.R</code>, <code>plot_active_years.R</code>, <code>plot_age_structures.R</code>, <code>plot_age_lines.R</code></td><td><code>plots/*.png</code>, <code>intermediate/*.csv</code></td></tr>
+<tr><td>Lexis surfaces</td><td>Whole population: <code>plot_lexis.R</code>, <code>plot_lexis_change.R</code>, <code>plot_lexis_elo.R</code>, <code>plot_lexis_elo_smooth.R</code><br>2200+: <code>Rscript R/plot_lexis.R floor=2200</code><br><code>Rscript R/plot_lexis_change.R 3 5 floor=2200</code><br><code>Rscript R/plot_lexis_elo.R 5 floor=2200</code><br><code>Rscript R/plot_lexis_elo_smooth.R 2 2 5 floor=2200</code></td><td><code>lexis*.png</code>, <code>lexis*_floor2200.png</code></td></tr>
+</tbody></table></div>
+
 
 </main>
 </body>

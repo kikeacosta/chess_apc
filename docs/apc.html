@@ -3,20 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chess Elo APC: APC Results</title>
+<title>Chess Elo: APC models</title>
 <link rel="stylesheet" href="style.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
 <main>
 
-<h1>Chess Elo across age, period and cohort: APC Results</h1>
+<h1>Chess Elo across age, period and cohort: APC models</h1>
 <div class="byline">FIDE standard ratings, 1969&ndash;2026 &middot; analytic sample: active players rated 2200+ &middot; draft of 10 December 2026</div>
-<div class="docs"><a href="data_and_methods.html">Data and Methods</a><a href="results_descriptive.html">Descriptive Results</a><strong>APC Results</strong><a href="results_games.html">Games Results</a><a href="results_country.html">Results by Country</a><a href="data_challenges.html">Data Challenges</a></div>
+<div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><strong>APC models</strong><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline.html">Decline after 40</a></div>
 
 <nav>
 <strong>Contents</strong>
 <ol>
   <li><a href="#key">Key results</a></li>
+  <li><a href="#identification">The identification problem</a></li>
+  <li><a href="#models">Models</a></li>
   <li><a href="#apc-elo">Mean-Elo APC</a></li>
   <li><a href="#apc-rate">Rate APC</a></li>
   <li><a href="#apc-top">Top-rank APC</a></li>
@@ -24,9 +30,10 @@
   <li><a href="#age">Age curves compared</a></li>
   <li><a href="#drifts">Trends over time and sensitivity</a></li>
   <li><a href="#interpret">How to interpret each analysis</a></li>
+  <li><a href="#limitations">Limitations</a></li>
+  <li><a href="#repro">Reproducibility</a></li>
 </ol>
 </nav>
-
 
 <!-- ============================================================ -->
 <h2 id="key">1. Key results</h2>
@@ -38,10 +45,94 @@
   <li><strong>The average above 2200 barely moved.</strong> Mean Elo above 2200 drifted by &minus;0.03% per year, and its sign changes with the threshold and window. This is consistent with the two results above: as more players cross 2200, the average just above the threshold can stay flat while the top rises.</li>
   <li><strong>Period and cohort curvature.</strong> Around these linear trends, the mean-Elo period effect is high in the early 1970s and lowest in the mid-1980s, and cohorts born in the mid-1950s sit lowest. The top-rank period effect peaks in 2002&ndash;2004 and falls below its trend by 2026.</li>
 </ul>
-<p>None of the linear trends separates real improvement from rating inflation or deflation; see <a href="data_and_methods.html#identification">the identification problem</a>.</p>
+<p>None of the linear trends separates real improvement from rating inflation or deflation; see <a href="#identification">the identification problem</a>.</p>
 
 <!-- ============================================================ -->
-<h2 id="apc-elo">2. Mean-Elo APC</h2>
+<h2 id="identification">2. The identification problem</h2>
+<p>Because cohort = period &minus; age, the three linear trends cannot be estimated separately. For any constant \(t\), the reparametrisation</p>
+<div class="eq">\[ \alpha_a \to \alpha_a + t\,a, \qquad \beta_p \to \beta_p - t\,p, \qquad \gamma_c \to \gamma_c + t\,c \]</div>
+<p>fits the data equally well, since \(t\,a - t\,p + t\,c = t\,(a - p + c) = 0\). The data identify:</p>
+<ol>
+  <li>the <strong>detrended effects</strong> of age, period and cohort, meaning each one's deviations from a straight line (curvature, bumps, breaks);</li>
+  <li>two <strong>slope combinations</strong>: the age slope minus the cohort slope, and the <strong>drift</strong>, the period slope plus the cohort slope.</li>
+</ol>
+<p>All APC models report only these quantities. A full decomposition would need one outside assumption, such as no linear period drift (treating Elo as a stable scale); given C10 (<a href="data.html#challenges">Data, section 5</a>) that is debatable, so none is imposed. Following Carstensen, the figures show the age effect on the outcome scale, \(\mu + a\,(\text{age} - \overline{\text{age}}) + f_A(\text{age})\), the period and cohort effects detrended, and the drift as one number per group.</p>
+<p>The within-player model (section 3.4) faces the same problem in another form. Inside one career, age and year rise together, so only the sum of the linear age and period slopes is identified. It is placed in the age curve, which is equivalent to assuming no linear rating inflation over the window.</p>
+
+<!-- ============================================================ -->
+<h2 id="models">3. Models</h2>
+<p>Four models are fitted, each for All, Women and Men. They answer different questions about the 2200+ population.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Model</th><th>Outcome</th><th>Question</th><th>Sample</th></tr></thead>
+<tbody>
+<tr><td>3.1 Mean-Elo APC</td><td>Mean Elo of 2200+ players in each age &times; year cell</td><td>How strong is the average 2200+ player by age, period and cohort?</td><td>2200+, 1969&ndash;2026</td></tr>
+<tr><td>3.2 Rate APC</td><td>Number of 2200+ players per population</td><td>How many strong players does each age, period and cohort produce?</td><td>2200+, 1971&ndash;2026, with UN population</td></tr>
+<tr><td>3.3 Top-rank APC</td><td>Elo of the k-th best player per million people</td><td>How strong is the top of each age group, independent of how many people are rated?</td><td>2200+ (censoring point), 1971&ndash;2026</td></tr>
+<tr><td>3.4 Within-player</td><td>Elo change inside each career</td><td>How does an individual's rating change with age?</td><td>All active players, 2005&ndash;2026</td></tr>
+<tr><td>3.6 Decline after 40</td><td>A player's Elo change from one January list to the next</td><td>How fast does strength fall after 40, and is that speed changing across birth cohorts?</td><td>Active players aged 40&ndash;89, 2005&ndash;2026, by federation and pooled</td></tr>
+</tbody></table></div>
+<p>The first four models share three elements:</p>
+<ul>
+  <li><strong>Splines.</strong> Natural cubic splines, with the shared code in <code>R/apc_common.R</code>. Each basis is projected orthogonal to a constant and a line over its grid of single-year values and orthonormalised by SVD, so each \(f\) is exactly the detrended, identified effect. Default df are 10 (age), 12 (period) and 12 (cohort). Women's fits use 6 df for every spline because their sample is sparse.</li>
+  <li><strong>Uncertainty.</strong> A Poisson bootstrap over players (B = 200, seed 1). Each player gets one Poisson(1) weight, so all of a player's years move together and the dependence between them is respected. Bands are 95% percentile intervals.</li>
+  <li><strong>Smoothing.</strong> The splines smooth sharp period breaks, such as list reforms, across neighbouring years.</li>
+</ul>
+
+<h3>3.1 Mean-Elo APC (<code>R/fit_apc_elo_spline.R</code>)</h3>
+<div class="eq">\[ \text{Elo}_{it} = \mu + a\,(A_{it}-\bar A) + p\,(P_t-\bar P) + f_A(A_{it}) + f_P(P_t) + f_C(C_i) + \varepsilon_{it} \]</div>
+<ul>
+  <li>\(a\) = age slope &minus; cohort slope, and \(p\) = drift, the period slope plus the cohort slope. The drift is reported in Elo per year and in % of mean Elo per year.</li>
+  <li>The model is estimated by weighted least squares on age &times; year cell means, with player counts as weights.</li>
+  <li>The outcome mixes two things: how strong players are, and how many weaker players sit just above 2200. A cohort that sends many players over the threshold can look weaker on average. The next two models address that.</li>
+</ul>
+
+<h3>3.2 Rate APC: strong players per population (<code>R/fit_apc_rate_spline.R</code>)</h3>
+<div class="eq">\[ D(a,t) \sim \text{Poisson}(\mu), \qquad \log \mu = \log E(a,t) + b_0 + a_1(a-\bar a) + d\,(t-\bar t) + f_A(a) + f_P(t) + f_C(c) \]</div>
+<ul>
+  <li>\(D(a,t)\) is the number of active 2200+ players of single-year age \(a\) in year \(t\), from 1971 on (cohorts with &ge; 50 player-years).</li>
+  <li><strong>Exposure</strong> \(E(a,t)\) is a player-weighted population: \(E = S \sum_c w_c\,\text{Pop}_c(a,t)\), with \(w_c\) the country's share of the group's player-years, fixed over time.
+    <ul>
+      <li>It follows the age structure and growth of the countries that produce players, without absorbing shifts in where players come from.</li>
+      <li>\(S\) rescales \(E\) to the total population of those countries, so the age curve reads as players per million people.</li>
+    </ul></li>
+  <li>Federations are mapped to ISO3 countries (<code>fed_iso3()</code>). Defunct federations go to their main successor: USSR &rarr; Russia, Yugoslavia &rarr; Serbia, Czechoslovakia &rarr; Czechia, East and West Germany &rarr; Germany.</li>
+  <li>Reported as the age rate per million at the average period and cohort, detrended period and cohort <em>rate ratios</em>, and the drift in % per year. The model is fitted with <code>glm.fit</code>, and each bootstrap draw refits it.</li>
+</ul>
+
+<h3>3.3 Top-rank APC: the strength of the best per head (<code>R/fit_apc_toprank_spline.R</code>)</h3>
+<div class="eq">\[ \text{Elo}_{k}(a,t) = b_0 + a_1(a-\bar a) + d\,(t-\bar t) + f_A(a) + f_P(t) + f_C(c) + \varepsilon, \qquad k = q\,E(a,t)/10^6 \]</div>
+<ul>
+  <li>The outcome is the rating of the <em>k-th best</em> active player in each sex, age and year, where k scales with the player-weighted population. With q = 0.2 per million (women 0.1), this is the best player per 5 million men, or per 10 million women, of that age.</li>
+  <li>Because the rank is fixed per head of population, the outcome does not depend on how many people are rated or on the rating floor. Cells where the k-th player would fall below 2200 are treated as censored and dropped.</li>
+  <li>Fitted by least squares over age &times; year cells with equal weights. In every bootstrap draw the k-th player is recomputed from the reweighted players.</li>
+  <li><strong>Robustness variants</strong> (<code>R/plot_apc_toprank_robust.R</code>):
+    <ul>
+      <li>rank depth &times;0.5, &times;2 and &times;5;</li>
+      <li>the mean of ranks k..2k instead of the single k-th player;</li>
+      <li>inactive players included in the ranking;</li>
+      <li>country weights from each year's player-years.</li>
+    </ul></li>
+</ul>
+
+<h3>3.4 Within-player model (<code>R/fit_apc_fe_spline.R</code>)</h3>
+<div class="eq">\[ \text{Elo}_{it} = \alpha_i + b\,(A_{it}-\bar A) + f_A(A_{it}) + f_P(P_t) + \varepsilon_{it} \]</div>
+<ul>
+  <li>\(\alpha_i\) is a <strong>player fixed effect</strong>. It absorbs everything constant for a player: talent, cohort, country and sex. The age and period curves therefore come only from changes within careers, and entry into or exit from the lists does not move them. This answers the survival selection in C12 (<a href="data.html#challenges">Data, section 5</a>), except for dropout of players who decline.</li>
+  <li>Cohort effects are not estimated, because \(\alpha_i\) absorbs them. \(b\) is the identified sum of the linear age and period slopes, and it is shown in the age curve. The age curve is shown relative to age 30.</li>
+  <li>The sample is all active players of any rating in 2005&ndash;2026, when the lists reach well below 2000, so careers are not truncated by the floor. Players with only one year are dropped. The 2024 reform is undone for 2025&ndash;26: R = (R&prime; &minus; 800)/0.6 when R&prime; &lt; 2000.</li>
+  <li>The model is estimated by within-player demeaning, with 10 df for age and 8 for period.</li>
+  <li>A second run keeps only players averaging 2000+ over the window (<code>min_mean=2000</code>). Selecting on the average slightly favours players who rose.</li>
+</ul>
+
+<h3>3.5 Comparing age curves and checking sensitivity</h3>
+<ul>
+  <li><strong>Age curves.</strong> The age curves of the top-rank APC and the two within-player fits are compared on one scale, Elo relative to age 30 (<code>R/plot_age_curves_compare.R</code>). The top-rank curve understates individual decline, because the strongest old players are the ones still active. The within-player curves overstate it, because any linear deflation over 2005&ndash;2026 is counted as ageing. The two therefore bracket the career curve.</li>
+  <li><strong>Threshold sensitivity.</strong> The mean-Elo APC is refitted for 2200+ over 1993&ndash;2026 and for 2000+ over 1993&ndash;2026 (2000 is a consistent cut only from 1993). The curves and drifts are compared with the 1971&ndash;2026 reference (<code>R/plot_apc_sensitivity.R</code>).</li>
+</ul>
+
+
+<!-- ============================================================ -->
+<h2 id="apc-elo">4. Mean-Elo APC</h2>
 <p>Among players rated 2200+, mean Elo peaks at age 30, about 53 Elo above age 15 and 47 above age 70. The linear trend is close to zero: &minus;0.68 Elo, or &minus;0.03% of mean Elo, per year. Around it, the period effect is 63 Elo above the line in 1969, falls to 23 below in 1985 and recovers to 15 above by 2026. Cohorts born around 1957 sit lowest, 19 Elo below the line.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Group</th><th class="num">Players</th><th class="num">Player-years</th><th class="num">Cells</th><th class="num">Weighted R&sup2;</th><th class="num">Mean Elo</th><th class="num">Drift, Elo/yr [95% CI]</th><th class="num">Drift, %/yr</th><th class="num">Age &minus; cohort slope, Elo/yr [95% CI]</th></tr></thead>
@@ -60,7 +151,7 @@
 <figure><img src="../plots/apc_elo_spline_sex_floor2200.png" alt="Mean-Elo spline APC, women and men 2200+"><figcaption><strong>Figure 2.</strong> Mean-Elo APC for women (top row) and men (bottom row).</figcaption></figure>
 
 <!-- ============================================================ -->
-<h2 id="apc-rate">3. Rate APC: strong players per population</h2>
+<h2 id="apc-rate">5. Rate APC: strong players per population</h2>
 <p>The number of 2200+ players per head of the player-producing population grew by about 4% per year (drift +4.08% [3.94, 4.26]). Relative to that trend, growth ran ahead until the mid-1990s and has fallen behind since. By age, the rate is highest between about 23 and 31.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Group</th><th class="num">Players</th><th class="num">Player-years</th><th class="num">Cells</th><th class="num">Deviance explained</th><th class="num">Drift, %/yr [95% CI]</th><th class="num">Peak age</th><th class="num">Rate at peak, per million</th></tr></thead>
@@ -71,14 +162,14 @@
 </tbody></table></div>
 <ul>
   <li><strong>Age.</strong> For All, the rate is 0.4 per million at age 15, about 2.2 from 23 to 30, 1.1 at 50 and 0.4 at 70. At the peak the men's rate is about 20 times the women's.</li>
-  <li><strong>Period.</strong> The detrended rate ratio rises from 0.46 in 1971 to a maximum of 1.83 [1.81, 1.86] in 1995, then falls to 0.43 by 2026. Combined with the drift, the number of strong players per head grew fastest before the late 1990s, and growth slowed afterwards. This matches the fall in active 2200+ players since 2008 (<a href="results_descriptive.html#population">Descriptive Results</a>, Figure 1).</li>
+  <li><strong>Period.</strong> The detrended rate ratio rises from 0.46 in 1971 to a maximum of 1.83 [1.81, 1.86] in 1995, then falls to 0.43 by 2026. Combined with the drift, the number of strong players per head grew fastest before the late 1990s, and growth slowed afterwards. This matches the fall in active 2200+ players since 2008 (<a href="descriptive.html#population">Descriptive analysis</a>, Figure 1).</li>
   <li><strong>Cohort.</strong> The detrended cohort ratios have wide bands at the oldest and youngest cohorts. The clearest feature is a low point for cohorts born in the early 1920s (0.53 [0.43, 0.64]).</li>
   <li><strong>Women.</strong> They grew faster (+5.8% per year), from a much lower base, and their period ratio peaked later, in 1998.</li>
 </ul>
 <figure><img src="../plots/apc_rate_total_floor2200.png" alt="Rate APC, all players 2200+"><figcaption><strong>Figure 3.</strong> Rate APC, all players: 2200+ players per million by age (log scale), detrended period and cohort rate ratios, and drift. Women and men: <code>apc_rate_sex_floor2200.png</code>.</figcaption></figure>
 
 <!-- ============================================================ -->
-<h2 id="apc-top">4. Top-rank APC: the strength of the best per head</h2>
+<h2 id="apc-top">6. Top-rank APC: the strength of the best per head</h2>
 <p>The best player per 5 million people of a given age became stronger by about 3 Elo per year (drift +3.04 [2.58, 3.09], +0.13% per year). At the peak age of 30 that player is rated about 2,490 (All) and 2,540 (men). The best woman per 10 million women peaks at 25, at about 2,320.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Group</th><th class="num">Rank depth, per million</th><th class="num">Players</th><th class="num">Cells</th><th class="num">R&sup2;</th><th class="num">Drift, Elo/yr [95% CI]</th><th class="num">Drift, %/yr</th><th class="num">Peak age (Elo)</th></tr></thead>
@@ -94,7 +185,7 @@
 </ul>
 <figure><img src="../plots/apc_toprank_total.png" alt="Top-rank APC, all players"><figcaption><strong>Figure 4.</strong> Top-rank APC, all players: Elo of the best player per 5 million people by age, detrended period and cohort effects, and drift. Women and men: <code>apc_toprank_sex.png</code>.</figcaption></figure>
 
-<h3>4.1 Robustness</h3>
+<h3>6.1 Robustness</h3>
 <p>The drift stays positive in every variant. For All it ranges from +2.1 Elo per year (rank depth &times;5) to +3.9 (inactive players included).</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Variant</th><th class="num">All</th><th class="num">Women</th><th class="num">Men</th></tr></thead>
@@ -111,7 +202,7 @@
 <figure><img src="../plots/apc_toprank_robust.png" alt="Top-rank APC robustness"><figcaption><strong>Figure 5.</strong> Top-rank APC: main fit and six variants overlaid, with the drift of each and its 95% interval.</figcaption></figure>
 
 <!-- ============================================================ -->
-<h2 id="within">5. Within-player model</h2>
+<h2 id="within">7. Within-player model</h2>
 <p>Inside careers, ratings rise steeply to the late 20s and then decline at an increasing rate. For players averaging 2000+, the rating at 50 is 76 Elo below age 30 and at 70 it is 232 below. For all players the decline is steeper (&minus;102 at 50, &minus;311 at 70), partly because this model counts any rating deflation over 2005&ndash;2026 as ageing.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Sample</th><th>Group</th><th class="num">Players</th><th class="num">Within R&sup2;</th><th class="num">Linear age + period slope, Elo/yr [95% CI]</th><th class="num">Peak age</th><th class="num">At 20</th><th class="num">At 50</th><th class="num">At 70</th></tr></thead>
@@ -131,7 +222,7 @@
 <figure><img src="../plots/apc_fe_total.png" alt="Within-player model, all players"><figcaption><strong>Figure 6.</strong> Within-player model, all active players 2005&ndash;2026: age curve relative to age 30 (including the linear slope) and the detrended period curve. Women and men: <code>apc_fe_sex.png</code>. Players averaging 2000+: <code>apc_fe_total_mean2000.png</code>, <code>apc_fe_sex_mean2000.png</code>.</figcaption></figure>
 
 <!-- ============================================================ -->
-<h2 id="age">6. Age curves compared</h2>
+<h2 id="age">8. Age curves compared</h2>
 <p>The top-rank APC understates individual decline, because the strongest old players are the ones still active. The within-player fits overstate it, because any linear deflation is counted as ageing. The true career curve should lie between them. For men and for All, the top-rank curve and the 2000+ within-player curve almost coincide up to age 70.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Group</th><th>Model</th><th class="num">Peak age</th><th class="num">At 20</th><th class="num">At 50</th><th class="num">At 70</th></tr></thead>
@@ -150,7 +241,7 @@
 <figure><img src="../plots/apc_age_curves_compare.png" alt="Age curves from three models"><figcaption><strong>Figure 7.</strong> Age curves from the top-rank APC (black), the within-player model for all players (orange) and for players averaging 2000+ (green), relative to age 30, with 95% player-bootstrap bands.</figcaption></figure>
 
 <!-- ============================================================ -->
-<h2 id="drifts">7. Trends over time and sensitivity</h2>
+<h2 id="drifts">9. Trends over time and sensitivity</h2>
 <p>The models' linear trends measure different things and need to be read together:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Model</th><th>Outcome</th><th class="num">Drift, All [95% CI]</th></tr></thead>
@@ -162,7 +253,7 @@
 </tbody></table></div>
 <p>More strong players per head, a stronger top, and a flat average above 2200 fit together. When more players cross a fixed threshold, the average of those above it can stay flat while the top rises. None of these trends can distinguish real improvement from a shift in the rating scale.</p>
 
-<h3>7.1 Threshold sensitivity of the mean-Elo drift</h3>
+<h3>9.1 Threshold sensitivity of the mean-Elo drift</h3>
 <p>The mean-Elo drift changes sign with the threshold and window, while the shapes of the age, period and cohort curves stay similar across the three fits.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Sample</th><th class="num">All, %/yr [95% CI]</th><th class="num">Women</th><th class="num">Men</th></tr></thead>
@@ -174,8 +265,8 @@
 <figure><img src="../plots/apc_sensitivity.png" alt="Threshold sensitivity of the mean-Elo APC"><figcaption><strong>Figure 8.</strong> Threshold sensitivity of the mean-Elo APC: the three fits overlaid for All, Women and Men. Age is shown relative to age 30, period and cohort are detrended, and each fit's drift is labelled.</figcaption></figure>
 
 <!-- ============================================================ -->
-<h2 id="interpret">8. How to interpret each analysis</h2>
-<p>Each analysis answers a different question, and none answers all of them. This guide covers the models; the descriptives and Lexis surfaces are covered in <a href="results_descriptive.html#interpret">Descriptive Results</a>, the games analysis and the country comparison in their own documents. Three rules apply to all of them:</p>
+<h2 id="interpret">10. How to interpret each analysis</h2>
+<p>Each analysis answers a different question, and none answers all of them. This guide covers the models; the descriptives and Lexis surfaces are covered in <a href="descriptive.html#interpret">Descriptive analysis</a>, the games analysis and the country comparison in their own documents. Three rules apply to all of them:</p>
 <ol>
   <li><strong>Curvature is identified; straight-line trends are not.</strong> Bumps, peaks and breaks in the period and cohort effects are estimates. Their overall slope is not: it is absorbed into the drift, and the drift cannot be split into a period part and a cohort part.</li>
   <li><strong>No result measures absolute playing strength over time.</strong> Elo is relative to the pool of players, so a rise or fall over the years can be real change in strength, a shift in the rating scale, or both. No analysis here can tell them apart.</li>
@@ -185,49 +276,75 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Analysis</th><th>What it measures</th><th>What can be said</th><th>What cannot be said</th></tr></thead>
 <tbody>
-<tr><td><strong>Mean-Elo APC</strong> (section 2)</td>
+<tr><td><strong>Mean-Elo APC</strong> (section 4)</td>
 <td>Average rating of players at or above 2200, by age, period and cohort</td>
 <td>The shape of the age curve for strong players (peak around 30). Periods and cohorts that sit above or below their trend: the early 1970s high, the mid-1980s low, the low point for cohorts born around 1957.</td>
-<td>How strong a cohort or period really was. A cohort with many players just above 2200 has a lower mean even if its best players are stronger. Its age curve understates decline, because only players still above 2200 count. Its drift sign is not robust (section 7.1).</td></tr>
-<tr><td><strong>Rate APC</strong> (section 3)</td>
+<td>How strong a cohort or period really was. A cohort with many players just above 2200 has a lower mean even if its best players are stronger. Its age curve understates decline, because only players still above 2200 count. Its drift sign is not robust (section 9.1).</td></tr>
+<tr><td><strong>Rate APC</strong> (section 5)</td>
 <td>Number of 2200+ players per head of the player-producing population</td>
 <td>How many strong players each age, period and cohort produces per head, and how fast that number grew (about 4% per year). It also shows when growth ran ahead of or behind trend.</td>
 <td>How strong those players are. More players crossing 2200 can come from more participation, better training or rating inflation. Results also depend on mapping federations to countries and on the UN population data.</td></tr>
-<tr><td><strong>Top-rank APC</strong> (section 4)</td>
+<tr><td><strong>Top-rank APC</strong> (section 6)</td>
 <td>Rating of the best player per fixed number of people of the same age and sex</td>
 <td>How strong the top of each age group is, independent of how many people are rated. The age at which the best players are strongest. That the top rose relative to the rating scale by about 3 Elo per year, robustly across variants.</td>
-<td>Whether that rise is real improvement or inflation at the top of the scale. How individuals age: the best 70-year-olds are those who stayed strong, so individual decline is understated. Results depend on the chosen rank depth (checked in 4.1).</td></tr>
-<tr><td><strong>Within-player model</strong> (section 5)</td>
+<td>Whether that rise is real improvement or inflation at the top of the scale. How individuals age: the best 70-year-olds are those who stayed strong, so individual decline is understated. Results depend on the chosen rank depth (checked in 6.1).</td></tr>
+<tr><td><strong>Within-player model</strong> (section 7)</td>
 <td>Change in a player's own rating as they age, 2005&ndash;2026</td>
 <td>The average career trajectory, free of changes in who enters or leaves the lists. This is the closest estimate of individual ageing.</td>
 <td>The trajectory free of the rating scale: any steady inflation or deflation over 2005&ndash;2026 is counted as ageing. Decline of players who quit is not seen, so late-career decline may be understated. Cohort differences are absorbed by the player effects and cannot be estimated.</td></tr>
-<tr><td><strong>Age curves compared</strong> (section 6)</td>
+<tr><td><strong>Age curves compared</strong> (section 8)</td>
 <td>Top-rank and within-player age curves on one scale</td>
 <td>A plausible range for the career curve. The top-rank curve gives an upper bound on strength at older ages and the within-player curves a lower bound. The peak around 28&ndash;31 (23&ndash;25 for women) holds in all of them.</td>
 <td>The exact decline at a given age. The bounds are qualitative: each curve is biased in a known direction by an unknown amount.</td></tr>
-<tr><td><strong>Drifts</strong> (section 7)</td>
+<tr><td><strong>Drifts</strong> (section 9)</td>
 <td>The linear period-plus-cohort trend of each model</td>
 <td>The direction of each outcome's overall trend: more strong players per head, a stronger top relative to the scale, a flat average above 2200.</td>
 <td>How much of a trend is due to period and how much to cohort, or how much is real change rather than a change in the scale. Drifts from different models are in different units and cannot be compared directly.</td></tr>
 </tbody></table></div>
 
-<h3>8.1 Women</h3>
+<h3>10.1 Women</h3>
 <p>The same rules apply, with less precision. Women are about 3.5% of 2200+ player-years and 1,206&ndash;1,594 players depending on the model. Their fits use simpler splines, cover fewer ages and years, and have wide bands. Differences between women and men in peak age and decline are consistent across models. Detrended period and cohort effects for women are mostly not distinguishable from zero.</p>
 
-<h3>8.2 Statements the results support</h3>
+<h3>10.2 Statements the results support</h3>
 <ul>
   <li>Rated chess strength peaks around age 30 for men and in the mid-20s for women, and declines slowly into the 50s and faster after 60.</li>
   <li>Relative to population, there are many more players rated 2200+ today than in the 1970s, although their number has been falling since the late 2000s.</li>
   <li>The best players per head of population are rated higher now than in the 1970s, by about 3 Elo per year on the rating scale.</li>
   <li>The early 1970s, the mid-1980s and cohorts born in the 1950s stand out against the long-run trends.</li>
 </ul>
-<h3>8.3 Statements the results do not support</h3>
+<h3>10.3 Statements the results do not support</h3>
 <ul>
   <li>"Players today are X Elo stronger than players in 1975." This would need a fixed rating scale.</li>
   <li>"Cohort Y was the strongest generation." Only deviations from a linear cohort trend are identified, and the mean-Elo cohort effect also depends on how many players crossed 2200.</li>
   <li>"Rating inflation explains the trend," or "There is no rating inflation." The data cannot separate the two.</li>
   <li>"A player loses N Elo per year after 40." This holds only as a range between the bounding curves, and only for players who keep playing.</li>
 </ul>
+
+<!-- ============================================================ -->
+<h2 id="limitations">11. Limitations</h2>
+<p>In addition to the general limitations in <a href="data.html#limitations">Data, section 6</a>:</p>
+<ul>
+  <li><strong>Truncation is conditioning, not correction.</strong> The 2200+ sample removes the changing floor, but the mean-Elo results describe players <em>above</em> 2200. A cohort that sends more players over 2200 can look weaker on average because its marginal entrants sit near the threshold.</li>
+  <li><strong>Drifts are not inflation-free.</strong> No drift separates real improvement from a shift in the rating scale (C10). The drifts of the different models also measure different things and have to be read together.</li>
+  <li><strong>Women.</strong> The 2200+ samples of women are small: 1,206 players in the mean-Elo model. Their fits use 6-df splines, and their bands are wide.</li>
+  <li><strong>Survival selection</strong> (C12) affects the three APC models. The within-player model removes changes in who is active, but it may still understate late-career decline, because players who decline more tend to stop playing (checked for ages 40+ in <a href="decline.html#dropout">Decline after 40</a>).</li>
+  <li><strong>Exposure assumptions.</strong> The rate and top-rank models depend on mapping federations to countries, on fixed country weights (the top-rank model is also run with yearly weights), and on the WPP population estimates.</li>
+  <li><strong>Tuning choices</strong> not yet varied: spline df, minimum cell counts, the bootstrap size B, and a 2300 threshold.</li>
+</ul>
+
+
+<!-- ============================================================ -->
+<h2 id="repro">12. Reproducibility</h2>
+<p>After building the database and the population exposure (<a href="data.html#repro">Data, section 7</a>):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>Mean-Elo APC and sensitivity</td><td><code>Rscript R/fit_apc_elo_spline.R floor=2200</code><br><code>Rscript R/fit_apc_elo_spline.R floor=2200 year_min=1993</code><br><code>Rscript R/fit_apc_elo_spline.R floor=2000 year_min=1993</code><br><code>Rscript R/plot_apc_sensitivity.R</code><br><code>Rscript R/plot_apc_cohort.R 2200</code></td><td><code>apc_elo_spline_{total,sex}_floor*.png</code>, <code>apc_sensitivity.png</code>, <code>apc_cohort_curvature.png</code></td></tr>
+<tr><td>Rate APC</td><td><code>Rscript R/fit_apc_rate_spline.R floor=2200</code> (calls <code>plot_apc_rate.R</code>)</td><td><code>apc_rate_{total,sex}_floor2200.png</code></td></tr>
+<tr><td>Top-rank APC</td><td><code>Rscript R/fit_apc_toprank_spline.R</code>, then <code>Rscript R/plot_apc_models.R model=toprank</code><br>Variants: the same script with <code>tag=&lt;name&gt;</code> and the variant's option (rank depth, <code>smooth=1</code>, <code>inactive=1</code>, <code>wyear=1</code>; see the script header); then <code>Rscript R/plot_apc_toprank_robust.R</code></td><td><code>apc_toprank_{total,sex}.png</code>, <code>apc_toprank_robust.png</code></td></tr>
+<tr><td>Within-player</td><td><code>Rscript R/fit_apc_fe_spline.R</code><br><code>Rscript R/fit_apc_fe_spline.R min_mean=2000</code><br><code>Rscript R/plot_age_curves_compare.R</code></td><td><code>apc_fe_{total,sex}[_mean2000].png</code>, <code>apc_age_curves_compare.png</code></td></tr>
+</tbody></table></div>
+
 
 </main>
 </body>

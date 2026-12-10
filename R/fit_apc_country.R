@@ -13,7 +13,7 @@
 # Uncertainty: Poisson bootstrap over players; 95% percentile bands.
 #
 # Country = the player's current federation (FIDE register), applied to the whole career, so
-# Soviet-era players now under RUS count as RUS, etc. (see docs/data_challenges.html).
+# Soviet-era players now under RUS count as RUS, etc. (see docs/data.html, section 5).
 # Splines are stiffer than in the pooled models (smaller samples per country).
 #
 # Output: data/apc_country_effects_floorXXXX.csv, data/apc_country_fit_floorXXXX.csv;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chess Elo APC: Games Results</title>
+<title>Chess Elo: Games</title>
 <link rel="stylesheet" href="style.css">
 <script>
   window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
@@ -13,9 +13,9 @@
 <body>
 <main>
 
-<h1>Chess Elo across age, period and cohort: Games Results</h1>
+<h1>Chess Elo across age, period and cohort: Games</h1>
 <div class="byline">Classical over-the-board games from The Week in Chess, 2012&ndash;2026 &middot; draft of 10 December 2026</div>
-<div class="docs"><a href="data_and_methods.html">Data and Methods</a><a href="results_descriptive.html">Descriptive Results</a><a href="results_apc.html">APC Results</a><strong>Games Results</strong><a href="results_country.html">Results by Country</a><a href="data_challenges.html">Data Challenges</a></div>
+<div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><strong>Games</strong><a href="countries.html">Countries</a><a href="decline.html">Decline after 40</a></div>
 
 <nav>
 <strong>Contents</strong>
@@ -174,6 +174,7 @@
 <tr><td>2. Fit</td><td><code>Rscript R/fit_apc_surplus.R</code> (option <code>control_elo=1</code> adds a rating-level term)</td><td><code>plots/apc_surplus.png</code>, <code>data/apc_surplus_effects.csv</code>, <code>data/apc_surplus_fit.csv</code>, <code>intermediate/lexis_surplus.csv</code></td></tr>
 <tr><td>3. Rating-level variant</td><td><code>Rscript R/fit_apc_surplus.R control_elo=1</code></td><td><code>plots/apc_surplus_eloctl.png</code>, <code>data/apc_surplus_effects_eloctl.csv</code>, <code>data/apc_surplus_fit_eloctl.csv</code></td></tr>
 </tbody></table></div>
+
 
 </main>
 </body>
