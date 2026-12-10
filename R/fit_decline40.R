@@ -43,6 +43,19 @@
 # in the window (fixed per player, measured at different ages for different cohorts). Outputs get
 # the suffix _lag or _base; quantity "level" (h(R) - h(1800) on a grid) and "levxage" (v) are added.
 #
+# Selection into the lists (entry=1, sel=). The floor fell from about 2200 (1971) and 2000 (1990s) to
+# 1000 (2013+), so later cohorts reach old age in the lists with a less selective entry. Entry is
+# taken from the full panel (1967+, inactive years included): first_year = first listed year, entry
+# rating = rating on that list, floor = 0.5% quantile of that year's ratings (reform undone).
+#   entry=1 adds, as controls: f(tenure), tenure = years since first listing capped at 15 (natural
+#     spline, 4 df, f(15) = 0: the newcomer path); entry-age bands 40-54, 55-64, 65+ (reference < 40);
+#     m(gap), gap = entry rating - floor at entry clamped to 0-1000 (spline, 3 df, m(300) = 0).
+#     Tenure + entry age = age, so tenure is capped and entry age banded to keep them identified.
+#   sel=r2000 | r2200 keeps only players whose entry rating was >= 2000 | 2200: the same entry rule
+#     for every cohort (2200 = the original floor, 2000 = the floor of the 1990s lists).
+# Quantities "tenure", "gap" (on a grid, in column lev) and "ea40", "ea55", "ea65" are added; the
+# output suffix lists the options, e.g. _entry, _r2000, _lag_entry.
+#
 # Groups: each federation in feds= separately, plus "Pooled" = all federations with year shocks
 # by country (federations with < 500 changes share one "other" set of shocks).
 # Years 2006-2026 changes (lists 2005-2026); 2024 reform boost undone in 2025-26 lists.
@@ -51,12 +64,13 @@
 # Output: data/decline40_effects.csv, data/decline40_fit.csv; plots via R/plot_decline40.R.
 # Usage: Rscript R/fit_decline40.R [feds=ESP,GER,FRA,RUS,CZE] [pooled=1] [age_min=40] [age_max=89]
 #        [df_age=6] [df_k=3] [exit_max=2023] [B=100] [seed=1] [min_n=200] [level=none|lag|base] [df_level=5]
+#        [entry=0|1] [sel=none|r2000|r2200]
 source("R/plot_common.R"); suppressPackageStartupMessages(library(splines))
 opt <- list(feds = "ESP,GER,FRA,RUS,CZE", pooled = 1, age_min = 40, age_max = 89, df_age = 6, df_k = 3,
             exit_max = 2023, B = 100, seed = 1, min_n = 200, year_min = 2005,
-            level = "none", df_level = 5)
+            level = "none", df_level = 5, entry = 0, sel = "none")
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
-for (k in setdiff(names(opt), c("feds", "level"))) opt[[k]] <- as.numeric(opt[[k]])
+for (k in setdiff(names(opt), c("feds", "level", "sel"))) opt[[k]] <- as.numeric(opt[[k]])
 feds <- strsplit(opt$feds, ",")[[1]]
 set.seed(opt$seed)
 
@@ -71,21 +85,52 @@ d[, `:=`(age = (year - 1) - birth_year, change = rating - prev)]
 d <- d[between(age, opt$age_min, opt$age_max) & !is.na(federation)]
 d[, `:=`(coh = (birth_year - 1950) / 10, female = as.numeric(sex == "F"),
          to_exit = fifelse(last_year <= opt$exit_max, last_year - year, NA_real_))]
+# Entry into the lists (entry=, sel=): first listed year and rating from the full panel, and the floor then.
+if (opt$entry == 1 || opt$sel != "none") {
+  yl <- load_tbl("ratings_yearly")[, .(player_id, year, rating = as.numeric(rating))]
+  yl[year >= 2025 & rating < 2000, rating := (rating - 800) / 0.6]
+  fl <- yl[, .(floor = as.numeric(quantile(rating, 0.005))), by = .(first_year = year)]
+  setkey(yl, player_id, year)
+  en <- yl[, .(first_year = year[1], entry_rating = rating[1]), by = player_id][fl, on = "first_year", nomatch = 0]
+  d <- merge(d, en, by = "player_id")
+  rm(yl, en); invisible(gc())
+  if (opt$sel == "r2000") d <- d[entry_rating >= 2000]
+  if (opt$sel == "r2200") d <- d[entry_rating >= 2200]
+}
 d[, pid := as.integer(factor(player_id))]
+setkey(d, pid, year)
+
+# Spline controls: columns <name>_b1.. centred at ref; G gives the curve minus its value at ref on grid.
+smooths <- list()
+add_smooth <- function(name, x, df, ref, grid, knots = NULL) {
+  B <- if (is.null(knots)) ns(x, df = df) else ns(x, knots = knots, Boundary.knots = range(grid)); r <- predict(B, ref)
+  cols <- paste0(name, "_b", seq_len(df))
+  d[, (cols) := as.data.table(sweep(unclass(B)[, seq_len(df), drop = FALSE], 2, r))]
+  smooths[[name]] <<- list(cols = cols, grid = grid, G = sweep(predict(B, grid), 2, r))
+}
+ctrl <- character(0)
 # Rating level (level= option): lag = rating on the earlier list of each change; base = the player's
 # rating on the list before their first change in the window (fixed per player).
-if (opt$level == "lag") d[, lev := prev]
-if (opt$level == "base") { setkey(d, pid, year); d[, lev := prev[1], by = pid] }
-tag <- if (opt$level == "none") "" else paste0("_", opt$level)
-lev_grid <- seq(1000, 2700, 50)
 if (opt$level != "none") {
+  if (opt$level == "lag") d[, lev := prev]
+  if (opt$level == "base") d[, lev := prev[1], by = pid]
   d[, lev := pmin(pmax(lev, 1000), 2700)]
-  Lb <- ns(d$lev, df = opt$df_level)                                 # knots from the pooled sample
-  L1800 <- predict(Lb, 1800)
-  Lgrid <- sweep(predict(Lb, lev_grid), 2, L1800)                   # h(R) - h(1800)
-  d[, paste0("L", seq_len(opt$df_level)) := as.data.table(sweep(unclass(Lb)[, seq_len(opt$df_level), drop = FALSE], 2, L1800))]
+  add_smooth("level", d$lev, opt$df_level, 1800, seq(1000, 2700, 50))    # knots from the pooled sample
   d[, levxage := (lev - 1800) / 100 * (age - 60) / 10]
+  ctrl <- c(ctrl, "levxage")
 }
+if (opt$entry == 1) {
+  d[, `:=`(tenure = pmin(pmax((year - 1) - first_year, 0), 15), entry_age = first_year - birth_year,
+           gap = pmin(pmax(entry_rating - floor, 0), 1000))]
+  d[, `:=`(ea40 = as.numeric(entry_age >= 40 & entry_age < 55), ea55 = as.numeric(entry_age >= 55 & entry_age < 65),
+           ea65 = as.numeric(entry_age >= 65))]
+  add_smooth("tenure", d$tenure, 4, 15, 0:15, knots = c(1, 3, 7))
+  add_smooth("gap", d$gap, 3, 300, seq(0, 1000, 50))
+  ctrl <- c(ctrl, "ea40", "ea55", "ea65")
+}
+ctrl <- c(unlist(lapply(smooths, `[[`, "cols"), use.names = FALSE), ctrl)
+parts <- c(if (opt$level != "none") opt$level, if (opt$entry == 1) "entry", if (opt$sel != "none") opt$sel)
+tag <- if (length(parts)) paste0("_", paste(parts, collapse = "_")) else ""
 rm(p); invisible(gc())
 message(sprintf("%s annual changes, %s players, ages %d-%d", comma(nrow(d)), comma(uniqueN(d$pid)), opt$age_min, opt$age_max))
 
@@ -99,10 +144,7 @@ design <- function(dd) {
   ia <- match(dd$age, ages)
   X <- cbind(Ba[ia, , drop = FALSE], dd$coh * Bk[ia, , drop = FALSE], dd$female)
   colnames(X) <- c(paste0("g", seq_len(ncol(Ba))), paste0("k", seq_len(ncol(Bk))), "female")
-  if (opt$level != "none") {
-    Lm <- as.matrix(dd[, c(paste0("L", seq_len(opt$df_level)), "levxage"), with = FALSE])
-    X <- cbind(X, Lm)
-  }
+  if (length(ctrl)) X <- cbind(X, as.matrix(dd[, ctrl, with = FALSE]))
   ex <- matrix(unlist(lapply(0:2, function(j) lapply(1:3, function(b)
     as.numeric(!is.na(dd$to_exit) & dd$to_exit == j & band_of(dd$age) == b)))), nrow = nrow(dd))
   colnames(ex) <- paste0("exit", rep(0:2, each = 3), "_", rep(1:3, 3))
@@ -120,7 +162,9 @@ partial_out <- function(M, cell, cty, t, w) {
 }
 
 fit_group <- function(dd, label) {
-  ok <- range(dd[, .N, by = age][N >= opt$min_n, age]); dd <- dd[between(age, ok[1], ok[2])]
+  ok_ages <- dd[, .N, by = age][N >= opt$min_n, age]
+  if (length(ok_ages) < 10) { message(sprintf("%-8s skipped: fewer than 10 ages with %d+ changes", label, opt$min_n)); return(NULL) }
+  ok <- range(ok_ages); dd <- dd[between(age, ok[1], ok[2])]
   dd[, pid2 := as.integer(factor(pid))]
   cty <- as.integer(factor(dd$cty)); cell <- as.integer(factor(paste(dd$cty, dd$year)))
   t <- as.numeric(dd$year)
@@ -129,7 +173,7 @@ fit_group <- function(dd, label) {
   X <- X[, c(rep(TRUE, sum(!grepl("^exit", colnames(X)))), keep_ex), drop = FALSE]
   if (sum(dd$female) < 500) X <- X[, colnames(X) != "female", drop = FALSE]
   base <- !grepl("^exit", colnames(X))
-  ig <- grep("^g", colnames(X)); ik <- grep("^k", colnames(X))
+  ig <- grep("^g\\d", colnames(X)); ik <- grep("^k\\d", colnames(X))
   a_in <- ages[between(ages, ok[1], ok[2])]; ia <- match(a_in, ages)
   n_age <- dd[, .N, by = age][match(a_in, age), N]
   band40 <- a_in < 50
@@ -139,7 +183,10 @@ fit_group <- function(dd, label) {
     w <- wp[dd$pid2]
     Mt <- partial_out(cbind(y, X), cell, cty, t, w)
     yt <- Mt[, 1]; Xt <- Mt[, -1, drop = FALSE]
-    sol <- function(cols) { Z <- Xt[, cols, drop = FALSE]; solve(crossprod(Z * w, Z), crossprod(Z * w, yt))[, 1] }
+    sol <- function(cols) {   # pivoted QR if the age splines are nearly collinear over a short age range
+      Z <- Xt[, cols, drop = FALSE]; A <- crossprod(Z * w, Z); r <- crossprod(Z * w, yt)
+      tryCatch(solve(A, r)[, 1], error = function(e) { cf <- qr.coef(qr(A, tol = 1e-9), r)[, 1]; cf[is.na(cf)] <- 0; cf })
+    }
     b_base <- sol(base); b_ex <- sol(rep(TRUE, ncol(X)))
     out <- function(b, cols) {
       bb <- setNames(numeric(ncol(X)), colnames(X)); bb[colnames(X)[cols]] <- b
@@ -147,8 +194,8 @@ fit_group <- function(dd, label) {
       delta <- weighted.mean(k0[band40], n_age[band40])
       gA <- g0 - (delta / 10) * (a_in + 1951 - tbar)   # g net of the anchor40 drift trend (delta is per decade)
       kA <- k0 - delta
-      extra <- bb[grep("^exit|female|levxage", colnames(X))]
-      if (opt$level != "none") extra <- c(extra, setNames(as.vector(Lgrid %*% bb[grep("^L\\d", colnames(X))]), paste0("level_", lev_grid)))
+      extra <- bb[grep("^exit|female|levxage|^ea\\d", colnames(X))]
+      for (s in names(smooths)) extra <- c(extra, setNames(as.vector(smooths[[s]]$G %*% bb[smooths[[s]]$cols]), paste0(s, "_", smooths[[s]]$grid)))
       c(g0, k0, gA, kA, delta, extra)
     }
     list(base = out(b_base, base), ex = out(b_ex, rep(TRUE, ncol(X))))
@@ -166,9 +213,10 @@ fit_group <- function(dd, label) {
   }
   eff <- rbind(summarise("base"), summarise("ex"))
   eff[, n := n_age[match(age, a_in)]]
-  eff[grepl("^level_", quantity), `:=`(lev = as.numeric(sub("level_", "", quantity)), quantity = "level")]
-  if (!"lev" %in% names(eff)) eff[, lev := NA_real_]
-  eff[, level_control := opt$level]
+  eff[, lev := NA_real_]
+  sm <- grepl("^(level|tenure|gap)_[0-9.]+$", eff$quantity)
+  eff[sm, `:=`(lev = as.numeric(sub(".*_", "", quantity)), quantity = sub("_.*", "", quantity))]
+  eff[, `:=`(level_control = opt$level, entry_control = opt$entry, selection = opt$sel)]
   dl <- eff[model == "base" & quantity == "delta"]
   fit <- data.table(group = label, changes = nrow(dd), players = max(dd$pid2), exits = uniqueN(dd[!is.na(to_exit), pid2]),
                     women = uniqueN(dd[female == 1, pid2]), ages = sprintf("%d-%d", ok[1], ok[2]),
