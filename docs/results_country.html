@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Elo APC: Results by Country</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<h1>Chess Elo across age, period and cohort: Results by Country</h1>
+<div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; active players by federation &middot; draft of 10 December 2026</div>
+<div class="docs"><a href="data_and_methods.html">Data and Methods</a><a href="results_descriptive.html">Descriptive Results</a><a href="results_apc.html">APC Results</a><a href="results_games.html">Games Results</a><strong>Results by Country</strong><a href="data_challenges.html">Data Challenges</a></div>
+
+<nav>
+<strong>Contents</strong>
+<ol>
+  <li><a href="#key">Key findings</a></li>
+  <li><a href="#world">The world in 2026</a></li>
+  <li><a href="#regions">Five regions over time</a></li>
+  <li><a href="#interpret">How to interpret</a></li>
+  <li><a href="#repro">Reproducibility</a></li>
+</ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="key">1. Key findings</h2>
+<ul>
+  <li><strong>Rated chess is concentrated in Europe and India.</strong> Spain (18,423), India (18,027), France (17,032) and Germany (13,716) have the most active players in 2026.</li>
+  <li><strong>Per head, Central Europe leads.</strong> Croatia, Slovakia, the Czech Republic and Serbia have 47&ndash;61 active players per 100,000 inhabitants; India, the USA and Brazil about 1.2&ndash;1.4, China 0.1.</li>
+  <li><strong>Mass and strength are different things.</strong> Germany has the most 2200+ players (906). India has fewer (310) but the most 2500+ players (44), with the USA (42).</li>
+  <li><strong>Federations have very different age profiles.</strong> The median active player is 16 in India and Russia, 21 in the USA, and 45&ndash;53 in Spain, the Czech Republic, Serbia and the Netherlands. A low mean Elo often reflects many young players, not weak chess.</li>
+  <li><strong>The top of each country moves differently.</strong> The 10th-best rating rose steadily in the USA and Spain. In Russia it peaked at about 2,710 in the 2010s and fell to about 2,600 after 2022.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="world">2. The world in 2026</h2>
+<p>Active players on the first list of 2026, by federation. Per-capita figures use World Bank population.</p>
+
+<h3>2.1 Largest federations</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Federation</th><th class="num">Active players</th><th class="num">Per 100,000</th><th class="num">Mean Elo</th><th class="num">2200+</th><th class="num">2500+</th><th class="num">% women</th><th class="num">Median age</th></tr></thead>
+<tbody>
+<tr><td>Spain</td><td class="num">18,423</td><td class="num">37.3</td><td class="num">1,757</td><td class="num">525</td><td class="num">17</td><td class="num">5.2</td><td class="num">45</td></tr>
+<tr><td>India</td><td class="num">18,027</td><td class="num">1.2</td><td class="num">1,582</td><td class="num">310</td><td class="num">44</td><td class="num">13.2</td><td class="num">16</td></tr>
+<tr><td>France</td><td class="num">17,032</td><td class="num">24.8</td><td class="num">1,709</td><td class="num">386</td><td class="num">19</td><td class="num">7.5</td><td class="num">37</td></tr>
+<tr><td>Germany</td><td class="num">13,716</td><td class="num">16.4</td><td class="num">1,860</td><td class="num">906</td><td class="num">33</td><td class="num">8.0</td><td class="num">43</td></tr>
+<tr><td>Russia</td><td class="num">6,953</td><td class="num">4.8</td><td class="num">1,688</td><td class="num">311</td><td class="num">33</td><td class="num">20.4</td><td class="num">16</td></tr>
+<tr><td>Italy</td><td class="num">6,951</td><td class="num">11.8</td><td class="num">1,733</td><td class="num">142</td><td class="num">6</td><td class="num">5.3</td><td class="num">35</td></tr>
+<tr><td>Poland</td><td class="num">6,216</td><td class="num">17.1</td><td class="num">1,707</td><td class="num">264</td><td class="num">23</td><td class="num">13.1</td><td class="num">23</td></tr>
+<tr><td>Czech Republic</td><td class="num">5,822</td><td class="num">53.5</td><td class="num">1,831</td><td class="num">246</td><td class="num">9</td><td class="num">5.7</td><td class="num">45</td></tr>
+<tr><td>United States</td><td class="num">4,829</td><td class="num">1.4</td><td class="num">1,815</td><td class="num">300</td><td class="num">42</td><td class="num">8.6</td><td class="num">21</td></tr>
+<tr><td>Netherlands</td><td class="num">4,545</td><td class="num">25.1</td><td class="num">1,890</td><td class="num">266</td><td class="num">20</td><td class="num">3.4</td><td class="num">53</td></tr>
+<tr><td>Iran</td><td class="num">4,529</td><td class="num">4.9</td><td class="num">1,653</td><td class="num">81</td><td class="num">7</td><td class="num">11.4</td><td class="num">19</td></tr>
+<tr><td>Turkey</td><td class="num">3,580</td><td class="num">4.2</td><td class="num">1,690</td><td class="num">119</td><td class="num">9</td><td class="num">11.0</td><td class="num">19</td></tr>
+<tr><td>Hungary</td><td class="num">3,298</td><td class="num">34.7</td><td class="num">1,850</td><td class="num">256</td><td class="num">22</td><td class="num">8.1</td><td class="num">41</td></tr>
+<tr><td>Serbia</td><td class="num">3,068</td><td class="num">46.8</td><td class="num">1,905</td><td class="num">239</td><td class="num">9</td><td class="num">6.7</td><td class="num">51</td></tr>
+<tr><td>Slovakia</td><td class="num">3,067</td><td class="num">56.7</td><td class="num">1,787</td><td class="num">97</td><td class="num">4</td><td class="num">6.1</td><td class="num">45</td></tr>
+</tbody></table></div>
+<p>The 15 federations with the most active players. Per 100,000 inhabitants uses World Bank population (Germany as DEU, matching the GER federation).</p>
+
+<h3>2.2 Most players per head</h3>
+<p>Among federations with at least 500 active players: Croatia 61.1 per 100,000, Slovakia 56.7, Czech Republic 53.5, Serbia 46.8, Denmark 44.3, Spain 37.3, Norway 36.7, Hungary 34.7, Slovenia 33.9, Austria 32.9.</p>
+
+<figure><img src="../plots/world_maps_2026.png" alt="World maps of mean Elo, active players and players per 100,000, 2026"><figcaption><strong>Figure 1.</strong> Active FIDE-rated players by country, 2026: mean Elo, number of players (log scale) and players per 100,000 inhabitants (log scale). Grey: no active players, or fewer than 10 for the mean. England, Scotland and Wales are shown as the UK; players under the neutral FIDE flag are not mapped.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="regions">3. Five regions over time</h2>
+<p>Russia (the USSR before 1992), the United States, Spain, Catalonia and Colombia, from the first list of each year. Catalonia is the set of FIDE players linked by ID to the Catalan Federation's own list, from 2004.</p>
+<figure><img src="../plots/regions_compare.png" alt="Five regions compared"><figcaption><strong>Figure 2.</strong> Active players (log scale), median Elo, share of women, median age and the Elo of the 10th-best player, by region and year.</figcaption></figure>
+<ul>
+  <li><strong>Size.</strong> Russia had the most active players until the mid-2010s, when Spain overtook it. Spain grew from about 40 players in 1980 to over 18,000; the USA and Catalonia reached about 4,500.</li>
+  <li><strong>Median Elo</strong> falls in every region as the floor dropped, with the jump in 2025 from the rating reform. Regional differences in median Elo are small compared with that common decline.</li>
+  <li><strong>Women.</strong> The USSR had by far the highest share of women, up to 37% in the mid-1980s when women's lists had a lower floor, and Russia is still at about 20%. Colombia is at about 15%, the USA 9%, Spain and Catalonia about 5%.</li>
+  <li><strong>Age.</strong> The regions have diverged since about 2005. Catalonia's median age rose to 50 and Spain's to 45, so their growth came from adults. Russia's fell to 16 and the USA's to about 21, so their recent growth is juniors.</li>
+  <li><strong>The top.</strong> The 10th-best Russian was rated about 2,600 through the 1970s&ndash;80s, rose to about 2,710 in the 2010s and fell to about 2,600 after 2022. The USA rose steadily from about 2,460 to about 2,680, overtaking Russia in 2023. Spain rose from about 2,300 to about 2,600, Catalonia stays around 2,520&ndash;2,600, and Colombia rose from 2,250 to about 2,400.</li>
+</ul>
+<p>Russia's 2200+ players fell from 2,272 in 2000 to 311 in 2026. Part of the fall after 2022 is players moving to other federations or to the neutral FIDE flag, which had 126 active 2200+ players in 2026.</p>
+
+<h3>3.1 Country profiles</h3>
+<p>Each profile shows active players by sex, the share of women, Elo distributions by year, Elo by age, the age pyramid and the current top 15.</p>
+<figure><img src="../plots/region_RUS.png" alt="Profile: Russia and USSR"><figcaption><strong>Figure 3.</strong> Russia (USSR up to 1992).</figcaption></figure>
+<figure><img src="../plots/region_USA.png" alt="Profile: United States"><figcaption><strong>Figure 4.</strong> United States.</figcaption></figure>
+<figure><img src="../plots/region_ESP.png" alt="Profile: Spain"><figcaption><strong>Figure 5.</strong> Spain.</figcaption></figure>
+<figure><img src="../plots/region_CAT.png" alt="Profile: Catalonia"><figcaption><strong>Figure 6.</strong> Catalonia: FIDE players on that year's Catalan Federation list (2004+). Young players are under-linked, and most were flagged inactive in FIDE's 2015&ndash;16 lists, which shows as a dip.</figcaption></figure>
+<figure><img src="../plots/region_COL.png" alt="Profile: Colombia"><figcaption><strong>Figure 7.</strong> Colombia.</figcaption></figure>
+<figure><img src="../plots/region_ALL.png" alt="Profile: all federations"><figcaption><strong>Figure 8.</strong> All federations, for reference.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="interpret">4. How to interpret</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>What can be said</th><th>What cannot be said</th></tr></thead>
+<tbody>
+<tr><td>Where rated players are, how many there are per head, and how each federation's size, age and sex mix changed.</td>
+<td>Where chess is most popular. Only FIDE-rated players are counted, and the share of players who take a FIDE rating varies widely: some federations rate club players and juniors routinely, others only the strongest.</td></tr>
+<tr><td>How strong each country's top players are, through counts at 2200+ and 2500+ and the 10th-best rating.</td>
+<td>Which country plays the strongest chess on average. Mean and median Elo depend mostly on how far down the federation rates players and how young they are. India's low mean comes with the most 2500+ players.</td></tr>
+<tr><td>Changes over time inside one federation, read against the common floor changes (C6 in <a href="data_challenges.html">Data Challenges</a>).</td>
+<td>Country-level age, period or cohort effects. No country APC model has been fitted; federation results are descriptive.</td></tr>
+<tr><td>Federation of registration in each year.</td>
+<td>Residence or nationality. Players transfer between federations, and since 2022 many Russian and Belarusian players play under the FIDE flag. Federation splits (USSR, Yugoslavia, Czechoslovakia) break long series.</td></tr>
+</tbody></table></div>
+<p>Per-capita rates use World Bank population, for the maps only. In the APC models, country enters only as a weight in the population exposure (<a href="data_and_methods.html#models">Data and Methods, section 7.2</a>).</p>
+
+<!-- ============================================================ -->
+<h2 id="repro">5. Reproducibility</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td><code>Rscript R/plot_world_maps.R</code></td><td><code>plots/world_maps_2026.png</code></td></tr>
+<tr><td><code>Rscript R/plot_region.R USA RUS ESP CAT COL</code> (any FIDE federation code; <code>RUS</code> includes the USSR before 1992; <code>CAT</code> needs <code>R/build_catalan.R</code>)</td><td><code>plots/region_&lt;code&gt;.png</code>, <code>plots/regions_compare.png</code></td></tr>
+</tbody></table></div>
+
+</main>
+</body>
+</html>

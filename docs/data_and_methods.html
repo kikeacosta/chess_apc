@@ -15,7 +15,7 @@
 
 <h1>Chess Elo across age, period and cohort: Data and Methods</h1>
 <div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; analytic sample: active players rated 2200+ &middot; draft of 10 December 2026</div>
-<div class="docs"><strong>Data and Methods</strong><a href="results.html">Results</a><a href="data_challenges.html">Data Challenges</a></div>
+<div class="docs"><strong>Data and Methods</strong><a href="results_descriptive.html">Descriptive Results</a><a href="results_apc.html">APC Results</a><a href="results_games.html">Games Results</a><a href="results_country.html">Results by Country</a><a href="data_challenges.html">Data Challenges</a></div>
 
 <nav>
 <strong>Contents</strong>
@@ -42,7 +42,7 @@
   <li><strong>Map</strong> player counts and mean Elo on age &times; period Lexis surfaces, where birth cohorts appear as diagonals.</li>
   <li><strong>Model</strong> the 2200+ population with three spline APC models: mean Elo, the number of strong players per population, and the Elo of the top player per head of population. A within-player model with player fixed effects adds the individual career curve. Because cohort = period &minus; age, every APC model reports only what the data identify: the curvature in each dimension and two combinations of the linear slopes.</li>
 </ol>
-<p>The results are in <a href="results.html">Results</a>. The problems met in building the panel, and how each is handled, are listed in <a href="data_challenges.html">Data Challenges</a>.</p>
+<p>The results are in four documents: <a href="results_descriptive.html">Descriptive Results</a>, <a href="results_apc.html">APC Results</a>, <a href="results_games.html">Games Results</a> and <a href="results_country.html">Results by Country</a>. The problems met in building the panel, and how each is handled, are listed in <a href="data_challenges.html">Data Challenges</a>.</p>
 
 <!-- ============================================================ -->
 <h2 id="sources">2. Data sources</h2>
@@ -62,6 +62,8 @@
 <td>Main source for sex, birth year, federation and title</td></tr>
 <tr><td><strong>UN World Population Prospects 2024</strong> (population.un.org/wpp)</td><td>1967&ndash;2026 (estimates to 2023, medium projection after)</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
 <td>Population by country, single year of age (0&ndash;100+) and sex. Compacted by <code>R/prep_wpp.R</code> to <code>data/wpp_pop.parquet</code>.</td><td>Exposure for the rate and top-rank APC models</td></tr>
+<tr><td><strong>The Week in Chess</strong> (TWIC) <code>twicNNNNg.zip</code></td><td>Jun 2012 &ndash; 2026 (issues 920 on)</td><td class="num">756 issues</td><td class="num">3,651,593 games</td>
+<td>Weekly PGN files of master-level games, with both players' FIDE IDs, Elo at the event, result and event name. Built by <code>R/build_twic.R</code>.</td><td>Game-level analysis of results against rating (<a href="results_games.html">Games Results</a>)</td></tr>
 <tr><td>World Bank <code>SP.POP.TOTL</code></td><td>Latest year</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
 <td>Country population, via the <code>WDI</code> package.</td><td>Players per 100,000 inhabitants (world maps only)</td></tr>
 <tr><td>Catalan Federation (escacs.cat)</td><td>2004 &ndash; 2026</td><td class="num">2&ndash;3/yr, monthly from Sep 2015</td><td class="num">&mdash;</td>

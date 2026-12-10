@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Elo APC: Games Results</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<main>
+
+<h1>Chess Elo across age, period and cohort: Games Results</h1>
+<div class="byline">Classical over-the-board games from The Week in Chess, 2012&ndash;2026 &middot; draft of 10 December 2026</div>
+<div class="docs"><a href="data_and_methods.html">Data and Methods</a><a href="results_descriptive.html">Descriptive Results</a><a href="results_apc.html">APC Results</a><strong>Games Results</strong><a href="results_country.html">Results by Country</a><a href="data_challenges.html">Data Challenges</a></div>
+
+<nav>
+<strong>Contents</strong>
+<ol>
+  <li><a href="#key">Key results</a></li>
+  <li><a href="#data">Games data</a></li>
+  <li><a href="#model">Model</a></li>
+  <li><a href="#results">Results</a></li>
+  <li><a href="#interpret">How to interpret</a></li>
+  <li><a href="#repro">Reproducibility</a></li>
+</ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="key">1. Key results</h2>
+<p>The rating-list analyses ask how strong players are. The games ask a different question: <strong>does a player score more or less than their Elo predicts?</strong> A rating is updated only after results come in, so a player who is improving is underrated and one who is declining is overrated. The surplus over the Elo expectation measures that lag.</p>
+<ul>
+  <li><strong>Young players beat their rating; older players fall short.</strong> Relative to a 25-year-old of the same rating, a 10-year-old scores the equivalent of 46 Elo more per game, a 15-year-old 24 more, a 50-year-old 29 less and a 70-year-old 59 less.</li>
+  <li><strong>The surplus falls steadily with age,</strong> with no plateau: it is zero around 25 and keeps falling through the 80s.</li>
+  <li><strong>Women score less than men at the same age and rating,</strong> by the equivalent of 13 Elo [12, 14] per game.</li>
+  <li><strong>Cohort differences are small</strong> (within &plusmn;6 Elo for cohorts born 1936&ndash;2010), except the youngest cohorts, which are pulled down by the 2024 rating reform.</li>
+  <li><strong>The Elo formula is miscalibrated in these games.</strong> Underdogs score more than the formula predicts, and White scores the equivalent of about 29 Elo more than an equally rated Black. The model adjusts for both before estimating age effects.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="data">2. Games data</h2>
+<p><strong>Source.</strong> The Week in Chess (TWIC, theweekinchess.com) publishes a weekly PGN file of master-level games. PGN files exist from issue 920 (June 2012); 756 issues are used. From issue 920 almost every game carries both players' FIDE IDs, so games link to the player database for birth year, sex and federation.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th class="num">Rows</th></tr></thead>
+<tbody>
+<tr><td>Games in the TWIC database (all time controls, including online)</td><td class="num">3,651,593</td></tr>
+<tr><td>Player &times; game rows (long format)</td><td class="num">7,303,186</td></tr>
+<tr class="hl"><td>Analytic sample: classical, over the board, 2012+, both players with Elo and birth year, ages 8&ndash;85, cohorts with &ge; 2,000 player-games</td><td class="num">1,879,189 games in 14,871 events</td></tr>
+</tbody></table></div>
+<p><strong>Data issues</strong>, each relevant to interpretation:</p>
+<ul>
+  <li><strong>Time control is guessed.</strong> PGN files have no time-control tag, so classical, rapid and blitz are told apart by the event name. Rapid or blitz tie-breaks inside classical events are not caught.</li>
+  <li><strong>Online games</strong> (site ending in "INT") are excluded. Since about 2020 they are a large share of TWIC.</li>
+  <li><strong>Coverage is selective.</strong> TWIC collects games from events whose organisers publish them: strong opens, national championships, elite events. Club play and weak events are under-represented.</li>
+  <li><strong>Elo is the rating at the event</strong>, as given in the PGN, not the January list used elsewhere.</li>
+  <li><strong>Duplicates.</strong> Corrected games republished in a later issue are kept once, from the latest issue.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="model">3. Model</h2>
+<p>For each game, White's <strong>surplus</strong> is the actual score minus the Elo expectation:</p>
+<div class="eq">\[ y = S_W - E_W, \qquad E_W = \frac{1}{1 + 10^{(\text{Elo}_B - \text{Elo}_W)/400}} \]</div>
+<p>It is modelled by least squares on games:</p>
+<div class="eq">\[ y = g(\text{Elo}_W - \text{Elo}_B) + a\,(A_W - A_B) + [f_A(A_W) - f_A(A_B)] + [f_C(C_W) - f_C(C_B)] + s\,(F_W - F_B) + \varepsilon \]</div>
+<ul>
+  <li>\(g\) is a natural spline in the rating gap, with an intercept. It absorbs White's advantage and any miscalibration of the Elo formula.</li>
+  <li>Each player's effect enters as White minus Black, so the model is zero-sum like the game.</li>
+  <li><strong>Period effects cancel,</strong> because both players play in the same year.</li>
+  <li>As in the rating-list models, within a game \(A_W - A_B = -(C_W - C_B)\), so only the age slope minus the cohort slope (\(a\)) is identified, plus the curvatures \(f_A\) and \(f_C\) (natural splines, 8 df, constant and linear parts removed).</li>
+  <li>\(s\) is the women-vs-men difference at the same age and rating. A second model lets the age curve differ by sex.</li>
+  <li><strong>Units.</strong> Results are in score points per game and in Elo equivalents: 1 point &asymp; 695 Elo, the slope of the expected score at an equal rating.</li>
+  <li><strong>Uncertainty.</strong> A Poisson bootstrap over events (B = 100), because games in one event share players and conditions.</li>
+</ul>
+<p>A Lexis surface of the gap-adjusted surplus by age and year, from each player's side, shows age &times; period patterns the model leaves out.</p>
+
+<!-- ============================================================ -->
+<h2 id="results">4. Results</h2>
+<figure><img src="../plots/apc_surplus.png" alt="Surplus over Elo expectation by age and cohort"><figcaption><strong>Figure 1.</strong> Top left: White's mean score by rating gap (points) against the Elo expectation (dashed). Top right: gap-adjusted surplus by age and year, in Elo equivalents. Bottom: age effect (0 at age 25) for All, Women and Men, and the detrended cohort effect, with 95% event-bootstrap bands.</figcaption></figure>
+
+<h3>4.1 Calibration</h3>
+<p>The Elo formula underpredicts the weaker player throughout: at a 300-point deficit White scores about 0.24 instead of the expected 0.15, and the gap is mirrored for the stronger player. At an equal rating White scores 0.042 points more than expected, about 29 Elo. The model absorbs both, so the age effects compare players at the same rating gap.</p>
+
+<h3>4.2 Age</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Age</th><th class="num">All, Elo equivalent [95% CI]</th><th class="num">Men</th><th class="num">Women</th><th class="num">Player-games</th></tr></thead>
+<tbody>
+<tr><td>10</td><td class="num">+46 [43, 50]</td><td class="num">+45</td><td class="num">+37</td><td class="num">14,764</td></tr>
+<tr><td>12</td><td class="num">+37 [34, 39]</td><td class="num">+36</td><td class="num">+26</td><td class="num">53,164</td></tr>
+<tr><td>15</td><td class="num">+24 [23, 26]</td><td class="num">+24</td><td class="num">+12</td><td class="num">149,383</td></tr>
+<tr><td>18</td><td class="num">+14 [13, 15]</td><td class="num">+14</td><td class="num">0</td><td class="num">161,497</td></tr>
+<tr><td>20</td><td class="num">+9 [8, 10]</td><td class="num">+9</td><td class="num">&minus;6</td><td class="num">137,959</td></tr>
+<tr class="hl"><td>25 (reference)</td><td class="num">0</td><td class="num">0</td><td class="num">&minus;16</td><td class="num">96,302</td></tr>
+<tr><td>30</td><td class="num">&minus;7 [&minus;8, &minus;6]</td><td class="num">&minus;7</td><td class="num">&minus;21</td><td class="num">75,610</td></tr>
+<tr><td>40</td><td class="num">&minus;20 [&minus;21, &minus;18]</td><td class="num">&minus;21</td><td class="num">&minus;31</td><td class="num">46,780</td></tr>
+<tr><td>50</td><td class="num">&minus;29 [&minus;30, &minus;26]</td><td class="num">&minus;29</td><td class="num">&minus;39</td><td class="num">38,558</td></tr>
+<tr><td>60</td><td class="num">&minus;41 [&minus;44, &minus;39]</td><td class="num">&minus;42</td><td class="num">&minus;50</td><td class="num">25,194</td></tr>
+<tr><td>70</td><td class="num">&minus;59 [&minus;62, &minus;57]</td><td class="num">&minus;60</td><td class="num">&minus;80</td><td class="num">11,623</td></tr>
+<tr><td>80</td><td class="num">&minus;84 [&minus;90, &minus;78]</td><td class="num">&minus;84</td><td class="num">&minus;103</td><td class="num">1,542</td></tr>
+</tbody></table></div>
+<p>Score above expectation per game, in Elo equivalents, relative to a 25-year-old man (All and Men) or including the women-vs-men gap (Women). Player-games are the number of times a player of that age appears.</p>
+<ul>
+  <li>The age &minus; cohort slope is &minus;1.6 Elo-equivalent per year of age [&minus;1.65, &minus;1.53]. Any linear cohort trend is contained in it, so the curve's slope is age minus cohort, not pure age.</li>
+  <li>Women's curve lies below men's at every age, by 13&ndash;16 Elo at 25 and about 20 at 70, and the gap is significant. Their curve also falls slightly faster before 25.</li>
+</ul>
+
+<h3>4.3 Cohort</h3>
+<p>The detrended cohort effect is small. Cohorts born around 1960 sit about 5 Elo below the line [&minus;7, &minus;4], and those born around 2000&ndash;2004 about 4&ndash;6 above it. The sharp drop for cohorts born after about 2008 (&minus;17 [&minus;22, &minus;13] for 2016) is an artefact: the March 2024 rating reform raised low ratings, which made the youngest players overrated relative to their results.</p>
+
+<h3>4.4 Age by year</h3>
+<p>The Lexis surface shows the age pattern in every year: red (beating the rating) below about 25, blue above about 35. Two period patterns stand out among players aged 14 or younger:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Years</th><th class="num">Surplus at ages &le; 14, Elo equivalent</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td>2012&ndash;2019</td><td class="num">+18 to +48</td><td>Normal lag of improving juniors</td></tr>
+<tr><td>2020&ndash;2023</td><td class="num">+39 to +42</td><td>Juniors improved during the COVID-19 break without rated games and returned underrated</td></tr>
+<tr><td>2024&ndash;2026</td><td class="num">+10 to +17</td><td>The 2024 reform raised low ratings, cutting the juniors' surplus</td></tr>
+</tbody></table></div>
+
+<!-- ============================================================ -->
+<h2 id="interpret">5. How to interpret</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>What can be said</th><th>What cannot be said</th></tr></thead>
+<tbody>
+<tr><td>At the same rating, younger players score more than expected and older players less. Ratings lag behind changes in strength: they understate improving players and overstate declining ones.</td>
+<td>How strong players of an age are. A positive surplus means the rating is too low <em>for that player now</em>, not that young players are strong. This is a rate of change, not a level.</td></tr>
+<tr><td>The surplus measures the direction of change in strength around each age: positive while players improve, negative once they decline. Its sign change near 25 is consistent with the career peaks in the rating-list models.</td>
+<td>The size of yearly improvement or decline. The surplus depends on how many games a player plays and how fast the rating adjusts (K-factors), not only on how fast strength changes.</td></tr>
+<tr><td>Women score less than men of the same age and rating, by about 13 Elo per game.</td>
+<td>Why. It may reflect rating pools (women's events, separate rating histories), opponents, or selection of which games TWIC publishes.</td></tr>
+<tr><td>Period-specific shocks among juniors (COVID-19, the 2024 reform), from the Lexis surface.</td>
+<td>Period effects in the model: they cancel within a game. Linear age and cohort slopes cannot be separated, as in all APC analyses.</td></tr>
+<tr><td>Results for players in published master-level events, 2012&ndash;2026.</td>
+<td>Results for all rated players, for rapid and blitz, or before 2012.</td></tr>
+</tbody></table></div>
+
+<!-- ============================================================ -->
+<h2 id="repro">6. Reproducibility</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>1. Build games database</td><td><code>Rscript R/build_twic.R</code> (after <code>R/build.R</code>; downloads TWIC issues 920 on)</td><td><code>data/twic_games</code>, <code>data/twic_player_games</code></td></tr>
+<tr><td>2. Fit</td><td><code>Rscript R/fit_apc_surplus.R</code> (option <code>control_elo=1</code> adds a rating-level term)</td><td><code>plots/apc_surplus.png</code>, <code>data/apc_surplus_effects.csv</code>, <code>data/apc_surplus_fit.csv</code>, <code>intermediate/lexis_surplus.csv</code></td></tr>
+</tbody></table></div>
+
+</main>
+</body>
+</html>
