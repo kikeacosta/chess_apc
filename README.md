@@ -23,6 +23,7 @@ Rscript R/check_fide.R         # optional: field coverage of every FIDE list
 Rscript R/build_age_period.R   # data/age_period_elo
 Rscript R/build_catalan.R      # data/catalan_*
 Rscript R/fetch_population.R   # raw/worldbank/population.csv (for world maps)
+Rscript R/build_twic.R         # raw/twic/ -> data/twic_games, twic_player_games (game level, 2012+)
 ```
 Then any plot or model script from the table below. `R/parse_fide.R` (FIDE fixed-width list parser) and `R/plot_common.R` (shared loading, "active player" definition, ggplot theme) are helpers sourced by the others.
 
@@ -42,6 +43,11 @@ Packages: `data.table`, `arrow`, `stringi`, `readxl`, `WDI`, `ggplot2`, `scales`
 - **ratings_all_lists** — every list observation used (all OlimpBase lists 1967–2001 + FIDE Januaries).
 
 - **age_period_elo** — master age × year table (`sex` = all/M/F): `n`, `mean_elo`, `sd_elo`, `median_elo`, `p10`, `p90`, `min_elo`, `max_elo`, `cohort`. Active players with known birth year; age = year − birth year. Built by `R/build_age_period.R`.
+
+### Games — The Week in Chess (`R/build_twic.R [from=920] [to=latest] [download=TRUE]`)
+Source: TWIC weekly PGN zips (theweekinchess.com/zips/twicNNNNg.zip), issue 920 (Jun 2012) onward; earlier issues are ChessBase-only. Nearly every game carries both players' FIDE IDs, so games join to `players` (birth year, sex, federation). Downloads are cached in `raw/twic/`, parsed headers in `raw/twic/hdr/`.
+- **twic_games** — one row per game: event, site, date, round, players, FIDE IDs, titles, Elo, result, number of moves, ECO, `tc` (standard / rapid / blitz / bullet / chess960 / unknown, guessed from the event name), `online` (Site "… INT"), and each player's birth year, sex and federation.
+- **twic_player_games** — one row per player × game: `elo`, `opp_elo`, `score`, `expected` (Elo formula), `surplus` = score − expected, `age`, `cohort`. For classical OTB games use `tc == "standard" & !online`; online blitz (Titled Tuesday etc.) is about half of TWIC since 2020.
 
 ### Catalan Federation (FCE) Elo — separate files (`R/build_catalan.R`)
 Source: escacs.cat archive (`raw/fce/`): 2–3 lists/year 2004–2014, monthly from Sep 2015. Catalan Elo is a different scale: it correlates 0.95 with FIDE but runs higher at lower levels (≈ +250 around FIDE 1400, ≈ +100 around 2000, ≈ 0 above 2500).
