@@ -38,6 +38,7 @@
   <li><strong>Women score less than men at the same age and rating,</strong> by the equivalent of 13 Elo [12, 14] per game.</li>
   <li><strong>Cohort differences are small</strong> (within &plusmn;6 Elo for cohorts born 1936&ndash;2010), except the youngest cohorts, which are pulled down by the 2024 rating reform.</li>
   <li><strong>The Elo formula is miscalibrated in these games.</strong> Underdogs score more than the formula predicts, and White scores the equivalent of about 29 Elo more than an equally rated Black. The model adjusts for both before estimating age effects.</li>
+  <li><strong>The age pattern is not a rating-level artefact.</strong> Young players tend to be lower rated, and low ratings may be less accurate. Adjusting also for each player's rating level changes the age curve for all players by at most 7 Elo (most at age 10), and the women-vs-men gap shrinks only slightly, to 11 Elo.</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -71,6 +72,7 @@
   <li><strong>Period effects cancel,</strong> because both players play in the same year.</li>
   <li>As in the rating-list models, within a game \(A_W - A_B = -(C_W - C_B)\), so only the age slope minus the cohort slope (\(a\)) is identified, plus the curvatures \(f_A\) and \(f_C\) (natural splines, 8 df, constant and linear parts removed).</li>
   <li>\(s\) is the women-vs-men difference at the same age and rating. A second model lets the age curve differ by sex.</li>
+  <li><strong>Rating-level variant</strong> (<code>control_elo=1</code>). Adds \([h(\text{Elo}_W) - h(\text{Elo}_B)]\), a natural spline in each player's own rating (6 df). It absorbs any tendency of players at some rating levels to beat or miss their expectation, which could otherwise be confused with age, since young players are concentrated at lower ratings.</li>
   <li><strong>Units.</strong> Results are in score points per game and in Elo equivalents: 1 point &asymp; 695 Elo, the slope of the expected score at an equal rating.</li>
   <li><strong>Uncertainty.</strong> A Poisson bootstrap over events (B = 100), because games in one event share players and conditions.</li>
 </ul>
@@ -119,6 +121,31 @@
 <tr><td>2024&ndash;2026</td><td class="num">+10 to +17</td><td>The 2024 reform raised low ratings, cutting the juniors' surplus</td></tr>
 </tbody></table></div>
 
+<h3>4.5 Adjusting for rating level</h3>
+<p>The variant adds each player's own rating level to the model. The fit improves slightly (R&sup2; 0.034 vs 0.031; game outcomes are mostly chance, so R&sup2; is low in both). The age pattern hardly changes:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Age</th><th class="num">All, main</th><th class="num">All, rating-level adjusted [95% CI]</th><th class="num">Women, main</th><th class="num">Women, adjusted</th></tr></thead>
+<tbody>
+<tr><td>10</td><td class="num">+46</td><td class="num">+40 [37, 43]</td><td class="num">+37</td><td class="num">+24</td></tr>
+<tr><td>15</td><td class="num">+24</td><td class="num">+24 [23, 26]</td><td class="num">+12</td><td class="num">+11</td></tr>
+<tr><td>20</td><td class="num">+9</td><td class="num">+11 [10, 12]</td><td class="num">&minus;6</td><td class="num">&minus;2</td></tr>
+<tr class="hl"><td>25</td><td class="num">0</td><td class="num">0</td><td class="num">&minus;16</td><td class="num">&minus;11</td></tr>
+<tr><td>30</td><td class="num">&minus;7</td><td class="num">&minus;8 [&minus;9, &minus;8]</td><td class="num">&minus;21</td><td class="num">&minus;17</td></tr>
+<tr><td>40</td><td class="num">&minus;20</td><td class="num">&minus;19 [&minus;21, &minus;17]</td><td class="num">&minus;31</td><td class="num">&minus;26</td></tr>
+<tr><td>50</td><td class="num">&minus;29</td><td class="num">&minus;28 [&minus;30, &minus;25]</td><td class="num">&minus;39</td><td class="num">&minus;36</td></tr>
+<tr><td>60</td><td class="num">&minus;41</td><td class="num">&minus;40 [&minus;42, &minus;37]</td><td class="num">&minus;50</td><td class="num">&minus;47</td></tr>
+<tr><td>70</td><td class="num">&minus;59</td><td class="num">&minus;58 [&minus;61, &minus;56]</td><td class="num">&minus;80</td><td class="num">&minus;81</td></tr>
+<tr><td>80</td><td class="num">&minus;84</td><td class="num">&minus;83 [&minus;89, &minus;77]</td><td class="num">&minus;103</td><td class="num">&minus;103</td></tr>
+</tbody></table></div>
+<p>Elo equivalents relative to a 25-year-old man, as in section 4.2.</p>
+<ul>
+  <li><strong>Age.</strong> The curve changes only at the youngest ages: a 10-year-old's surplus drops from +46 to +40, because part of it belonged to low ratings rather than to age. From 15 on the two curves agree within 3 Elo.</li>
+  <li><strong>Slope.</strong> The age &minus; cohort slope is &minus;1.54 [&minus;1.59, &minus;1.48] Elo per year, against &minus;1.59 in the main model.</li>
+  <li><strong>Women.</strong> The women-vs-men gap falls from 12.8 to 11.5 Elo [10.3, 12.7]. Women's surplus at ages 10&ndash;12 falls the most (from +37 to +24 at 10), so girls' apparent underrating is partly a rating-level effect.</li>
+  <li><strong>Cohort.</strong> The detrended cohort curve is nearly unchanged: about &minus;4 for cohorts born around 1960, +6 around 2004, and &minus;14 [&minus;18, &minus;10] for 2016 (&minus;17 in the main model).</li>
+</ul>
+<figure><img src="../plots/apc_surplus_eloctl.png" alt="Surplus model adjusted for rating level"><figcaption><strong>Figure 2.</strong> The same panels as Figure 1 for the model that also adjusts for each player's rating level.</figcaption></figure>
+
 <!-- ============================================================ -->
 <h2 id="interpret">5. How to interpret</h2>
 <div class="table-wrap"><table>
@@ -128,7 +155,9 @@
 <td>How strong players of an age are. A positive surplus means the rating is too low <em>for that player now</em>, not that young players are strong. This is a rate of change, not a level.</td></tr>
 <tr><td>The surplus measures the direction of change in strength around each age: positive while players improve, negative once they decline. Its sign change near 25 is consistent with the career peaks in the rating-list models.</td>
 <td>The size of yearly improvement or decline. The surplus depends on how many games a player plays and how fast the rating adjusts (K-factors), not only on how fast strength changes.</td></tr>
-<tr><td>Women score less than men of the same age and rating, by about 13 Elo per game.</td>
+<tr><td>The age pattern is robust to adjusting for rating level, so it is not a by-product of young players having lower, less accurate ratings.</td>
+<td>Whether rating level itself matters for reasons other than age. The adjustment uses a smooth curve in rating and cannot separate rating level from everything correlated with it, such as the kind of event.</td></tr>
+<tr><td>Women score less than men of the same age and rating, by about 11&ndash;13 Elo per game depending on the model.</td>
 <td>Why. It may reflect rating pools (women's events, separate rating histories), opponents, or selection of which games TWIC publishes.</td></tr>
 <tr><td>Period-specific shocks among juniors (COVID-19, the 2024 reform), from the Lexis surface.</td>
 <td>Period effects in the model: they cancel within a game. Linear age and cohort slopes cannot be separated, as in all APC analyses.</td></tr>
@@ -143,6 +172,7 @@
 <tbody>
 <tr><td>1. Build games database</td><td><code>Rscript R/build_twic.R</code> (after <code>R/build.R</code>; downloads TWIC issues 920 on)</td><td><code>data/twic_games</code>, <code>data/twic_player_games</code></td></tr>
 <tr><td>2. Fit</td><td><code>Rscript R/fit_apc_surplus.R</code> (option <code>control_elo=1</code> adds a rating-level term)</td><td><code>plots/apc_surplus.png</code>, <code>data/apc_surplus_effects.csv</code>, <code>data/apc_surplus_fit.csv</code>, <code>intermediate/lexis_surplus.csv</code></td></tr>
+<tr><td>3. Rating-level variant</td><td><code>Rscript R/fit_apc_surplus.R control_elo=1</code></td><td><code>plots/apc_surplus_eloctl.png</code>, <code>data/apc_surplus_effects_eloctl.csv</code>, <code>data/apc_surplus_fit_eloctl.csv</code></td></tr>
 </tbody></table></div>
 
 </main>
