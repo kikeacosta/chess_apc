@@ -82,10 +82,23 @@
 
 <figure><img src="../plots/world_maps_2026.png" alt="World maps of mean Elo, active players and players per 100,000, 2026"><figcaption><strong>Figure 1.</strong> Active FIDE-rated players by country, 2026: mean Elo, number of players (log scale) and players per 100,000 inhabitants (log scale). Grey: no active players, or fewer than 10 for the mean. England, Scotland and Wales are shown as the UK; players under the neutral FIDE flag are not mapped.</figcaption></figure>
 
+<h3>3.3 Top 50 federations: all-time and active, counts and rates</h3>
+<p>Two populations are compared: every player who has ever held a FIDE standard rating (1967&ndash;2026, 554,002 players, by current federation) and the 211,211 active players on the January 2026 list (by federation on that list). Each is shown as a count and as a rate per million inhabitants, split by sex. The rate charts rank federations by the rate, use World Bank 2025 population, pool England, Scotland and Wales as GBR, and leave out countries under 1 million inhabitants (<code>R/plot_country_counts.R</code>).</p>
+<ul>
+  <li><strong>All-time counts favour long histories.</strong> India (53,528), Russia (45,102), Spain, France and Germany (35&ndash;39k) lead; Poland, sixth, has 16,712. The top 50 hold 87% of everyone ever rated.</li>
+  <li><strong>Among active players Russia drops.</strong> Spain (18,423) and India (18,027) lead, then France and Germany; Russia falls from second to fifth (6,953), level with Italy.</li>
+  <li><strong>Per head, the ranking is Central European in both populations.</strong> Croatia leads (1,215 ever rated and 611 active per million), followed by Serbia, the Czech Republic, Slovakia and Denmark; Spain is the highest large country (796 and 373). Russia ranks 31st all-time (314) and India is outside the top 50 on either measure.</li>
+  <li><strong>Women's share varies by federation.</strong> Russia, India, Sri Lanka, Georgia and Mongolia have visibly larger shares of women than their neighbours in the ranking.</li>
+</ul>
+<figure><img src="../plots/country_counts_all_top50.png" alt="Players ever rated, top 50 federations"><figcaption><strong>Figure 2.</strong> Players ever rated (1967&ndash;2026) by current federation, top 50, split by sex.</figcaption></figure>
+<figure><img src="../plots/country_rates_all_top50.png" alt="Players ever rated per million inhabitants, top 50 federations"><figcaption><strong>Figure 3.</strong> Players ever rated per million inhabitants (World Bank 2025), top 50 federations with at least 1 million inhabitants. Today's population is the denominator for every player ever rated, which favours federations with a long rating history.</figcaption></figure>
+<figure><img src="../plots/country_counts_active_top50.png" alt="Active players in January 2026, top 50 federations"><figcaption><strong>Figure 4.</strong> Active players on the January 2026 list by federation, top 50, split by sex.</figcaption></figure>
+<figure><img src="../plots/country_rates_active_top50.png" alt="Active players per million inhabitants, top 50 federations"><figcaption><strong>Figure 5.</strong> Active players on the January 2026 list per million inhabitants (World Bank 2025), top 50 federations with at least 1 million inhabitants.</figcaption></figure>
+
 <!-- ============================================================ -->
 <h2 id="regions">4. Five regions over time</h2>
 <p>Russia (the USSR before 1992), the United States, Spain, Catalonia and Colombia, from the first list of each year. Catalonia is the set of FIDE players linked by ID to the Catalan Federation's own list, from 2004.</p>
-<figure><img src="../plots/regions_compare.png" alt="Five regions compared"><figcaption><strong>Figure 2.</strong> Active players (log scale), median Elo, share of women, median age and the Elo of the 10th-best player, by region and year.</figcaption></figure>
+<figure><img src="../plots/regions_compare.png" alt="Five regions compared"><figcaption><strong>Figure 6.</strong> Active players (log scale), median Elo, share of women, median age and the Elo of the 10th-best player, by region and year.</figcaption></figure>
 <ul>
   <li><strong>Size.</strong> Russia had the most active players until the mid-2010s, when Spain overtook it. Spain grew from about 40 players in 1980 to over 18,000; the USA and Catalonia reached about 4,500.</li>
   <li><strong>Median Elo</strong> falls in every region as the floor dropped, with the jump in 2025 from the rating reform. Regional differences in median Elo are small compared with that common decline.</li>
@@ -97,12 +110,12 @@
 
 <h3>4.1 Country profiles</h3>
 <p>Each profile shows active players by sex, the share of women, Elo distributions by year, Elo by age, the age pyramid and the current top 15.</p>
-<figure><img src="../plots/region_RUS.png" alt="Profile: Russia and USSR"><figcaption><strong>Figure 3.</strong> Russia (USSR up to 1992).</figcaption></figure>
-<figure><img src="../plots/region_USA.png" alt="Profile: United States"><figcaption><strong>Figure 4.</strong> United States.</figcaption></figure>
-<figure><img src="../plots/region_ESP.png" alt="Profile: Spain"><figcaption><strong>Figure 5.</strong> Spain.</figcaption></figure>
-<figure><img src="../plots/region_CAT.png" alt="Profile: Catalonia"><figcaption><strong>Figure 6.</strong> Catalonia: FIDE players on that year's Catalan Federation list (2004+). Young players are under-linked, and most were flagged inactive in FIDE's 2015&ndash;16 lists, which shows as a dip.</figcaption></figure>
-<figure><img src="../plots/region_COL.png" alt="Profile: Colombia"><figcaption><strong>Figure 7.</strong> Colombia.</figcaption></figure>
-<figure><img src="../plots/region_ALL.png" alt="Profile: all federations"><figcaption><strong>Figure 8.</strong> All federations, for reference.</figcaption></figure>
+<figure><img src="../plots/region_RUS.png" alt="Profile: Russia and USSR"><figcaption><strong>Figure 7.</strong> Russia (USSR up to 1992).</figcaption></figure>
+<figure><img src="../plots/region_USA.png" alt="Profile: United States"><figcaption><strong>Figure 8.</strong> United States.</figcaption></figure>
+<figure><img src="../plots/region_ESP.png" alt="Profile: Spain"><figcaption><strong>Figure 9.</strong> Spain.</figcaption></figure>
+<figure><img src="../plots/region_CAT.png" alt="Profile: Catalonia"><figcaption><strong>Figure 10.</strong> Catalonia: FIDE players on that year's Catalan Federation list (2004+). Young players are under-linked, and most were flagged inactive in FIDE's 2015&ndash;16 lists, which shows as a dip.</figcaption></figure>
+<figure><img src="../plots/region_COL.png" alt="Profile: Colombia"><figcaption><strong>Figure 11.</strong> Colombia.</figcaption></figure>
+<figure><img src="../plots/region_ALL.png" alt="Profile: all federations"><figcaption><strong>Figure 12.</strong> All federations, for reference.</figcaption></figure>
 
 <!-- ============================================================ -->
 <h2 id="apc">5. APC by country</h2>
@@ -123,7 +136,7 @@
   <li><strong>Drifts.</strong> India's mean Elo above 2200 is rising (+0.15% per year) and Russia's falling (&minus;0.09%). Germany's and Spain's are flat. Only Russia and Germany cover the same years (1972&ndash;2026). The other drifts start later, so they are not directly comparable.</li>
 </ul>
 <p><strong>Caveats.</strong> Current federation is applied to the whole career. Soviet-era players now registered for Russia count as Russian, and players who switched federation (such as Russians who moved after 2022, see section 4) are removed from their old country for every year. This can produce part of Russia's recent fall in the rate. With sexes pooled, a country's share of women (15% of Russian player-years, 5% of Spanish) can shift its mean Elo.</p>
-<figure><img src="../plots/apc_country_floor2200.png" alt="APC models by country"><figcaption><strong>Figure 9.</strong> APC by country, active players rated 2200+. Top row, mean Elo: age in Elo values, detrended period and cohort effects (Elo points). Bottom row, rate per million of the country's own population: age (log scale), detrended period and cohort rate ratios. Each country's drift is labelled in its row's period panel. Bands: 95% player bootstrap.</figcaption></figure>
+<figure><img src="../plots/apc_country_floor2200.png" alt="APC models by country"><figcaption><strong>Figure 13.</strong> APC by country, active players rated 2200+. Top row, mean Elo: age in Elo values, detrended period and cohort effects (Elo points). Bottom row, rate per million of the country's own population: age (log scale), detrended period and cohort rate ratios. Each country's drift is labelled in its row's period panel. Bands: 95% player bootstrap.</figcaption></figure>
 
 
 <!-- ============================================================ -->
@@ -150,6 +163,7 @@
 <thead><tr><th>Command</th><th>Output</th></tr></thead>
 <tbody>
 <tr><td><code>Rscript R/plot_world_maps.R</code></td><td><code>plots/world_maps_2026.png</code></td></tr>
+<tr><td><code>Rscript R/plot_country_counts.R [top=50] [set=all|active] [rate=0|1] [min_pop=1]</code> (rates need <code>raw/worldbank/population.csv</code>)</td><td><code>plots/country_{counts,rates}_{all,active}_top50.png</code>, <code>intermediate/country_{counts,rates}_{all,active}_top50.csv</code></td></tr>
 <tr><td><code>Rscript R/plot_region.R USA RUS ESP CAT COL</code> (any FIDE federation code; <code>RUS</code> includes the USSR before 1992; <code>CAT</code> needs <code>R/build_catalan.R</code>)</td><td><code>plots/region_&lt;code&gt;.png</code>, <code>plots/regions_compare.png</code></td></tr>
 <tr><td><code>Rscript R/fit_apc_country.R [feds=RUS,GER,IND,ESP,FRA] [floor=2200] [year_min=1971] [B=200]</code> (needs <code>data/wpp_pop.parquet</code>), then <code>Rscript R/plot_apc_country.R</code></td><td><code>plots/apc_country_floor2200.png</code>, <code>data/apc_country_{effects,fit}_floor2200.csv</code></td></tr>
 </tbody></table></div>
