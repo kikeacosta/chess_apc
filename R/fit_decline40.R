@@ -56,23 +56,55 @@
 # Quantities "tenure", "gap" (on a grid, in column lev) and "ea40", "ea55", "ea65" are added; the
 # output suffix lists the options, e.g. _entry, _r2000, _lag_entry.
 #
+# Player-specific rates (fe=1). The model above lets the rate depend on age, cohort, sex and year
+# only; a player who declines faster throughout (health, how much they play) puts that difference
+# into k(a) if such players are more common in some cohorts. fe=1 adds a player fixed effect to
+# the annual change, d_it = u_i + g(a) + c * k(a) + S_country(t) [+ exit terms] + e_it, a model of
+# second differences: each player's own constant rate u_i is removed, along with everything
+# constant within a player (the intercept of g, the uniform part of k, sex). What is left is
+# identified from how each player's rate changes as they age:
+#   - the age profile of the rate up to a constant: reported as g(a) - g(50) ("rate_rel50") and as
+#     the acceleration 10 * g'(a) ("accel", Elo/yr per decade of age). Within a player, age and year
+#     move together, so the linear part of g trades one-for-one with a linear trend in pool-wide
+#     drift; as in drift0, the shocks carry no linear trend, so no drift trend is assumed. In the
+#     pooled fit each country's trend relative to the common one is absorbed (only the common drift
+#     trend is assumed zero): otherwise country differences in drift trend, an age slope within a
+#     player, load onto the cohort x age term wherever cohort mixes differ by country. Run the pooled
+#     fixed-effect fit with pool_min=5000 (federations with fewer changes share one "other" set of
+#     shocks and trend): with a trend per small federation some bootstrap replicates jump.
+#   - how the cohort change varies with age: k(a) minus its average over 40-49 ("cohort_rel40"),
+#     comparable with the anchor40 cohort change of the main model.
+#   Both are integrals of slopes: g at ages a cohort is never seen at, and k chained over more ages
+#   than any cohort spans, so they lean on the linear-in-cohort spline form. The local, well
+#   identified quantities are also reported: "accel_obs" = 10 * [g'(a) + cbar(a) k'(a)], the
+#   acceleration averaged over the cohorts actually observed at age a, and "kprime" = 10 * k'(a),
+#   how that acceleration differs per decade of birth among cohorts seen at the same age.
+# Only players with 2+ changes contribute. The same quantities are computed for the main model on
+# the same sample (model "ols"), so the comparison is not one of samples; "fe_ex" adds the exit
+# terms. Regressors constant within a player (sex, entry age, entry gap, rating at entry) are
+# absorbed by u_i and dropped automatically; with entry=1 the newcomer path f(tenure), which varies
+# within a player, stays in. Late entrants gain for a few years and then settle, a within-player
+# "acceleration" the fixed effect would otherwise attribute to age and cohort. level=lag is refused.
+# Outputs: data/decline40_{effects,fit}_fe[_entry][_sel].csv.
+#
 # Groups: each federation in feds= separately, plus "Pooled" = all federations with year shocks
-# by country (federations with < 500 changes share one "other" set of shocks).
+# by country (federations with < pool_min changes, default 500, share one "other" set of shocks).
 # Years 2006-2026 changes (lists 2005-2026); 2024 reform boost undone in 2025-26 lists.
 # Uncertainty: Poisson bootstrap over players (B replicates), 95% intervals.
 #
 # Output: data/decline40_effects.csv, data/decline40_fit.csv; plots via R/plot_decline40.R.
 # Usage: Rscript R/fit_decline40.R [feds=ESP,GER,FRA,RUS,CZE] [pooled=1] [age_min=40] [age_max=89]
 #        [df_age=6] [df_k=3] [exit_max=2023] [B=100] [seed=1] [min_n=200] [level=none|lag|base] [df_level=5]
-#        [entry=0|1] [sel=none|r2000|r2200]
+#        [entry=0|1] [sel=none|r2000|r2200] [fe=0|1] [pool_min=500] [dump=path]
 source("R/plot_common.R"); suppressPackageStartupMessages(library(splines))
 opt <- list(feds = "ESP,GER,FRA,RUS,CZE", pooled = 1, age_min = 40, age_max = 89, df_age = 6, df_k = 3,
             exit_max = 2023, B = 100, seed = 1, min_n = 200, year_min = 2005,
-            level = "none", df_level = 5, entry = 0, sel = "none")
+            level = "none", df_level = 5, entry = 0, sel = "none", fe = 0, pool_min = 500)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
-for (k in setdiff(names(opt), c("feds", "level", "sel"))) opt[[k]] <- as.numeric(opt[[k]])
+for (k in setdiff(names(opt), c("feds", "level", "sel", "dump"))) opt[[k]] <- as.numeric(opt[[k]])
 feds <- strsplit(opt$feds, ",")[[1]]
 set.seed(opt$seed)
+if (opt$fe == 1 && opt$level == "lag") stop("fe=1 is not combined with level=lag (the lagged rating is correlated with the within-player error)")
 
 # Data -------------------------------------------------------------------------------------
 p <- active_panel()[!is.na(birth_year) & year >= opt$year_min & sex %in% c("M", "F"),
@@ -129,7 +161,7 @@ if (opt$entry == 1) {
   ctrl <- c(ctrl, "ea40", "ea55", "ea65")
 }
 ctrl <- c(unlist(lapply(smooths, `[[`, "cols"), use.names = FALSE), ctrl)
-parts <- c(if (opt$level != "none") opt$level, if (opt$entry == 1) "entry", if (opt$sel != "none") opt$sel)
+parts <- c(if (opt$fe == 1) "fe", if (opt$level != "none") opt$level, if (opt$entry == 1) "entry", if (opt$sel != "none") opt$sel)
 tag <- if (length(parts)) paste0("_", paste(parts, collapse = "_")) else ""
 rm(p); invisible(gc())
 message(sprintf("%s annual changes, %s players, ages %d-%d", comma(nrow(d)), comma(uniqueN(d$pid)), opt$age_min, opt$age_max))
@@ -227,11 +259,117 @@ fit_group <- function(dd, label) {
   list(eff = eff, fit = fit)
 }
 
+# Player fixed effects (fe=1) ------------------------------------------------------------------
+# Projection off span(player dummies) + W, W = country x year shocks without each country's mean and
+# linear trend (the space partial_out removes), plus, when pooled, country trends net of the common
+# trend. Players are nested in countries, so after removing
+# player means the shock coefficients solve a small system: with S the player x cell indicator,
+# D~'wD~ = diag(cell weight) - S' diag(w_i / n_i) S, restricted to W by a per-country null-space
+# basis G of the weighted [1, t] constraints, and D~'w M~ = rowsum(w M~, cell) because M~ is
+# orthogonal to player dummies. Bootstrap weights are constant within a player, so player means
+# need no weights.
+fe_project <- function(M, pid, cell, cell_cty, cell_t, w, S, n_i) {
+  Mt <- M - rowsum(M, pid)[pid, , drop = FALSE] / n_i[pid]
+  cw <- rowsum(w, cell)[, 1]
+  blocks <- lapply(split(seq_along(cw), cell_cty), function(ix) {
+    q <- qr(cbind(cw[ix], cw[ix] * (cell_t[ix] - mean(cell_t[ix]))))
+    list(ix = ix, G = qr.Q(q, complete = TRUE)[, -seq_len(q$rank), drop = FALSE])
+  })
+  nG <- sapply(blocks, function(b) ncol(b$G)); off <- cumsum(c(0, nG))
+  G <- sparseMatrix(i = unlist(lapply(blocks, function(b) rep(b$ix, ncol(b$G)))),
+                    j = unlist(lapply(seq_along(blocks), function(k) off[k] + rep(seq_len(nG[k]), each = length(blocks[[k]]$ix)))),
+                    x = unlist(lapply(blocks, function(b) as.vector(b$G))), dims = c(length(cw), sum(nG)))
+  # Pooled: each country's linear trend relative to the common one is absorbed too, so only the common
+  # drift trend is assumed zero. Within a player, a country's trend is an age slope; left in, country
+  # differences in drift trend load onto the cohort x age term wherever cohort mixes differ by country.
+  if (length(blocks) > 1) {
+    Tm <- sapply(blocks, function(b) { v <- numeric(length(cw)); sw <- sum(cw[b$ix])
+      v[b$ix] <- cell_t[b$ix] - (if (sw > 0) sum(cw[b$ix] * cell_t[b$ix]) / sw else mean(cell_t[b$ix])); v })
+    Ta <- rowSums(Tm)
+    Tm <- Tm - outer(Ta, colSums(Tm * cw * Ta) / sum(cw * Ta^2))     # remove the common trend direction
+    # The contrasts sum to zero (one exact dependency): drop the heaviest country and any country
+    # without weight, a fixed rule rather than a rank tolerance (which flipped in some replicates).
+    cwc <- sapply(blocks, function(b) sum(cw[b$ix]))
+    keep <- which(cwc > 0); keep <- setdiff(keep, keep[which.max(cwc[keep])])
+    G <- cbind(G, Matrix(Tm[, keep, drop = FALSE], sparse = TRUE))
+  }
+  wi <- rowsum(w, pid)[, 1] / n_i                    # player weight (constant within player)
+  A <- as.matrix(crossprod(G, (Diagonal(x = cw) - crossprod(S, Diagonal(x = wi / n_i) %*% S)) %*% G))
+  rhs <- as.matrix(crossprod(G, rowsum(Mt * w, cell)))
+  cf <- tryCatch(solve(A, rhs), error = function(e) { z <- qr.coef(qr(A, tol = 1e-9), rhs); z[is.na(z)] <- 0; z })
+  E <- as.matrix(G %*% cf)[cell, , drop = FALSE]
+  Mt - (E - rowsum(E, pid)[pid, , drop = FALSE] / n_i[pid])
+}
+
+fit_group_fe <- function(dd, label) {
+  two <- function(x) x[pid %in% x[, .N, by = pid][N >= 2, pid]]   # players with 2+ changes
+  dd <- two(dd)
+  ok_ages <- dd[, .N, by = age][N >= opt$min_n, age]
+  if (length(ok_ages) < 10) { message(sprintf("%-8s skipped: fewer than 10 ages with %d+ changes", label, opt$min_n)); return(NULL) }
+  ok <- range(ok_ages); dd <- two(dd[between(age, ok[1], ok[2])])
+  setkey(dd, pid, year)
+  dd[, pid2 := as.integer(factor(pid))]
+  cty <- as.integer(factor(dd$cty)); cellf <- factor(paste(dd$cty, dd$year)); cell <- as.integer(cellf)
+  t <- as.numeric(dd$year)
+  first <- match(seq_len(nlevels(cellf)), cell); cell_cty <- cty[first]; cell_t <- t[first]
+  np <- max(dd$pid2); n_i <- tabulate(dd$pid2, np)
+  S <- sparseMatrix(i = dd$pid2, j = cell, x = 1, dims = c(np, nlevels(cellf)))
+  X <- design(dd); y <- dd$change
+  keep_ex <- colSums(X[, grep("^exit", colnames(X)), drop = FALSE]) >= 30
+  X <- X[, c(rep(TRUE, sum(!grepl("^exit", colnames(X)))), keep_ex), drop = FALSE]
+  if (sum(dd$female) < 500) X <- X[, colnames(X) != "female", drop = FALSE]
+  base <- !grepl("^exit", colnames(X))
+  wss <- colSums((X - rowsum(X, dd$pid2)[dd$pid2, , drop = FALSE] / n_i[dd$pid2])^2)
+  fe_cols <- wss > 1e-6 * pmax(colSums(sweep(X, 2, colMeans(X))^2), 1e-12)   # constant within a player: absorbed by u_i
+  ig <- grep("^g\\d", colnames(X)); ik <- grep("^k\\d", colnames(X))
+  a_in <- ages[between(ages, ok[1], ok[2])]; ia <- match(a_in, ages)
+  n_age <- dd[, .N, by = age][match(a_in, age), N]
+  band40 <- a_in < 50; i50 <- which(a_in == 50)
+  cbar <- dd[, .(cb = mean(coh)), by = age][match(a_in, age), cb]   # mean cohort observed at each age
+
+  sol <- function(Xt, yt, w, cols) {
+    Z <- Xt[, cols, drop = FALSE]; A <- crossprod(Z * w, Z); r <- crossprod(Z * w, yt)
+    tryCatch(solve(A, r)[, 1], error = function(e) { cf <- qr.coef(qr(A, tol = 1e-9), r)[, 1]; cf[is.na(cf)] <- 0; cf })
+  }
+  derived <- function(b, cols) {
+    bb <- setNames(numeric(ncol(X)), colnames(X)); bb[colnames(X)[cols]] <- b
+    g <- as.vector(Ba[ia, ] %*% bb[ig]); k <- as.vector(Bk[ia, ] %*% bb[ik]); L <- length(g)
+    der <- function(v) 10 * c(v[2] - v[1], (v[3:L] - v[1:(L - 2)]) / 2, v[L] - v[L - 1])
+    acc <- der(g); kp <- der(k)
+    c(g - g[i50], acc, k - weighted.mean(k[band40], n_age[band40]), acc + cbar * kp, kp, bb[grep("^exit", colnames(X))])
+  }
+  one_fit <- function(wp) {
+    w <- wp[dd$pid2]
+    Mo <- partial_out(cbind(y, X), cell, cty, t, w)
+    Mf <- fe_project(cbind(y, X), dd$pid2, cell, cell_cty, cell_t, w, S, n_i)
+    list(ols = derived(sol(Mo[, -1, drop = FALSE], Mo[, 1], w, base), base),
+         fe = derived(sol(Mf[, -1, drop = FALSE], Mf[, 1], w, base & fe_cols), base & fe_cols),
+         fe_ex = derived(sol(Mf[, -1, drop = FALSE], Mf[, 1], w, fe_cols), fe_cols))
+  }
+  est <- one_fit(rep(1, np))
+  boot <- lapply(seq_len(opt$B), function(b) one_fit(rpois(np, 1)))
+  if (!is.null(opt$dump)) saveRDS(list(est = est, boot = boot, ages = ages[between(ages, ok[1], ok[2])]), sprintf("%s_%s.rds", opt$dump, label))   # dump=path: raw replicates
+  na <- length(a_in)
+  eff <- rbindlist(lapply(names(est), function(m) {
+    e <- est[[m]]; bm <- sapply(boot, `[[`, m); ne <- length(e) - 5 * na
+    data.table(group = label, model = m, quantity = c(rep(c("rate_rel50", "accel", "cohort_rel40", "accel_obs", "kprime"), each = na), names(e)[-seq_len(5 * na)]),
+               age = c(rep(a_in, 5), rep(NA, ne)), value = e,
+               lo = apply(bm, 1, quantile, 0.025), hi = apply(bm, 1, quantile, 0.975))
+  }))
+  eff[, `:=`(n = n_age[match(age, a_in)], selection = opt$sel)]
+  fit <- data.table(group = label, changes = nrow(dd), players = np, ages = sprintf("%d-%d", ok[1], ok[2]),
+                    cohorts = sprintf("%d-%d", min(dd$birth_year), max(dd$birth_year)),
+                    changes_per_player = nrow(dd) / np, mean_change = mean(y))
+  message(sprintf("%-8s %s changes, %s players with 2+ changes", label, comma(nrow(dd)), comma(np)))
+  list(eff = eff, fit = fit)
+}
+
+fitter <- if (opt$fe == 1) { suppressPackageStartupMessages(library(Matrix)); fit_group_fe } else fit_group
 res <- list()
-for (f in feds) res[[f]] <- fit_group(d[federation == f][, cty := federation], f)
+for (f in feds) res[[f]] <- fitter(d[federation == f][, cty := federation], f)
 if (opt$pooled == 1) {
-  big <- d[, .N, by = federation][N >= 500, federation]
-  res[["Pooled"]] <- fit_group(copy(d)[, cty := fifelse(federation %in% big, federation, "other")], "Pooled")
+  big <- d[, .N, by = federation][N >= opt$pool_min, federation]
+  res[["Pooled"]] <- fitter(copy(d)[, cty := fifelse(federation %in% big, federation, "other")], "Pooled")
 }
 fwrite(rbindlist(lapply(res, `[[`, "eff")), paste0("data/decline40_effects", tag, ".csv"))
 fwrite(rbindlist(lapply(res, `[[`, "fit")), paste0("data/decline40_fit", tag, ".csv"))
