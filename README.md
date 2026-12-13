@@ -26,6 +26,8 @@ Rscript R/build_catalan.R      # data/catalan_*
 Rscript R/fetch_population.R   # raw/worldbank/population.csv (for world maps)
 Rscript R/build_twic.R         # raw/twic/ -> data/twic_games, twic_player_games (game level, 2012+)
 ```
+To explore the data interactively, `source("R/load_data.R")` in an R session at the project root: it loads `players`, `ratings_yearly`, `active` (active player-years with age and cohort) and `age_period_elo`, makes the larger tables load on first use, and adds the helpers `find_player()`, `elo_history()`, `results()` and `result()`.
+
 Then any plot or model script from the table below. `R/parse_fide.R` (FIDE fixed-width list parser) and `R/plot_common.R` (shared loading, "active player" definition, ggplot theme) are helpers sourced by the others.
 
 Packages: `data.table`, `arrow`, `stringi`, `readxl`, `WDI`, `ggplot2`, `scales`, `patchwork`, `ggridges`, `splines`, `lme4`, `sf`, `countrycode`, `rnaturalearth`.
