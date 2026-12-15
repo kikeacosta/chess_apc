@@ -15,7 +15,6 @@
 
 <h1>Chess Elo across age, period and cohort: Decline after 40</h1>
 <div class="byline">FIDE standard ratings, 2005&ndash;2026 &middot; within-player annual changes, ages 40&ndash;89 &middot; draft of 10 December 2026</div>
-<div class="byline">FIDE standard ratings, 2005&ndash;2026 &middot; within-player annual changes, ages 40&ndash;89 &middot; draft of 10 December 2026</div>
 <div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><strong>Decline after 40</strong></div>
 
 <nav>
@@ -119,16 +118,44 @@
 </ul>
 
 <h3>3.4 Identification</h3>
-<p>In annual changes, year = age + cohort + constant, so the APC identification problem (<a href="apc.html#identification">APC models, section 2</a>) appears one derivative down. A pool-wide rating drift \(D(t)\) that affects every age raises two questions:</p>
+<p><strong>What "drift" means here.</strong> Elo is a relative scale. Besides each player's own ageing, every rating on a list can move for reasons that have nothing to do with that player: many under-rated juniors entering and draining points from adults, changes in K-factors or in the floor, fewer games in a year (COVID), a federation cut off from international play. Call this the <em>pool-wide rating drift</em> \(D(t)\): the part of a year's annual change that every player in that country shares, whatever their age. Positive drift is rating inflation, negative drift is deflation. The model's year shocks \(S_{\text{country}}(t)\) absorb the year-to-year wiggles of \(D(t)\), but by construction they carry no mean and no linear trend (section 3.3). The mean and the linear trend of the drift are what this section is about.</p>
+<p>The names drift0 and anchor40 refer to this rating drift, but the problem is the classic APC one, and the word fits it in both senses: in the APC literature, "drift" (Clayton and Schifflers, 1987) is the linear trend that can be attributed to period or to cohort, but never to both at once. Here that linear trend is exactly the linear trend in rating drift.</p>
+
+<p><strong>Why it cannot be estimated.</strong> In annual changes, year = birth year + age + 1, so the APC identification problem (<a href="apc.html#identification">APC models, section 2</a>) appears one derivative down. Take two players aged 70:</p>
+<ul>
+  <li>a player born in 1940, seen at 70 in 2011;</li>
+  <li>a player born in 1950, seen at 70 in 2021.</li>
+</ul>
+<p>Suppose the second loses 5 Elo/yr more than the first. Two stories fit that number equally well:</p>
 <ol>
-  <li><strong>Its mean level \(d_0\).</strong> It shifts every \(g(a)\) by the same amount. This is the linear age/period confound of the level models. The model assumes \(d_0 = 0\), as in the within-player model (<a href="apc.html#models">APC models, section 3.4</a>): a true inflation of \(x\) Elo per year would make the real decline \(x\) Elo per year steeper at every age.</li>
-  <li><strong>Its linear trend \(\delta\).</strong> It cannot be told apart from a uniform shift of the cohort change, \(k(a) \to k(a) - \delta\). Two variants are reported:
+  <li><strong>Cohort story:</strong> people born in 1950 really decline faster at 70 than people born in 1940.</li>
+  <li><strong>Drift story:</strong> the whole rating pool deflated between 2011 and 2021, so <em>every</em> player, of any age, loses more per year in 2021 than in 2011, and the 1950-born player simply met that deflation.</li>
+</ol>
+<p>At a fixed age, "born a decade later" and "seen a decade later" are the same thing, so the data cannot separate the two. More generally, any linear trend in drift of \(\delta\) Elo/yr per calendar decade can be moved into the cohort term and back: the fit is identical with \(k(a)\) or with \(k(a) - \delta\) at every age. The data fix only the sum.</p>
+
+<p><strong>The two assumptions.</strong> The drift's mean level and its linear trend each need an assumption.</p>
+<ol>
+  <li><strong>Mean level \(d_0\) (assumed 0 in every variant).</strong> A constant drift shifts every \(g(a)\) by the same amount. This is the linear age/period confound of the level models. The model assumes \(d_0 = 0\), as in the within-player model (<a href="apc.html#models">APC models, section 3.4</a>): a true inflation of \(x\) Elo per year would make the real decline \(x\) Elo per year steeper at every age.</li>
+  <li><strong>Linear trend \(\delta\) (two variants).</strong> The variants put the ambiguous linear trend at opposite ends:
     <ul>
-      <li><strong>drift0</strong>: \(\delta = 0\), no trend in pool-wide drift over 2005&ndash;2026.</li>
-      <li><strong>anchor40</strong>: \(\delta\) is chosen so that the average \(k\) over ages 40&ndash;49 is 0, i.e. the decline at 40&ndash;49 is assumed equal for all cohorts, and that age band absorbs any drift trend. Under this variant, \(g\) is shifted by the implied drift.</li>
+      <li><strong>drift0</strong> (&ldquo;drift trend = 0&rdquo;): \(\delta = 0\). The pool-wide drift has no trend over 2005&ndash;2026, so <em>all</em> of the linear trend is read as cohort change. This is the cohort story above.</li>
+      <li><strong>anchor40</strong> (&ldquo;anchored at 40&rdquo;): the cohort change is set to zero on average at ages 40&ndash;49, i.e. players in their 40s are assumed to decline at the same speed whatever their birth year. Whatever cohort difference drift0 finds in the 40s is then re-read as a trend in drift, the drift story, and that drift trend is removed from every age. In practice \(\delta\) = drift0's average \(k\) over 40&ndash;49, the anchor40 cohort change is \(k(a) - \delta\), and the age curve \(g\) is adjusted for the drift trend it contained.</li>
     </ul></li>
 </ol>
-<p>Neither assumption is needed for the shape and curvature of \(g\), or for <em>differences</em> in \(k\) between ages (for example, whether cohort change is larger at 70 than at 50).</p>
+<p>Neither variant is "the truth". drift0 is the natural reading if one believes the Elo scale was stable; anchor40 is natural if one believes cognitive decline in one's 40s has not changed over one generation, which is plausible because 40&ndash;49 is before most age-related decline. The truth can be anywhere between them, or outside.</p>
+
+<div class="note">
+<p><strong>Worked example (all federations, table in section 5.2).</strong> Under drift0 the cohort change \(k\) is &minus;2.0 Elo/yr per decade of birth at 45 and &minus;4.9 at 70. Under drift0, a player born in 1960 therefore loses 2.0 Elo/yr more than one born in 1950 at age 45, and 4.9 more at age 70.</p>
+<p>anchor40 says: the &minus;2.0 at 45 is not a cohort effect but deflation of the pool, \(\delta = -2.1\) Elo/yr per decade (the average over 40&ndash;49). Remove it from every age: \(k(45) = -2.0 + 2.1 \approx 0\), \(k(70) = -4.9 + 2.1 = -2.8\). Under anchor40, a 1960-born player loses the same as a 1950-born one at 45, and 2.8 Elo/yr more at 70; the remaining 2.1 is deflation that hits every player, of every age, a little more each decade.</p>
+<p>The <em>difference between ages</em> is the same in both: &minus;4.9 &minus; (&minus;2.0) = &minus;2.9 under drift0, &minus;2.8 &minus; 0 = &minus;2.8 under anchor40 (rounding). That is the result that needs no assumption: compared with how they declined in their 40s, later cohorts decline about 3 Elo/yr per decade of birth faster at 70.</p>
+</div>
+
+<p><strong>What depends on the choice and what does not.</strong></p>
+<ul>
+  <li><em>Free of the choice:</em> the shape and curvature of the age curve \(g\) (does decline accelerate?), and <em>differences</em> in \(k\) between ages (is the cohort change larger at 70 than at 50?). In the figures, drift0 and anchor40 curves of \(k\) have the same shape and differ only by a vertical shift.</li>
+  <li><em>Depends on the choice:</em> the <em>level</em> of \(k\) (do later cohorts decline faster at every age, or only at older ages?), and the tilt of \(g\) far from the years the 1950 cohort is observed (its values at 40&ndash;50, which are projected, see below).</li>
+  <li><em>Implied drift trend:</em> the \(\delta\) that anchor40 needs is reported for every fit. A value near 0 (Spain +0.6, France &minus;0.7) means the two variants nearly coincide; a large value (Russia &minus;8.3) means the two readings differ a lot, and the choice matters.</li>
+</ul>
 <p>The model's \(g(a)\) is a reference curve for the 1950 cohort. Over 2005&ndash;2026 that cohort is observed at ages 54&ndash;75. Outside that range, \(g\) is the model's projection from the other cohorts under the linear-in-cohort term. The cohort figure shows each cohort only over the ages it actually reaches.</p>
 
 <h3>3.5 Rating level</h3>
@@ -225,11 +252,21 @@
 <h2 id="model">5. Model: age profile and cohort change</h2>
 <p>The model fits each player's annual change as an age curve \(g(a)\) for the 1950 cohort, plus a cohort term \(c \cdot k(a)\), where \(k(a)\) is how much the annual change at age \(a\) shifts per decade of birth. It also includes a women-vs-men term and country &times; year shocks. Two identifying variants are reported (see section 3):</p>
 <ul>
-  <li><strong>drift0</strong>: no trend in pool-wide rating drift over 2005&ndash;2026;</li>
-  <li><strong>anchor40</strong>: the annual change at 40&ndash;49 is the same for all cohorts.</li>
+  <li><strong>drift0</strong>: no trend in pool-wide rating drift over 2005&ndash;2026, so every linear trend across birth years is read as cohort change;</li>
+  <li><strong>anchor40</strong>: the annual change at 40&ndash;49 is the same for all cohorts, so the cohort difference that drift0 finds in the 40s is read as a trend in rating drift and removed from every age.</li>
 </ul>
-<p>Both variants assume no average inflation of the rating scale.</p>
+<p>Both variants assume no average inflation of the rating scale. Section 3.4 explains the two with a worked example.</p>
 <figure><img src="../plots/decline40_model.png" alt="Model: age profile, cohort change under two identifications, dropout terms"><figcaption><strong>Figure 4.</strong> (A) Annual Elo change by age for the 1950 cohort. (B) Change in that annual change per decade of birth, assuming no drift trend. (C) The same, assuming no cohort change at 40&ndash;49. (D) Extra change in the last active lists of players who stop by 2023. (E) Age curve with those exit years modelled separately, minus curve A. Bands: 95% player bootstrap (B = 100).</figcaption></figure>
+<div class="note">
+<p><strong>How to read Figure 4.</strong> Black is all federations pooled; colours are the five federations.</p>
+<ul>
+  <li><strong>Panel A</strong> is the annual Elo change of a player born in 1950, at each age (drift0). Example: the black curve is at about &minus;16 at 70, so a 1950-born player aged 70 (in 2020&ndash;21) loses about 16 Elo that year. The area under the curve between two ages is the total loss: about &minus;320 from 60 to 80. The 1950 cohort is observed only at 54&ndash;75; outside that range the curve is a projection from other cohorts, which is why Russia (green) shows a gain at 40.</li>
+  <li><strong>Panel B</strong> is \(k(a)\) under drift0: how many Elo/yr more (above 0) or less (below 0) a cohort born ten years later changes at the same age. Example: black at about &minus;5 at 70 means a 1960-born player at 70 would lose about 16 + 5 = 21 Elo/yr, and a 1940-born player about 16 &minus; 5 = 11. Russia's curve sits at &minus;8 to &minus;12 at <em>every</em> age; a shift that is the same at all ages is exactly what a drift trend looks like.</li>
+  <li><strong>Panel C</strong> is the same \(k(a)\) under anchor40. Every curve is panel B moved up or down so that it averages 0 over 40&ndash;49 (all curves cross 0 near 45 by construction). That move is the implied drift trend in the figure's subtitle, with the sign flipped: the pooled curve moves up by 2.1 (drift trend &minus;2.1, a deflation), Russia's up by 8.3 (&minus;8.3), Spain's down by 0.6 (+0.6, practically none). The shapes in B and C are identical; only the vertical position changes. Example: black at about &minus;2.8 at 70 means that, relative to how they declined in their 40s, players born a decade later lose 2.8 Elo/yr more at 70.</li>
+  <li><strong>How to compare B and C.</strong> Read the <em>drop</em> of a curve from 45 to 70, not its level: about &minus;3 for the pooled curve in both panels. That drop is the robust result. The level (is the curve below 0 already at 45?) is what the two assumptions disagree on.</li>
+  <li><strong>Panel D</strong> shows how much faster (below 0) or slower (above 0) players change in the last three lists before they stop, compared with players who continue at the same age. <strong>Panel E</strong> shows how much curve A moves when those exit years are modelled separately: less than 0.3 Elo/yr pooled. Neither depends on drift0 or anchor40 (section 8).</li>
+</ul>
+</div>
 
 <h3>5.1 The age profile</h3>
 <div class="table-wrap"><table>
@@ -278,6 +315,15 @@
 </ul>
 <figure><img src="../plots/decline40_cohorts.png" alt="Model-implied annual change by age for 5-year cohorts"><figcaption><strong>Figure 5.</strong> Model-implied annual Elo change by age for 5-year birth cohorts, over the ages each cohort reaches in 2005&ndash;2026. Solid: drift0. Dashed: anchor40. Lines that stay apart at the same age show cohorts declining at different speeds.</figcaption></figure>
 <p>Figure 5 shows both readings. Under drift0 (solid), the cohort lines are staggered at every age, most of all in Russia and Germany. Under anchor40 (dashed), they merge in the 40s and 50s and spread out only after about 60, with later cohorts lower.</p>
+<div class="note">
+<p><strong>How to read Figure 5.</strong> Each line is one 5-year birth cohort (colour = birth year, purple 1930 to dark blue 1975), followed over the 21 years 2005&ndash;2026. Moving along a line, the cohort gets older <em>and</em> the calendar moves on; comparing lines at the same age compares cohorts that reached that age in different years.</p>
+<ul>
+  <li><strong>Vertical gaps at the same age = cohort differences.</strong> Example, all federations at age 70, solid lines: the cohort born around 1935 (70 in 2005, start of its line) changes by about &minus;9 Elo/yr; the cohort born around 1955 (70 in 2025, end of its line) by about &minus;18.5. Two decades apart, about 9.5 Elo/yr: that is drift0's &minus;4.9 per decade, twice. With dashed lines the same two cohorts are about &minus;11.5 and &minus;17, a gap of 5.5, anchor40's &minus;2.8 per decade, twice.</li>
+  <li><strong>Lines lying on one curve = no cohort difference.</strong> In Spain the solid and dashed lines nearly coincide and the cohorts follow almost one curve: little cohort change, and almost no drift trend to argue about.</li>
+  <li><strong>A staircase of steep, parallel lines = a possible drift trend.</strong> In Russia each solid line falls much faster over its 21 years than the curve traced by the lines' starting points. Within each line, ageing and calendar time are mixed; if the pool deflates, every line tilts down by the same amount. drift0 calls that tilt "each later cohort declines faster"; anchor40 removes it, and the dashed Russian lines merge and look like the other countries.</li>
+  <li><strong>Solid and dashed differ only by the drift trend, which depends on the calendar year alone.</strong> Each dashed line is its solid line tilted around the average year of the data (about 2017): the two cross there, whatever the age. Pooled, with a drift trend of &minus;2.1 Elo/yr per decade, the dashed line is about 2.5 Elo/yr <em>below</em> the solid one in 2005 and about 1.5 <em>above</em> it in 2025, as in the age-70 example above. In Spain (+0.6) the tilt is barely visible; in Russia (&minus;8.3) it turns the staircase into one band.</li>
+</ul>
+</div>
 
 <!-- ============================================================ -->
 <h2 id="level">6. Rating level</h2>
@@ -297,6 +343,7 @@
 
 <h3>6.2 Annual change depends on rating level</h3>
 <figure><img src="../plots/decline40_level.png" alt="Cohort change, age profile and rating-level curve with and without rating-level control"><figcaption><strong>Figure 6.</strong> (A) Cohort change in the annual Elo change, per decade of birth, under both identifications. (B) Annual change by age for the 1950 cohort, at rating 1800 when level is controlled. (C) Annual change by rating level, relative to 1800. Grey: no level control; blue: current rating; orange: rating at entry. Bands: 95% player bootstrap.</figcaption></figure>
+<p class="note"><strong>How to read Figure 6A.</strong> The top row is the cohort change under drift0, the bottom row under anchor40 (section 3.4); within a row, compare the grey curve (no level control) with the coloured ones (level controlled). Example, all federations at 70, bottom row: grey about &minus;2.8, blue and orange about &minus;2. Controlling for each player&rsquo;s rating removes roughly a third of the cohort difference. In the bottom row every curve is 0 at 40&ndash;49 by construction, so only its fall with age carries information; in the top row the level also carries the drift0 assumption.</p>
 <ul>
   <li><strong>Low-rated players lose less, or even gain.</strong> At the same age and cohort, a player rated 1,200 changes by about 7&ndash;10 Elo/yr more than one rated 1,800, and one rated 1,000 by about 15 more (all federations; up to 25 in Germany and Russia). Between 1,600 and 2,200 the curve is flat. Above 2,200 it rises slightly, by 1&ndash;4 Elo/yr at 2,400.</li>
   <li><strong>The two definitions agree.</strong> The curve is nearly the same whether level is the current rating or the rating at entry. Regression to the mean in the current rating is therefore not the main driver. The gain at low ratings is more likely the floor (players who would fall below it leave the list instead, see C6) and the many improving adult beginners rated near it.</li>
@@ -346,6 +393,7 @@
 
 <h3>7.2 Newcomers and entry characteristics</h3>
 <figure><img src="../plots/decline40_selection.png" alt="Cohort change in decline under entry controls and constant-selection samples; newcomer path; entry-gap curve"><figcaption><strong>Figure 7.</strong> (A) Cohort change in the annual Elo change, per decade of birth, under both identifications: main model, entry controls, entry + current-rating controls, and the samples restricted to entry rating ≥ 2,000 or ≥ 2,200 (dashed). (B) Annual change by years since first listing, relative to 15+ years (entry-control model). (C) Annual change by entry rating minus the floor at entry, relative to 300. Bands: 95% player bootstrap.</figcaption></figure>
+<p class="note"><strong>How to read Figure 7A.</strong> As in Figure 6A, the top row is drift0 and the bottom row anchor40; each curve is one model or sample. A curve that moves towards 0 at 70&ndash;80 when entry is controlled, or when only strong entrants are kept, means that part of the cohort difference was selection into the lists rather than a change in how fast people decline. Example, all federations at 70, bottom row: main model (grey) about &minus;2.8, entry + current rating (purple) about &minus;1.2. The table below reads the bottom row.</p>
 <ul>
   <li><strong>Newcomers gain for several years.</strong> In their first three years on the list, players change by about 5 Elo/yr more than players listed for 15+ years (pooled; 7&ndash;8 in Spain, France and Russia). The gain fades over about 10 years. A newly listed adult is under-rated at first, and so is the opponent pool of recent entrants.</li>
   <li><strong>Entry characteristics matter less.</strong> Players who entered just above the floor gain about 2 Elo/yr relative to an entry 300 above it. Those who entered 800+ above lose about 2.5 more. Late entrants lose more: about 2 Elo/yr for first listed at 55+, against first listed before 40. With current rating also controlled, the late-entry difference falls to under 1 Elo/yr, so most of it reflects late entrants' lower ratings.</li>
