@@ -9,7 +9,8 @@ source("R/plot_common.R")
 suppressPackageStartupMessages(library(ggridges))
 
 region_label <- function(r) switch(r, ALL = "All players worldwide", CAT = "Catalonia", RUS = "Russia (USSR up to 1992)",
-                                   USA = "United States", ESP = "Spain", COL = "Colombia", r)
+                                   USA = "United States", ESP = "Spain", COL = "Colombia", GER = "Germany", FRA = "France",
+                                   CZE = "Czech Republic", IND = "India", BRA = "Brazil", ARG = "Argentina", TUR = "Turkey", r)
 
 region_panel <- function(r, panel) {
   if (r == "ALL") return(panel)
@@ -55,12 +56,22 @@ profile <- function(r, panel) {
     scale_colour_manual(values = c("#9AA5B1", "#E3A33B"), name = NULL, aesthetics = c("colour", "fill")) +
     labs(title = "Elo by age (median, IQR)", x = "Age", y = "Elo")
 
-  # 5. Age pyramid, latest year.
-  pyr <- d[year == ly & between(age, 4, 95), .N, by = .(age, sex)][, N := fifelse(sex == "M", -N, N)]
-  p5 <- ggplot(pyr, aes(age, N, fill = sex)) + geom_col(width = 1) + coord_flip() +
-    scale_y_continuous(labels = function(x) comma(abs(x))) +
+  # 5. Age pyramids every ten years back from the latest year, as a share of that year's players
+  # (so shapes compare across years of very different size); 2-year age bins, n in each label.
+  pyears <- seq(ly, 1966, by = -10)
+  pyears <- rev(pyears[pyears %in% d[!is.na(age), .N, by = year][N >= 100, year]])   # years with 100+ players
+  pyr <- d[year %in% pyears & between(age, 4, 95), .N, by = .(year, age = 2 * (age %/% 2), sex)]
+  pyr[, share := N / sum(N), by = year][, share := fifelse(sex == "M", -share, share)]
+  ntot <- d[year %in% pyears & !is.na(age), .(lab = sprintf("%d (n = %s, median age %d)", year[1], comma(.N),
+                                                             as.integer(median(age)))), by = year][order(year)]
+  pyr[, ylab := factor(ntot$lab[match(year, ntot$year)], levels = ntot$lab)]
+  p5 <- ggplot(pyr, aes(age + 1, share, fill = sex)) + geom_col(width = 2) + coord_flip() +
+    facet_wrap(~ylab, nrow = 1) +
+    scale_y_continuous(labels = function(x) percent(abs(x), accuracy = 1)) +
+    scale_x_continuous(breaks = seq(0, 90, 20)) +
     scale_fill_manual(values = c(M = "#3B6FB6", F = "#C4456B"), labels = c(M = "Men", F = "Women"), name = NULL) +
-    labs(title = sprintf("Age structure, %d", ly), x = "Age", y = "Players")
+    labs(title = "Age structure every ten years (share of that year's active players, 2-year age bins)", x = "Age", y = "Share of players") +
+    theme(strip.text = element_text(size = 9))
 
   # 6. Top 15 players, latest year.
   top <- merge(d[year == ly], load_tbl("players")[, .(player_id, name)], by = "player_id")[order(-rating)][1:15]
@@ -78,9 +89,16 @@ profile <- function(r, panel) {
   if (r == "CAT") sub <- paste0(sub, "\nCatalonia = FIDE players on that year's Catalan Federation list, linked by FIDE ID (2004+); ",
                                 "young players are under-linked.\n2015-2016 dip: most Catalan players were flagged inactive in those FIDE lists.")
   if (r == "RUS") sub <- paste0(sub, "\nSince 2022 many Russian players are listed under the neutral FIDE flag (FID: 1,201 active in 2026), not RUS.")
-  p <- (p1 | p2) / (p3 | p4) / (p5 | p6) + plot_layout(heights = c(0.8, 1.2, 1.1)) +
+  # 7. Age groups over time, every year (share of active players with known age).
+  ag <- d[!is.na(age), .N, by = .(year, grp = cut(age, c(-Inf, 19, 39, 59, Inf), labels = c("Under 20", "20-39", "40-59", "60+")))]
+  ag <- ag[year %in% ag[, sum(N), by = year][V1 >= 30, year]][, share := N / sum(N), by = year]
+  p7 <- ggplot(ag, aes(year, share, fill = grp)) + geom_area(alpha = 0.9) +
+    scale_fill_manual(values = c(`Under 20` = "#9DB8D9", `20-39` = "#3B6FB6", `40-59` = "#E8A33D", `60+` = "#C4456B"), name = NULL) +
+    scale_y_continuous(labels = percent) + labs(title = "Age groups over time", x = NULL, y = "Share of players")
+
+  p <- (p1 | p2) / (p3 | p4) / p5 / (p7 | p6) + plot_layout(heights = c(0.8, 1.2, 1, 0.9)) +
     plot_annotation(title = lab, subtitle = sub, theme = theme(plot.title = element_text(face = "bold", size = 18)))
-  save_plot(p, sprintf("region_%s.png", r), w = 12, h = 14)
+  save_plot(p, sprintf("region_%s.png", r), w = 14, h = 18)
 }
 
 compare <- function(regions, panel) {

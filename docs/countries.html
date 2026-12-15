@@ -14,7 +14,7 @@
 <main>
 
 <h1>Chess Elo across age, period and cohort: Countries</h1>
-<div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; active players by federation &middot; draft of 10 December 2026</div>
+<div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; active players by federation &middot; draft of 15 December 2026</div>
 <div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><strong>Countries</strong><a href="decline.html">Decline after 40</a></div>
 
 <nav>
@@ -37,6 +37,7 @@
   <li><strong>Per head, Central Europe leads.</strong> Croatia, Slovakia, the Czech Republic and Serbia have 47&ndash;61 active players per 100,000 inhabitants; India, the USA and Brazil about 1.2&ndash;1.4, China 0.1.</li>
   <li><strong>Mass and strength are different things.</strong> Germany has the most 2200+ players (906). India has fewer (310) but the most 2500+ players (44), with the USA (42).</li>
   <li><strong>Federations have very different age profiles.</strong> The median active player is 16 in India and Russia, 21 in the USA, and 45&ndash;53 in Spain, the Czech Republic, Serbia and the Netherlands. A low mean Elo often reflects many young players, not weak chess.</li>
+  <li><strong>Those age profiles are recent, and they moved in opposite directions.</strong> Every ten years since 1996, Spain, Germany, France and the Czech Republic grew older (median 31&ndash;32 in 1996, 37&ndash;45 in 2026; over half aged 40+ by 2016), while India, Russia and Turkey grew younger (median 16&ndash;19 in 2026, with a majority under 20). Argentina stayed around 31&ndash;35 throughout; Brazil grew younger after 2006 (27 in 2026) (section 4.1).</li>
   <li><strong>The top of each country moves differently.</strong> The 10th-best rating rose steadily in the USA and Spain. In Russia it peaked at about 2,710 in the 2010s and fell to about 2,600 after 2022.</li>
   <li><strong>APCs by country share their period shape.</strong> Fitted separately for Russia, Germany, India, Spain and France, the mean-Elo period curves all dip around 1996&ndash;2006 and recover since, which points to the rating system rather than to national change. Russia's 2200+ players have the highest mean Elo at every age. Spain and Germany produce the most 2200+ players per head; India's mean Elo above 2200 is rising.</li>
 </ul>
@@ -47,7 +48,7 @@
 <h3>2.1 The world in 2026</h3>
 <p>Active players on the first list of 2026 (C7), summarised by federation: counts, mean and median Elo, players at 2200+ and 2500+, the share of women and the median age (<code>R/plot_world_maps.R</code>). Players per 100,000 inhabitants use World Bank population (<code>SP.POP.TOTL</code>). On the maps, England, Scotland and Wales are shown as the United Kingdom, players under the neutral FIDE flag are not mapped, and mean Elo is shown only for federations with at least 10 active players.</p>
 <h3>2.2 Regions over time</h3>
-<p>For each region, the first list of every year gives active players by sex, the share of women, Elo distributions, Elo by age, the age pyramid, the median age and the 10th-best rating (<code>R/plot_region.R</code>). Russia includes the USSR before 1992. Catalonia is the set of FIDE players linked by FIDE ID to that year's Catalan Federation list, from 2004 (<code>R/build_catalan.R</code>).</p>
+<p>For each region, the first list of every year gives active players by sex, the share of women, Elo distributions, Elo by age, age pyramids every ten years (as a share of each year's players, so that years of very different size compare), the shares of four age groups in every year, the median age and the 10th-best rating (<code>R/plot_region.R</code>). Russia includes the USSR before 1992. Catalonia is the set of FIDE players linked by FIDE ID to that year's Catalan Federation list, from 2004 (<code>R/build_catalan.R</code>).</p>
 <h3>2.3 APC by country</h3>
 <p>The mean-Elo and rate APCs of <a href="apc.html#models">APC models, section 3</a> were fitted separately for the five federations with the most players: Russia, Germany, India, Spain and France (<code>R/fit_apc_country.R</code>). Samples are active players rated 2200+, with sexes pooled. Country is the player's current federation, applied to the whole career. The rate model uses each country's own population (WPP 2024) as exposure. The splines are stiffer than in the pooled models (8/10/10 df), and years, ages and cohorts with fewer than 50 player-years are dropped. So the windows differ: India starts in 1986&ndash;88, and Spain and France in the early 1980s.</p>
 
@@ -109,13 +110,44 @@
 <p>Russia's 2200+ players fell from 2,272 in 2000 to 311 in 2026. Part of the fall after 2022 is players moving to other federations or to the neutral FIDE flag, which had 126 active 2200+ players in 2026.</p>
 
 <h3>4.1 Country profiles</h3>
-<p>Each profile shows active players by sex, the share of women, Elo distributions by year, Elo by age, the age pyramid and the current top 15.</p>
+<p>Each profile shows active players by sex, the share of women, Elo distributions by year, Elo by age, the age structure every ten years, the shares of four age groups over time and the current top 15. Besides the five regions above, it is drawn for every federation analysed in <a href="decline.html">Decline after 40</a>: Germany, France, the Czech Republic, India, Brazil, Argentina and Turkey.</p>
+<p><strong>How to read the age structure.</strong> The third row has one pyramid per decade, from the first decade with at least 100 active players with a known age (men left, women right, 2-year age bins). Each pyramid is drawn as a share of that year's players, so its shape can be compared across years even when the federation grew a hundredfold; the label gives the count and the median age. The panel below it, "Age groups over time", follows the same shift year by year: under 20, 20&ndash;39, 40&ndash;59 and 60+.</p>
+<div class="table-wrap"><table>
+<thead><tr><th rowspan="2">Active players with known age</th><th colspan="4">Median age</th><th colspan="4">Share under 20 / share 40+ (%)</th></tr>
+<tr><th class="num">1996</th><th class="num">2006</th><th class="num">2016</th><th class="num">2026</th><th class="num">1996</th><th class="num">2006</th><th class="num">2016</th><th class="num">2026</th></tr></thead>
+<tbody>
+<tr><td>Spain</td><td class="num">31</td><td class="num">35</td><td class="num">41</td><td class="num">45</td><td class="num">7 / 17</td><td class="num">12 / 39</td><td class="num">20 / 53</td><td class="num">22 / 55</td></tr>
+<tr><td>Germany</td><td class="num">32</td><td class="num">41</td><td class="num">49</td><td class="num">43</td><td class="num">4 / 22</td><td class="num">7 / 56</td><td class="num">13 / 65</td><td class="num">19 / 53</td></tr>
+<tr><td>France</td><td class="num">31</td><td class="num">35</td><td class="num">42</td><td class="num">37</td><td class="num">9 / 21</td><td class="num">13 / 37</td><td class="num">22 / 54</td><td class="num">27 / 47</td></tr>
+<tr><td>Russia (RUS only)</td><td class="num">33</td><td class="num">33</td><td class="num">18</td><td class="num">16</td><td class="num">13 / 34</td><td class="num">22 / 42</td><td class="num">52 / 31</td><td class="num">68 / 18</td></tr>
+<tr><td>Czech Republic</td><td class="num">31</td><td class="num">38</td><td class="num">45</td><td class="num">45</td><td class="num">9 / 28</td><td class="num">9 / 47</td><td class="num">16 / 60</td><td class="num">21 / 56</td></tr>
+<tr><td>India</td><td class="num">29</td><td class="num">24</td><td class="num">18</td><td class="num">16</td><td class="num">19 / 17</td><td class="num">37 / 18</td><td class="num">53 / 16</td><td class="num">63 / 13</td></tr>
+<tr><td>Brazil</td><td class="num">34</td><td class="num">35</td><td class="num">31</td><td class="num">27</td><td class="num">7 / 24</td><td class="num">13 / 40</td><td class="num">24 / 35</td><td class="num">33 / 32</td></tr>
+<tr><td>Argentina</td><td class="num">31</td><td class="num">33</td><td class="num">35</td><td class="num">33</td><td class="num">9 / 26</td><td class="num">24 / 32</td><td class="num">16 / 43</td><td class="num">27 / 39</td></tr>
+<tr><td>Turkey</td><td class="num">(31)</td><td class="num">26</td><td class="num">20</td><td class="num">19</td><td class="num">(7 / 26)</td><td class="num">23 / 22</td><td class="num">48 / 17</td><td class="num">54 / 15</td></tr>
+<tr><td>United States</td><td class="num">38</td><td class="num">38</td><td class="num">29</td><td class="num">21</td><td class="num">7 / 43</td><td class="num">14 / 47</td><td class="num">35 / 37</td><td class="num">46 / 25</td></tr>
+<tr><td>Colombia</td><td class="num">(34)</td><td class="num">33</td><td class="num">25</td><td class="num">23</td><td class="num">(5 / 20)</td><td class="num">18 / 37</td><td class="num">36 / 26</td><td class="num">41 / 27</td></tr>
+</tbody></table></div>
+<p>First list of each year, active players with a known birth year, by the federation on that year's list. In parentheses: fewer than 100 players (Turkey 54, Colombia 44 in 1996).</p>
+<ul>
+  <li><strong>Two opposite paths.</strong> In Spain, Germany, France and the Czech Republic the active players aged over twenty years: the median rose by 6&ndash;14 years between 1996 and 2026 and the 40+ share passed half by 2016, as the lists opened to adult club players. In India, Russia, Turkey and the USA the median fell to 16&ndash;21, and in the first three the under-20s became the majority (Russia 68%, India 63%, Turkey 54% in 2026; USA 46%): their growth came from juniors.</li>
+  <li><strong>The European federations got slightly younger again after 2016.</strong> Germany's median fell from 49 to 43 and France's from 42 to 37, as junior shares rose to 19&ndash;27%. Spain and the Czech Republic stayed at 45.</li>
+  <li><strong>Brazil and Argentina sit in between.</strong> Their medians stayed around 30&ndash;35 for three decades; Brazil drifted younger after 2006 (27 in 2026), Argentina kept a stable mix with about two fifths aged 40+.</li>
+  <li><strong>The pyramids show where each country's 40+ players come from.</strong> In Spain the 2026 pyramid has a broad bulge at 45&ndash;65, the cohorts that joined the lists as adults when the floor fell; in India the 40+ part is a thin tail under a large junior base. This is the background of the decline analysis: in India and Turkey, adults are a small minority playing against many fast-improving juniors.</li>
+</ul>
 <figure><img src="../plots/region_RUS.png" alt="Profile: Russia and USSR"><figcaption><strong>Figure 7.</strong> Russia (USSR up to 1992).</figcaption></figure>
 <figure><img src="../plots/region_USA.png" alt="Profile: United States"><figcaption><strong>Figure 8.</strong> United States.</figcaption></figure>
 <figure><img src="../plots/region_ESP.png" alt="Profile: Spain"><figcaption><strong>Figure 9.</strong> Spain.</figcaption></figure>
 <figure><img src="../plots/region_CAT.png" alt="Profile: Catalonia"><figcaption><strong>Figure 10.</strong> Catalonia: FIDE players on that year's Catalan Federation list (2004+). Young players are under-linked, and most were flagged inactive in FIDE's 2015&ndash;16 lists, which shows as a dip.</figcaption></figure>
 <figure><img src="../plots/region_COL.png" alt="Profile: Colombia"><figcaption><strong>Figure 11.</strong> Colombia.</figcaption></figure>
-<figure><img src="../plots/region_ALL.png" alt="Profile: all federations"><figcaption><strong>Figure 12.</strong> All federations, for reference.</figcaption></figure>
+<figure><img src="../plots/region_GER.png" alt="Profile: Germany"><figcaption><strong>Figure 12.</strong> Germany.</figcaption></figure>
+<figure><img src="../plots/region_FRA.png" alt="Profile: France"><figcaption><strong>Figure 13.</strong> France.</figcaption></figure>
+<figure><img src="../plots/region_CZE.png" alt="Profile: Czech Republic"><figcaption><strong>Figure 14.</strong> Czech Republic.</figcaption></figure>
+<figure><img src="../plots/region_IND.png" alt="Profile: India"><figcaption><strong>Figure 15.</strong> India.</figcaption></figure>
+<figure><img src="../plots/region_BRA.png" alt="Profile: Brazil"><figcaption><strong>Figure 16.</strong> Brazil.</figcaption></figure>
+<figure><img src="../plots/region_ARG.png" alt="Profile: Argentina"><figcaption><strong>Figure 17.</strong> Argentina.</figcaption></figure>
+<figure><img src="../plots/region_TUR.png" alt="Profile: Turkey"><figcaption><strong>Figure 18.</strong> Turkey.</figcaption></figure>
+<figure><img src="../plots/region_ALL.png" alt="Profile: all federations"><figcaption><strong>Figure 19.</strong> All federations, for reference.</figcaption></figure>
 
 <!-- ============================================================ -->
 <h2 id="apc">5. APC by country</h2>
@@ -136,7 +168,7 @@
   <li><strong>Drifts.</strong> India's mean Elo above 2200 is rising (+0.15% per year) and Russia's falling (&minus;0.09%). Germany's and Spain's are flat. Only Russia and Germany cover the same years (1972&ndash;2026). The other drifts start later, so they are not directly comparable.</li>
 </ul>
 <p><strong>Caveats.</strong> Current federation is applied to the whole career. Soviet-era players now registered for Russia count as Russian, and players who switched federation (such as Russians who moved after 2022, see section 4) are removed from their old country for every year. This can produce part of Russia's recent fall in the rate. With sexes pooled, a country's share of women (15% of Russian player-years, 5% of Spanish) can shift its mean Elo.</p>
-<figure><img src="../plots/apc_country_floor2200.png" alt="APC models by country"><figcaption><strong>Figure 13.</strong> APC by country, active players rated 2200+. Top row, mean Elo: age in Elo values, detrended period and cohort effects (Elo points). Bottom row, rate per million of the country's own population: age (log scale), detrended period and cohort rate ratios. Each country's drift is labelled in its row's period panel. Bands: 95% player bootstrap.</figcaption></figure>
+<figure><img src="../plots/apc_country_floor2200.png" alt="APC models by country"><figcaption><strong>Figure 20.</strong> APC by country, active players rated 2200+. Top row, mean Elo: age in Elo values, detrended period and cohort effects (Elo points). Bottom row, rate per million of the country's own population: age (log scale), detrended period and cohort rate ratios. Each country's drift is labelled in its row's period panel. Bands: 95% player bootstrap.</figcaption></figure>
 
 
 <!-- ============================================================ -->
@@ -164,7 +196,7 @@
 <tbody>
 <tr><td><code>Rscript R/plot_world_maps.R</code></td><td><code>plots/world_maps_2026.png</code></td></tr>
 <tr><td><code>Rscript R/plot_country_counts.R [top=50] [set=all|active] [rate=0|1] [min_pop=1]</code> (rates need <code>raw/worldbank/population.csv</code>)</td><td><code>plots/country_{counts,rates}_{all,active}_top50.png</code>, <code>intermediate/country_{counts,rates}_{all,active}_top50.csv</code></td></tr>
-<tr><td><code>Rscript R/plot_region.R USA RUS ESP CAT COL</code> (any FIDE federation code; <code>RUS</code> includes the USSR before 1992; <code>CAT</code> needs <code>R/build_catalan.R</code>)</td><td><code>plots/region_&lt;code&gt;.png</code>, <code>plots/regions_compare.png</code></td></tr>
+<tr><td><code>Rscript R/plot_region.R USA RUS ESP CAT COL GER FRA CZE IND BRA ARG TUR ALL</code> (any FIDE federation code; <code>RUS</code> includes the USSR before 1992; <code>CAT</code> needs <code>R/build_catalan.R</code>)</td><td><code>plots/region_&lt;code&gt;.png</code>, <code>plots/regions_compare.png</code></td></tr>
 <tr><td><code>Rscript R/fit_apc_country.R [feds=RUS,GER,IND,ESP,FRA] [floor=2200] [year_min=1971] [B=200]</code> (needs <code>data/wpp_pop.parquet</code>), then <code>Rscript R/plot_apc_country.R</code></td><td><code>plots/apc_country_floor2200.png</code>, <code>data/apc_country_{effects,fit}_floor2200.csv</code></td></tr>
 </tbody></table></div>
 

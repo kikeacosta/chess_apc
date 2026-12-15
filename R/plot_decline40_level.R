@@ -14,9 +14,8 @@ eff <- rbind(rd("", "No level control"), rd("_lag", "Current rating"), rd("_base
 fit <- rbind(fread("data/decline40_fit.csv")[, control := "No level control"],
              fread("data/decline40_fit_lag.csv")[, control := "Current rating"],
              fread("data/decline40_fit_base.csv")[, control := "Rating at entry"])
-fed_names <- c(ESP = "Spain", GER = "Germany", FRA = "France", RUS = "Russia", CZE = "Czech Republic", Pooled = "All federations")
-lv <- unname(fed_names[c(setdiff(unique(eff$group), "Pooled"), "Pooled")])
-eff[, grp := factor(fed_names[group], levels = lv)]
+lv <- unname(fed_label(c(setdiff(unique(eff$group), "Pooled"), "Pooled")))
+eff[, grp := factor(fed_label(group), levels = lv)]
 ctl <- c("No level control", "Current rating", "Rating at entry")
 eff[, control := factor(control, levels = ctl)]
 pal <- setNames(c("grey35", "#3B6FB6", "#E8A33D"), ctl)
@@ -60,4 +59,4 @@ p <- p1 / p2 / p3 + plot_layout(heights = c(2, 1, 1), guides = "collect") +
                   subtitle = sub, theme = theme(plot.title = element_text(face = "bold", size = 15),
                                                 plot.subtitle = element_text(size = 8.5))) &
   theme(legend.position = "bottom")
-save_plot(p, "decline40_level.png", w = 16, h = 14)
+save_plot(p, "decline40_level.png", w = 24, h = 14)

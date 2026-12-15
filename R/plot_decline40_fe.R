@@ -20,8 +20,7 @@ eff <- rbindlist(lapply(src, function(s) fread(sprintf("data/decline40_effects_%
 fits <- rbindlist(lapply(unique(sapply(src, `[[`, "tag")), function(t) fread(sprintf("data/decline40_fit_%s.csv", t))[, tag := t]))
 labs_v <- sapply(src, `[[`, "label")
 eff[, variant := factor(variant, levels = labs_v)]
-fed_names <- c(ESP = "Spain", GER = "Germany", FRA = "France", RUS = "Russia", CZE = "Czech Republic", Pooled = "All federations")
-lab <- function(g) ifelse(g %in% names(fed_names), fed_names[g], g)
+lab <- fed_label
 lv <- lab(c(setdiff(unique(eff$group), "Pooled"), "Pooled"))
 eff[, grp := factor(lab(group), levels = lv)]
 pal <- setNames(c("grey30", "grey65", "#C4456B", "#3B6FB6", "#5BA36B")[seq_along(src)], labs_v)
@@ -35,7 +34,7 @@ row_panel <- function(q, ttl, ylab, ylim) {
     facet_wrap(~grp, nrow = 1) +
     scale_colour_manual(values = pal, aesthetics = c("colour", "fill"), name = NULL) +
     scale_linetype_manual(values = lty, name = NULL) +
-    scale_x_continuous(breaks = seq(40, 90, 10)) +
+    scale_x_continuous(breaks = seq(40, 90, 20)) +
     coord_cartesian(ylim = ylim) +
     labs(title = ttl, x = "Age", y = ylab) + theme(plot.title = element_text(size = 12))
 }
@@ -57,7 +56,7 @@ sub <- paste0(
 p <- (pA / pB / pC) + plot_layout(guides = "collect") +
   plot_annotation(title = "Decline after 40 with each player's own rate removed", subtitle = sub,
                   theme = theme(plot.title = element_text(face = "bold", size = 16))) & theme(legend.position = "bottom")
-save_plot(p, "decline40_fe.png", w = 17, h = 12.5)
+save_plot(p, "decline40_fe.png", w = 26, h = 12.5)
 
 tb <- eff[quantity %in% c("rate_rel50", "accel", "cohort_rel40", "accel_obs", "kprime") & age %in% c(45, 50, 60, 70, 80),
           .(group, variant, quantity, age, value = round(value, 1), lo = round(lo, 1), hi = round(hi, 1))]

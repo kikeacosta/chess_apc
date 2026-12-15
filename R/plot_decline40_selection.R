@@ -14,8 +14,7 @@ eff <- rbindlist(lapply(seq_along(vars), function(i) { tg <- names(vars)[i]
   f <- sprintf("data/decline40_effects%s.csv", tg); if (!file.exists(f)) stop("missing ", f)
   fread(f)[model == "base"][, spec := unname(vars[i])]
 }), fill = TRUE)
-fed_names <- c(ESP = "Spain", GER = "Germany", FRA = "France", RUS = "Russia", CZE = "Czech Republic", Pooled = "All federations")
-eff[, grp := factor(fed_names[group], levels = fed_names)]
+eff[, grp := factor(fed_label(group), levels = unique(fed_label(c(decline_feds, "Pooled"))))]
 eff[, spec := factor(spec, levels = unname(vars))]
 pal <- setNames(c("grey35", "#3B6FB6", "#7B5EA7", "#E8A33D", "#C4453C"), unname(vars))
 lt <- setNames(c("solid", "solid", "solid", "22", "22"), unname(vars))
@@ -53,7 +52,7 @@ p <- p1 / p2 / p3 + plot_layout(heights = c(2, 1, 1), guides = "collect") +
                   subtitle = sub, theme = theme(plot.title = element_text(face = "bold", size = 15),
                                                 plot.subtitle = element_text(size = 8.5))) &
   theme(legend.position = "bottom")
-save_plot(p, "decline40_selection.png", w = 16, h = 14)
+save_plot(p, "decline40_selection.png", w = 24, h = 14)
 
 # How each birth decade in the 40+ annual-change sample entered the lists ----------------------------
 yl <- load_tbl("ratings_yearly")[, .(player_id, year, rating = as.numeric(rating))]

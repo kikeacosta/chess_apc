@@ -93,12 +93,12 @@
 # Uncertainty: Poisson bootstrap over players (B replicates), 95% intervals.
 #
 # Output: data/decline40_effects.csv, data/decline40_fit.csv; plots via R/plot_decline40.R.
-# Usage: Rscript R/fit_decline40.R [feds=ESP,GER,FRA,RUS,CZE] [pooled=1] [age_min=40] [age_max=89]
-#        [df_age=6] [df_k=3] [exit_max=2023] [B=100] [seed=1] [min_n=200] [level=none|lag|base] [df_level=5]
+# Usage: Rscript R/fit_decline40.R [feds=ESP,GER,FRA,RUS,CZE,IND,BRA,ARG,TUR] [pooled=1] [age_min=40] [age_max=89]
+#        [df_age=6] [df_k=3] [exit_max=2023] [B=100] [seed=1] [min_n=200] [min_n_small=50] [level=none|lag|base] [df_level=5]
 #        [entry=0|1] [sel=none|r2000|r2200] [fe=0|1] [pool_min=500] [dump=path]
 source("R/plot_common.R"); suppressPackageStartupMessages(library(splines))
-opt <- list(feds = "ESP,GER,FRA,RUS,CZE", pooled = 1, age_min = 40, age_max = 89, df_age = 6, df_k = 3,
-            exit_max = 2023, B = 100, seed = 1, min_n = 200, year_min = 2005,
+opt <- list(feds = "ESP,GER,FRA,RUS,CZE,IND,BRA,ARG,TUR", pooled = 1, age_min = 40, age_max = 89, df_age = 6, df_k = 3,
+            exit_max = 2023, B = 100, seed = 1, min_n = 200, min_n_small = 50, year_min = 2005,
             level = "none", df_level = 5, entry = 0, sel = "none", fe = 0, pool_min = 500)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
 for (k in setdiff(names(opt), c("feds", "level", "sel", "dump"))) opt[[k]] <- as.numeric(opt[[k]])
@@ -193,10 +193,19 @@ partial_out <- function(M, cell, cty, t, w) {
   M - mc[cell, , drop = FALSE] + mv[cty, , drop = FALSE] + bv[cty, , drop = FALSE] * tc
 }
 
+# Ages fitted: from the youngest to the oldest age with at least mn changes, where mn = min_n (200) for
+# large groups and 1% of the group's changes, but at least min_n_small (50), for small ones: a group with
+# < 20,000 changes would otherwise lose most of its older ages. Groups with 20,000+ changes use min_n.
+age_range <- function(dd, label) {
+  mn <- min(opt$min_n, max(opt$min_n_small, round(0.01 * nrow(dd))))
+  ok_ages <- dd[, .N, by = age][N >= mn, age]
+  if (length(ok_ages) < 10) { message(sprintf("%-8s skipped: fewer than 10 ages with %d+ changes", label, mn)); return(NULL) }
+  range(ok_ages)
+}
+
 fit_group <- function(dd, label) {
-  ok_ages <- dd[, .N, by = age][N >= opt$min_n, age]
-  if (length(ok_ages) < 10) { message(sprintf("%-8s skipped: fewer than 10 ages with %d+ changes", label, opt$min_n)); return(NULL) }
-  ok <- range(ok_ages); dd <- dd[between(age, ok[1], ok[2])]
+  ok <- age_range(dd, label); if (is.null(ok)) return(NULL)
+  dd <- dd[between(age, ok[1], ok[2])]
   dd[, pid2 := as.integer(factor(pid))]
   cty <- as.integer(factor(dd$cty)); cell <- as.integer(factor(paste(dd$cty, dd$year)))
   t <- as.numeric(dd$year)
@@ -304,9 +313,8 @@ fe_project <- function(M, pid, cell, cell_cty, cell_t, w, S, n_i) {
 fit_group_fe <- function(dd, label) {
   two <- function(x) x[pid %in% x[, .N, by = pid][N >= 2, pid]]   # players with 2+ changes
   dd <- two(dd)
-  ok_ages <- dd[, .N, by = age][N >= opt$min_n, age]
-  if (length(ok_ages) < 10) { message(sprintf("%-8s skipped: fewer than 10 ages with %d+ changes", label, opt$min_n)); return(NULL) }
-  ok <- range(ok_ages); dd <- two(dd[between(age, ok[1], ok[2])])
+  ok <- age_range(dd, label); if (is.null(ok)) return(NULL)
+  dd <- two(dd[between(age, ok[1], ok[2])])
   setkey(dd, pid, year)
   dd[, pid2 := as.integer(factor(pid))]
   cty <- as.integer(factor(dd$cty)); cellf <- factor(paste(dd$cty, dd$year)); cell <- as.integer(cellf)

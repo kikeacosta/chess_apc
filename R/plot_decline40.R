@@ -1,71 +1,72 @@
 # Plots for the 40+ annual-change model, R/fit_decline40.R:
 #   plots/decline40_model.png    age profile of the annual Elo change (1950 cohort), cohort change in
-#                                that rate (k(a), both identifications), and the dropout diagnostics
+#                                that rate (k(a), both identifications), and the dropout diagnostics;
+#                                one column per group, the pooled curve as a grey reference in each
 #   plots/decline40_cohorts.png  implied annual change by age for birth cohorts 1930-1975, by group,
 #                                over the ages each cohort is observed in 2005-2026
 # Usage: Rscript R/plot_decline40.R
 source("R/plot_common.R")
 eff <- fread("data/decline40_effects.csv"); fit <- fread("data/decline40_fit.csv")
-fed_names <- c(ESP = "Spain", GER = "Germany", FRA = "France", RUS = "Russia", CZE = "Czech Republic", Pooled = "All federations")
-lab <- function(g) ifelse(g %in% names(fed_names), fed_names[g], g)
+lab <- fed_label
 lv <- lab(c(setdiff(unique(eff$group), "Pooled"), "Pooled"))
 eff[, grp := factor(lab(group), levels = lv)]; fit[, grp := factor(lab(group), levels = lv)]
-pal <- setNames(c("#C4456B", "#E8A33D", "#3B6FB6", "#5BA36B", "#7A1F5C", "#1F2F5C", "grey15")[seq_along(lv)], lv)
-pal[length(pal)] <- "grey15"
-lw <- setNames(ifelse(lv == "All federations", 1.2, 0.7), lv)
+pal <- fed_pal[lv]
 
-curve_panel <- function(e, ttl, ylab) ggplot(e, aes(age, value, colour = grp, fill = grp)) +
+# A-C and E: rows = quantity, columns = group; pooled curve repeated as a grey dashed reference.
+rows <- c(A = "A. Annual Elo change,\n1950 cohort (Elo/yr)",
+          B = "B. Cohort change, drift0:\nno drift trend (Elo/yr\nper decade of birth)",
+          C = "C. Cohort change, anchor40:\nno cohort change at 40-49\n(Elo/yr per decade of birth)",
+          E = "E. Continuing years minus\nall years (Elo/yr)")
+base <- eff[model == "base" & variant %in% c("drift0", "anchor40")]
+cmp <- merge(eff[model == "base" & quantity == "rate" & variant == "drift0", .(group, grp, age, b = value)],
+             eff[model == "ex" & quantity == "rate" & variant == "drift0", .(group, grp, age, x = value)], by = c("group", "grp", "age"))
+cv <- rbind(base[quantity == "rate" & variant == "drift0", .(group, grp, age, value, lo, hi, row = "A")],
+            base[quantity == "cohort_slope" & variant == "drift0", .(group, grp, age, value, lo, hi, row = "B")],
+            base[quantity == "cohort_slope" & variant == "anchor40", .(group, grp, age, value, lo, hi, row = "C")],
+            cmp[, .(group, grp, age, value = x - b, lo = NA_real_, hi = NA_real_, row = "E")])
+# Clip the widest bands of the small federations in B and C, so they do not set the row's scale.
+cv[row %in% c("B", "C"), `:=`(lo = pmax(lo, -16), hi = pmin(hi, 14))]
+cv[, row := factor(rows[row], levels = rows)]
+ref <- cv[group == "Pooled" & row != rows["E"], .(age, value, row)]
+ref <- ref[, .(grp = factor(setdiff(lv, "All federations"), levels = lv)), by = .(age, value, row)]
+pTop <- ggplot(cv, aes(age, value)) +
   geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
-  geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.12, colour = NA) +
-  geom_line(aes(linewidth = grp)) +
-  scale_colour_manual(values = pal, aesthetics = c("colour", "fill"), name = NULL) +
-  scale_linewidth_manual(values = lw, guide = "none") +
-  scale_x_continuous(breaks = seq(40, 90, 10)) +
-  labs(title = ttl, x = "Age", y = ylab) + theme(plot.title = element_text(size = 11.5))
+  geom_line(data = ref, colour = "grey55", linewidth = 0.5, linetype = "22") +
+  geom_ribbon(aes(ymin = lo, ymax = hi, fill = grp), alpha = 0.18, colour = NA) +
+  geom_line(aes(colour = grp), linewidth = 0.9) +
+  facet_grid(row ~ grp, scales = "free_y", switch = "y") +
+  scale_colour_manual(values = pal, aesthetics = c("colour", "fill"), guide = "none") +
+  scale_x_continuous(breaks = seq(40, 90, 20)) +
+  labs(x = "Age", y = NULL) +
+  theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 0, hjust = 1, size = 9),
+        strip.text.x = element_text(face = "bold"), panel.spacing.x = unit(0.8, "lines"))
 
-pA <- curve_panel(eff[model == "base" & quantity == "rate" & variant == "drift0"],
-                  "A. Annual Elo change by age, 1950 cohort", "Elo per year")
-pB <- curve_panel(eff[model == "base" & quantity == "cohort_slope" & variant == "drift0"],
-                  "B. Cohort change in that rate: no drift trend (drift0)", "Elo/yr per decade of birth")
-pC <- curve_panel(eff[model == "base" & quantity == "cohort_slope" & variant == "anchor40"],
-                  "C. Same, anchored: no cohort change at 40-49 (anchor40)", "Elo/yr per decade of birth")
-
-# Dropout: extra change in the last three active lists before players stop.
+# D. Dropout: extra change in the last three active lists before players stop.
 ex <- eff[model == "ex" & grepl("^exit", quantity)]
 ex[, `:=`(lag = as.integer(sub("exit(\\d)_.*", "\\1", quantity)), band = c("40-59", "60-69", "70+")[as.integer(sub(".*_", "", quantity))])]
 ex[, when := factor(c("Last list", "1 year before", "2 years before")[lag + 1], levels = c("2 years before", "1 year before", "Last list"))]
-pD <- ggplot(ex, aes(when, value, colour = grp)) +
+pD <- ggplot(ex, aes(grp, value, colour = when)) +
   geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
-  geom_pointrange(aes(ymin = lo, ymax = hi), position = position_dodge(width = 0.7), size = 0.25) +
+  geom_pointrange(aes(ymin = lo, ymax = hi), position = position_dodge(width = 0.6), size = 0.25) +
   facet_wrap(~band, nrow = 1, labeller = labeller(band = function(x) paste("Age", x))) +
-  scale_colour_manual(values = pal, name = NULL) +
-  labs(title = "D. Extra Elo change in the changes into a player's last active lists (players who stop by 2023)",
-       x = NULL, y = "Elo per year vs. continuing") + theme(plot.title = element_text(size = 11.5)) + guides(colour = "none")
-# How much flatter the age curve gets once those pre-exit changes are modelled separately.
-cmp <- merge(eff[model == "base" & quantity == "rate" & variant == "drift0", .(grp, age, base = value)],
-             eff[model == "ex" & quantity == "rate" & variant == "drift0", .(grp, age, ex = value)], by = c("grp", "age"))
-pE <- ggplot(cmp, aes(age, ex - base, colour = grp)) +
-  geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
-  geom_line(aes(linewidth = grp)) +
-  scale_colour_manual(values = pal, name = NULL) + scale_linewidth_manual(values = lw, guide = "none") +
-  scale_x_continuous(breaks = seq(40, 90, 10)) +
-  labs(title = "E. Rate in continuing years minus rate in all years (curve A)", x = "Age", y = "Elo per year") + guides(colour = "none") +
-  theme(plot.title = element_text(size = 11.5))
+  scale_colour_manual(values = c(`2 years before` = "#9DB8D9", `1 year before` = "#3B6FB6", `Last list` = "#1F2F5C"), name = NULL) +
+  labs(title = "D. Extra Elo change in the changes into a player's last active lists, vs. continuing players (players who stop by 2023)",
+       x = NULL, y = "Elo per year") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), plot.title = element_text(size = 11.5))
 
 fl <- fit[order(grp)]
 sub <- paste0(
-  "Within-player annual change (Jan list to next Jan list, 2005-2026, players active in both lists, 2024 reform boost undone) = g(age) + cohort x k(age) + women term\n",
-  "+ country x year shocks with each country's mean and linear trend removed. Bands: 95% player bootstrap.\n",
-  paste(fl[, sprintf("%s %s players", grp, comma(players))], collapse = ", "), ".\n",
+  "Within-player annual change (Jan list to next Jan list, 2005-2026, players active in both lists, 2024 reform boost undone) = g(age) + cohort x k(age) + women term ",
+  "+ country x year shocks with each country's mean and linear trend removed.\nBands: 95% player bootstrap (clipped at -16 and +14 in B and C). Grey dashed: all federations, for reference. ",
+  "Players: ", paste(fl[, sprintf("%s %s", grp, comma(players))], collapse = ", "), ".\n",
   "Assumed throughout: no mean pool-wide rating inflation (an inflation of x Elo/yr would make every rate in A x Elo/yr more negative).\n",
-  "B vs C: a linear trend in pool-wide drift is indistinguishable from a uniform shift of the cohort change. B assumes no trend; C assumes the 40-49 decline rate is the same for all cohorts.\n",
-  "Differences between ages within B or C are free of this choice. Implied drift trend under C: ",
-  paste(fl[, sprintf("%s %+.1f", grp, anchor_delta)], collapse = ", "), " Elo/yr per decade.")
-bottom <- (pD | pE) + plot_layout(widths = c(2, 1))
-p <- (pA | pB | pC) / bottom + plot_layout(guides = "collect", heights = c(1, 0.9)) +
+  "B vs C: a linear trend in pool-wide drift is indistinguishable from a uniform shift of the cohort change. B assumes no trend; C assumes the 40-49 decline rate is the same for all cohorts. ",
+  "Differences between ages within B or C are free of this choice.\nImplied drift trend under C (Elo/yr per decade): ",
+  paste(fl[, sprintf("%s %+.1f", grp, anchor_delta)], collapse = ", "), ".")
+p <- pTop / pD + plot_layout(heights = c(3.2, 1)) +
   plot_annotation(title = "Elo decline after 40 and how it differs across birth cohorts", subtitle = sub,
-                  theme = theme(plot.title = element_text(face = "bold", size = 16))) & theme(legend.position = "bottom")
-save_plot(p, "decline40_model.png", w = 17, h = 11)
+                  theme = theme(plot.title = element_text(face = "bold", size = 16)))
+save_plot(p, "decline40_model.png", w = 22, h = 16)
 
 # Implied rates by cohort -------------------------------------------------------------------
 w <- dcast(eff[model == "base" & quantity %in% c("rate", "cohort_slope") & variant != "both"],
@@ -89,4 +90,4 @@ p2 <- ggplot(r, aes(age, rate, colour = born, group = interaction(born, variant)
                          "Solid: no trend in pool-wide drift. Dashed: decline at 40-49 assumed equal across cohorts. ",
                          "Lines that stay apart at the same age = cohorts declining at different speeds."),
        x = "Age", y = "Elo change per year")
-save_plot(p2, "decline40_cohorts.png", w = 15, h = 9)
+save_plot(p2, "decline40_cohorts.png", w = 19, h = 9.5)

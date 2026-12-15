@@ -24,16 +24,15 @@
 # Panel A is smoothed over ages (weighted moving average of width k), panel B along cohort diagonals
 # (width kd, from unsmoothed cells); cells with fewer than min_n
 # changes are blank. The cohort curve uses unsmoothed cells with at least min_n changes in both years.
-# Usage: Rscript R/plot_decline_lexis.R [feds=ESP,GER,FRA,RUS,CZE] [age_min=40] [age_max=89] [k=3]
+# Usage: Rscript R/plot_decline_lexis.R [feds=ESP,GER,FRA,RUS,CZE,IND,BRA,ARG,TUR] [age_min=40] [age_max=89] [k=3]
 #        [kd=5] [min_n=30] [B=100] [seed=1]
 source("R/plot_common.R")
-opt <- list(feds = "ESP,GER,FRA,RUS,CZE", age_min = 40, age_max = 89, k = 3, kd = 5, min_n = 30, B = 100, seed = 1, year_min = 2005)
+opt <- list(feds = paste(decline_feds, collapse = ","), age_min = 40, age_max = 89, k = 3, kd = 5, min_n = 30, B = 100, seed = 1, year_min = 2005)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
 for (k in setdiff(names(opt), "feds")) opt[[k]] <- as.numeric(opt[[k]])
 feds <- strsplit(opt$feds, ",")[[1]]
 set.seed(opt$seed)
-fed_names <- c(ESP = "Spain", GER = "Germany", FRA = "France", RUS = "Russia", CZE = "Czech Republic", ALL = "All federations")
-lab <- function(f) ifelse(f %in% names(fed_names), fed_names[f], f)
+lab <- fed_label
 
 # Within-player annual changes (all federations; the five are subsets) ------------------------
 p <- active_panel()[!is.na(birth_year) & !is.na(federation) & year >= opt$year_min,
@@ -90,20 +89,24 @@ est_cells <- cell_means(rep(1, max(d$pid)))
 x_est <- pdiff(est_cells)
 # Cohorts kept per group: from the first to the last with at least 8 period-difference cells.
 coh_of <- function(g, x) { xx <- if (g == "ALL") x else x[federation == g]
-  cc <- xx[, .N, by = cohort][N >= 8, sort(cohort)]; seq(min(cc), max(cc)) }
+  cc <- xx[, .N, by = cohort][N >= 8, sort(cohort)]; if (length(cc) < 5) integer(0) else seq(min(cc), max(cc)) }
 coh_sets <- setNames(lapply(groups, coh_of, x = x_est), groups)
+# Groups with too few period-difference cells (small federations) get no cohort curve.
+cgroups <- groups[lengths(coh_sets) > 0]
+if (length(setdiff(groups, cgroups))) message("no cohort curve (too few cells): ", paste(setdiff(groups, cgroups), collapse = ", "))
 # Detrending weights: changes per birth year (cohort = year - 1 - age = birth year).
-coh_w <- lapply(setNames(groups, groups), function(g) {
+coh_w <- lapply(setNames(cgroups, cgroups), function(g) {
   n <- (if (g == "ALL") d else d[federation == g])[, .N, by = birth_year]
   w <- n[match(coh_sets[[g]], birth_year), N]; w[is.na(w)] <- 0; w })
 curve_for <- function(g, x) {
   xx <- if (g == "ALL") x else x[federation == g]
   cohort_curve(xx, coh_sets[[g]], coh_w[[g]])
 }
-est <- lapply(groups, curve_for, x = x_est)
-boot <- lapply(seq_len(opt$B), function(b) { xb <- pdiff(cell_means(rpois(max(d$pid), 1))); lapply(groups, curve_for, x = xb) })
-cc <- rbindlist(lapply(seq_along(groups), function(i) {
-  g <- groups[i]; bm <- sapply(boot, function(r) { v <- r[[i]]; if (is.null(v)) rep(NA, length(est[[i]])) else v })
+est <- lapply(cgroups, curve_for, x = x_est)
+boot <- lapply(seq_len(opt$B), function(b) { xb <- pdiff(cell_means(rpois(max(d$pid), 1))); lapply(cgroups, curve_for, x = xb) })
+keep <- !vapply(est, is.null, logical(1))
+cc <- rbindlist(lapply(which(keep), function(i) {
+  g <- cgroups[i]; bm <- sapply(boot, function(r) { v <- r[[i]]; if (is.null(v)) rep(NA, length(est[[i]])) else v })
   data.table(group = g, cohort = coh_sets[[g]], value = est[[i]],
              lo = apply(bm, 1, quantile, 0.025, na.rm = TRUE), hi = apply(bm, 1, quantile, 0.975, na.rm = TRUE))
 }))
@@ -159,9 +162,10 @@ rowA <- lapply(seq_along(groups), function(i) lexis_panel(sf[group == groups[i]]
                                                           "Mean annual Elo change (Elo/yr)", i == 1))
 rowB <- lapply(seq_along(groups), function(i) lexis_panel(xb[group == groups[i]], "Dds", lab(groups[i]), pal_diff, c(-6, 6),
                                                           "Change in the annual rate from the previous year, minus that year's mean over ages (Elo/yr)", i == 1))
-pa <- wrap_plots(rowA, nrow = 1) + plot_layout(guides = "collect") &
+prow <- ceiling(length(groups) / 5)   # up to five panels per row
+pa <- wrap_plots(rowA, nrow = prow) + plot_layout(guides = "collect") &
   theme(legend.position = "bottom")
-pb <- wrap_plots(rowB, nrow = 1) + plot_layout(guides = "collect") &
+pb <- wrap_plots(rowB, nrow = prow) + plot_layout(guides = "collect") &
   theme(legend.position = "bottom")
 p <- (wrap_elements(pa + plot_annotation(title = "A. Within-player annual Elo change by age and year")) /
       wrap_elements(pb + plot_annotation(title = "B. Period difference of A (same age, adjacent birth cohorts), year mean over ages removed: diagonal streaks = nonlinear cohort effects"))) +
@@ -174,10 +178,10 @@ p <- (wrap_elements(pa + plot_annotation(title = "A. Within-player annual Elo ch
                       "B uses unsmoothed single-year cells (", opt$min_n, "+ changes in both years), smoothed along each cohort diagonal over ", opt$kd,
                       " adjacent years: diagonal streaks survive, cell noise and vertical (age x period) streaks are damped."),
     theme = theme(plot.title = element_text(face = "bold", size = 17)))
-save_plot(p, "decline_lexis.png", w = 20, h = 17)
+save_plot(p, "decline_lexis.png", w = 20, h = 2 + 15 * prow)
 
 # Cohort curve -----------------------------------------------------------------------------------
-pal <- setNames(c("#C4456B", "#E8A33D", "#3B6FB6", "#5BA36B", "#7A1F5C", "grey15")[seq_along(groups)], lab(groups))
+pal <- fed_pal
 pc <- ggplot(cc, aes(cohort, value, colour = grp, fill = grp)) +
   geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
   geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.15, colour = NA) +
@@ -191,4 +195,4 @@ pc <- ggplot(cc, aes(cohort, value, colour = grp, fill = grp)) +
                          "Positive = that cohort declines more slowly than the linear cohort trend implies; the linear trend itself is not identified. ",
                          "Single-year cohorts, unsmoothed cells with ", opt$min_n, "+ changes (a cohort with no cells is bridged with the average step); bands: 95% player bootstrap (B = ", opt$B, ")."),
        x = "Birth year", y = "Elo/yr, deviation from linear cohort trend")
-save_plot(pc, "decline_lexis_cohort.png", w = 14, h = 8)
+save_plot(pc, "decline_lexis_cohort.png", w = 16, h = 8)
