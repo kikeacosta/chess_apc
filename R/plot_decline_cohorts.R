@@ -20,16 +20,16 @@
 #
 # Country = current federation (players table). Years 2005-2026; the 2024 reform boost
 # (R' = 0.6 R + 800 below 2000) is undone in the 2025-26 lists.
-# Usage: Rscript R/plot_decline_cohorts.R [feds=ESP,GER,FRA,RUS,CZE] [age_min=40] [age_max=89] [min_n=40]
+# Usage: Rscript R/plot_decline_cohorts.R [feds=ESP,GER,FRA,RUS,CZE,IND,BRA,ARG,TUR] [age_min=40] [age_max=89] [min_n=40]
 source("R/plot_common.R")
-opt <- list(feds = "ESP,GER,FRA,RUS,CZE", age_min = 40, age_max = 89, min_n = 40, year_min = 2005)
+opt <- list(feds = paste(decline_feds, collapse = ","), age_min = 40, age_max = 89, min_n = 40, year_min = 2005)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
 for (k in c("age_min", "age_max", "min_n", "year_min")) opt[[k]] <- as.numeric(opt[[k]])
 feds <- strsplit(opt$feds, ",")[[1]]
-fed_names <- c(ESP = "Spain", GER = "Germany", FRA = "France", RUS = "Russia", CZE = "Czech Republic",
-               ITA = "Italy", SRB = "Serbia", DEN = "Denmark", HUN = "Hungary", NED = "Netherlands",
-               POL = "Poland", IND = "India", USA = "United States", ENG = "England")
+fed_names <- c(fed_names, ITA = "Italy", SRB = "Serbia", DEN = "Denmark", HUN = "Hungary", NED = "Netherlands",
+               POL = "Poland", USA = "United States", ENG = "England")
 lab_fed <- function(f) ifelse(f %in% names(fed_names), fed_names[f], f)
+frow <- ceiling(length(feds) / 5)   # facet rows: up to five countries per row
 
 # Within-player annual changes ------------------------------------------------------------
 p <- active_panel()[!is.na(birth_year) & year >= opt$year_min - 1 & federation %in% feds,
@@ -78,7 +78,7 @@ g1 <- ggplot(c1, aes(age2, mean, colour = decade, fill = decade)) +
   geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
   geom_ribbon(aes(ymin = mean - 1.96 * se, ymax = mean + 1.96 * se), alpha = 0.15, colour = NA) +
   geom_line(linewidth = 0.7) + geom_point(size = 0.8) +
-  facet_wrap(~country, nrow = 1) +
+  facet_wrap(~country, nrow = frow) +
   scale_colour_manual(values = pd, aesthetics = c("colour", "fill"), name = "Born") +
   scale_x_continuous(breaks = seq(40, 90, 10)) +
   guides(colour = guide_legend(nrow = 1), fill = guide_legend(nrow = 1)) +
@@ -86,7 +86,7 @@ g1 <- ggplot(c1, aes(age2, mean, colour = decade, fill = decade)) +
        subtitle = paste0(note, "\n2-year age bins, cells with fewer than ", opt$min_n,
                          " changes dropped; bands: 95% CI. Each decade covers the ages it reached in 2005-2026."),
        x = "Age at start of year", y = "Elo change per year")
-save_plot(g1, "decline_cohort_rate.png", w = 16, h = 5.8)
+save_plot(g1, "decline_cohort_rate.png", w = 16, h = 1.2 + 4.6 * frow)
 
 # 2. Chain-linked cumulative trajectories -------------------------------------------------
 # All-cohort curve: cumulative sum of mean annual change by single age (0 at age_min).
@@ -105,7 +105,7 @@ g2 <- ggplot() +
   geom_line(data = rbind(ca[, .(country, age, cum)], ca[, .(age = max(age) + 1, cum = cum[.N] + m[.N]), by = country]),
             aes(age, cum), colour = "grey70", linewidth = 2.2, alpha = 0.6) +
   geom_line(data = cc2, aes(age, cum, colour = cohort5, group = cohort5), linewidth = 0.75) +
-  facet_wrap(~country, nrow = 1) +
+  facet_wrap(~country, nrow = frow) +
   scale_colour_gradientn(colours = c("#7A1F5C", "#C4456B", "#E8A33D", "#5BA36B", "#3B6FB6", "#1F2F5C"),
                          name = "Born (5-year cohort)", breaks = seq(1920, 1990, 10)) +
   scale_x_continuous(breaks = seq(40, 90, 10)) +
@@ -116,7 +116,7 @@ g2 <- ggplot() +
                          "a line falling below the grey curve declines faster than the average cohort at those ages. Ages with fewer than ",
                          opt$min_n / 2, " changes in a cohort end its line."),
        x = "Age", y = "Cumulative Elo change since age 40")
-save_plot(g2, "decline_cohort_cumulative.png", w = 16, h = 6)
+save_plot(g2, "decline_cohort_cumulative.png", w = 16, h = 1.4 + 4.6 * frow)
 
 # 3. Fixed ages over calendar time ---------------------------------------------------------
 bands <- c(40, 50, 60, 70, 80)
@@ -130,7 +130,7 @@ fixed_panel <- function(dat, y, se, ttl, ylab) ggplot(dat, aes(year, .data[[y]],
   geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
   geom_ribbon(aes(ymin = .data[[y]] - 1.96 * .data[[se]], ymax = .data[[y]] + 1.96 * .data[[se]]), alpha = 0.12, colour = NA) +
   geom_line(linewidth = 0.7) + geom_point(size = 0.7) +
-  facet_wrap(~country, nrow = 1) +
+  facet_wrap(~country, nrow = frow) +
   scale_colour_manual(values = pb, aesthetics = c("colour", "fill"), name = "Age") +
   scale_x_continuous(breaks = seq(2005, 2025, 5)) +
   labs(title = ttl, x = "Year of the change (to Jan list of that year)", y = ylab)
@@ -143,7 +143,7 @@ g3 <- fixed_panel(c3, "mean", "se", "Mean annual change at fixed ages, by calend
                                     opt$min_n, " changes dropped; bands: 95% CI. Dips in 2021-22 are COVID-era lists with few rated games."),
                   theme = theme(plot.title = element_text(face = "bold", size = 15))) &
   theme(legend.position = "bottom")
-save_plot(g3, "decline_cohort_fixed_age.png", w = 16, h = 9)
+save_plot(g3, "decline_cohort_fixed_age.png", w = 16, h = 1.4 + 3.8 * 2 * frow)
 
 fwrite(d[, .(n = .N, players = uniqueN(player_id), mean_change = mean(change), sd_change = sd(change)),
          by = .(federation, cohort5, age)][order(federation, cohort5, age)], "intermediate/decline_cohort_cells.csv")

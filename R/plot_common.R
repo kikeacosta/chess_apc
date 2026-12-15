@@ -7,6 +7,16 @@ dir.create("intermediate", showWarnings = FALSE)
 
 load_tbl <- function(n) as.data.table(read_parquet(sprintf("data/%s.parquet", n)))
 
+# Federations analysed in the decline-after-40 scripts (fit_decline40.R, plot_decline*.R) and their labels.
+decline_feds <- c("ESP", "GER", "FRA", "RUS", "CZE", "IND", "BRA", "ARG", "TUR")
+fed_names <- c(ESP = "Spain", GER = "Germany", FRA = "France", RUS = "Russia", CZE = "Czech Republic",
+               IND = "India", BRA = "Brazil", ARG = "Argentina", TUR = "Turkey",
+               Pooled = "All federations", ALL = "All federations")
+fed_label <- function(f) ifelse(f %in% names(fed_names), fed_names[f], f)
+# One fixed colour per federation, so adding a federation never recolours the others.
+fed_pal <- c(Spain = "#C4456B", Germany = "#E8A33D", France = "#3B6FB6", Russia = "#5BA36B", `Czech Republic` = "#7A1F5C",
+             India = "#D9622B", Brazil = "#2A9D8F", Argentina = "#7FA7D9", Turkey = "#8C564B", `All federations` = "grey15")
+
 # "Active" player-year: present in that year's first list and not flagged inactive.
 active_panel <- function() {
   y <- load_tbl("ratings_yearly")[inactive == FALSE]
