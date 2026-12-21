@@ -11,8 +11,9 @@
 #   decline_cohort_level_year.png  the same player-years by calendar year instead of age
 #   decline_cohort_level_rel.png   as the first, each rating minus the mean of the 40-49s of the
 #                                  same country and year (removes the calendar level, by assumption)
+#   decline_cohort_level_rel_year.png  the same standardized ratings by calendar year (the counterpart of the second)
 # Tables (intermediate/): decline_cohort_level.csv (country x decade x age-bin cells),
-#   decline_cohort_level_year.csv (country x decade x year cells), decline_cohort_level_rel.csv
+#   decline_cohort_level_year.csv (country x decade x year cells), decline_cohort_level_rel{,_year}.csv
 #
 # Country = current federation (players table). Years 2005-2026; the 2024 reform boost
 # (R' = 0.6 R + 800 below 2000) is undone in the 2025-26 lists.
@@ -110,7 +111,32 @@ g3 <- ggplot(c3, aes(age2, mean, colour = decade, fill = decade)) +
        x = "Age (list year - birth year)", y = "Elo vs 40-49s of the same year")
 save_plot(g3, "decline_cohort_level_rel.png", w = 16, h = 1.4 + 4.6 * frow)
 
+# 4. Plot 2 relative to the 40-49s of the same year and country: the standardized counterpart of
+# the by-year view, as plot 3 is of plot 1. The calendar level is removed by the same assumption, so
+# in a given year the gaps between decades are what is left of age and cohort.
+c4 <- pr[, .(n = .N, players = uniqueN(player_id), mean = mean(rel), se = sd(rel) / sqrt(.N)),
+         by = .(country, decade, year)][n >= opt$min_n]
+c4 <- c4[decade %in% dec_lv][order(country, decade, year)]
+g4 <- ggplot(c4, aes(year, mean, colour = decade, fill = decade)) +
+  geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
+  geom_ribbon(aes(ymin = mean - 1.96 * se, ymax = mean + 1.96 * se), alpha = 0.15, colour = NA) +
+  geom_line(linewidth = 0.7) + geom_point(size = 0.8) +
+  facet_wrap(~country, nrow = frow) +
+  scale_colour_manual(values = pd, aesthetics = c("colour", "fill"), name = "Born") +
+  scale_x_continuous(breaks = seq(2005, 2025, 5)) +
+  scale_y_continuous(labels = comma) +
+  guides(colour = guide_legend(nrow = 1), fill = guide_legend(nrow = 1)) +
+  labs(title = "Mean Elo after 40 relative to the 40-49s of the same year, by calendar year and birth decade",
+       subtitle = paste0("Each player-year's rating minus the mean of all active 40-49-year-olds of the same country and Jan list, then averaged as in decline_cohort_level_year.png; ",
+                         opt$year_min, "-2026; 2024 reform boost undone.\n",
+                         "Removes the calendar level, assuming the 40-49 mean tracks it: in a given year, a gap between decades is then age plus any cohort difference.\n",
+                         "Each decade enters at age ", opt$age_min, " and ages along its line. Cells or reference years with fewer than ", opt$min_n,
+                         " player-years dropped; bands: 95% CI of the cell mean (reference uncertainty ignored)."),
+       x = "Year (Jan list)", y = "Elo vs 40-49s of the same year")
+save_plot(g4, "decline_cohort_level_rel_year.png", w = 16, h = 1.4 + 4.6 * frow)
+
 fwrite(c1, "intermediate/decline_cohort_level.csv")
 fwrite(c2, "intermediate/decline_cohort_level_year.csv")
 fwrite(c3, "intermediate/decline_cohort_level_rel.csv")
-message("wrote intermediate/decline_cohort_level{,_year,_rel}.csv")
+fwrite(c4, "intermediate/decline_cohort_level_rel_year.csv")
+message("wrote intermediate/decline_cohort_level{,_year,_rel,_rel_year}.csv")
