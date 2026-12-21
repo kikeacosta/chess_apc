@@ -7,6 +7,7 @@
 # Usage: Rscript R/plot_decline40.R
 source("R/plot_common.R")
 eff <- fread("data/decline40_effects.csv"); fit <- fread("data/decline40_fit.csv")
+eff <- keep_feds(eff); fit <- keep_feds(fit)
 lab <- fed_label
 lv <- lab(c(setdiff(unique(eff$group), "Pooled"), "Pooled"))
 eff[, grp := factor(lab(group), levels = lv)]; fit[, grp := factor(lab(group), levels = lv)]

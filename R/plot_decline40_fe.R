@@ -18,6 +18,7 @@ src <- list(
 src <- Filter(function(s) file.exists(sprintf("data/decline40_effects_%s.csv", s$tag)), src)
 eff <- rbindlist(lapply(src, function(s) fread(sprintf("data/decline40_effects_%s.csv", s$tag))[model == s$model][, `:=`(variant = s$label, tag = s$tag)]))
 fits <- rbindlist(lapply(unique(sapply(src, `[[`, "tag")), function(t) fread(sprintf("data/decline40_fit_%s.csv", t))[, tag := t]))
+eff <- keep_feds(eff); fits <- keep_feds(fits)
 labs_v <- sapply(src, `[[`, "label")
 eff[, variant := factor(variant, levels = labs_v)]
 lab <- fed_label

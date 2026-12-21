@@ -14,6 +14,7 @@ eff <- rbindlist(lapply(seq_along(vars), function(i) { tg <- names(vars)[i]
   f <- sprintf("data/decline40_effects%s.csv", tg); if (!file.exists(f)) stop("missing ", f)
   fread(f)[model == "base"][, spec := unname(vars[i])]
 }), fill = TRUE)
+eff <- keep_feds(eff)
 eff[, grp := factor(fed_label(group), levels = unique(fed_label(c(decline_feds, "Pooled"))))]
 eff[, spec := factor(spec, levels = unname(vars))]
 pal <- setNames(c("grey35", "#3B6FB6", "#7B5EA7", "#E8A33D", "#C4453C"), unname(vars))

@@ -13,6 +13,13 @@ fed_names <- c(ESP = "Spain", GER = "Germany", FRA = "France", RUS = "Russia", C
                IND = "India", BRA = "Brazil", ARG = "Argentina", TUR = "Turkey",
                Pooled = "All federations", ALL = "All federations")
 fed_label <- function(f) ifelse(f %in% names(fed_names), fed_names[f], f)
+# Write-ups on fewer countries (docs/reves.html): with the environment variable DECLINE_FEDS=ESP,FRA,...
+# the decline scripts use only those federations (keep_feds drops the others and "Pooled", which pools
+# every fitted federation), and PLOT_TAG=_reves is added to each saved plot name so the full set stays.
+decline_subset <- Sys.getenv("DECLINE_FEDS")
+if (nzchar(decline_subset)) decline_feds <- strsplit(decline_subset, ",")[[1]]
+keep_feds <- function(dt) if (nzchar(decline_subset) && "group" %in% names(dt)) dt[group %in% decline_feds] else dt
+plot_tag <- Sys.getenv("PLOT_TAG")
 # One fixed colour per federation, so adding a federation never recolours the others.
 fed_pal <- c(Spain = "#C4456B", Germany = "#E8A33D", France = "#3B6FB6", Russia = "#5BA36B", `Czech Republic` = "#7A1F5C",
              India = "#D9622B", Brazil = "#2A9D8F", Argentina = "#7FA7D9", Turkey = "#8C564B", `All federations` = "grey15")
@@ -65,6 +72,7 @@ lexis_cohort_layers <- function(years, ages, step = 10, colour = "grey50", grid 
 }
 
 save_plot <- function(p, file, w = 9, h = 6) {
+  file <- sub("[.]png$", paste0(plot_tag, ".png"), file)
   ggsave(file.path("plots", file), p, width = w, height = h, dpi = 150, bg = "white")
   message("saved plots/", file)
 }

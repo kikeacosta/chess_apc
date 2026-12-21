@@ -14,7 +14,7 @@ An age–period–cohort (APC) study of chess ratings. The project:
 | `data/` | the built database and model results (`.csv.gz` / `.parquet` / `.csv`, ≈220 MB) | no — rebuild with the scripts |
 | `intermediate/` | small CSV tables behind the descriptive plots (counts, Lexis matrices, age distributions) | yes |
 | `plots/` | figures (`.png`) | yes |
-| `docs/` | write-up as HTML pages: `data.html` (sources, database, samples, data challenges) and one page per analysis with its methods and results: `descriptive.html`, `apc.html`, `games.html`, `countries.html`, `decline.html` | yes |
+| `docs/` | write-up as HTML pages: `data.html` (sources, database, samples, data challenges) and one page per analysis with its methods and results: `descriptive.html`, `apc.html`, `games.html`, `countries.html`, `decline.html`, and `reves.html` (the REVES 2027 abstract developed for five European federations) | yes |
 
 ## Pipeline
 ```
