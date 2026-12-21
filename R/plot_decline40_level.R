@@ -14,6 +14,7 @@ eff <- rbind(rd("", "No level control"), rd("_lag", "Current rating"), rd("_base
 fit <- rbind(fread("data/decline40_fit.csv")[, control := "No level control"],
              fread("data/decline40_fit_lag.csv")[, control := "Current rating"],
              fread("data/decline40_fit_base.csv")[, control := "Rating at entry"])
+eff <- keep_feds(eff); fit <- keep_feds(fit)
 lv <- unname(fed_label(c(setdiff(unique(eff$group), "Pooled"), "Pooled")))
 eff[, grp := factor(fed_label(group), levels = lv)]
 ctl <- c("No level control", "Current rating", "Rating at entry")

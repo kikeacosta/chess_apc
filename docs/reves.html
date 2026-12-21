@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Elo: Is cognitive ageing speeding up? (REVES 2027)</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<main>
+
+<h1>Is cognitive ageing speeding up? Age decline and cohort differences in chess performance in five European countries</h1>
+<div class="byline">Working document developing the REVES 2027 abstract &middot; Iñaki Permanyer and Enrique Acosta &middot; FIDE standard ratings, 2005&ndash;2026 &middot; Spain, France, Germany, Russia and the Czech Republic &middot; draft of 21 December 2026</div>
+<div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline.html">Decline after 40</a><strong>REVES 2027</strong></div>
+
+<nav>
+<strong>Contents</strong>
+<ol>
+  <li><a href="#summary">The argument in brief</a></li>
+  <li><a href="#objectives">Objectives</a></li>
+  <li><a href="#data">Data</a></li>
+  <li><a href="#players">Who plays: the five rating pools, 2005&ndash;2026</a></li>
+  <li><a href="#descriptive">Elo after 40 by age and cohort: descriptive</a></li>
+  <li><a href="#methods">Methods</a></li>
+  <li><a href="#speed">Results (i): speed of decline</a></li>
+  <li><a href="#cohorts">Results (ii): differences across cohorts</a></li>
+  <li><a href="#checks">What could produce the cohort pattern</a></li>
+  <li><a href="#conclusions">Conclusions and open questions</a></li>
+  <li><a href="#repro">Reproducibility</a></li>
+</ol>
+</nav>
+
+<p>This document develops the abstract submitted to REVES 2027 (version with the Czech Republic). It follows the abstract's order: objectives, data, methods, and the two preliminary results (speed of decline, and differences across cohorts), and adds the analyses behind each claim. It is restricted to the abstract's five federations. The full analysis, with India, Brazil, Argentina and Turkey and a pooled model over all federations, is in <a href="decline.html">Decline after 40</a>, which also has the complete methods. Figures here are the same scripts run on the five federations only.</p>
+
+<h2 id="summary">1. The argument in brief</h2>
+<ul>
+  <li><strong>Chess ratings as a longitudinal measure of a cognitive skill.</strong> The Elo rating measures playing strength from results against rated opponents and is updated from every rated game. The FIDE lists follow the same people for decades, without repeated testing (section 2).</li>
+  <li><strong>The sample:</strong> 57,456 players aged 40&ndash;89 in five European federations, with 374,060 annual rating changes between the January lists of 2005 and 2026 (section 3). The pools grew (two- to sixfold outside Russia) and aged: players aged 60+ went from 5&ndash;15% of active players in 2005 to 23&ndash;30% in 2026, except in Russia, where a junior boom took the under-20s to 68% (section 4).</li>
+  <li><strong>Rating levels cannot answer the cohort question.</strong> At a fixed age, older cohorts have a higher mean Elo; in a fixed year, younger cohorts do. Both are the same confound seen from two sides (age = year &minus; birth year). Relative to the 40&ndash;49-year-olds of the same year, the cohorts of France, Russia and the Czech Republic fall on one age curve (section 5.1). This is why the analysis uses within-player annual changes.</li>
+  <li><strong>Speed of decline (result i).</strong> Raw annual losses grow from 5&ndash;10 Elo points in the 40s to 12&ndash;21 in the 70s. Germany declines least, at about the Czech level in the 50s; Russia fastest; Spain, France and the Czech Republic in between (section 7).</li>
+  <li><strong>Differences across cohorts (result ii).</strong> Later-born cohorts decline faster, not slower. At 70, relative to the gap in their 40s, players born a decade later lose 1.9&ndash;3.2 Elo/yr more without controls in all five countries. With rating level and list entry controlled, the gap is about 2 Elo/yr in Spain and Germany and 0.2&ndash;1.0 in France, Russia and the Czech Republic, not distinguishable from zero (section 8).</li>
+  <li><strong>Part of the cohort pattern is composition.</strong> The lists now reach far lower ratings, and many of today's older players entered late in life just above a low floor. Controlling rating level, entry, or holding every cohort to the same entry rule shrinks the gap; Germany keeps a clear gap under every check (section 9).</li>
+  <li><strong>Conclusion.</strong> No evidence that recent cohorts age more slowly in this cognitively demanding domain; if anything, late-life decline has become faster, most clearly in Spain and Germany (section 10).</li>
+</ul>
+
+<h2 id="objectives">2. Objectives</h2>
+<p>Monitoring cognitive ageing requires repeated psychometric testing, which is costly and rarely tracks within-person change. Chess is demanding on working memory, calculation and processing speed, and adult players keep a rating that moves with every rated game. That makes the FIDE lists a large, long-running record of how one cognitively demanding skill changes with age in the same people. Two questions:</p>
+<ol>
+  <li><strong>How fast does playing strength fall after 40, and does the fall accelerate?</strong></li>
+  <li><strong>Has the speed of decline changed across birth cohorts?</strong> Do people born in 1950 lose as many points per year at 70 as those born in 1940?</li>
+</ol>
+<p>The second question is the demographic one: a cohort that reaches old age with a slower cognitive decline would point to compression of cognitive morbidity, as health and education improve; a faster one would not.</p>
+
+<h2 id="data">3. Data</h2>
+<p>FIDE January rating lists, 2005&ndash;2026. The lists exist from 1967, but only from 2005 do they reach down to adult club players (the rating floor fell from 2,200 to 1,000 by 2013). The unit is a player's annual change: the rating on one January list minus the rating on the previous January list, for players active in both. Ages 40&ndash;89. Country is the player's current federation. The 2024 rating reform (ratings below 2,000 raised to 0.6&nbsp;R&nbsp;+&nbsp;800) is undone in the 2025 and 2026 lists.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Federation</th><th>Annual changes</th><th>Players</th><th>Born</th><th>40&ndash;49</th><th>50&ndash;59</th><th>60&ndash;69</th><th>70&ndash;79</th><th>80&ndash;89</th></tr></thead>
+<tbody>
+<tr><td>Spain</td><td>104,989</td><td>15,647</td><td>1923&ndash;85</td><td>&minus;5.5</td><td>&minus;9.3</td><td>&minus;13.6</td><td>&minus;17.7</td><td>&minus;20.8</td></tr>
+<tr><td>Germany</td><td>98,220</td><td>15,513</td><td>1919&ndash;85</td><td>&minus;4.8</td><td>&minus;8.0</td><td>&minus;9.4</td><td>&minus;11.9</td><td>&minus;16.1</td></tr>
+<tr><td>France</td><td>92,407</td><td>13,460</td><td>1921&ndash;85</td><td>&minus;6.4</td><td>&minus;10.5</td><td>&minus;14.6</td><td>&minus;17.6</td><td>&minus;20.8</td></tr>
+<tr><td>Russia</td><td>35,903</td><td>7,716</td><td>1923&ndash;85</td><td>&minus;9.8</td><td>&minus;12.9</td><td>&minus;15.9</td><td>&minus;20.7</td><td>&minus;25.6</td></tr>
+<tr><td>Czech Republic</td><td>42,541</td><td>5,120</td><td>1924&ndash;85</td><td>&minus;5.9</td><td>&minus;8.3</td><td>&minus;11.9</td><td>&minus;15.4</td><td>&minus;16.8</td></tr>
+<tr><td><strong>Five federations</strong></td><td><strong>374,060</strong></td><td><strong>57,456</strong></td><td></td><td colspan="5"></td></tr>
+</tbody></table></div>
+<p>The last five columns are raw mean annual Elo changes by age band, 2006&ndash;2026, before any adjustment (from <a href="decline.html#sample">Decline after 40, section 2</a>). Every federation shows losses that grow steadily from the 40s to the 80s.</p>
+
+<h2 id="players">4. Who plays: the five rating pools, 2005&ndash;2026</h2>
+<p>Before the decline after 40, three views of the whole rating pool of each country, all ages, active players in the January lists. They show how much the population behind the annual changes changed over the observation window, and why rating levels alone cannot be compared across cohorts.</p>
+
+<h3>4.1 Active players by age and year</h3>
+<figure><img src="../plots/reves_lexis_players.png" alt="Lexis surface of active players by age and year, five federations"><figcaption><strong>Figure 1.</strong> Active players by single year of age and January list, 2005&ndash;2026, log colour scale. Diagonals are birth cohorts.</figcaption></figure>
+<ul>
+  <li><strong>The pools grew at every age.</strong> Active players with a known birth year went from 3,287 to 18,420 in Spain, 2,824 to 17,023 in France, 6,079 to 13,707 in Germany and 1,499 to 5,824 in the Czech Republic between 2005 and 2026. Russia grew to 8,169 in 2015 and fell back to 6,924 in 2026.</li>
+  <li><strong>Juniors grew most</strong>, especially after 2015 in Spain, France and above all Russia (the bright band under 20).</li>
+  <li><strong>The adult pool is cohort-shaped.</strong> The densest adult cells follow diagonals: the cohorts born around 1955&ndash;1970 carry much of the adult pool from their 40s into their 60s, most visibly in Germany. Their ageing is what fills the 60+ ages in recent years.</li>
+</ul>
+
+<h3>4.2 Mean Elo by age and year</h3>
+<figure><img src="../plots/reves_lexis_elo.png" alt="Lexis surface of mean Elo by age and year, five federations"><figcaption><strong>Figure 2.</strong> Mean Elo of active players by single year of age and January list, 2005&ndash;2026, 2024 reform boost undone. Cells with fewer than 10 players are blank.</figcaption></figure>
+<ul>
+  <li><strong>Mean Elo falls with calendar time at every age</strong> (colours darken from left to right). The fall is strongest under 20, where the lists filled with beginners, but it is there at 40, 60 and 80 too. Much of it is entry of lower-rated players as the floor came down, not players getting worse.</li>
+  <li><strong>The age gradient within a year</strong> peaks between about 20 and 45 and falls slowly after that. In 2005 the oldest players were a selected, strong group; by 2026 they are much closer to the club-player level of their country.</li>
+  <li>Russia's adults were the strongest pool in 2005 (above 2,200 at 25&ndash;40) and lost much of that level since.</li>
+</ul>
+
+<h3>4.3 Age composition</h3>
+<figure><img src="../plots/reves_age_composition.png" alt="Share of active players in four age groups by year, five federations"><figcaption><strong>Figure 3.</strong> Share of active players under 20, 20&ndash;39, 40&ndash;59 and 60+, by January list, 2005&ndash;2026.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Federation</th><th colspan="3">Under 20 (%)</th><th colspan="3">60+ (%)</th></tr>
+<tr><th></th><th>2005</th><th>2015</th><th>2026</th><th>2005</th><th>2015</th><th>2026</th></tr></thead>
+<tbody>
+<tr><td>Spain</td><td>12</td><td>19</td><td>22</td><td>6</td><td>11</td><td>24</td></tr>
+<tr><td>France</td><td>12</td><td>20</td><td>27</td><td>5</td><td>17</td><td>23</td></tr>
+<tr><td>Germany</td><td>6</td><td>12</td><td>19</td><td>15</td><td>24</td><td>30</td></tr>
+<tr><td>Russia</td><td>23</td><td>43</td><td>68</td><td>14</td><td>21</td><td>9</td></tr>
+<tr><td>Czech Republic</td><td>9</td><td>14</td><td>21</td><td>9</td><td>23</td><td>29</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>The four western and central European pools aged.</strong> The 60+ share rose four- to fivefold in Spain and France and doubled or tripled in Germany and the Czech Republic, while the 20&ndash;39 share halved. Germany has the oldest pool throughout.</li>
+  <li><strong>Russia went the other way.</strong> The under-20 share rose from 23% to 68%, and the 40+ shares shrank. Its adult pool is small and shrinking, and its ratings sit in a pool flooded with juniors, which matters for the drift discussion in section 6.</li>
+</ul>
+
+<h2 id="descriptive">5. Elo after 40 by age and cohort: descriptive</h2>
+
+<h3>5.1 Rating levels: why they cannot answer the cohort question</h3>
+<p>The most direct question, &ldquo;at 70, are players born in 1950 weaker than those born in 1940?&rdquo;, cannot be read from rating levels. Three views of the same player-years, active players aged 40&ndash;89:</p>
+<figure><img src="../plots/decline_cohort_level_reves.png" alt="Mean Elo by age, one line per birth decade, five federations"><figcaption><strong>Figure 4.</strong> Mean Elo of active players by age (2-year bins), one line per birth decade, 2005&ndash;2026. Cells with fewer than 40 player-years dropped; bands: 95% CI.</figcaption></figure>
+<figure><img src="../plots/decline_cohort_level_year_reves.png" alt="Mean Elo by calendar year, one line per birth decade, five federations"><figcaption><strong>Figure 5.</strong> The same player-years by calendar year instead of age. Each decade enters at 40 and ages along its line.</figcaption></figure>
+<figure><img src="../plots/decline_cohort_level_rel_reves.png" alt="Mean Elo by age relative to the 40-49s of the same year, one line per birth decade"><figcaption><strong>Figure 6.</strong> As Figure 4, with each rating minus the mean of all active 40&ndash;49-year-olds of the same country and year.</figcaption></figure>
+<ul>
+  <li><strong>By age (Figure 4)</strong>, older cohorts are higher at the same age: in Spain at 60, those born in the 1940s average about 1,940 and those born in the 1960s about 1,680. But the first were 60 around 2007 and the second around 2023. At a fixed age, an earlier cohort is also an earlier year, so the gap is mostly calendar time.</li>
+  <li><strong>By year (Figure 5)</strong>, younger cohorts are higher in the same year: in Spain in 2020, those born in the 1970s (about 45 years old) average about 1,710 and those born in the 1940s (about 75) about 1,560. In a fixed year, a later cohort is also younger, so the gap is mostly age. All cohorts fall together over 2005&ndash;2026, in nearly parallel lines.</li>
+  <li>One story fits both without any cohort difference: Elo falls with age, and the mean level of the whole pool falls with calendar time (section 4.2). Along each cohort line the two add up. But the data cannot rule out the opposite story either (later cohorts better, no fall of the pool, steeper ageing): age, period and cohort are linearly dependent.</li>
+  <li><strong>Relative to contemporaries (Figure 6)</strong>, the calendar level is removed by assuming the 40&ndash;49 mean tracks it. The cohorts of France, the Czech Republic and Russia then fall on one age curve, about 150&ndash;250 Elo below the 40&ndash;49s by 80. In Spain and Germany those born in the 1960s sit 20&ndash;40 points above those born in the 1950s at 55&ndash;65; in Russia the 1940s sit slightly above the 1950s. Any improvement shared with the 40&ndash;49s of the time is counted as calendar level and does not show here.</li>
+  <li>Levels also move with who enters and leaves the lists. These are the reasons the analysis uses each player's own annual change.</li>
+</ul>
+
+<h3>5.2 Annual change by age and birth decade</h3>
+<figure><img src="../plots/decline_cohort_rate_reves.png" alt="Mean annual Elo change by age, one line per birth decade, five federations"><figcaption><strong>Figure 7 (abstract, panel A).</strong> Mean within-player annual Elo change by age (2-year bins), one line per birth decade (95% CI). Country &times; year shocks removed (year effects net of their linear trend). Each decade appears only over the ages it reached in 2005&ndash;2026.</figcaption></figure>
+<ul>
+  <li><strong>The same age gradient in every country.</strong> Losses grow from about 3&ndash;6 Elo/yr at 40 to about 20 at 80. Spain, France and the Czech Republic follow almost the same curve.</li>
+  <li><strong>At the same age, cohorts mostly line up</strong> in Spain, France and the Czech Republic, where overlapping decades differ by a few Elo/yr at most. The later decade is usually slightly below the earlier one at 65&ndash;80: in Spain at about 70, &minus;14 for the 1930s, &minus;15 for the 1940s and &minus;18 for the 1950s.</li>
+  <li><strong>Germany and Russia show a clear cohort ladder.</strong> At each age the later decade declines faster: in Germany at 70, about &minus;5 (1930s), &minus;9 (1940s) and &minus;14 (1950s). In Russia the ladder is steep at every age. These are also the two federations whose pool-wide rating drift trends down most (section 6), so part of the ladder may be drift rather than cohort.</li>
+</ul>
+
+<h3>5.3 Chain-linked trajectories and fixed ages</h3>
+<figure><img src="../plots/decline_cohort_cumulative_reves.png" alt="Chain-linked cumulative Elo change since 40 for 5-year cohorts"><figcaption><strong>Figure 8.</strong> Chain-linked trajectories: each 5-year cohort starts on the all-cohort cumulative curve (grey, 0 at 40) at its first observed age and follows its own mean annual changes. A line falling below the grey curve declines faster than the average cohort at those ages.</figcaption></figure>
+<figure><img src="../plots/decline_cohort_fixed_age_reves.png" alt="Mean annual change at fixed ages by calendar year"><figcaption><strong>Figure 9.</strong> Mean annual change at fixed ages by calendar year (top), and the same minus the 40&ndash;49 band of the same year (bottom), which removes the drift shared by all ages. At a fixed age, a later year is a later cohort. The 2021&ndash;22 dips are COVID-era lists with few rated games.</figcaption></figure>
+<p>Figure 8 adds up the annual changes into trajectories since 40. Figure 9 is the descriptive version of the cohort question with the shared drift removed: if later cohorts declined faster at old ages, the 60&ndash;69 and 70&ndash;79 bands should drift down relative to the 40&ndash;49 band over the years.</p>
+
+<h2 id="methods">6. Methods</h2>
+<p>Full details, with formulas and worked examples, are in <a href="decline.html#methods">Decline after 40, section 3</a>. In brief:</p>
+<h3>6.1 Model</h3>
+<p>The annual change of player \(i\) in year \(t\) is fitted separately in each federation as</p>
+\[ d_{it} = g(a_{it}) + c_i\,k(a_{it}) + w\,\text{female}_i + S(t) + \varepsilon_{it}, \qquad c_i = (\text{birth year}_i - 1950)/10 \]
+<ul>
+  <li>\(g(a)\): the annual change at age \(a\) for the 1950 cohort (natural spline, 6 df). This is the speed of decline.</li>
+  <li>\(k(a)\): how much the annual change at age \(a\) shifts per decade of birth (age &times; cohort interaction, spline with 3 df). \(k &lt; 0\) means later cohorts decline faster at that age. This is the cohort question.</li>
+  <li>\(S(t)\): country-specific year shocks, with their mean and linear trend removed (COVID years, the post-2022 Russian rating environment).</li>
+  <li>Weighted least squares; 95% intervals from a player bootstrap (B = 100).</li>
+</ul>
+<h3>6.2 Identification</h3>
+<p>Elo is a relative scale. Besides each player's ageing, every rating can move with the pool: juniors entering and draining points from adults, changes in the floor or K-factors, fewer games. Call this the pool-wide rating drift. Its year-to-year wiggles go into \(S(t)\), but its mean and its linear trend cannot be estimated, because in annual changes year = birth year + age + 1. At a fixed age, &ldquo;born a decade later&rdquo; and &ldquo;seen a decade later&rdquo; are the same thing, so a linear drift trend and a uniform cohort shift fit the data identically. We assume no average rating inflation and compare two assumptions on the trend:</p>
+<ul>
+  <li><strong>drift0</strong>: no trend in pool-wide drift over 2005&ndash;2026; all of the linear trend is read as cohort change.</li>
+  <li><strong>anchor40</strong>: no cohort change in the 40s (the cohort change averages zero at 40&ndash;49); whatever drift0 finds in the 40s is read as drift and removed from every age.</li>
+</ul>
+<p>Differences between ages in \(k\) are the same under both: &ldquo;compared with their 40s, later cohorts decline \(x\) Elo/yr faster at 70&rdquo; needs no choice. The drift trend that anchor40 implies is a diagnostic of how far the two readings are apart: Spain +0.6, France &minus;0.7, Czech Republic &minus;1.8, Germany &minus;2.6, Russia &minus;8.3 Elo/yr per decade.</p>
+<h3>6.3 Controls for rating level and list entry</h3>
+<p>The lists reach much further down today, which changes who the older players are. Annual changes depend on rating level (the floor, opponents, K-factors, regression to the mean), and many of today's older players were first listed late in life, recently, just above a low floor. The abstract's preferred specification therefore adds:</p>
+<ul>
+  <li><strong>Rating level</strong>: a spline in the rating on the earlier list of each change, centred at 1,800, and a level &times; age term.</li>
+  <li><strong>List entry</strong>: years since first listing (capped at 15), entry age in bands (40&ndash;54, 55&ndash;64, 65+, against first listed before 40), and the entry rating above the floor at entry.</li>
+</ul>
+<p>With these controls, \(g(a)\) refers to a reference player: rated 1,800, first listed before 40 and 15+ years ago. As further checks, the model is refitted on players who entered at 2,000+ or 2,200+ (the same entry rule for every cohort), with a player fixed effect on the annual change, and with indicators for the last lists before a player stops.</p>
+
+<h2 id="speed">7. Results (i): speed of decline</h2>
+<figure><img src="../plots/decline40_model_reves.png" alt="Model age profile, cohort change under drift0 and anchor40, and dropout diagnostics, five federations"><figcaption><strong>Figure 10.</strong> Model without level or entry controls. A: annual change of the 1950 cohort by age. B and C: cohort change \(k(a)\) per decade of birth under drift0 and anchor40. D: extra change in the last lists before a player stops, relative to continuing players. E: continuing years minus all years in the age curve. 95% player-bootstrap bands. (The pooled reference curve mentioned in the figure's subtitle is not drawn in this five-country version.)</figcaption></figure>
+<ul>
+  <li><strong>Decline accelerates with age everywhere.</strong> Raw annual losses grow from 5&ndash;10 Elo in the 40s to 12&ndash;21 in the 70s and 16&ndash;26 in the 80s (table in section 3).</li>
+  <li><strong>Countries differ in level, not in shape.</strong> Germany declines least, at about the Czech level in the 50s, with a steep late acceleration after 70. Russia declines fastest at every age. Spain, France and the Czech Republic sit in between and close together. For the 1950 reference cohort, the loss between 60 and 80 is about 250 Elo in Germany and 335 in Spain and France; Russia is steeper.</li>
+  <li><strong>Dropout bends the curve only a little</strong> (panels D and E). Ratings fall faster in the last one or two lists before players stop, especially at 60+. Leaving those years out changes the age curve by less than 0.7 Elo/yr up to 80, except in Russia at 80+ (about 2 Elo/yr).</li>
+</ul>
+
+<h2 id="cohorts">8. Results (ii): differences across cohorts</h2>
+<figure><img src="../plots/decline40_cohorts_reves.png" alt="Model-implied annual change by age for 5-year cohorts, five federations"><figcaption><strong>Figure 11 (abstract, panel B, here without controls).</strong> Model-implied annual change by age for 5-year cohorts, drawn over the ages each cohort reaches in 2005&ndash;2026. Solid: drift0 (no trend in rating drift). Dashed: anchor40 (no cohort change at 40&ndash;49). Lines that stay apart at the same age are cohorts declining at different speeds.</figcaption></figure>
+<p>The table gives the cohort change at 60 and 70: how many Elo/yr more (negative) or less a cohort born a decade later loses at that age, beyond the gap in their 40s (anchor40). The rows move from the plain model to the abstract's preferred specification and to the stricter selection checks. 95% bootstrap intervals in brackets.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Specification</th><th>Age</th><th>Spain</th><th>Germany</th><th>France</th><th>Russia</th><th>Czech Republic</th></tr></thead>
+<tbody>
+<tr><td rowspan="2">No controls</td><td>60</td><td>&minus;1.3 [&minus;2.2, &minus;0.1]</td><td>&minus;1.7 [&minus;2.6, &minus;0.9]</td><td>&minus;1.5 [&minus;2.7, &minus;0.6]</td><td>&minus;1.7 [&minus;3.2, 0.0]</td><td>&minus;0.7 [&minus;2.1, 0.3]</td></tr>
+<tr><td>70</td><td><strong>&minus;3.1</strong> [&minus;4.3, &minus;1.9]</td><td><strong>&minus;3.2</strong> [&minus;4.2, &minus;2.2]</td><td><strong>&minus;2.3</strong> [&minus;4.1, &minus;1.0]</td><td><strong>&minus;1.9</strong> [&minus;4.3, &minus;0.3]</td><td><strong>&minus;2.2</strong> [&minus;3.7, &minus;0.8]</td></tr>
+<tr><td>Current rating</td><td>70</td><td>&minus;2.2 [&minus;3.5, &minus;0.7]</td><td>&minus;2.8 [&minus;3.8, &minus;1.8]</td><td>&minus;1.7 [&minus;3.3, &minus;0.2]</td><td>&minus;1.6 [&minus;3.8, 0.2]</td><td>&minus;1.4 [&minus;3.0, 0.0]</td></tr>
+<tr><td>List entry</td><td>70</td><td>&minus;2.1 [&minus;3.5, &minus;0.6]</td><td>&minus;2.3 [&minus;3.5, &minus;1.4]</td><td>&minus;1.0 [&minus;2.9, 0.5]</td><td>&minus;0.7 [&minus;2.9, 1.2]</td><td>&minus;1.7 [&minus;3.3, &minus;0.3]</td></tr>
+<tr><td rowspan="2"><strong>Rating + entry (abstract)</strong></td><td>60</td><td>&minus;0.6 [&minus;1.7, 0.5]</td><td>&minus;1.2 [&minus;2.1, &minus;0.3]</td><td>&minus;0.6 [&minus;2.1, 0.5]</td><td>&minus;0.6 [&minus;2.1, 1.0]</td><td>0.1 [&minus;1.3, 1.1]</td></tr>
+<tr><td>70</td><td><strong>&minus;2.2</strong> [&minus;3.9, &minus;0.6]</td><td><strong>&minus;2.3</strong> [&minus;3.4, &minus;1.1]</td><td><strong>&minus;1.0</strong> [&minus;3.0, 0.6]</td><td><strong>&minus;0.2</strong> [&minus;2.5, 1.8]</td><td><strong>&minus;0.7</strong> [&minus;2.5, 0.8]</td></tr>
+<tr><td>Entered at 2,000+</td><td>70</td><td>&minus;0.6 [&minus;2.9, 1.5]</td><td>&minus;1.9 [&minus;2.8, &minus;0.9]</td><td>&ndash;</td><td>&minus;1.2 [&minus;3.4, 1.2]</td><td>&minus;1.0 [&minus;2.7, 2.2]</td></tr>
+<tr><td>Entered at 2,200+</td><td>70</td><td>&ndash;</td><td>&minus;1.3 [&minus;3.3, 0.5]</td><td>&minus;0.3 [&minus;9.0, 11.3]</td><td>&minus;0.4 [&minus;4.4, 2.5]</td><td>&minus;0.5 [&minus;3.2, 2.3]</td></tr>
+</tbody></table></div>
+<p>&ndash;: too few changes at that age in the restricted sample.</p>
+<ul>
+  <li><strong>Without controls, later cohorts decline faster at 70 in all five countries</strong>, by 2&ndash;3 Elo/yr per decade of birth, beyond the gap in their 40s. At 60 the gap is about half as large.</li>
+  <li><strong>With rating level and list entry controlled</strong>, the gap stays at about 2 Elo/yr in Spain and Germany and shrinks to 0.2&ndash;1.0 in France, Russia and the Czech Republic, where it is not distinguishable from zero. No country shows later cohorts declining more slowly.</li>
+  <li><strong>Under drift0</strong> the cohort change is negative at every age, including the 40s: at 70, &minus;2.6 (Spain), &minus;5.8 (Germany), &minus;3.1 (France), &minus;10.3 (Russia) and &minus;4.0 (Czech Republic) without controls. The extra amount over anchor40 is the implied drift trend of section 6.2. For Russia the choice of assumption matters most.</li>
+</ul>
+
+<h2 id="checks">9. What could produce the cohort pattern</h2>
+
+<h3>9.1 Rating level</h3>
+<figure><img src="../plots/decline40_level_reves.png" alt="Cohort change and age profile with no, current and entry rating control, and the rating-level curve"><figcaption><strong>Figure 12.</strong> Rating-level check. Top: cohort change \(k(a)\) under both identifications, with no level control, the current rating, or the rating at entry. Middle: annual change by age at rating 1,800 (1950 cohort, drift0). Bottom: the rating-level curve \(h(R) - h(1800)\).</figcaption></figure>
+<p>Older players today are much lower rated (section 4.2), and lower-rated players lose less, or even gain, at the same age. Later cohorts are seen at old ages mainly in recent, low-rated lists, so part of \(k(a)\) could be composition. Controlling the current rating reduces the gap at 70 by 0.3&ndash;0.9 Elo/yr per decade (table in section 8). Figure 12 compares it with the rating at entry, which is free of year-to-year noise but measured at different ages for different cohorts.</p>
+
+<h3>9.2 Selection into the lists</h3>
+<figure><img src="../plots/decline40_selection_reves.png" alt="Cohort change under entry controls and same-entry-rule samples"><figcaption><strong>Figure 13.</strong> Selection check: cohort change \(k(a)\) with entry controls, with entry and rating controls, and in the samples of players who entered at 2,000+ or 2,200+.</figcaption></figure>
+<p>The floor fell from about 2,200 (1971) and 2,000 (the 1990s) to 1,000 (2013 on), so later cohorts reach old age in the lists through a less selective entry, and newly listed adults gain points for a few years. The entry controls reduce the gap at 70 by 1.2&ndash;1.3 Elo/yr in France and Russia, about 1 in Spain and Germany and 0.5 in the Czech Republic; adding the rating control brings the Czech gap down to &minus;0.7. Holding every cohort to the same entry rule (2,000+) leaves a clear gap only in Germany (&minus;1.9 at 70); the 2,200+ samples are too small for single countries at 70.</p>
+
+<h3>9.3 Each player's own rate</h3>
+<figure><img src="../plots/decline40_fe_reves.png" alt="Acceleration of decline and its cohort difference with a player fixed effect"><figcaption><strong>Figure 14.</strong> With a player fixed effect on the annual change (second differences): the acceleration of decline of the cohorts observed at each age, and how it differs per decade of birth, compared with the main model on the same sample.</figcaption></figure>
+<p>Taking annual changes removes each player's level but not each player's rate. With a player fixed effect, only how each player's rate changes as they age identifies the model. Pooled over all federations (<a href="decline.html#ownrate">Decline after 40, section 9</a>), decline still steepens by about 4 Elo/yr per decade of age in the 40s and 7&ndash;8 at 70&ndash;80, as in the main model, and later cohorts' decline still steepens more with age, but imprecisely. Figure 14 shows the same comparison for each of the five countries.</p>
+
+<h3>9.4 Nonlinear cohort effects</h3>
+<figure><img src="../plots/decline_lexis_reves.png" alt="Lexis surface of the annual change and its period differences"><figcaption><strong>Figure 15.</strong> A: mean within-player annual change on the age &times; year plane. B: period differences at the same age (adjacent cohorts), each year's mean over ages removed; diagonal streaks are cohorts declining faster or slower than their neighbours. The &ldquo;All federations&rdquo; panel pools every FIDE federation.</figcaption></figure>
+<figure><img src="../plots/decline_lexis_cohort_reves.png" alt="Nonlinear cohort curve from the Lexis period differences"><figcaption><strong>Figure 16.</strong> The nonlinear part of the cohort effect in the annual change, from year and cohort fixed effects on the period differences, cumulated and linearly detrended (player bootstrap). It needs no APC assumption.</figcaption></figure>
+<p>Period differences at the same age remove the age profile, the year shocks and any linear cohort trend. What is left is cohort curvature. Pooled over all federations (<a href="decline.html#lexis">Decline after 40, section 10</a>) it is a shallow U, small next to the age decline: those born in the late 1940s decline about 1 Elo/yr more slowly than the linear trend implies, those born around 1960 about 1 Elo/yr faster. Figure 16 shows the curve for each of the five countries.</p>
+
+<h2 id="conclusions">10. Conclusions and open questions</h2>
+<p><strong>Conclusion of the abstract.</strong> We find no evidence that recent cohorts age more slowly in this cognitively demanding domain; if anything, late-life decline has become faster. The evidence for &ldquo;faster&rdquo; is strongest in Spain and Germany, where it survives the rating and entry controls; in France, Russia and the Czech Republic it is within the noise once those are controlled. Germany is the only country where the gap also survives the same entry rule for every cohort.</p>
+<p><strong>Open questions for the paper:</strong></p>
+<ul>
+  <li><strong>Which identification to lead with.</strong> anchor40 (no cohort change in the 40s) is the abstract's reading. Russia's implied drift trend (&minus;8.3 Elo/yr per decade) makes its drift0 results hard to interpret; a junior boom of that size (section 4.3) is a plausible source of deflation for adults.</li>
+  <li><strong>How much of the pattern is selection.</strong> The rating and entry controls and the 2,000+ sample point in the same direction, but leave Spain and Germany apart. A direct model of who enters the lists late in life, by cohort, could settle it.</li>
+  <li><strong>Levels versus changes.</strong> Section 5.1 shows that cohorts' levels relative to their contemporaries line up in most countries. Is this consistent with a faster decline of later cohorts at 70, given that the gap builds up only after 60?</li>
+  <li><strong>Country selection.</strong> The first version of the abstract had the United States instead of the Czech Republic. India, Brazil, Argentina and Turkey (in <a href="decline.html#model">Decline after 40</a>) point the same way with less precision and could serve as an out-of-sample check.</li>
+  <li><strong>Women</strong> are pooled with a single term (4,446 women across all federations); a separate analysis would need all federations.</li>
+</ul>
+
+<h2 id="repro">11. Reproducibility</h2>
+<p>The model fits are those of <a href="decline.html#repro">Decline after 40</a> (one fit per federation, so restricting the federations does not change them). The figures here are the same plot scripts run with two environment variables: <code>DECLINE_FEDS</code> keeps only those federations (and drops the pooled fit), and <code>PLOT_TAG</code> adds a suffix to each plot so the nine-country figures are kept.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>Who plays (section 4)</td><td><code>Rscript R/plot_reves_descriptive.R</code></td><td><code>plots/reves_{lexis_players,lexis_elo,age_composition}.png</code></td></tr>
+<tr><td>Five-country figures (sections 5&ndash;9)</td><td><code>DECLINE_FEDS=ESP,GER,FRA,RUS,CZE PLOT_TAG=_reves Rscript R/&lt;script&gt;.R</code> for <code>plot_decline_cohort_level</code>, <code>plot_decline_cohorts</code>, <code>plot_decline40</code>, <code>plot_decline40_level</code>, <code>plot_decline40_selection</code>, <code>plot_decline40_fe</code>, <code>plot_decline_lexis</code></td><td><code>plots/*_reves.png</code></td></tr>
+<tr><td>Table in section 8</td><td>from <code>data/decline40_effects{,_lag,_entry,_lag_entry,_r2000,_r2200}.csv</code>, quantity <code>cohort_slope</code>, model <code>base</code></td><td></td></tr>
+</tbody></table></div>
+<p>Note: with <code>DECLINE_FEDS</code> set, the scripts also rewrite their tables in <code>intermediate/</code> for the five federations; restore the nine-country tables with <code>git checkout -- intermediate/</code> or rerun without the variables.</p>
+
+</main>
+</body>
+</html>
