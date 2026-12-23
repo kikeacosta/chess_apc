@@ -6,7 +6,8 @@
 source("R/plot_common.R")
 opt <- list(min_mean = 0)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- as.numeric(sub(".*=", "", x))
-tag <- if (opt$min_mean > 0) sprintf("_mean%d", as.integer(opt$min_mean)) else ""
+ptag <- if (opt$min_mean > 0) sprintf("_mean%d", as.integer(opt$min_mean)) else ""
+tag <- paste0(tc_tag, ptag)   # results files; save_plot adds the time control to plot names itself
 who <- if (opt$min_mean > 0) sprintf("players averaging %d+", as.integer(opt$min_mean)) else "all players"
 eff <- fread(sprintf("data/apc_fe_effects%s.csv", tag)); fit <- fread(sprintf("data/apc_fe_fit%s.csv", tag))
 pal <- c(All = "grey15", Women = "#C4456B", Men = "#3B6FB6")
@@ -41,7 +42,7 @@ sub_of <- function(gs) paste0(
 ttl <- theme(plot.title = element_text(face = "bold", size = 16))
 p <- row_of("All") + plot_annotation(title = paste0("Within-player age and period effects on Elo, ", who),
                                      subtitle = sub_of("All"), theme = ttl)
-save_plot(p, sprintf("apc_fe_total%s.png", tag), w = 14, h = 6.5)
+save_plot(p, sprintf("apc_fe_total%s.png", ptag), w = 14, h = 6.5)
 p <- wrap_plots(lapply(c("Women", "Men"), row_of), ncol = 1) +
   plot_annotation(title = paste0("Within-player age and period effects on Elo by sex, ", who), subtitle = sub_of(c("Women", "Men")), theme = ttl)
-save_plot(p, sprintf("apc_fe_sex%s.png", tag), w = 14, h = 11.5)
+save_plot(p, sprintf("apc_fe_sex%s.png", ptag), w = 14, h = 11.5)

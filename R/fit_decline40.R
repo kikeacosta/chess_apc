@@ -162,7 +162,7 @@ if (opt$entry == 1) {
 }
 ctrl <- c(unlist(lapply(smooths, `[[`, "cols"), use.names = FALSE), ctrl)
 parts <- c(if (opt$fe == 1) "fe", if (opt$level != "none") opt$level, if (opt$entry == 1) "entry", if (opt$sel != "none") opt$sel)
-tag <- if (length(parts)) paste0("_", paste(parts, collapse = "_")) else ""
+tag <- paste0(tc_tag, if (length(parts)) paste0("_", paste(parts, collapse = "_")))
 rm(p); invisible(gc())
 message(sprintf("%s annual changes, %s players, ages %d-%d", comma(nrow(d)), comma(uniqueN(d$pid)), opt$age_min, opt$age_max))
 

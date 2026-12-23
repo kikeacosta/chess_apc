@@ -120,8 +120,8 @@ fit_group <- function(s) {
 res <- lapply(names(groups), fit_group)
 eff <- rbindlist(lapply(res, `[[`, "eff"), fill = TRUE); fit <- rbindlist(lapply(res, `[[`, "fit"))
 eff[, `:=`(dim = factor(dim, c("Age", "Period", "Cohort")), group = factor(group, groups))]
-fwrite(eff, sprintf("data/apc_elo_spline_effects%s.csv", tag))
-fwrite(fit, sprintf("data/apc_elo_spline_fit%s.csv", tag))
+fwrite(eff, sprintf("data/apc_elo_spline_effects%s%s.csv", tag, tc_tag))
+fwrite(fit, sprintf("data/apc_elo_spline_fit%s%s.csv", tag, tc_tag))
 
 print(fit[, lapply(.SD, function(x) if (is.numeric(x)) round(x, 3) else x)])
 
