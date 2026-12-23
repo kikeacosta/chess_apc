@@ -9,7 +9,7 @@ dir.create("intermediate", showWarnings = FALSE)
 # variable TIME_CONTROL=rapid|blitz switches players and ratings_yearly to that rating system
 # (R/build_rapid_blitz.R, January lists 2013-2026); TIME_CONTROL=standard keeps the standard ratings
 # but only from 2013, for comparisons over the same years. The outputs of the scripts that support it
-# (fit_decline40, fit_apc_fe_spline, fit_apc_elo_spline and their plots, plot_decline_cohort_level)
+# (fit_decline40, fit_apc_fe_spline, fit_apc_elo_spline and their plots, plot_decline_cohort_level, plot_decline_cohorts)
 # get the suffix tc_tag (_rapid, _blitz, _standard13).
 time_control <- Sys.getenv("TIME_CONTROL")
 stopifnot(time_control %in% c("", "standard", "rapid", "blitz"))

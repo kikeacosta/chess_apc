@@ -100,12 +100,13 @@ Source: escacs.cat archive (`raw/fce/`): 2–3 lists/year 2004–2014, monthly f
 | `Rscript R/plot_lexis_change.R [k=3] [min_n=20]` | `lexis_change.png` (+ CSVs) — annual change in players, 100·log(N[a,t]/N[a,t−1]), All / Women / Men side by side; counts smoothed over `k` ages, cells < `min_n` blank. Red vertical bands are list artefacts: 2002 (Jan list limited to Elo 2000+), 2009 (drop in active flags), 2022 (COVID-19 inactivity) |
 
 ### Rapid and blitz
-Set the environment variable `TIME_CONTROL=rapid`, `blitz` or `standard` (standard ratings from 2013 only, for comparison) before `fit_decline40.R`, `plot_decline40.R`, `fit_apc_fe_spline.R`, `plot_apc_fe.R`, `fit_apc_elo_spline.R`, `plot_apc_models.R` or `plot_decline_cohort_level.R`; use `year_min=2013`. Outputs get the suffix `_rapid`, `_blitz` or `_standard13`. Unset, the scripts behave as before. Do not use it with the other scripts: their output names carry no suffix for tables.
+Set the environment variable `TIME_CONTROL=rapid`, `blitz` or `standard` (standard ratings from 2013 only, for comparison) before `fit_decline40.R`, `plot_decline40.R`, `fit_apc_fe_spline.R`, `plot_apc_fe.R`, `fit_apc_elo_spline.R`, `plot_apc_models.R` `plot_decline_cohorts.R` or `plot_decline_cohort_level.R`; use `year_min=2013`. Outputs get the suffix `_rapid`, `_blitz` or `_standard13`. Unset, the scripts behave as before. Do not use it with the other scripts: their output names carry no suffix for tables.
 
 | Script | Output |
 |---|---|
 | `Rscript R/fit_tc_pairs.R [B=100] [from=2013] [to=2026] [tenure=0] [played=0] [covid=0]` | `data/tc_pairs_{effects,fit}*.csv` — decline after 40 in rapid / blitz vs standard for the same players |
 | `Rscript R/fit_tc_level.R` | `intermediate/tc_level.csv` — cohort differences in level at the same age, whole pools and same players |
+| `Rscript R/plot_tc_cohorts.R [min_n=100]` | `tc_cohort_level.png`, `tc_cohort_change.png` (+ CSVs) — mean Elo and annual change after 40 by birth decade, all federations, the three systems side by side |
 | `Rscript R/plot_tc_compare.R` | `tc_active.png`, `tc_pairs.png`, `tc_gap.png`, `tc_pools.png` (+ CSVs) |
 
 ## Notes / caveats
