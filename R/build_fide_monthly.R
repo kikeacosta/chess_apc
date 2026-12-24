@@ -18,7 +18,8 @@
 #   fide_monthly_games.parquet     one row per player x list: fide_id, list_date, rating, games, k, inactive
 #                                  (rated players only; one row group per list, ordered by date)
 #   player_year_activity.parquet   one row per player x year t of data/ratings_yearly (2006 on) with a
-#                                  January rating in both t-1 and t:
+#                                  January rating in both t-1 and t. A rating filled from a nearby list counts
+#                                  too (filled_from in ratings_yearly); its games period does not match exactly:
 #     player_id, fide_id, year, rating_prev, rating
 #     lists, lists_expected    lists the player is on / lists published in the 12 months
 #     games, lists_with_games  games rated in the 12 months, and in how many lists they appear

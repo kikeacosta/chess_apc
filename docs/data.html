@@ -83,15 +83,15 @@
 <p>One January list a year does not show how many games stand behind a year's rating change: its <code>games</code> field covers only the last rating period. <code>R/build_fide_monthly.R</code> therefore reads all 210 standard lists from January 2005 to December 2026 (quarterly to July 2009, every two months to July 2012, monthly since). It writes two tables that go with the panel and do not change it:</p>
 <ul>
   <li><code>fide_monthly_games</code>: one row per rated player and list, with rating, games, K and inactivity flag (62,182,421 rows).</li>
-  <li><code>player_year_activity</code>: one row per annual change, for the 4,798,114 player-years from 2006 on with a January rating in both years. It gives the games of the 12 months, the lists with games and the mean K weighted by games. For the change from January 2024 to January 2025 it also splits the games at the reform of 1 March 2024 and gives the ratings of the February and March 2024 lists.</li>
+  <li><code>player_year_activity</code>: one row per annual change, for the 4,820,189 player-years from 2006 on with a January rating in both years. It gives the games of the 12 months, the lists with games and the mean K weighted by games. For the change from January 2024 to January 2025 it also splits the games at the reform of 1 March 2024 and gives the ratings of the February and March 2024 lists.</li>
 </ul>
 <p>K is printed only from September 2012; earlier values are left missing. The table shows players aged 40&ndash;89 who are active in both January lists.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Change between</th><th class="num">Players</th><th class="num">Mean games</th><th class="num">Without games</th><th class="num">Mean K</th></tr></thead>
 <tbody>
-<tr><td>Jan 2007 &ndash; Jan 2008</td><td class="num">22,969</td><td class="num">13.2</td><td class="num">19.1%</td><td class="num">&mdash;</td></tr>
-<tr><td>Jan 2009 &ndash; Jan 2010</td><td class="num">20,432</td><td class="num">18.6</td><td class="num">0.2%</td><td class="num">&mdash;</td></tr>
-<tr><td>Jan 2013 &ndash; Jan 2014</td><td class="num">35,853</td><td class="num">16.8</td><td class="num">0.0%</td><td class="num">15.6</td></tr>
+<tr><td>Jan 2007 &ndash; Jan 2008</td><td class="num">23,097</td><td class="num">13.1</td><td class="num">19.4%</td><td class="num">&mdash;</td></tr>
+<tr><td>Jan 2009 &ndash; Jan 2010</td><td class="num">20,645</td><td class="num">18.5</td><td class="num">0.5%</td><td class="num">&mdash;</td></tr>
+<tr><td>Jan 2013 &ndash; Jan 2014</td><td class="num">36,231</td><td class="num">16.8</td><td class="num">0.1%</td><td class="num">15.6</td></tr>
 <tr><td>Jan 2015 &ndash; Jan 2016</td><td class="num">42,338</td><td class="num">16.7</td><td class="num">0.0%</td><td class="num">20.8</td></tr>
 <tr><td>Jan 2019 &ndash; Jan 2020</td><td class="num">58,414</td><td class="num">15.3</td><td class="num">0.0%</td><td class="num">20.9</td></tr>
 <tr><td>Jan 2020 &ndash; Jan 2021</td><td class="num">74,654</td><td class="num">4.5</td><td class="num">38.9%</td><td class="num">21.2</td></tr>
@@ -101,14 +101,14 @@
 </tbody></table></div>
 <p><strong>Checks</strong> (<code>R/check_fide_monthly.R</code>):</p>
 <ul>
-  <li>All 5,357,980 January ratings, games and flags equal those of <code>ratings_yearly</code>.</li>
+  <li>All 5,357,980 published January ratings, games and flags equal those of <code>ratings_yearly</code>. The 13,418 rows it has more are the filled ones (C14).</li>
   <li>The number of games is present in every list, and K in every list since September 2012.</li>
   <li>Ratings move without games in under 3% of cases per list to early 2024, with one exception (5.5% in January 2009). The March 2024 list, where the new scale starts, is the expected break: 85%.</li>
   <li>From May 2024 that share is higher and irregular: 9% in that list, 2&ndash;3% in late 2024, and 10&ndash;12% of players without games from December 2025 to April 2026. Most of these changes are of 1&ndash;3 points in both directions, and their net effect on a year's change after 40 averages about zero. The lists do not say why.</li>
 </ul>
 <p><strong>What to keep in mind when using them:</strong></p>
 <ul>
-  <li><strong>Some lists leave out whole federations</strong>, which return in a later list. When a January is affected (among others Argentina in 2010 and 2013, Cuba in 2011, Ecuador in 2011, 2013 and 2014), at least two annual changes of its players are missing. In the worst years, 2010 and 2013, 1.2% of active players aged 40&ndash;89 miss the January list and come back later. When only lists in between are affected, <code>lists</code> is below <code>lists_expected</code> and the games may be too few: 7.8% of the rows for 2009&ndash;2010, because of the November 2009 list, and at most 1.2% in any other year.</li>
+  <li><strong>Some lists leave out whole federations</strong>, which return in a later list. When a January is affected (among others Argentina in 2010 and 2013, Cuba in 2011, Ecuador in 2011, 2013 and 2014), its players have the filled rating of C14, so their annual changes are in the table: 22,075 rows start or end at a filled January. In those rows at least one of the two ratings comes from a list up to 6 months before or 7 months after January, so the games of the 12 months do not match the rating change exactly. To leave them out, use <code>filled_from</code> in <code>ratings_yearly</code>. With the fill, at most 0.2% of active players aged 40&ndash;89 miss a January and come back later (1.2% in 2010 and 2013 without it). A player who is not on every list of the year has <code>lists</code> below <code>lists_expected</code>, and the games may be too few: 9.7% of the rows for 2009&ndash;2010, mostly because of the November 2009 list, 3.4% for 2012&ndash;2013, 2.2% for 2010&ndash;2011 and at most 1.4% in any other year.</li>
   <li><strong>&ldquo;Active&rdquo; has not always meant the same.</strong> From 2009 on, an active player has nearly always played in the last 12 months. Before 2009, and again in the pandemic years, about 20% and 35&ndash;39% of active players had no games, so their rating could not move.</li>
   <li><strong>Ratings react faster since 2014&ndash;15.</strong> K after 40 rose from about 15.5 to 21 with no matching fall in games, so the same results move a rating about a third more than before.</li>
   <li><strong>Among active players, games fall little with age</strong>: in 2025, 14.2 a year at 40&ndash;49 and 12.9 at 80&ndash;89. This describes those who keep playing, not those who stop.</li>
@@ -189,7 +189,7 @@
 <tr><td>C4</td><td><strong>Duplicate people.</strong> A player who received a new FIDE ID (for example after a federation change, as with Gelfand) appears twice.</td>
 <td>Careers are cut short, which slightly understates career length and adds spurious entries.</td>
 <td>Known limitation, not corrected. Such cases are rare among 2200+ players.</td></tr>
-<tr><td>C5</td><td><strong>Varying list frequency.</strong> 1&ndash;4 lists per year before 2002, and a single January list per year in the downloaded FIDE series. The lists in between are used only for games and K (section 2.1).</td>
+<tr><td>C5</td><td><strong>Varying list frequency.</strong> 1&ndash;4 lists per year before 2002, and a single January list per year in the downloaded FIDE series. The lists in between are used for games and K (section 2.1) and to fill federations left out of a January list (C14).</td>
 <td>Mixing list months would put players at different points within a year and change the meaning of age.</td>
 <td>One rating per player-year: the <em>first</em> published list of the year (January from 1975; May or July before then).</td></tr>
 <tr><td>C6</td><td><strong>Changing rating floor.</strong> Only players above a minimum rating appear. The floor was 2200 in 1971 and fell step by step: about 2000 around 2001&ndash;2002, 1400 around 2008, 1200 in 2012 and 1000 in 2013. The 2024 reform raised it to 1400 (first visible in the January 2025 list) and adjusted low ratings upward. Women's lists had lower floors in the 1970s and 1980s.</td>
@@ -228,7 +228,7 @@
   <li><strong>Elo is relative.</strong> Ratings are measured against the pool of rated players, whose level can drift (C10). No analysis can tell real change in strength over time from a shift in the rating scale.</li>
   <li><strong>Only rated, active players are observed.</strong> People who never played rated chess, or who stopped, are not seen. Statements about "players" mean FIDE-rated active players.</li>
   <li><strong>Unhandled linkage errors</strong> (C4), and possible residual ID splicing, add noise to careers.</li>
-  <li><strong>Annual resolution.</strong> One list per year discards change within the year. The lists between Januaries are read only for the number of games and the K-factor (section 2.1); no model uses them yet.</li>
+  <li><strong>Annual resolution.</strong> One list per year discards change within the year. The lists between Januaries are read for the number of games and the K-factor (section 2.1), which no model uses yet, and to fill federations left out of a January list (C14).</li>
   <li><strong>Federation</strong> is the federation of registration, not residence or nationality, and some analyses apply the current federation to the whole career (C13).</li>
 </ul>
 
