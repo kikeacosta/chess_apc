@@ -5,7 +5,20 @@ suppressPackageStartupMessages({
 dir.create("plots", showWarnings = FALSE)
 dir.create("intermediate", showWarnings = FALSE)
 
-load_tbl <- function(n) as.data.table(read_parquet(sprintf("data/%s.parquet", n)))
+# Time control. By default the scripts use the standard (classical) ratings, 1967-2026. The environment
+# variable TIME_CONTROL=rapid|blitz switches players and ratings_yearly to that rating system
+# (R/build_rapid_blitz.R, January lists 2013-2026); TIME_CONTROL=standard keeps the standard ratings
+# but only from 2013, for comparisons over the same years. The outputs of the scripts that support it
+# (fit_decline40, fit_apc_fe_spline, fit_apc_elo_spline and their plots, plot_decline_cohort_level, plot_decline_cohorts)
+# get the suffix tc_tag (_rapid, _blitz, _standard13).
+time_control <- Sys.getenv("TIME_CONTROL")
+stopifnot(time_control %in% c("", "standard", "rapid", "blitz"))
+tc_tag <- if (nzchar(time_control)) c(standard = "_standard13", rapid = "_rapid", blitz = "_blitz")[[time_control]] else ""
+load_tbl <- function(n) {
+  own <- n %in% c("players", "ratings_yearly") && time_control %in% c("rapid", "blitz")
+  x <- as.data.table(read_parquet(sprintf("data/%s%s.parquet", n, if (own) paste0("_", time_control) else "")))
+  if (n == "ratings_yearly" && nzchar(time_control)) x[year >= 2013] else x
+}
 
 # Federations analysed in the decline-after-40 scripts (fit_decline40.R, plot_decline*.R) and their labels.
 decline_feds <- c("ESP", "GER", "FRA", "RUS", "CZE", "IND", "BRA", "ARG", "TUR")
@@ -19,7 +32,7 @@ fed_label <- function(f) ifelse(f %in% names(fed_names), fed_names[f], f)
 decline_subset <- Sys.getenv("DECLINE_FEDS")
 if (nzchar(decline_subset)) decline_feds <- strsplit(decline_subset, ",")[[1]]
 keep_feds <- function(dt) if (nzchar(decline_subset) && "group" %in% names(dt)) dt[group %in% decline_feds] else dt
-plot_tag <- Sys.getenv("PLOT_TAG")
+plot_tag <- paste0(tc_tag, Sys.getenv("PLOT_TAG"))
 # One fixed colour per federation, so adding a federation never recolours the others.
 fed_pal <- c(Spain = "#C4456B", Germany = "#E8A33D", France = "#3B6FB6", Russia = "#5BA36B", `Czech Republic` = "#7A1F5C",
              India = "#D9622B", Brazil = "#2A9D8F", Argentina = "#7FA7D9", Turkey = "#8C564B", `All federations` = "grey15")
@@ -72,6 +85,10 @@ lexis_cohort_layers <- function(years, ages, step = 10, colour = "grey50", grid 
 }
 
 save_plot <- function(p, file, w = 9, h = 6) {
+  if (nzchar(time_control)) {   # the shared titles say "Elo": name the rating system
+    cap <- sprintf("Rating system: FIDE %s, January lists 2013-2026.", time_control)
+    p <- p + if (inherits(p, "patchwork")) plot_annotation(caption = cap) else labs(caption = cap)
+  }
   file <- sub("[.]png$", paste0(plot_tag, ".png"), file)
   ggsave(file.path("plots", file), p, width = w, height = h, dpi = 150, bg = "white")
   message("saved plots/", file)

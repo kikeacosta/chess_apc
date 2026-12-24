@@ -57,8 +57,8 @@ three_panels <- function(eff, dr, age_title, per_title, coh_title, rows_of = gro
   wrap_plots(rows, ncol = 1) & theme(legend.position = "none")
 }
 
-eff <- fread(if (toprank) "data/apc_toprank_effects.csv" else sprintf("data/apc_elo_spline_effects%s.csv", tag))
-fit <- fread(if (toprank) "data/apc_toprank_fit.csv" else sprintf("data/apc_elo_spline_fit%s.csv", tag))
+eff <- fread(if (toprank) "data/apc_toprank_effects.csv" else sprintf("data/apc_elo_spline_effects%s%s.csv", tag, tc_tag))
+fit <- fread(if (toprank) "data/apc_toprank_fit.csv" else sprintf("data/apc_elo_spline_fit%s%s.csv", tag, tc_tag))
 dr <- fit[, .(group, pct = net_drift_pct, pct_lo = drift_pct_lo, pct_hi = drift_pct_hi)]
 if (toprank) dr[, lab := fit[, sprintf("%s drift %+.2f Elo/yr [%+.2f, %+.2f]", group, drift_elo, drift_elo_lo, drift_elo_hi)]]
 r2_of <- function(gs) paste(fit[group %in% gs, sprintf("%s R2 = %.3f", group, r2)], collapse = ", ")

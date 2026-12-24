@@ -14,7 +14,7 @@ An age–period–cohort (APC) study of chess ratings. The project:
 | `data/` | the built database and model results (`.csv.gz` / `.parquet` / `.csv`, ≈220 MB) | no — rebuild with the scripts |
 | `intermediate/` | small CSV tables behind the descriptive plots (counts, Lexis matrices, age distributions) | yes |
 | `plots/` | figures (`.png`) | yes |
-| `docs/` | write-up as HTML pages: `data.html` (sources, database, samples, data challenges) and one page per analysis with its methods and results: `descriptive.html`, `apc.html`, `games.html`, `countries.html`, `decline.html`, and `reves.html` (the REVES 2027 abstract developed for five European federations) | yes |
+| `docs/` | write-up as HTML pages: `data.html` (sources, database, samples, data challenges) and one page per analysis with its methods and results: `descriptive.html`, `apc.html`, `games.html`, `countries.html`, `decline.html`, `rapid_blitz.html`, and `reves.html` (the REVES 2027 abstract developed for five European federations) | yes |
 
 ## Pipeline
 ```
@@ -27,6 +27,7 @@ Rscript R/check_fide.R         # optional: field coverage of every FIDE list
 Rscript R/build_age_period.R   # data/age_period_elo
 Rscript R/build_catalan.R      # data/catalan_*
 Rscript R/fetch_population.R   # raw/worldbank/population.csv (for world maps)
+Rscript R/build_rapid_blitz.R tc=rapid download=TRUE   # and tc=blitz: data/{ratings_yearly,players}_{rapid,blitz}
 Rscript R/build_twic.R         # raw/twic/ -> data/twic_games, twic_player_games (game level, 2012+)
 ```
 To explore the data interactively, `source("R/load_data.R")` in an R session at the project root: it loads `players`, `ratings_yearly`, `active` (active player-years with age and cohort) and `age_period_elo`, makes the larger tables load on first use, and adds the helpers `find_player()`, `elo_history()`, `results()` and `result()`.
@@ -40,6 +41,7 @@ Packages: `data.table`, `arrow`, `stringi`, `readxl`, `WDI`, `ggplot2`, `scales`
 |---|---|---|
 | OlimpBase `Elo/data/elo1967-2001.zip` (`all.csv`) | 1967–2001, every list (1–4 per year) | digitized FIDE lists; full birth dates for many; FIDE IDs from Jul 1990 |
 | FIDE `download/janYYfrl.zip`, `standard_janYYfrl.zip` | Jan 2002 – Jan 2026 | official standard lists (one per year) |
+| FIDE `download/rapid_janYYfrl.zip`, `blitz_janYYfrl.zip` (in `raw/fide_rapid`, `raw/fide_blitz`) | Jan 2013 – Jan 2026 | official rapid and blitz lists (first ones: Jul 2012) |
 | FIDE `download/monYYfrl.zip`, `standard_`, `rapid_`, `blitz_monYYfrl.zip` (in `raw/fide_monthly/`) | standard: every list 2001–2026; rapid and blitz: Jul 2012 – Dec 2026 | all published lists, see below; not yet used by `R/build.R` |
 | FIDE `download/players_list.zip` | Dec 2026 | full register: sex, birth year, federation, title |
 
@@ -114,6 +116,16 @@ Source: escacs.cat archive (`raw/fce/`): 2–3 lists/year 2004–2014, monthly f
 | `Rscript R/plot_lexis.R` | `lexis.png` (+ age × year count CSVs) — Lexis surfaces of active players, All / Women / Men side by side, shared colour scale, cohort labels on the edges |
 | `Rscript R/plot_lexis_change.R [k=3] [min_n=20]` | `lexis_change.png` (+ CSVs) — annual change in players, 100·log(N[a,t]/N[a,t−1]), All / Women / Men side by side; counts smoothed over `k` ages, cells < `min_n` blank. Red vertical bands are list artefacts: 2002 (Jan list limited to Elo 2000+), 2009 (drop in active flags), 2022 (COVID-19 inactivity) |
 
+### Rapid and blitz
+Set the environment variable `TIME_CONTROL=rapid`, `blitz` or `standard` (standard ratings from 2013 only, for comparison) before `fit_decline40.R`, `plot_decline40.R`, `fit_apc_fe_spline.R`, `plot_apc_fe.R`, `fit_apc_elo_spline.R`, `plot_apc_models.R` `plot_decline_cohorts.R` or `plot_decline_cohort_level.R`; use `year_min=2013`. Outputs get the suffix `_rapid`, `_blitz` or `_standard13`. Unset, the scripts behave as before. Do not use it with the other scripts: their output names carry no suffix for tables.
+
+| Script | Output |
+|---|---|
+| `Rscript R/fit_tc_pairs.R [B=100] [from=2013] [to=2026] [tenure=0] [played=0] [covid=0]` | `data/tc_pairs_{effects,fit}*.csv` — decline after 40 in rapid / blitz vs standard for the same players |
+| `Rscript R/fit_tc_level.R` | `intermediate/tc_level.csv` — cohort differences in level at the same age, whole pools and same players |
+| `Rscript R/plot_tc_cohorts.R [min_n=100]` | `tc_cohort_level.png`, `tc_cohort_change.png` (+ CSVs) — mean Elo and annual change after 40 by birth decade, all federations, the three systems side by side |
+| `Rscript R/plot_tc_compare.R` | `tc_active.png`, `tc_pairs.png`, `tc_gap.png`, `tc_pools.png` (+ CSVs) |
+
 ## Notes / caveats
 - `player_id` = FIDE ID. Pre-1990 players are linked to their later FIDE ID through OlimpBase's canonical name; ~2.7k players who never got an ID have `player_id = "OB:<name>"`.
 - The Jan 1990 list used an older ID numbering, so those IDs are ignored.
@@ -122,4 +134,4 @@ Source: escacs.cat archive (`raw/fce/`): 2–3 lists/year 2004–2014, monthly f
 - **Inactive players keep a frozen rating in FIDE lists** (e.g. Kasparov 2812 to this day). Filter `inactive == FALSE` for "active" Elo.
 - Rating floors changed over time (2200 → 2000 in 2002 → 1000 → 1400 in 2024), so early years only contain strong players.
 - Sex before 2013 comes from FIDE's "w" flag; the current FIDE register overrides it when available.
-- Only standard (classical) ratings. Peak is from the lists used here, not FIDE's true monthly peak.
+- The main tables hold only standard (classical) ratings; rapid and blitz are separate tables (`_rapid`, `_blitz`). Peak is from the lists used here, not FIDE's true monthly peak.

@@ -6,9 +6,10 @@
 #                                over the ages each cohort is observed in 2005-2026
 # Usage: Rscript R/plot_decline40.R
 source("R/plot_common.R")
-eff <- fread("data/decline40_effects.csv"); fit <- fread("data/decline40_fit.csv")
+eff <- fread(sprintf("data/decline40_effects%s.csv", tc_tag)); fit <- fread(sprintf("data/decline40_fit%s.csv", tc_tag))
 eff <- keep_feds(eff); fit <- keep_feds(fit)
 lab <- fed_label
+y0 <- if (nzchar(time_control)) 2013 else 2005   # first list used
 lv <- lab(c(setdiff(unique(eff$group), "Pooled"), "Pooled"))
 eff[, grp := factor(lab(group), levels = lv)]; fit[, grp := factor(lab(group), levels = lv)]
 pal <- fed_pal[lv]
@@ -57,7 +58,7 @@ pD <- ggplot(ex, aes(grp, value, colour = when)) +
 
 fl <- fit[order(grp)]
 sub <- paste0(
-  "Within-player annual change (Jan list to next Jan list, 2005-2026, players active in both lists, 2024 reform boost undone) = g(age) + cohort x k(age) + women term ",
+  "Within-player annual change (Jan list to next Jan list, ", y0, "-2026, players active in both lists, 2024 reform boost undone) = g(age) + cohort x k(age) + women term ",
   "+ country x year shocks with each country's mean and linear trend removed.\nBands: 95% player bootstrap (clipped at -16 and +14 in B and C). Grey dashed: all federations, for reference. ",
   "Players: ", paste(fl[, sprintf("%s %s", grp, comma(players))], collapse = ", "), ".\n",
   "Assumed throughout: no mean pool-wide rating inflation (an inflation of x Elo/yr would make every rate in A x Elo/yr more negative).\n",
@@ -74,7 +75,7 @@ w <- dcast(eff[model == "base" & quantity %in% c("rate", "cohort_slope") & varia
            grp + variant + age ~ quantity, value.var = "value")
 coh <- data.table(born = seq(1930, 1975, 5))
 r <- w[, .(born = coh$born, rate = rate + (coh$born - 1950) / 10 * cohort_slope), by = .(grp, variant, age)]
-r <- r[between(age, 2005 - born, 2025 - born)]
+r <- r[between(age, y0 - born, 2025 - born)]
 r[, variant := factor(variant, levels = c("drift0", "anchor40"),
                       labels = c("drift0 (no drift trend)", "anchor40 (no cohort change at 40-49)"))]
 p2 <- ggplot(r, aes(age, rate, colour = born, group = interaction(born, variant), linetype = variant)) +
@@ -87,7 +88,7 @@ p2 <- ggplot(r, aes(age, rate, colour = born, group = interaction(born, variant)
   scale_x_continuous(breaks = seq(40, 90, 10)) +
   guides(colour = guide_colourbar(barwidth = 15, barheight = 0.6)) +
   labs(title = "Model-implied annual Elo change by age for 5-year birth cohorts",
-       subtitle = paste0("g(age) + cohort x k(age) from R/fit_decline40.R, drawn over the ages each cohort reaches in 2005-2026 lists.\n",
+       subtitle = paste0("g(age) + cohort x k(age) from R/fit_decline40.R, drawn over the ages each cohort reaches in ", y0, "-2026 lists.\n",
                          "Solid: no trend in pool-wide drift. Dashed: decline at 40-49 assumed equal across cohorts. ",
                          "Lines that stay apart at the same age = cohorts declining at different speeds."),
        x = "Age", y = "Elo change per year")

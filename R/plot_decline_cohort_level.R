@@ -135,8 +135,8 @@ g4 <- ggplot(c4, aes(year, mean, colour = decade, fill = decade)) +
        x = "Year (Jan list)", y = "Elo vs 40-49s of the same year")
 save_plot(g4, "decline_cohort_level_rel_year.png", w = 16, h = 1.4 + 4.6 * frow)
 
-fwrite(c1, "intermediate/decline_cohort_level.csv")
-fwrite(c2, "intermediate/decline_cohort_level_year.csv")
-fwrite(c3, "intermediate/decline_cohort_level_rel.csv")
-fwrite(c4, "intermediate/decline_cohort_level_rel_year.csv")
+fwrite(c1, sprintf("intermediate/decline_cohort_level%s.csv", tc_tag))
+fwrite(c2, sprintf("intermediate/decline_cohort_level_year%s.csv", tc_tag))
+fwrite(c3, sprintf("intermediate/decline_cohort_level_rel%s.csv", tc_tag))
+fwrite(c4, sprintf("intermediate/decline_cohort_level_rel_year%s.csv", tc_tag))
 message("wrote intermediate/decline_cohort_level{,_year,_rel,_rel_year}.csv")

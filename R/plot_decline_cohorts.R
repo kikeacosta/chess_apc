@@ -62,7 +62,7 @@ shocks <- d[, {
 }, by = country]
 d <- merge(d, shocks[, .(country, year, shock)], by = c("country", "year"))
 d[, adj_change := change - shock]
-fwrite(shocks, "intermediate/decline_year_shocks.csv")
+fwrite(shocks, sprintf("intermediate/decline_year_shocks%s.csv", tc_tag))
 cell_stats <- function(x) list(n = length(x), mean = mean(x), se = sd(x) / sqrt(length(x)))
 
 pal_dec <- function(levels) setNames(colorRampPalette(c("#7A1F5C", "#C4456B", "#E8A33D", "#5BA36B", "#3B6FB6", "#1F2F5C"))(length(levels)), levels)
@@ -84,7 +84,7 @@ g1 <- ggplot(c1, aes(age2, mean, colour = decade, fill = decade)) +
   guides(colour = guide_legend(nrow = 1), fill = guide_legend(nrow = 1)) +
   labs(title = "How fast does Elo fall after 40? Mean annual change by age and birth decade",
        subtitle = paste0(note, "\n2-year age bins, cells with fewer than ", opt$min_n,
-                         " changes dropped; bands: 95% CI. Each decade covers the ages it reached in 2005-2026."),
+                         " changes dropped; bands: 95% CI. Each decade covers the ages it reached in ", opt$year_min, "-2026."),
        x = "Age at start of year", y = "Elo change per year")
 save_plot(g1, "decline_cohort_rate.png", w = 16, h = 1.2 + 4.6 * frow)
 
@@ -146,5 +146,5 @@ g3 <- fixed_panel(c3, "mean", "se", "Mean annual change at fixed ages, by calend
 save_plot(g3, "decline_cohort_fixed_age.png", w = 16, h = 1.4 + 3.8 * 2 * frow)
 
 fwrite(d[, .(n = .N, players = uniqueN(player_id), mean_change = mean(change), sd_change = sd(change)),
-         by = .(federation, cohort5, age)][order(federation, cohort5, age)], "intermediate/decline_cohort_cells.csv")
+         by = .(federation, cohort5, age)][order(federation, cohort5, age)], sprintf("intermediate/decline_cohort_cells%s.csv", tc_tag))
 message("wrote intermediate/decline_cohort_cells.csv")

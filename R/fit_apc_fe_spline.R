@@ -27,7 +27,7 @@ opt <- list(year_min = 2005, age_min = 8, age_max = 85, min_n = 100, df_age = 10
             df_women = 6, B = 200, seed = 1, min_mean = 0)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- as.numeric(sub(".*=", "", x))
 set.seed(opt$seed)
-tag <- if (opt$min_mean > 0) sprintf("_mean%d", as.integer(opt$min_mean)) else ""
+tag <- paste0(tc_tag, if (opt$min_mean > 0) sprintf("_mean%d", as.integer(opt$min_mean)))
 
 panel <- active_panel()[!is.na(age) & between(age, opt$age_min, opt$age_max) & year >= opt$year_min &
                           sex %in% c("M", "F"), .(player_id, sex, age, year, rating = as.numeric(rating))]
