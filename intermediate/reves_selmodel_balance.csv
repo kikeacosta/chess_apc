@@ -1,0 +1,201 @@
+group,spec,var,slope
+ESP,none,Entry rating,-117.421088088486
+ESP,none,Entered at 55+,-27.0448128605981
+ESP,none,Entered below 1600,17.4936574833034
+ESP,none,Listed < 5 years,-30.0188757071927
+ESP,none,Current rating,-165.825325906334
+ESP,drop_step,Entry rating,-124.19929861001
+ESP,drop_step,Entered at 55+,-26.1678414889195
+ESP,drop_step,Entered below 1600,18.5713058042634
+ESP,drop_step,Listed < 5 years,-29.8459652442154
+ESP,drop_step,Current rating,-170.884952764158
+ESP,drop_career,Entry rating,-155.107314569011
+ESP,drop_career,Entered at 55+,-22.6155107505262
+ESP,drop_career,Entered below 1600,22.6317893247633
+ESP,drop_career,Listed < 5 years,-29.4655491328219
+ESP,drop_career,Current rating,-192.914104251455
+ESP,entry,Entry rating,-19.1720376930056
+ESP,entry,Entered at 55+,0.403234329493829
+ESP,entry,Entered below 1600,2.17521551282823
+ESP,entry,Listed < 5 years,3.26547821553916
+ESP,entry,Current rating,-61.1858681658579
+ESP,entry_cap,Entry rating,-6.61287175467363
+ESP,entry_cap,Entered at 55+,-2.88046832729806
+ESP,entry_cap,Entered below 1600,1.57285127598784
+ESP,entry_cap,Listed < 5 years,0.361035216494844
+ESP,entry_cap,Current rating,-49.674403655585
+ESP,entry_age,Entry rating,-246.486728946896
+ESP,entry_age,Entered at 55+,0.0920034539480477
+ESP,entry_age,Entered below 1600,27.610513645927
+ESP,entry_age,Listed < 5 years,1.44386695451922
+ESP,entry_age,Current rating,-260.621462439007
+ESP,entry_rating,Entry rating,1.33927243873263
+ESP,entry_rating,Entered at 55+,-36.6990209582934
+ESP,entry_rating,Entered below 1600,-0.00976418456449188
+ESP,entry_rating,Listed < 5 years,-40.6530115551381
+ESP,entry_rating,Current rating,-70.0365569093277
+ESP,entry_drop,Entry rating,-17.7459697564273
+ESP,entry_drop,Entered at 55+,0.215213391350398
+ESP,entry_drop,Entered below 1600,2.34136844162253
+ESP,entry_drop,Listed < 5 years,3.00067207206311
+ESP,entry_drop,Current rating,-53.0282509478593
+GER,none,Entry rating,-71.7574948535535
+GER,none,Entered at 55+,-22.5421392284008
+GER,none,Entered below 1600,8.02544220864457
+GER,none,Listed < 5 years,-26.8365294991477
+GER,none,Current rating,-113.057528734204
+GER,drop_step,Entry rating,-81.3755551685778
+GER,drop_step,Entered at 55+,-21.2145933958108
+GER,drop_step,Entered below 1600,8.92184233044863
+GER,drop_step,Listed < 5 years,-26.4023651577669
+GER,drop_step,Current rating,-121.155425403869
+GER,drop_career,Entry rating,-119.022275722771
+GER,drop_career,Entered at 55+,-15.4881995894828
+GER,drop_career,Entered below 1600,11.3367977782864
+GER,drop_career,Listed < 5 years,-24.7032281247659
+GER,drop_career,Current rating,-153.652985318765
+GER,entry,Entry rating,-13.3604532472315
+GER,entry,Entered at 55+,-0.451024385517396
+GER,entry,Entered below 1600,0.865124077055541
+GER,entry,Listed < 5 years,3.45321136581231
+GER,entry,Current rating,-51.3551134135333
+GER,entry_cap,Entry rating,-15.8527391502587
+GER,entry_cap,Entered at 55+,-1.22219396875041
+GER,entry_cap,Entered below 1600,1.1005827045519
+GER,entry_cap,Listed < 5 years,1.79321704447482
+GER,entry_cap,Current rating,-53.8668860803304
+GER,entry_age,Entry rating,-173.160696863208
+GER,entry_age,Entered at 55+,-0.218079292971881
+GER,entry_age,Entered below 1600,13.7860436583199
+GER,entry_age,Listed < 5 years,1.68133255800191
+GER,entry_age,Current rating,-194.426056053759
+GER,entry_rating,Entry rating,-3.97746007680222
+GER,entry_rating,Entered at 55+,-29.4176940302577
+GER,entry_rating,Entered below 1600,0.515670703799173
+GER,entry_rating,Listed < 5 years,-33.2826062422282
+GER,entry_rating,Current rating,-55.1554308278429
+GER,entry_drop,Entry rating,-14.6586590642948
+GER,entry_drop,Entered at 55+,-0.162554645554066
+GER,entry_drop,Entered below 1600,1.04195551899963
+GER,entry_drop,Listed < 5 years,3.76988332346423
+GER,entry_drop,Current rating,-50.5372735666645
+FRA,none,Entry rating,-133.224110710508
+FRA,none,Entered at 55+,-26.3524854474283
+FRA,none,Entered below 1600,20.4974389515081
+FRA,none,Listed < 5 years,-34.6454330113157
+FRA,none,Current rating,-180.178941503982
+FRA,drop_step,Entry rating,-143.105504637623
+FRA,drop_step,Entered at 55+,-25.2674028237019
+FRA,drop_step,Entered below 1600,21.8707438348328
+FRA,drop_step,Listed < 5 years,-34.0509186015702
+FRA,drop_step,Current rating,-188.237544687443
+FRA,drop_career,Entry rating,-178.278043560421
+FRA,drop_career,Entered at 55+,-21.6630604177382
+FRA,drop_career,Entered below 1600,26.5643264376351
+FRA,drop_career,Listed < 5 years,-31.8935001720712
+FRA,drop_career,Current rating,-217.162298369964
+FRA,entry,Entry rating,-20.3636856786566
+FRA,entry,Entered at 55+,0.465880445376909
+FRA,entry,Entered below 1600,2.5501295949659
+FRA,entry,Listed < 5 years,4.2380109762125
+FRA,entry,Current rating,-52.2284396951626
+FRA,entry_cap,Entry rating,-15.8234657528988
+FRA,entry_cap,Entered at 55+,-2.50413025456211
+FRA,entry_cap,Entered below 1600,2.04731823493266
+FRA,entry_cap,Listed < 5 years,1.1511938502393
+FRA,entry_cap,Current rating,-50.7526742269731
+FRA,entry_age,Entry rating,-273.948995054826
+FRA,entry_age,Entered at 55+,0.303635774251217
+FRA,entry_age,Entered below 1600,34.6538324166142
+FRA,entry_age,Listed < 5 years,1.4274971153587
+FRA,entry_age,Current rating,-280.661117292354
+FRA,entry_rating,Entry rating,-3.47507209457429
+FRA,entry_rating,Entered at 55+,-36.2303329966087
+FRA,entry_rating,Entered below 1600,0.334662262513292
+FRA,entry_rating,Listed < 5 years,-45.5819831094995
+FRA,entry_rating,Current rating,-75.2321627361374
+FRA,entry_drop,Entry rating,-18.8284991315104
+FRA,entry_drop,Entered at 55+,0.615683832240032
+FRA,entry_drop,Entered below 1600,2.05721474114138
+FRA,entry_drop,Listed < 5 years,4.47236169032844
+FRA,entry_drop,Current rating,-49.6580688082934
+RUS,none,Entry rating,-152.687904130669
+RUS,none,Entered at 55+,-18.8464751473137
+RUS,none,Entered below 1600,10.6187332982516
+RUS,none,Listed < 5 years,-17.3888301870278
+RUS,none,Current rating,-216.415438493508
+RUS,drop_step,Entry rating,-171.044151005897
+RUS,drop_step,Entered at 55+,-16.5830284223537
+RUS,drop_step,Entered below 1600,12.4382097486908
+RUS,drop_step,Listed < 5 years,-15.8879037080833
+RUS,drop_step,Current rating,-229.824887666083
+RUS,drop_career,Entry rating,-211.607057504203
+RUS,drop_career,Entered at 55+,-10.3570453389926
+RUS,drop_career,Entered below 1600,15.382738817477
+RUS,drop_career,Listed < 5 years,-11.4552223075597
+RUS,drop_career,Current rating,-260.124060532151
+RUS,entry,Entry rating,-6.62106398628368
+RUS,entry,Entered at 55+,-0.348703575322297
+RUS,entry,Entered below 1600,0.636797248321896
+RUS,entry,Listed < 5 years,2.50071532267249
+RUS,entry,Current rating,-92.1333212105709
+RUS,entry_cap,Entry rating,-23.2598689804293
+RUS,entry_cap,Entered at 55+,-2.88893220516846
+RUS,entry_cap,Entered below 1600,1.69054708727884
+RUS,entry_cap,Listed < 5 years,0.968111507418111
+RUS,entry_cap,Current rating,-101.33081207824
+RUS,entry_age,Entry rating,-225.005824030471
+RUS,entry_age,Entered at 55+,-1.38787387755768
+RUS,entry_age,Entered below 1600,14.9416723047303
+RUS,entry_age,Listed < 5 years,0.4944119021154
+RUS,entry_age,Current rating,-271.150617916545
+RUS,entry_rating,Entry rating,-3.15155345890542
+RUS,entry_rating,Entered at 55+,-32.3053938119142
+RUS,entry_rating,Entered below 1600,0.519325074700153
+RUS,entry_rating,Listed < 5 years,-33.57512882589
+RUS,entry_rating,Current rating,-93.4243090042808
+RUS,entry_drop,Entry rating,-6.39727246619247
+RUS,entry_drop,Entered at 55+,-0.140062424174939
+RUS,entry_drop,Entered below 1600,0.60190549197364
+RUS,entry_drop,Listed < 5 years,2.24425947095451
+RUS,entry_drop,Current rating,-82.1011728780761
+CZE,none,Entry rating,-104.088356971783
+CZE,none,Entered at 55+,-21.6579226239891
+CZE,none,Entered below 1600,9.60016878490523
+CZE,none,Listed < 5 years,-28.7978269165084
+CZE,none,Current rating,-149.853894829857
+CZE,drop_step,Entry rating,-106.299058443564
+CZE,drop_step,Entered at 55+,-21.5164519800985
+CZE,drop_step,Entered below 1600,10.2591384587919
+CZE,drop_step,Listed < 5 years,-29.4107798729829
+CZE,drop_step,Current rating,-150.891968818679
+CZE,drop_career,Entry rating,-139.652337918035
+CZE,drop_career,Entered at 55+,-18.5392402144646
+CZE,drop_career,Entered below 1600,13.2945223530319
+CZE,drop_career,Listed < 5 years,-29.7552095760468
+CZE,drop_career,Current rating,-179.419293365503
+CZE,entry,Entry rating,-4.56994332242496
+CZE,entry,Entered at 55+,-1.97318870951454
+CZE,entry,Entered below 1600,0.79485494923969
+CZE,entry,Listed < 5 years,2.02111140311734
+CZE,entry,Current rating,-55.0591220296617
+CZE,entry_cap,Entry rating,-6.59532799375894
+CZE,entry_cap,Entered at 55+,-3.71185681856532
+CZE,entry_cap,Entered below 1600,1.02934847011166
+CZE,entry_cap,Listed < 5 years,0.161028025596162
+CZE,entry_cap,Current rating,-57.1905812367485
+CZE,entry_age,Entry rating,-196.514690490924
+CZE,entry_age,Entered at 55+,-0.610807345341715
+CZE,entry_age,Entered below 1600,15.4714815362891
+CZE,entry_age,Listed < 5 years,0.759223095876039
+CZE,entry_age,Current rating,-217.229098537244
+CZE,entry_rating,Entry rating,-4.78605623296133
+CZE,entry_rating,Entered at 55+,-33.1144640051848
+CZE,entry_rating,Entered below 1600,0.856356538496138
+CZE,entry_rating,Listed < 5 years,-39.0361413709831
+CZE,entry_rating,Current rating,-69.4942763417726
+CZE,entry_drop,Entry rating,-5.33151513472391
+CZE,entry_drop,Entered at 55+,-1.34922521373373
+CZE,entry_drop,Entered below 1600,0.914359899278413
+CZE,entry_drop,Listed < 5 years,2.56619825495224
+CZE,entry_drop,Current rating,-51.5892400080881

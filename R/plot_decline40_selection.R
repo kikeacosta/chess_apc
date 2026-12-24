@@ -11,7 +11,7 @@ source("R/plot_common.R")
 vars <- setNames(c("Main model", "Entry controls", "Entry + current rating", "Entry rating >= 2000 only", "Entry rating >= 2200 only"),
                  c("", "_entry", "_lag_entry", "_r2000", "_r2200"))
 eff <- rbindlist(lapply(seq_along(vars), function(i) { tg <- names(vars)[i]
-  f <- sprintf("data/decline40_effects%s.csv", tg); if (!file.exists(f)) stop("missing ", f)
+  f <- fit_path("effects", tg); if (!file.exists(f)) stop("missing ", f)
   fread(f)[model == "base"][, spec := unname(vars[i])]
 }), fill = TRUE)
 eff <- keep_feds(eff)
@@ -29,7 +29,7 @@ p1 <- ggplot(k, aes(age, value, colour = spec, fill = spec, linetype = spec)) +
               aes(ymin = lo, ymax = hi), alpha = 0.10, colour = NA) +
   geom_line(linewidth = 0.7) + facet_grid(variant ~ grp) + coord_cartesian(ylim = c(-15, 6)) +
   scale_colour_manual(values = pal, aesthetics = c("colour", "fill"), name = NULL) +
-  scale_linetype_manual(values = lt, name = NULL) + scale_x_continuous(breaks = seq(40, 90, 20)) +
+  scale_linetype_manual(values = lt, name = NULL) + scale_x_continuous(breaks = age_breaks(20)) +
   labs(title = "A. Cohort change in the annual Elo change, per decade of birth", x = "Age", y = "Elo/yr per decade of birth")
 sm <- eff[spec == "Entry controls"]
 p2 <- ggplot(sm[quantity == "tenure"], aes(lev, value)) +
@@ -61,15 +61,16 @@ yl[year >= 2025 & rating < 2000, rating := (rating - 800) / 0.6]
 fl <- yl[, .(floor = as.numeric(quantile(rating, 0.005))), by = .(first_year = year)]
 setkey(yl, player_id, year)
 en <- yl[, .(first_year = year[1], entry_rating = rating[1]), by = player_id][fl, on = "first_year", nomatch = 0]
-p <- active_panel()[!is.na(birth_year) & year >= 2005 & sex %in% c("M", "F"), .(player_id, birth_year, year)]
+p <- active_panel()[!is.na(birth_year) & year >= 2005 & sex %in% c("M", "F"), .(player_id, birth_year, year, rating = as.numeric(rating))]
+p[year >= 2025 & rating < 2000, rating := (rating - 800) / 0.6]
 setkey(p, player_id, year)
-p[, prev_year := shift(year), by = player_id]
-s <- unique(p[!is.na(prev_year) & prev_year == year - 1 & between((year - 1) - birth_year, 40, 89), .(player_id, birth_year)])
+p[, `:=`(prev_year = shift(year), prev = shift(rating)), by = player_id]
+s <- unique(p[!is.na(prev_year) & prev_year == year - 1 & between((year - 1) - birth_year, sens$age_min, 89) & prev >= sens$rmin, .(player_id, birth_year)])
 s <- merge(s, en, by = "player_id")
 s[, `:=`(entry_age = as.numeric(first_year - birth_year), decade = paste0(10 * (birth_year %/% 10), "s"))]
-tab <- s[between(birth_year, 1920, 1979), .(players = .N, median_first_year = as.numeric(median(first_year)),
+tab <- s[between(birth_year, 1920, if (sens$age_min < 40) 2019 else 1979), .(players = .N, median_first_year = as.numeric(median(first_year)),
          median_entry_age = as.numeric(median(entry_age)), share_entry_before_40 = mean(entry_age < 40),
          share_entry_65plus = mean(entry_age >= 65), median_entry_rating = as.numeric(median(entry_rating)),
          share_entry_2000 = mean(entry_rating >= 2000), share_entry_2200 = mean(entry_rating >= 2200)), by = decade][order(decade)]
-fwrite(tab, "intermediate/decline_entry_by_cohort.csv")
+fwrite(tab, inter_path("decline_entry_by_cohort.csv"))
 print(tab, digits = 2)

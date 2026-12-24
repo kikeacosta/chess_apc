@@ -15,9 +15,9 @@ src <- list(
   list(tag = "fe", model = "fe", label = "Player fixed effect"),
   list(tag = "fe_entry", model = "fe", label = "Player fixed effect + entry controls"),
   list(tag = "fe_entry_r2000", model = "fe", label = "Player fixed effect + entry controls, entry rating 2000+"))
-src <- Filter(function(s) file.exists(sprintf("data/decline40_effects_%s.csv", s$tag)), src)
-eff <- rbindlist(lapply(src, function(s) fread(sprintf("data/decline40_effects_%s.csv", s$tag))[model == s$model][, `:=`(variant = s$label, tag = s$tag)]))
-fits <- rbindlist(lapply(unique(sapply(src, `[[`, "tag")), function(t) fread(sprintf("data/decline40_fit_%s.csv", t))[, tag := t]))
+src <- Filter(function(s) file.exists(fit_path("effects", paste0("_", s$tag))), src)
+eff <- rbindlist(lapply(src, function(s) fread(fit_path("effects", paste0("_", s$tag)))[model == s$model][, `:=`(variant = s$label, tag = s$tag)]))
+fits <- rbindlist(lapply(unique(sapply(src, `[[`, "tag")), function(t) fread(fit_path("fit", paste0("_", t)))[, tag := t]))
 eff <- keep_feds(eff); fits <- keep_feds(fits)
 labs_v <- sapply(src, `[[`, "label")
 eff[, variant := factor(variant, levels = labs_v)]
@@ -35,7 +35,7 @@ row_panel <- function(q, ttl, ylab, ylim) {
     facet_wrap(~grp, nrow = 1) +
     scale_colour_manual(values = pal, aesthetics = c("colour", "fill"), name = NULL) +
     scale_linetype_manual(values = lty, name = NULL) +
-    scale_x_continuous(breaks = seq(40, 90, 20)) +
+    scale_x_continuous(breaks = age_breaks(20)) +
     coord_cartesian(ylim = ylim) +
     labs(title = ttl, x = "Age", y = ylab) + theme(plot.title = element_text(size = 12))
 }
@@ -61,5 +61,5 @@ save_plot(p, "decline40_fe.png", w = 26, h = 12.5)
 
 tb <- eff[quantity %in% c("rate_rel50", "accel", "cohort_rel40", "accel_obs", "kprime") & age %in% c(45, 50, 60, 70, 80),
           .(group, variant, quantity, age, value = round(value, 1), lo = round(lo, 1), hi = round(hi, 1))]
-fwrite(tb[order(group, quantity, age, variant)], "intermediate/decline40_fe_summary.csv")
+fwrite(tb[order(group, quantity, age, variant)], inter_path("decline40_fe_summary.csv"))
 message("wrote intermediate/decline40_fe_summary.csv")

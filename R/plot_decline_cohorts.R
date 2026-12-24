@@ -22,9 +22,9 @@
 # (R' = 0.6 R + 800 below 2000) is undone in the 2025-26 lists.
 # Usage: Rscript R/plot_decline_cohorts.R [feds=ESP,GER,FRA,RUS,CZE,IND,BRA,ARG,TUR] [age_min=40] [age_max=89] [min_n=40]
 source("R/plot_common.R")
-opt <- list(feds = paste(decline_feds, collapse = ","), age_min = 40, age_max = 89, min_n = 40, year_min = 2005)
+opt <- list(feds = paste(decline_feds, collapse = ","), age_min = sens$age_min, rmin = sens$rmin, age_max = 89, min_n = 40, year_min = 2005)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
-for (k in c("age_min", "age_max", "min_n", "year_min")) opt[[k]] <- as.numeric(opt[[k]])
+for (k in c("age_min", "rmin", "age_max", "min_n", "year_min")) opt[[k]] <- as.numeric(opt[[k]])
 feds <- strsplit(opt$feds, ",")[[1]]
 fed_names <- c(fed_names, ITA = "Italy", SRB = "Serbia", DEN = "Denmark", HUN = "Hungary", NED = "Netherlands",
                POL = "Poland", USA = "United States", ENG = "England")
@@ -37,7 +37,7 @@ p <- active_panel()[!is.na(birth_year) & year >= opt$year_min - 1 & federation %
 p[year >= 2025 & rating < 2000, rating := (rating - 800) / 0.6]
 setkey(p, player_id, year)
 p[, `:=`(prev = shift(rating), prev_year = shift(year)), by = player_id]
-d <- p[!is.na(prev) & prev_year == year - 1 & year >= opt$year_min + 1]
+d <- p[!is.na(prev) & prev_year == year - 1 & year >= opt$year_min + 1 & prev >= opt$rmin]
 d[, `:=`(age = (year - 1) - birth_year, change = rating - prev)]
 d <- d[between(age, opt$age_min, opt$age_max)]
 d[, `:=`(country = factor(lab_fed(federation), levels = lab_fed(feds)),
@@ -52,6 +52,7 @@ message(sprintf("%s annual changes from %s players aged %d-%d", comma(nrow(d)), 
 # trend are the shocks, subtracted from each change (adj_change). The linear trend is kept: in
 # annual changes, a linear trend over years cannot be told apart from a linear trend across
 # cohorts in the rate of decline (year = age + cohort), so removing it would assume the answer.
+d[, young := age < sens$young]   # all ages: juniors have their own year shocks (R/plot_common.R)
 shocks <- d[, {
   m <- lm(change ~ factor(age) + factor(year))
   cf <- coef(m)[grep("^factor\\(year\\)", names(coef(m)))]
@@ -59,10 +60,11 @@ shocks <- d[, {
   w <- as.numeric(table(year))
   tr <- lm(eff ~ yrs, weights = w)
   .(year = yrs, year_eff = eff - weighted.mean(eff, w), shock = unname(residuals(tr)))
-}, by = country]
-d <- merge(d, shocks[, .(country, year, shock)], by = c("country", "year"))
+}, by = .(country, young)]
+d <- merge(d, shocks[, .(country, young, year, shock)], by = c("country", "young", "year"))
+if (sens$young == 0) shocks[, young := NULL]
 d[, adj_change := change - shock]
-fwrite(shocks, "intermediate/decline_year_shocks.csv")
+fwrite(shocks, inter_path("decline_year_shocks.csv"))
 cell_stats <- function(x) list(n = length(x), mean = mean(x), se = sd(x) / sqrt(length(x)))
 
 pal_dec <- function(levels) setNames(colorRampPalette(c("#7A1F5C", "#C4456B", "#E8A33D", "#5BA36B", "#3B6FB6", "#1F2F5C"))(length(levels)), levels)
@@ -80,7 +82,7 @@ g1 <- ggplot(c1, aes(age2, mean, colour = decade, fill = decade)) +
   geom_line(linewidth = 0.7) + geom_point(size = 0.8) +
   facet_wrap(~country, nrow = frow) +
   scale_colour_manual(values = pd, aesthetics = c("colour", "fill"), name = "Born") +
-  scale_x_continuous(breaks = seq(40, 90, 10)) +
+  scale_x_continuous(breaks = age_breaks(10)) +
   guides(colour = guide_legend(nrow = 1), fill = guide_legend(nrow = 1)) +
   labs(title = "How fast does Elo fall after 40? Mean annual change by age and birth decade",
        subtitle = paste0(note, "\n2-year age bins, cells with fewer than ", opt$min_n,
@@ -92,6 +94,7 @@ save_plot(g1, "decline_cohort_rate.png", w = 16, h = 1.2 + 4.6 * frow)
 # All-cohort curve: cumulative sum of mean annual change by single age (0 at age_min).
 ca <- d[, .(m = mean(adj_change), n = .N), by = .(country, age)][order(country, age)]
 ca[, cum := c(0, head(cumsum(m), -1)), by = country]            # level at the start of age a
+ca[, cum := cum - cum[age == 40], by = country]                 # 0 at 40 also when ages start earlier
 cc <- d[, .(m = mean(adj_change), n = .N), by = .(country, cohort5, age)][n >= opt$min_n / 2][order(country, cohort5, age)]
 cc <- cc[, .SD[age - min(age) == seq_len(.N) - 1], by = .(country, cohort5)]  # contiguous runs only
 cc[, start_age := min(age), by = .(country, cohort5)]
@@ -107,31 +110,31 @@ g2 <- ggplot() +
   geom_line(data = cc2, aes(age, cum, colour = cohort5, group = cohort5), linewidth = 0.75) +
   facet_wrap(~country, nrow = frow) +
   scale_colour_gradientn(colours = c("#7A1F5C", "#C4456B", "#E8A33D", "#5BA36B", "#3B6FB6", "#1F2F5C"),
-                         name = "Born (5-year cohort)", breaks = seq(1920, 1990, 10)) +
-  scale_x_continuous(breaks = seq(40, 90, 10)) +
+                         name = "Born (5-year cohort)", breaks = seq(1920, 2020, if (opt$age_min < 40) 20 else 10)) +
+  scale_x_continuous(breaks = age_breaks(10)) +
   guides(colour = guide_colourbar(barwidth = 18, barheight = 0.6)) +
   labs(title = "Chain-linked Elo trajectories after 40, by 5-year birth cohort",
-       subtitle = paste0(note, "\nGrey: cumulative mean change of all cohorts together (0 at age ", opt$age_min,
-                         "). Each cohort line starts on the grey curve at its first age and follows its own mean annual changes:\n",
+       subtitle = paste0(note, "\nGrey: cumulative mean change of all cohorts together (0 at age 40). Each cohort line starts on the grey curve at its first age and follows its own mean annual changes:\n",
                          "a line falling below the grey curve declines faster than the average cohort at those ages. Ages with fewer than ",
                          opt$min_n / 2, " changes in a cohort end its line."),
        x = "Age", y = "Cumulative Elo change since age 40")
 save_plot(g2, "decline_cohort_cumulative.png", w = 16, h = 1.4 + 4.6 * frow)
 
 # 3. Fixed ages over calendar time ---------------------------------------------------------
-bands <- c(40, 50, 60, 70, 80)
-d[, band := cut(age, c(bands, Inf), right = FALSE, labels = c("40-49", "50-59", "60-69", "70-79", "80+"))]
+bands <- c(if (opt$age_min < 40) c(-Inf, 20), 40, 50, 60, 70, 80)
+blab <- c(if (opt$age_min < 40) c("Under 20", "20-39"), "40-49", "50-59", "60-69", "70-79", "80+")
+d[, band := cut(age, c(bands, Inf), right = FALSE, labels = blab)]
 c3 <- d[, cell_stats(change), by = .(country, band, year)][n >= opt$min_n]
 ref <- c3[band == "40-49", .(country, year, ref = mean, ref_se = se)]
 c3 <- merge(c3, ref, by = c("country", "year"))
 c3[, `:=`(rel = mean - ref, rel_se = sqrt(se^2 + ref_se^2))]
-pb <- c(`40-49` = "#5BA36B", `50-59` = "#3B6FB6", `60-69` = "#E8A33D", `70-79` = "#C4456B", `80+` = "#7A1F5C")
+pb <- c(`Under 20` = "grey55", `20-39` = "#2A9D8F", `40-49` = "#5BA36B", `50-59` = "#3B6FB6", `60-69` = "#E8A33D", `70-79` = "#C4456B", `80+` = "#7A1F5C")
 fixed_panel <- function(dat, y, se, ttl, ylab) ggplot(dat, aes(year, .data[[y]], colour = band, fill = band)) +
   geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
   geom_ribbon(aes(ymin = .data[[y]] - 1.96 * .data[[se]], ymax = .data[[y]] + 1.96 * .data[[se]]), alpha = 0.12, colour = NA) +
   geom_line(linewidth = 0.7) + geom_point(size = 0.7) +
   facet_wrap(~country, nrow = frow) +
-  scale_colour_manual(values = pb, aesthetics = c("colour", "fill"), name = "Age") +
+  scale_colour_manual(values = pb, aesthetics = c("colour", "fill"), name = "Age", breaks = blab) +
   scale_x_continuous(breaks = seq(2005, 2025, 5)) +
   labs(title = ttl, x = "Year of the change (to Jan list of that year)", y = ylab)
 g3 <- fixed_panel(c3, "mean", "se", "Mean annual change at fixed ages, by calendar year", "Elo change per year") /
@@ -146,5 +149,5 @@ g3 <- fixed_panel(c3, "mean", "se", "Mean annual change at fixed ages, by calend
 save_plot(g3, "decline_cohort_fixed_age.png", w = 16, h = 1.4 + 3.8 * 2 * frow)
 
 fwrite(d[, .(n = .N, players = uniqueN(player_id), mean_change = mean(change), sd_change = sd(change)),
-         by = .(federation, cohort5, age)][order(federation, cohort5, age)], "intermediate/decline_cohort_cells.csv")
+         by = .(federation, cohort5, age)][order(federation, cohort5, age)], inter_path("decline_cohort_cells.csv"))
 message("wrote intermediate/decline_cohort_cells.csv")
