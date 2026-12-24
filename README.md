@@ -29,6 +29,8 @@ Rscript R/build_catalan.R      # data/catalan_*
 Rscript R/fetch_population.R   # raw/worldbank/population.csv (for world maps)
 Rscript R/build_rapid_blitz.R tc=rapid download=TRUE   # and tc=blitz: data/{ratings_yearly,players}_{rapid,blitz}
 Rscript R/build_twic.R         # raw/twic/ -> data/twic_games, twic_player_games (game level, 2012+)
+Rscript R/build_fide_monthly.R  # raw/fide_monthly/ -> data/fide_monthly_games, player_year_activity (games and K, 2005+)
+Rscript R/check_fide_monthly.R  # checks on those two tables; activity after 40 by age and year
 ```
 To explore the data interactively, `source("R/load_data.R")` in an R session at the project root: it loads `players`, `ratings_yearly`, `active` (active player-years with age and cohort) and `age_period_elo`, makes the larger tables load on first use, and adds the helpers `find_player()`, `elo_history()`, `results()` and `result()`.
 
@@ -42,7 +44,7 @@ Packages: `data.table`, `arrow`, `stringi`, `readxl`, `WDI`, `ggplot2`, `scales`
 | OlimpBase `Elo/data/elo1967-2001.zip` (`all.csv`) | 1967–2001, every list (1–4 per year) | digitized FIDE lists; full birth dates for many; FIDE IDs from Jul 1990 |
 | FIDE `download/janYYfrl.zip`, `standard_janYYfrl.zip` | Jan 2002 – Jan 2026 | official standard lists (one per year) |
 | FIDE `download/rapid_janYYfrl.zip`, `blitz_janYYfrl.zip` (in `raw/fide_rapid`, `raw/fide_blitz`) | Jan 2013 – Jan 2026 | official rapid and blitz lists (first ones: Jul 2012) |
-| FIDE `download/monYYfrl.zip`, `standard_`, `rapid_`, `blitz_monYYfrl.zip` (in `raw/fide_monthly/`) | standard: every list 2001–2026; rapid and blitz: Jul 2012 – Dec 2026 | all published lists, see below; not yet used by `R/build.R` |
+| FIDE `download/monYYfrl.zip`, `standard_`, `rapid_`, `blitz_monYYfrl.zip` (in `raw/fide_monthly/`) | standard: every list 2001–2026; rapid and blitz: Jul 2012 – Dec 2026 | all published lists, see below; the standard ones are used by `R/build_fide_monthly.R`, and by `R/build.R` to fill missing federations |
 | FIDE `download/players_list.zip` | Dec 2026 | full register: sex, birth year, federation, title |
 
 ### All FIDE lists (`R/download_fide.R`)
@@ -70,6 +72,13 @@ Packages: `data.table`, `arrow`, `stringi`, `readxl`, `WDI`, `ggplot2`, `scales`
 Source: TWIC weekly PGN zips (theweekinchess.com/zips/twicNNNNg.zip), issue 920 (Jun 2012) onward; earlier issues are ChessBase-only. Nearly every game carries both players' FIDE IDs, so games join to `players` (birth year, sex, federation). Downloads are cached in `raw/twic/`, parsed headers in `raw/twic/hdr/`.
 - **twic_games** — one row per game: event, site, date, round, players, FIDE IDs, titles, Elo, result, number of moves, ECO, `tc` (standard / rapid / blitz / bullet / chess960 / unknown, guessed from the event name), `online` (Site "… INT"), and each player's birth year, sex and federation.
 - **twic_player_games** — one row per player × game: `elo`, `opp_elo`, `score`, `expected` (Elo formula), `surplus` = score − expected, `age`, `cohort`. For classical OTB games use `tc == "standard" & !online`; online blitz (Titled Tuesday etc.) is about half of TWIC since 2020.
+
+### Games played and K-factor — every FIDE list (`R/build_fide_monthly.R`)
+Source: all 210 FIDE standard lists from January 2005 to December 2026 (quarterly to July 2009, every two months to July 2012, monthly from August 2012), kept zipped in `raw/fide_monthly/` (Januaries in `raw/fide/`), fetched by `R/download_fide.R`.
+- **fide_monthly_games** (`.parquet`) — one row per rated player × list: `fide_id`, `list_date`, `rating`, `games` (rated in the period that ends at that list), `k` (published from late 2012, otherwise missing), `inactive`. 62.2 million rows (406 MB): filter by `list_date` when reading.
+- **player_year_activity** (`.parquet`) — one row per `player_id` × `year` with a January rating in both `year - 1` and `year`, i.e. one row per annual change of the decline analysis: `rating_prev`, `rating`, `games` and `lists_with_games` over the 12 months, `k_mean` (weighted by games), `k_last`, `games_no_k`, `lists` / `lists_expected`. For `year == 2025` also the March 2024 reform: `games_pre_reform`, `games_post_reform`, `rating_feb24`, `rating_mar24` (new scale).
+- Known irregularities: the July 2011 file has its header one character off (handled in `R/parse_fide.R`); some lists up to 2017 leave out whole federations that return later (largest in November 2009), so `lists` is below `lists_expected` and `games` can be too low (9.7% of the 2010 rows, 3.4% in 2013, 2.2% in 2011, at most 1.4% in any other year); when a January list is affected, the row uses the filled rating (`filled_from` in `ratings_yearly`, 22,075 rows), whose date is up to 6 months before or 7 months after January, so `games` does not match the rating change exactly; from May 2024 on, up to 12% of ratings move, mostly by 1–3 points, in lists where the player has no games (net effect on the year about zero).
+- `check_fide_monthly.R` writes `intermediate/fide_monthly_coverage.csv` (coverage of games and K by list) and `intermediate/activity_age_year.csv` (mean games and K by age band and year, 40+).
 
 ### Catalan Federation (FCE) Elo — separate files (`R/build_catalan.R`)
 Source: escacs.cat archive (`raw/fce/`): 2–3 lists/year 2004–2014, monthly from Sep 2015. Catalan Elo is a different scale: it correlates 0.95 with FIDE but runs higher at lower levels (≈ +250 around FIDE 1400, ≈ +100 around 2000, ≈ 0 above 2500).
