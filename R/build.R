@@ -4,6 +4,8 @@
 #   raw/olimpbase/all.csv  OlimpBase digitized FIDE lists 1967-2001 (www.olimpbase.org/Elo)
 #   raw/fide/*frl/         FIDE January standard lists 2002-2026 (ratings.fide.com)
 #   raw/fide/players_list/ FIDE current full player list (all registered players)
+#   raw/fide_monthly/      the other FIDE lists (R/download_fide.R), only to fill federations that a January
+#                          list leaves out (intermediate/fide_fill_lists.csv, R/check_fide_gaps.R)
 #
 # Outputs (data/)
 #   players.csv.gz          one row per player: id, name, sex, birth date/year, federation
@@ -11,12 +13,17 @@
 #   ratings_all_lists.csv.gz long: every list observation (all OlimpBase lists + FIDE Januaries)
 #   ratings_wide.csv.gz     wide: one row per player, one column per year
 #   *.parquet               same tables in Parquet
+# Rows with a date in filled_from are not in that January list: see "missing federations" below.
+#
+# Usage (from the project root): Rscript R/build.R [raw=raw] [out=data] [workers=2]
 suppressPackageStartupMessages({ library(data.table); library(arrow) })
 source("R/parse_fide.R")
-dir.create("data", showWarnings = FALSE)
+opt <- list(raw = "raw", out = "data", workers = "2")
+for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub("^[^=]*=", "", x)
+dir.create(opt$out, showWarnings = FALSE)
 
 # ---------------------------------------------------------------- OlimpBase
-ob <- fread("raw/olimpbase/all.csv", sep = ";", header = FALSE, encoding = "Latin-1",
+ob <- fread(file.path(opt$raw, "olimpbase/all.csv"), sep = ";", header = FALSE, encoding = "Latin-1",
             colClasses = "character", fill = 16, quote = "")
 ob <- ob[, 2:14]
 setnames(ob, c("name_list", "name", "period", "fide_id", "birth", "title", "fed",
@@ -52,34 +59,64 @@ ob_obs <- ob[!is.na(rating), .(player_id, fide_id, source = "olimpbase",
 # ---------------------------------------------------------------- FIDE lists
 mon <- c(jan = 1, feb = 2, mar = 3, apr = 4, may = 5, jun = 6, jul = 7, aug = 8,
          sep = 9, oct = 10, nov = 11, dec = 12)
-dirs <- grep("frl$", list.dirs("raw/fide", recursive = FALSE), value = TRUE)
-fide_obs <- rbindlist(lapply(dirs, function(d) {
+dirs <- grep("frl$", list.dirs(file.path(opt$raw, "fide"), recursive = FALSE), value = TRUE)
+# Read in separate processes, the largest files first: faster, and their memory is freed at the end.
+read_list <- function(d) {
+  if (basename(d) == "players_list") return(parse_fide_file(list.files(d, full.names = TRUE)[1], "current"))
   f <- list.files(d, full.names = TRUE, pattern = "[.]txt$", ignore.case = TRUE)[1]
   p <- basename(d)
   m <- regmatches(p, regexec("([a-z]{3})(\\d{2})frl", p))[[1]]
   x <- parse_fide_file(f, p)
   x[, list_date := as.IDate(sprintf("20%s-%02d-01", m[3], mon[[m[2]]]))]
-  message(p, ": ", nrow(x))
   x
-}))
+}
+cl <- parallel::makeCluster(as.integer(opt$workers))
+invisible(parallel::clusterEvalQ(cl, source("R/parse_fide.R")))
+parallel::clusterExport(cl, "mon")
+parsed <- parallel::parLapplyLB(cl, c(file.path(opt$raw, "fide/players_list"), rev(dirs)), read_list, chunk.size = 1L)
+parallel::stopCluster(cl)
+cur <- parsed[[1]]
+fide_obs <- rbindlist(rev(parsed[-1])); rm(parsed)
+print(fide_obs[, .(players = .N), keyby = list_date])
+
+# Missing federations: some January lists leave out every player of a federation, who are back in a later
+# list (R/check_fide_gaps.R). Those players are added to that January as they stand in the nearest list that
+# has their federation, given in intermediate/fide_fill_lists.csv. filled_from holds the date of that list; it
+# is NA in every row that the January list does publish. Games are left empty: they refer to another period.
+gaps <- fread("intermediate/fide_fill_lists.csv")
+lists <- fread("intermediate/fide_lists.csv")[type == "standard"]
+fide_obs[, filled_from := as.IDate(NA)]
+filled <- rbindlist(lapply(sort(unique(gaps$from)), function(d) {
+  l <- lists[list_date == d]
+  tmp <- tempfile(); dir.create(tmp); on.exit(unlink(tmp, recursive = TRUE))
+  zip <- file.path(opt$raw, l$folder, l$file)
+  x <- parse_fide_file(unzip(zip, files = unzip(zip, list = TRUE)$Name[1], exdir = tmp), sub("[.]zip$", "", l$file))
+  x <- merge(x, gaps[from == d, .(fed, list_date = jan, filled_from = from)], by = "fed", allow.cartesian = TRUE)
+  x[!fide_obs, on = c("fide_id", "list_date")]     # not the players listed that January under another code
+}), use.names = TRUE)
+filled <- unique(filled[!is.na(rating)], by = c("fide_id", "list_date"))
+filled[, games := NA_integer_]
+message("Player-Januaries filled from another list: ", nrow(filled))
+fide_obs <- rbind(fide_obs, filled, use.names = TRUE)
+
 fide_obs <- fide_obs[!is.na(rating), .(player_id = as.character(fide_id), fide_id,
                      source = "fide", list_date, name, fed, title, sex, rating, games, inactive,
-                     birth_date, birth_year)]
-
-cur <- parse_fide_file(list.files("raw/fide/players_list", full.names = TRUE)[1], "current")
+                     birth_date, birth_year, filled_from)]
 
 # FIDE has reused some IDs: an ID that belonged to a 1970s-90s player in OlimpBase can
 # belong to a different person in later FIDE lists. Detect conflicts by comparing the
 # OlimpBase identity with FIDE's for the same ID, and keep conflicting OlimpBase
 # histories as separate (OB:) players.
-name_key <- function(x) {
+name_key <- function(names) {
+  x <- unique(names); i <- match(names, x)          # each different name is worked out once
   x <- toupper(stringi::stri_trans_general(x, "Latin-ASCII"))
   sur <- gsub("[^A-Z]", "", sub(",.*$", "", x))
   giv <- gsub("[^A-Z]", "", sub("^[^,]*,?", "", x))
-  list(sur3 = substr(sur, 1, 3), giv1 = substr(giv, 1, 1))
+  list(sur3 = substr(sur, 1, 3)[i], giv1 = substr(giv, 1, 1)[i])
 }
-fide_id_info <- rbind(fide_obs[, .(fide_id = as.integer(player_id), name, birth_year)],
-                      cur[, .(fide_id, name, birth_year)])
+# Filled rows are left out here, so that filling never changes who is who.
+fide_id_info <- rbind(fide_obs[is.na(filled_from), .(fide_id = as.integer(player_id), name, birth_year)],
+                      cur[, .(fide_id, name, birth_year)])[fide_id %in% ob$fide_id]
 fide_id_info[, c("sur3", "giv1") := name_key(name)]
 fide_id_info <- fide_id_info[, .(f_sur = list(unique(sur3)), f_giv = list(unique(giv1)),
                                  f_by = as.integer(median(birth_year, na.rm = TRUE))), by = fide_id]
@@ -102,7 +139,8 @@ ob_obs[fide_id %in% young, `:=`(player_id = paste0("OB:", ob_name), fide_id = NA
 ob_obs[, c("ob_name", "f_by") := NULL]
 
 # ---------------------------------------------------------------- observations
-obs <- rbind(ob_obs, fide_obs)
+obs <- rbind(ob_obs, fide_obs, fill = TRUE)
+rm(ob, ob_obs, fide_obs, filled, fide_id_info, ob_id_info, chk, name_ids); invisible(gc())
 obs[, year := year(list_date)]
 setorder(obs, player_id, list_date)
 obs <- unique(obs, by = c("player_id", "list_date"))
@@ -111,8 +149,10 @@ obs <- unique(obs, by = c("player_id", "list_date"))
 # lists): walk each ID in date order and start a new person when the birth year jumps
 # by more than 2 years, or both surname (3 letters) and first initial change.
 # The latest segment keeps the plain FIDE ID; earlier ones become "<id>~<k>".
+# Only published rows decide this. A filled row then joins the next published row of its ID, or else the
+# previous one, if surname, first initial or birth year agree; if none does it is another person, "<id>~0".
 obs[, c("sur3", "giv1") := name_key(name)]
-cand <- obs[!startsWith(player_id, "OB:"),
+cand <- obs[!startsWith(player_id, "OB:") & is.na(filled_from),
             .(by_rng = { b <- birth_year[!is.na(birth_year)]; if (length(b)) diff(range(b)) else 0L },
               n_sur = uniqueN(sur3)), by = player_id][by_rng > 2 | n_sur > 1, player_id]
 seg_of <- function(by, s, g) {
@@ -126,17 +166,29 @@ seg_of <- function(by, s, g) {
   }
   seg
 }
-obs[player_id %in% cand, seg := seg_of(birth_year, sur3, giv1), by = player_id]
-obs[player_id %in% cand, nseg := max(seg), by = player_id]
+obs[player_id %in% cand & is.na(filled_from), seg := seg_of(birth_year, sur3, giv1), by = player_id]
+with_fill <- obs[!is.na(filled_from), unique(player_id)]
+obs[, row := .I][!is.na(filled_from), row := NA]
+obs[player_id %in% with_fill & is.na(filled_from) & is.na(seg), seg := 1L]
+obs[player_id %in% with_fill, `:=`(row_next = nafill(row, "nocb"), row_prev = nafill(row, "locf")), by = player_id]
+same_person <- function(i, j) {
+  agree <- function(v) obs[[v]][i] == obs[[v]][j]
+  !is.na(j) & (agree("sur3") | agree("giv1") | fcoalesce(agree("birth_year"), FALSE))
+}
+i <- obs[, which(!is.na(filled_from))]
+j_next <- obs$row_next[i]; j_prev <- obs$row_prev[i]
+set(obs, i, "seg", fcase(is.na(j_next) & is.na(j_prev), 1L, same_person(i, j_next), obs$seg[j_next],
+                         same_person(i, j_prev), obs$seg[j_prev], default = 0L))
+obs[player_id %in% c(cand, with_fill), nseg := max(seg), by = player_id]
 split_ids <- obs[!is.na(nseg) & nseg > 1, uniqueN(player_id)]
 obs[!is.na(seg) & seg < nseg, `:=`(player_id = paste0(player_id, "~", seg), fide_id = NA)]
-obs[, c("sur3", "giv1", "seg", "nseg") := NULL]
+obs[, c("sur3", "giv1", "seg", "nseg", "row", "row_next", "row_prev") := NULL]
 message("FIDE IDs split into several people: ", split_ids)
 setorder(obs, player_id, list_date)
 
 # One Elo per year: the first published list of that year (January from 1975 on).
 yearly <- unique(obs, by = c("player_id", "year"))[   # obs is sorted by date
-  , .(player_id, year, list_date, rating, games, inactive, fed, title)]
+  , .(player_id, year, list_date, rating, games, inactive, fed, title, filled_from)]
 
 # ---------------------------------------------------------------- players
 last_obs <- obs[!duplicated(player_id, fromLast = TRUE)]
@@ -196,7 +248,7 @@ wide <- merge(players[, .(player_id, fide_id, name, sex, birth_date, birth_year,
 out <- list(players = players, ratings_yearly = yearly,
             ratings_all_lists = obs[, !"year"], ratings_wide = wide)
 for (n in names(out)) {
-  fwrite(out[[n]], sprintf("data/%s.csv.gz", n))
-  write_parquet(out[[n]], sprintf("data/%s.parquet", n))
+  fwrite(out[[n]], sprintf("%s/%s.csv.gz", opt$out, n))
+  write_parquet(out[[n]], sprintf("%s/%s.parquet", opt$out, n))
   message(sprintf("%-18s %9d rows", n, nrow(out[[n]])))
 }

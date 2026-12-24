@@ -10,7 +10,7 @@
 <main>
 
 <h1>Chess Elo across age, period and cohort: Data</h1>
-<div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; sources, database, samples and data problems &middot; draft of 10 December 2026</div>
+<div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; sources, database, samples and data problems &middot; draft of 24 December 2026</div>
 <div class="docs"><strong>Data</strong><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline.html">Decline after 40</a></div>
 
 <nav>
@@ -54,6 +54,9 @@
 <tr><td><strong>FIDE rating lists</strong> <code>janYYfrl.zip</code> / <code>standard_janYYfrl.zip</code></td><td>Jan 2002 &ndash; Jan 2026</td><td class="num">25</td><td class="num">5,482,718</td>
 <td>Official standard lists from ratings.fide.com, one January list per year. Fixed-width text whose layout changed several times. A sex column appears only from 2013; before that, women carry a <code>w</code> flag.</td>
 <td>Rating history 2002&ndash;2026</td></tr>
+<tr><td><strong>FIDE rating lists, all</strong> <code>monYYfrl.zip</code>, <code>standard_</code>, <code>rapid_</code>, <code>blitz_monYYfrl.zip</code></td><td>Standard: Jan 2001 &ndash; Dec 2026; rapid and blitz: Jul 2012 &ndash; Dec 2026</td><td class="num">574</td><td class="num">&mdash;</td>
+<td>Every list FIDE serves. Standard lists are quarterly to Jul 2009, every two months to Jul 2012 and monthly from Aug 2012; rapid and blitz are monthly. Downloaded by <code>R/download_fide.R</code> to <code>raw/fide_monthly/</code>, kept zipped; inventory in <code>intermediate/fide_lists.csv</code>.</td>
+<td>Games per rating period, K-factors and changes within the year; rapid and blitz ratings</td></tr>
 <tr><td><strong>FIDE register</strong> <code>players_list.zip</code></td><td>Snapshot, Dec 2026</td><td class="num">1</td><td class="num">&mdash;</td>
 <td>Every registered player, rated or not: ID, name, sex, birth year, federation, titles, inactivity flag.</td>
 <td>Main source for sex, birth year, federation and title</td></tr>
@@ -67,14 +70,14 @@
 <td>National Elo, a different scale: it correlates 0.95 with FIDE but sits about 250 points higher near FIDE 1400.</td><td>Regional descriptives only; not used in the models</td></tr>
 </tbody></table></div>
 
-<p>The built database (<code>data/</code>) holds 554,002 players and 6,204,259 list observations. Reduced to one rating per player per year, it has 5,809,160 player-years, of which 3,059,776 are active.</p>
+<p>The built database (<code>data/</code>) holds 554,009 players and 6,218,307 list observations. Reduced to one rating per player per year, it has 5,823,208 player-years, of which 3,066,260 are active.</p>
 <ul>
   <li><code>players</code>: one row per person, with ID, name, sex, birth date and year, federation, title, first and last year, and peak.</li>
   <li><code>ratings_yearly</code>: the player &times; year panel used for all analysis.</li>
   <li><code>ratings_all_lists</code>: every list observation.</li>
   <li><code>age_period_elo</code>: Elo summaries for each age &times; year cell (<code>R/build_age_period.R</code>).</li>
 </ul>
-<p>Building this panel meant solving thirteen problems, among them missing IDs before 1990, ID reuse, frozen ratings of inactive players, the changing rating floor and a rating scale that is not fixed. Each is described with its handling in <a href="#challenges">section 5</a>. All documents refer to them as C1&ndash;C13.</p>
+<p>Building this panel meant dealing with fourteen problems, among them missing IDs before 1990, ID reuse, frozen ratings of inactive players, the changing rating floor and a rating scale that is not fixed. Each is described with its handling in <a href="#challenges">section 5</a>. All documents refer to them as C1&ndash;C14.</p>
 
 <h3 id="activity">2.1 Games played and K-factor</h3>
 <p>One January list a year does not show how many games stand behind a year's rating change: its <code>games</code> field covers only the last rating period. <code>R/build_fide_monthly.R</code> therefore reads all 210 standard lists from January 2005 to December 2026 (quarterly to July 2009, every two months to July 2012, monthly since). It writes two tables that go with the panel and do not change it:</p>
@@ -134,12 +137,12 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Analysis</th><th>Sample</th><th class="num">Size</th><th>Why this restriction</th></tr></thead>
 <tbody>
-<tr><td>Descriptive analysis</td><td>All active player-years, 1967&ndash;2026, side by side with the 2200+ panel</td><td class="num">3,059,776 player-years</td><td>To show the population itself, floor changes included</td></tr>
-<tr><td>APC models (mean-Elo, rate, top-rank)</td><td>2200+ panel, 1969&ndash;2026 (section 4.1)</td><td class="num">446,347 player-years, 39,303 players</td><td>The 2200 floor was in place throughout, so every year is truncated the same way</td></tr>
-<tr><td>Within-player model</td><td>All active players with &ge; 2 years, ages 8&ndash;85, 2005&ndash;2026</td><td class="num">2,504,747 player-years, 394,985 players</td><td>From 2005 the lists reach well below 2000, so careers are not cut by the floor</td></tr>
+<tr><td>Descriptive analysis</td><td>All active player-years, 1967&ndash;2026, side by side with the 2200+ panel</td><td class="num">3,066,260 player-years</td><td>To show the population itself, floor changes included</td></tr>
+<tr><td>APC models (mean-Elo, rate, top-rank)</td><td>2200+ panel, 1969&ndash;2026 (section 4.1)</td><td class="num">447,618 player-years, 39,310 players</td><td>The 2200 floor was in place throughout, so every year is truncated the same way</td></tr>
+<tr><td>Within-player model</td><td>All active players with &ge; 2 years, ages 8&ndash;85, 2005&ndash;2026</td><td class="num">2,510,407 player-years, 395,291 players</td><td>From 2005 the lists reach well below 2000, so careers are not cut by the floor</td></tr>
 <tr><td>Games</td><td>Classical over-the-board TWIC games, 2012&ndash;2026, both players with Elo and birth year</td><td class="num">1,879,189 games</td><td>Results against rating, independent of the lists</td></tr>
 <tr><td>Countries</td><td>Active players by federation (2026 maps, regional series); 2200+ panel for the country APCs</td><td class="num">&mdash;</td><td>As for the descriptive and APC analyses</td></tr>
-<tr><td>Decline after 40</td><td>Annual changes of players active in two consecutive January lists, ages 40&ndash;89, 2005&ndash;2026</td><td class="num">870,825 changes, 142,725 players</td><td>Ages 40+ keep out fast-rising juniors; 2005+ for the same reason as the within-player model</td></tr>
+<tr><td>Decline after 40</td><td>Annual changes of players active in two consecutive January lists, ages 40&ndash;89, 2005&ndash;2026</td><td class="num">873,034 changes, 142,830 players</td><td>Ages 40+ keep out fast-rising juniors; 2005+ for the same reason as the within-player model</td></tr>
 </tbody></table></div>
 <p>From 2025, ratings below 2000 are converted back to the pre-reform scale in the analyses that use low ratings (within-player and decline after 40): R = (R&prime; &minus; 800)/0.6.</p>
 
@@ -149,17 +152,17 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Step</th><th class="num">Player-years</th><th class="num">Players</th><th>Years</th></tr></thead>
 <tbody>
-<tr><td>All player-years in the database</td><td class="num">5,809,160</td><td class="num">554,002</td><td>1967&ndash;2026</td></tr>
-<tr><td>Active (on the year's first list, not flagged inactive)</td><td class="num">3,059,776</td><td class="num">549,446</td><td>1967&ndash;2026</td></tr>
-<tr><td>+ birth year known</td><td class="num">3,007,106</td><td class="num">537,344</td><td>1967&ndash;2026</td></tr>
-<tr><td>+ age 8&ndash;85</td><td class="num">2,998,121</td><td class="num">536,546</td><td>1967&ndash;2026</td></tr>
-<tr><td>+ rating &ge; 2200</td><td class="num">448,735</td><td class="num">39,669</td><td>1967&ndash;2026</td></tr>
-<tr><td>+ birth cohorts with &ge; 200 player-years (1921&ndash;2010)</td><td class="num">446,785</td><td class="num">39,314</td><td>1967&ndash;2026</td></tr>
-<tr class="hl"><td>+ years and ages with &ge; 100 player-years = <strong>analytic sample</strong></td><td class="num">446,347</td><td class="num">39,303</td><td>1969&ndash;2026</td></tr>
+<tr><td>All player-years in the database</td><td class="num">5,823,208</td><td class="num">554,009</td><td>1967&ndash;2026</td></tr>
+<tr><td>Active (on the year's first list, not flagged inactive)</td><td class="num">3,066,260</td><td class="num">549,682</td><td>1967&ndash;2026</td></tr>
+<tr><td>+ birth year known</td><td class="num">3,012,999</td><td class="num">537,530</td><td>1967&ndash;2026</td></tr>
+<tr><td>+ age 8&ndash;85</td><td class="num">3,004,006</td><td class="num">536,732</td><td>1967&ndash;2026</td></tr>
+<tr><td>+ rating &ge; 2200</td><td class="num">450,007</td><td class="num">39,676</td><td>1967&ndash;2026</td></tr>
+<tr><td>+ birth cohorts with &ge; 200 player-years (1921&ndash;2010)</td><td class="num">448,057</td><td class="num">39,321</td><td>1967&ndash;2026</td></tr>
+<tr class="hl"><td>+ years and ages with &ge; 100 player-years = <strong>analytic sample</strong></td><td class="num">447,618</td><td class="num">39,310</td><td>1969&ndash;2026</td></tr>
 </tbody></table></div>
 <p>The last two filters drop sparse edges of the Lexis surface: the 1967&ndash;68 lists, the oldest and youngest cohorts, and extreme ages. Those cells would otherwise be nearly unidentified. The final ages run from 11 to 81.</p>
 <ul>
-  <li>The same filters are applied separately to women (11,352 player-years, 1,206 players) and men (430,542 player-years, 37,556 players).</li>
+  <li>The same filters are applied separately to women (11,390 player-years, 1,207 players) and men (431,766 player-years, 37,562 players).</li>
   <li>This is the sample of the mean-Elo APC.</li>
   <li>The rate and top-rank APCs start in 1971, keep cohorts with &ge; 50 player-years, and need a country for each player-year.</li>
   <li>The within-player model uses its own sample (<a href="apc.html#models">APC models, section 3.4</a>).</li>
@@ -213,6 +216,9 @@
 <tr><td>C13</td><td><strong>Federation history.</strong> Federations split or merged (the USSR in 1992, Yugoslavia, Czechoslovakia, Germany).</td>
 <td>Affects regional descriptives and the country weights of the population exposure.</td>
 <td>Federation at each list is kept. For the exposure, defunct federations map to their main successor (<code>fed_iso3()</code> in <code>R/apc_common.R</code>).</td></tr>
+<tr><td>C14</td><td><strong>Federations left out of some lists.</strong> Some published FIDE lists omit whole federations, whose players return in a later list: 194 gaps between 2002 and 2017.</td>
+<td>The January lists of 2003&ndash;2006 and 2008&ndash;2014 are affected. They have no player from Argentina in 2010 and 2013, Cuba in 2011 or Ecuador in 2011, 2013 and 2014. Without a correction, country results and year-to-year changes lose those players.</td>
+<td>The missing players are added to that January as they stand in the nearest list that has their federation, 1 to 7 months away: 14,048 player-years, 6,484 of them active, marked in the column <code>filled_from</code>. On federations whose January rating is known, the same step gives the exact rating in 79% of cases, a mean error of 0.01 points and a mean absolute error of 3.3 points (5.1 for active players). Gaps longer than two years (four small groups of 6 to 8 players) are not filled.</td></tr>
 </tbody></table></div>
 
 <!-- ============================================================ -->
@@ -229,7 +235,7 @@
 
 <!-- ============================================================ -->
 <h2 id="repro">7. Reproducibility</h2>
-<p>Run all scripts from the project root with R; the packages are listed in <code>README.md</code>. Raw files (about 1.3 GB) and built data (about 220 MB) are not in git. They are re-downloaded and rebuilt with the commands below. The commands for each analysis are in its own document.</p>
+<p>Run all scripts from the project root with R; the packages are listed in <code>README.md</code>. Raw files (about 5 GB) and built data (about 220 MB) are not in git. They are re-downloaded and rebuilt with the commands below. The commands for each analysis are in its own document.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
 <tbody>
