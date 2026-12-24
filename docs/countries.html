@@ -14,7 +14,7 @@
 <main>
 
 <h1>Chess Elo across age, period and cohort: Countries</h1>
-<div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; active players by federation &middot; draft of 15 December 2026</div>
+<div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; active players by federation &middot; draft of 24 December 2026</div>
 <div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><strong>Countries</strong><a href="decline.html">Decline after 40</a></div>
 
 <nav>
@@ -84,7 +84,7 @@
 <figure><img src="../plots/world_maps_2026.png" alt="World maps of mean Elo, active players and players per 100,000, 2026"><figcaption><strong>Figure 1.</strong> Active FIDE-rated players by country, 2026: mean Elo, number of players (log scale) and players per 100,000 inhabitants (log scale). Grey: no active players, or fewer than 10 for the mean. England, Scotland and Wales are shown as the UK; players under the neutral FIDE flag are not mapped.</figcaption></figure>
 
 <h3>3.3 Top 50 federations: all-time and active, counts and rates</h3>
-<p>Two populations are compared: every player who has ever held a FIDE standard rating (1967&ndash;2026, 554,002 players, by current federation) and the 211,211 active players on the January 2026 list (by federation on that list). Each is shown as a count and as a rate per million inhabitants, split by sex. The rate charts rank federations by the rate, use World Bank 2025 population, pool England, Scotland and Wales as GBR, and leave out countries under 1 million inhabitants (<code>R/plot_country_counts.R</code>).</p>
+<p>Two populations are compared: every player who has ever held a FIDE standard rating (1967&ndash;2026, 554,009 players, by current federation) and the 211,211 active players on the January 2026 list (by federation on that list). Each is shown as a count and as a rate per million inhabitants, split by sex. The rate charts rank federations by the rate, use World Bank 2025 population, pool England, Scotland and Wales as GBR, and leave out countries under 1 million inhabitants (<code>R/plot_country_counts.R</code>).</p>
 <ul>
   <li><strong>All-time counts favour long histories.</strong> India (53,528), Russia (45,102), Spain, France and Germany (35&ndash;39k) lead; Poland, sixth, has 16,712. The top 50 hold 87% of everyone ever rated.</li>
   <li><strong>Among active players Russia drops.</strong> Spain (18,423) and India (18,027) lead, then France and Germany; Russia falls from second to fifth (6,953), level with Italy.</li>
@@ -155,11 +155,11 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Federation</th><th class="num">Players</th><th class="num">Player-years</th><th class="num">Mean Elo</th><th class="num">Mean-Elo R&sup2;</th><th class="num">Mean-Elo drift, %/yr [95% CI]</th><th class="num">Peak age (Elo)</th><th class="num">Rate drift, %/yr [95% CI]</th><th class="num">Peak rate per million (age)</th></tr></thead>
 <tbody>
-<tr><td>RUS</td><td class="num">5,510</td><td class="num">46,055</td><td class="num">2,333</td><td class="num">0.620</td><td class="num">&minus;0.085 [&minus;0.099, &minus;0.071]</td><td class="num">33 (2,383)</td><td class="num">+4.18 [3.79, 4.73]</td><td class="num">8.5 (22)</td></tr>
-<tr><td>GER</td><td class="num">4,167</td><td class="num">52,499</td><td class="num">2,295</td><td class="num">0.429</td><td class="num">+0.001 [&minus;0.010, +0.014]</td><td class="num">28 (2,312)</td><td class="num">+5.36 [4.94, 5.84]</td><td class="num">16.6 (27)</td></tr>
+<tr><td>RUS</td><td class="num">5,510</td><td class="num">46,057</td><td class="num">2,333</td><td class="num">0.620</td><td class="num">&minus;0.085 [&minus;0.099, &minus;0.071]</td><td class="num">33 (2,383)</td><td class="num">+4.18 [3.79, 4.73]</td><td class="num">8.5 (22)</td></tr>
+<tr><td>GER</td><td class="num">4,167</td><td class="num">52,501</td><td class="num">2,295</td><td class="num">0.429</td><td class="num">+0.001 [&minus;0.010, +0.014]</td><td class="num">28 (2,312)</td><td class="num">+5.36 [4.94, 5.84]</td><td class="num">16.6 (27)</td></tr>
 <tr><td>IND</td><td class="num">749</td><td class="num">6,380</td><td class="num">2,335</td><td class="num">0.513</td><td class="num">+0.145 [+0.122, +0.170]</td><td class="num">26 (2,340)</td><td class="num">+1.63 [1.01, 2.37]</td><td class="num">0.44 (26)</td></tr>
-<tr><td>ESP</td><td class="num">1,690</td><td class="num">18,922</td><td class="num">2,302</td><td class="num">0.244</td><td class="num">&minus;0.006 [&minus;0.026, +0.011]</td><td class="num">34 (2,313)</td><td class="num">+4.35 [3.81, 5.02]</td><td class="num">19.6 (26)</td></tr>
-<tr><td>FRA</td><td class="num">1,237</td><td class="num">14,379</td><td class="num">2,304</td><td class="num">0.222</td><td class="num">+0.026 [+0.009, +0.045]</td><td class="num">38 (2,309)</td><td class="num">+2.41 [1.85, 3.21]</td><td class="num">12.9 (28)</td></tr>
+<tr><td>ESP</td><td class="num">1,690</td><td class="num">18,935</td><td class="num">2,302</td><td class="num">0.244</td><td class="num">&minus;0.006 [&minus;0.026, +0.011]</td><td class="num">34 (2,313)</td><td class="num">+4.35 [3.81, 5.02]</td><td class="num">19.6 (26)</td></tr>
+<tr><td>FRA</td><td class="num">1,237</td><td class="num">14,382</td><td class="num">2,304</td><td class="num">0.222</td><td class="num">+0.026 [+0.009, +0.045]</td><td class="num">38 (2,309)</td><td class="num">+2.41 [1.85, 3.21]</td><td class="num">12.9 (28)</td></tr>
 </tbody></table></div>
 <ul>
   <li><strong>Age.</strong> Russia's 2200+ players have the highest mean Elo at every age, about 70 points above Germany, Spain and France at 30. Its curve also declines slowly: 2,380 at 30 and 2,359 at 60. Germany, Spain and France have nearly identical, flat curves. India's peaks youngest (26) and its curve ends at 45 for lack of older players. Per head, Spain and Germany produce the most 2200+ players (17&ndash;20 per million at the peak ages), Russia about half as many, and India about 0.4.</li>

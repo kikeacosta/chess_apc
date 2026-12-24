@@ -10,7 +10,7 @@ An age–period–cohort (APC) study of chess ratings. The project:
 | Folder | Content | In git? |
 |---|---|---|
 | `R/` | all scripts (run from the project root) | yes |
-| `raw/` | downloaded source files: `olimpbase/`, `fide/`, `fce/`, `worldbank/` (≈1.3 GB) | no — re-download, see Sources |
+| `raw/` | downloaded source files: `olimpbase/`, `fide/` (January lists used by the build), `fide_monthly/` (every other FIDE list, zipped, 2.6 GB), `twic/`, `fce/`, `worldbank/`, `wpp/` (≈5 GB in all) | no — re-download, see Sources |
 | `data/` | the built database and model results (`.csv.gz` / `.parquet` / `.csv`, ≈220 MB) | no — rebuild with the scripts |
 | `intermediate/` | small CSV tables behind the descriptive plots (counts, Lexis matrices, age distributions) | yes |
 | `plots/` | figures (`.png`) | yes |
@@ -18,6 +18,9 @@ An age–period–cohort (APC) study of chess ratings. The project:
 
 ## Pipeline
 ```
+Rscript R/download_fide.R      # every FIDE list (standard, rapid, blitz) -> raw/fide_monthly/ + inventory
+Rscript R/check_fide_gaps.R    # federations missing from FIDE lists, and the list to fill them from -> intermediate/fide_federation_gaps.csv, fide_fill_lists.csv
+Rscript R/check_fide_fill.R    # optional: how close the fill comes, on federations whose January rating is known
 Rscript R/build.R              # raw/ -> data/players, ratings_*   (≈7 min)
 Rscript R/validate.R           # spot checks and coverage summary
 Rscript R/check_fide.R         # optional: field coverage of every FIDE list
@@ -37,11 +40,25 @@ Packages: `data.table`, `arrow`, `stringi`, `readxl`, `WDI`, `ggplot2`, `scales`
 |---|---|---|
 | OlimpBase `Elo/data/elo1967-2001.zip` (`all.csv`) | 1967–2001, every list (1–4 per year) | digitized FIDE lists; full birth dates for many; FIDE IDs from Jul 1990 |
 | FIDE `download/janYYfrl.zip`, `standard_janYYfrl.zip` | Jan 2002 – Jan 2026 | official standard lists (one per year) |
+| FIDE `download/monYYfrl.zip`, `standard_`, `rapid_`, `blitz_monYYfrl.zip` (in `raw/fide_monthly/`) | standard: every list 2001–2026; rapid and blitz: Jul 2012 – Dec 2026 | all published lists, see below; not yet used by `R/build.R` |
 | FIDE `download/players_list.zip` | Dec 2026 | full register: sex, birth year, federation, title |
+
+### All FIDE lists (`R/download_fide.R`)
+574 lists: 226 standard, 174 rapid and 174 blitz. `intermediate/fide_lists.csv` is the inventory: file, folder, date, size, rows and the list's own column names. Run the script again each month to add new lists; it skips those on disk.
+- **Frequency.** Standard: quarterly (Jan, Apr, Jul, Oct) to Jul 2009, every two months (Jan, Mar, … Nov) from Sep 2009 to Jul 2012, monthly from Aug 2012. Rapid and blitz: monthly from their start in Jul 2012. FIDE serves no list for the other months.
+- **Zips are never extracted** (about 16 GB unzipped). Read one with `unz()`. The January standard lists 2002–2026 are in `raw/fide/`.
+- **What the extra lists add:** games per rating period (not only the one before January), the K-factor (standard lists print it from Sep 2012), and rating changes within the year.
+- **Birth dates.** The lists of Apr, Jul and Oct 2001 and Apr and Jul 2002 print full birth dates as `dd.mm.yyyy`. `R/parse_fide.R` expects `dd.mm.yy` in lists up to 2005 and would read the wrong year, so it needs a fix before those five lists are used.
+- The Jan 2002 list leaves out nearly all inactive players: it has 29,283 players, 298 of them flagged inactive, against 41,408 and 12,659 in Apr 2002 (39,741 and 10,120 in Oct 2001). Active player-years are not affected.
+- **Missing federations** (`R/check_fide_gaps.R` -> `intermediate/fide_federation_gaps.csv`). Some published lists leave out whole federations, whose players come back in a later list: 194 gaps between 2002 and 2017 among federations with 5 or more players, the largest in Nov 2009 (29 federations, 9,517 players) and Jan 2013 (24 federations, 4,325 players). They touch the January lists of 2003–2006 and 2008–2014; Argentina, for example, is missing in 2010 and 2013.
+- **How `R/build.R` fills them.** The missing players are added to that January as they stand in the nearest list that has their federation, 1 to 7 months away (`intermediate/fide_fill_lists.csv`): 14,048 player-years, 6,484 of them active. The column `filled_from` in `ratings_yearly` and `ratings_all_lists` gives the date of that list and is empty in all other rows; `games` is left empty because it refers to another period. Drop the filled rows with `ratings_yearly[is.na(filled_from)]`. Gaps longer than two years are not filled (Mali, Kuwait, Laos and players without federation, 6–8 players each).
+- **How close the fill comes** (`R/check_fide_fill.R` -> `intermediate/fide_fill_check.csv`). The same step on federations whose January rating is known gives, weighted by the players filled, the exact January rating in 79% of cases, a mean error of 0.01 points, a mean absolute error of 3.3 points (5.1 for active players) and the same active flag in 96%. The error grows with the distance: up to 10 points (16 for active players) at 6–7 months. A list from after January also brings in players who were not rated yet (1.5% to 7%).
+- The Mar 2026 list has 16,538 players who are in neither the Feb nor the Apr 2026 list.
+- `jul11frl.zip` prints its header one character out of line with the data ("July11"), so column positions read from that header cut the first digit of the ratings.
 
 ## Outputs (`data/`, each as `.csv.gz` and `.parquet`)
 - **players** — one row per player: `player_id`, `fide_id`, `name`, `sex`, `birth_date` (when known), `birth_year`, `federation`, `title`, `first_year`, `last_year`, `n_years`, `peak_rating`, `peak_year`, `in_current_fide_list`.
-- **ratings_yearly** — long panel `player_id × year`: standard Elo from the **first list of that year** (January from 1975; Jul/May before), with `list_date`, `games`, `inactive`, federation and title at that time.
+- **ratings_yearly** — long panel `player_id × year`: standard Elo from the **first list of that year** (January from 1975; Jul/May before), with `list_date`, `games`, `inactive`, federation and title at that time, and `filled_from` (see "How `R/build.R` fills them" above).
 - **ratings_wide** — same, one column per year (`elo_1967` … `elo_2026`).
 - **ratings_all_lists** — every list observation used (all OlimpBase lists 1967–2001 + FIDE Januaries).
 
