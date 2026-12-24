@@ -1,0 +1,575 @@
+file,folder,type,list_date,bytes,txt_bytes,players,header
+blitz_jul12frl.zip,fide_monthly,blitz,2012-07-01,94932,307205,4257,ID number Name TitlFed Jul12 GamesBorn Flag
+blitz_aug12frl.zip,fide_monthly,blitz,2012-08-01,111963,360193,4992,ID number Name TitlFed Aug12 GamesBorn Flag
+blitz_sep12frl.zip,fide_monthly,blitz,2012-09-01,148195,787116,5873,ID Number Name Fed Sex Tit WTit OTit sep12 Gms K B-day Flag
+blitz_oct12frl.zip,fide_monthly,blitz,2012-10-01,173321,923126,6888,ID Number Name Fed Sex Tit WTit OTit oct12 Gms K B-day Flag
+blitz_nov12frl.zip,fide_monthly,blitz,2012-11-01,196606,1050828,7841,ID Number Name Fed Sex Tit WTit OTit nov12 Gms K B-day Flag
+blitz_dec12frl.zip,fide_monthly,blitz,2012-12-01,210958,1131764,8445,ID Number Name Fed Sex Tit WTit OTit dec12 Gms K B-day Flag
+blitz_jan13frl.zip,fide_monthly,blitz,2013-01-01,261231,1398424,10435,ID Number Name Fed Sex Tit WTit OTit jan13 Gms K B-day Flag
+blitz_feb13frl.zip,fide_monthly,blitz,2013-02-01,285565,1535238,11456,ID Number Name Fed Sex Tit WTit OTit feb13 Gms K B-day Flag
+blitz_mar13frl.zip,fide_monthly,blitz,2013-03-01,313334,1684380,12569,ID Number Name Fed Sex Tit WTit OTit mar13 Gms K B-day Flag
+blitz_apr13frl.zip,fide_monthly,blitz,2013-04-01,336543,1810474,13510,ID Number Name Fed Sex Tit WTit OTit apr13 Gms K B-day Flag
+blitz_may13frl.zip,fide_monthly,blitz,2013-05-01,368703,1983066,14798,ID Number Name Fed Sex Tit WTit OTit may13 Gms K B-day Flag
+blitz_jun13frl.zip,fide_monthly,blitz,2013-06-01,397771,2146412,16017,ID Number Name Fed Sex Tit WTit OTit jun13 Gms K B-day Flag
+blitz_jul13frl.zip,fide_monthly,blitz,2013-07-01,415339,2250262,16792,ID Number Name Fed Sex Tit WTit OTit jul13 Gms K B-day Flag
+blitz_aug13frl.zip,fide_monthly,blitz,2013-08-01,460532,2494276,18613,ID Number Name Fed Sex Tit WTit OTit aug13 Gms K B-day Flag
+blitz_sep13frl.zip,fide_monthly,blitz,2013-09-01,478562,2592900,19349,ID Number Name Fed Sex Tit WTit OTit sep13 Gms K B-day Flag
+blitz_oct13frl.zip,fide_monthly,blitz,2013-10-01,510250,2762678,20616,ID Number Name Fed Sex Tit WTit OTit oct13 Gms K B-day Flag
+blitz_nov13frl.zip,fide_monthly,blitz,2013-11-01,520446,2818824,21035,ID Number Name Fed Sex Tit WTit OTit nov13 Gms K B-day Flag
+blitz_dec13frl.zip,fide_monthly,blitz,2013-12-01,536650,2911150,21724,ID Number Name Fed Sex Tit WTit OTit dec13 Gms K B-day Flag
+blitz_jan14frl.zip,fide_monthly,blitz,2014-01-01,598087,3221092,24037,ID Number Name Fed Sex Tit WTit OTit jan14 Gms K B-day Flag
+blitz_feb14frl.zip,fide_monthly,blitz,2014-02-01,606678,3291174,24560,ID Number Name Fed Sex Tit WTit OTit feb14 Gms K B-day Flag
+blitz_mar14frl.zip,fide_monthly,blitz,2014-03-01,619895,3371574,25160,ID Number Name Fed Sex Tit WTit OTit mar14 Gms K B-day Flag
+blitz_apr14frl.zip,fide_monthly,blitz,2014-04-01,651788,3541352,26427,ID Number Name Fed Sex Tit WTit OTit APR14 Gms K B-day Flag
+blitz_may14frl.zip,fide_monthly,blitz,2014-05-01,679730,3693174,27560,ID Number Name Fed Sex Tit WTit OTit MAY14 Gms K B-day Flag
+blitz_jun14frl.zip,fide_monthly,blitz,2014-06-01,697732,3792334,28300,ID Number Name Fed Sex Tit WTit OTit JUN14 Gms K B-day Flag
+blitz_jul14frl.zip,fide_monthly,blitz,2014-07-01,706909,3844996,28693,ID Number Name Fed Sex Tit WTit OTit JUL14 Gms K B-day Flag
+blitz_aug14frl.zip,fide_monthly,blitz,2014-08-01,745797,4064220,30329,ID Number Name Fed Sex Tit WTit OTit AUG14 Gms K B-day Flag
+blitz_sep14frl.zip,fide_monthly,blitz,2014-09-01,771602,4199962,31342,ID Number Name Fed Sex Tit WTit OTit SEP14 Gms K B-day Flag
+blitz_oct14frl.zip,fide_monthly,blitz,2014-10-01,790325,4312656,32183,ID Number Name Fed Sex Tit WTit OTit OCT14 Gms K B-day Flag
+blitz_nov14frl.zip,fide_monthly,blitz,2014-11-01,805656,4394262,32792,ID Number Name Fed Sex Tit WTit OTit NOV14 Gms K B-day Flag
+blitz_dec14frl.zip,fide_monthly,blitz,2014-12-01,859143,4696834,35050,ID Number Name Fed Sex Tit WTit OTit DEC14 Gms K B-day Flag
+blitz_jan15frl.zip,fide_monthly,blitz,2015-01-01,890533,4849862,36192,ID Number Name Fed Sex Tit WTit OTit JAN15 Gms K B-day Flag
+blitz_feb15frl.zip,fide_monthly,blitz,2015-02-01,907837,4967648,37071,ID Number Name Fed Sex Tit WTit OTit FEB15 Gms K B-day Flag
+blitz_mar15frl.zip,fide_monthly,blitz,2015-03-01,910037,4972472,37107,ID Number Name Fed Sex Tit WTit OTit MAR15 Gms K B-day Flag
+blitz_apr15frl.zip,fide_monthly,blitz,2015-04-01,957439,5234308,39061,ID Number Name Fed Sex Tit WTit OTit APR15 Gms K B-day Flag
+blitz_may15frl.zip,fide_monthly,blitz,2015-05-01,980708,5354774,39960,ID Number Name Fed Sex Tit WTit OTit MAY15 Gms K B-day Flag
+blitz_jun15frl.zip,fide_monthly,blitz,2015-06-01,992412,5420032,40447,ID Number Name Fed Sex Tit WTit OTit JUN15 Gms K B-day Flag
+blitz_jul15frl.zip,fide_monthly,blitz,2015-07-01,1025880,5599324,41785,ID Number Name Fed Sex Tit WTit OTit JUL15 Gms K B-day Flag
+blitz_aug15frl.zip,fide_monthly,blitz,2015-08-01,1091126,5963536,44503,ID Number Name Fed Sex Tit WTit OTit AUG15 Gms K B-day Flag
+blitz_sep15frl.zip,fide_monthly,blitz,2015-09-01,1118796,6105308,45561,ID Number Name Fed Sex Tit WTit OTit SEP15 Gms K B-day Flag
+blitz_oct15frl.zip,fide_monthly,blitz,2015-10-01,1143035,6260346,46718,ID Number Name Fed Sex Tit WTit OTit OCT15 Gms K B-day Flag
+blitz_nov15frl.zip,fide_monthly,blitz,2015-11-01,1191085,6537994,48790,ID Number Name Fed Sex Tit WTit OTit NOV15 Gms K B-day Flag
+blitz_dec15frl.zip,fide_monthly,blitz,2015-12-01,1204567,6607540,49309,ID Number Name Fed Sex Tit WTit OTit DEC15 Gms K B-day Flag
+blitz_jan16frl.zip,fide_monthly,blitz,2016-01-01,1287317,7035268,52501,ID Number Name Fed Sex Tit WTit OTit JAN16 Gms K B-day Flag
+blitz_feb16frl.zip,fide_monthly,blitz,2016-02-01,1292687,7105484,53025,ID Number Name Fed Sex Tit WTit OTit FEB16 Gms K B-day Flag
+blitz_mar16frl.zip,fide_monthly,blitz,2016-03-01,1312640,7233990,53984,ID Number Name Fed Sex Tit WTit OTit MAR16 Gms K B-day Flag
+blitz_apr16frl.zip,fide_monthly,blitz,2016-04-01,1357905,7475994,55790,ID Number Name Fed Sex Tit WTit OTit APR16 Gms K B-day Flag
+blitz_may16frl.zip,fide_monthly,blitz,2016-05-01,1400871,7713308,57561,ID Number Name Fed Sex Tit WTit OTit MAY16 Gms K B-day Flag
+blitz_jun16frl.zip,fide_monthly,blitz,2016-06-01,1417164,7805366,58248,ID Number Name Fed Sex Tit WTit OTit JUN16 Gms K B-day Flag
+blitz_jul16frl.zip,fide_monthly,blitz,2016-07-01,1457511,8030486,59928,ID Number Name Fed Sex Tit WTit OTit JUL16 Gms K B-day Flag
+blitz_aug16frl.zip,fide_monthly,blitz,2016-08-01,1532020,8447628,63041,ID Number Name Fed Sex Tit WTit OTit AUG16 Gms K B-day Flag
+blitz_sep16frl.zip,fide_monthly,blitz,2016-09-01,1578605,8934672,64743,ID Number Name Fed Sex Tit WTit OTit FOA SEP16 Gms K B-day Flag
+blitz_oct16frl.zip,fide_monthly,blitz,2016-10-01,1614700,9153954,66332,ID Number Name Fed Sex Tit WTit OTit FOA OCT16 Gms K B-day Flag
+blitz_nov16frl.zip,fide_monthly,blitz,2016-11-01,1649917,9358884,67817,ID Number Name Fed Sex Tit WTit OTit FOA NOV16 Gms K B-day Flag
+blitz_dec16frl.zip,fide_monthly,blitz,2016-12-01,1701327,9654342,69958,ID Number Name Fed Sex Tit WTit OTit FOA DEC16 Gms K B-day Flag
+blitz_jan17frl.zip,fide_monthly,blitz,2017-01-01,1740049,9845334,71342,ID Number Name Fed Sex Tit WTit OTit FOA JAN17 Gms K B-day Flag
+blitz_feb17frl.zip,fide_monthly,blitz,2017-02-01,1765709,10041432,72763,ID Number Name Fed Sex Tit WTit OTit FOA FEB17 Gms K B-day Flag
+blitz_mar17frl.zip,fide_monthly,blitz,2017-03-01,1788987,10197234,73892,ID Number Name Fed Sex Tit WTit OTit FOA MAR17 Gms K B-day Flag
+blitz_apr17frl.zip,fide_monthly,blitz,2017-04-01,1807023,10294524,74597,ID Number Name Fed Sex Tit WTit OTit FOA APR17 Gms K B-day Flag
+blitz_may17frl.zip,fide_monthly,blitz,2017-05-01,1861116,10592190,76754,ID Number Name Fed Sex Tit WTit OTit FOA MAY17 Gms K B-day Flag
+blitz_jun17frl.zip,fide_monthly,blitz,2017-06-01,1898925,10816164,78377,ID Number Name Fed Sex Tit WTit OTit FOA JUN17 Gms K B-day Flag
+blitz_jul17frl.zip,fide_monthly,blitz,2017-07-01,1921968,10931394,79212,ID Number Name Fed Sex Tit WTit OTit FOA JUL17 Gms K B-day Flag
+blitz_aug17frl.zip,fide_monthly,blitz,2017-08-01,2006724,11416878,82730,ID Number Name Fed Sex Tit WTit OTit FOA AUG17 Gms K B-day Flag
+blitz_sep17frl.zip,fide_monthly,blitz,2017-09-01,2050132,11658792,84483,ID Number Name Fed Sex Tit WTit OTit FOA SEP17 Gms K B-day Flag
+blitz_oct17frl.zip,fide_monthly,blitz,2017-10-01,2078581,11838330,85784,ID Number Name Fed Sex Tit WTit OTit FOA OCT17 Gms K B-day Flag
+blitz_nov17frl.zip,fide_monthly,blitz,2017-11-01,2117763,12080106,87536,ID Number Name Fed Sex Tit WTit OTit FOA NOV17 Gms K B-day Flag
+blitz_dec17frl.zip,fide_monthly,blitz,2017-12-01,2161585,12320502,89278,ID Number Name Fed Sex Tit WTit OTit FOA DEC17 Gms K B-day Flag
+blitz_jan18frl.zip,fide_monthly,blitz,2018-01-01,2217954,12617754,91432,ID Number Name Fed Sex Tit WTit OTit FOA JAN18 Gms K B-day Flag
+blitz_feb18frl.zip,fide_monthly,blitz,2018-02-01,2238085,12774108,92565,ID Number Name Fed Sex Tit WTit OTit FOA FEB18 Gms K B-day Flag
+blitz_mar18frl.zip,fide_monthly,blitz,2018-03-01,2259383,12936258,93740,ID Number Name Fed Sex Tit WTit OTit FOA MAR18 Gms K B-day Flag
+blitz_apr18frl.zip,fide_monthly,blitz,2018-04-01,2298777,13159542,95358,ID Number Name Fed Sex Tit WTit OTit FOA APR18 Gms K B-day Flag
+blitz_may18frl.zip,fide_monthly,blitz,2018-05-01,2322790,13290918,96310,ID Number Name Fed Sex Tit WTit OTit FOA MAY18 Gms K B-day Flag
+blitz_jun18frl.zip,fide_monthly,blitz,2018-06-01,2376192,13572024,98347,ID Number Name Fed Sex Tit WTit OTit FOA JUN18 Gms K B-day Flag
+blitz_jul18frl.zip,fide_monthly,blitz,2018-07-01,2441173,13953182,101109,ID Number Name Fed Sex Tit WTit OTit FOA JUL18 Gms K B-day Flag
+blitz_aug18frl.zip,fide_monthly,blitz,2018-08-01,2488412,14231804,103128,ID Number Name Fed Sex Tit WTit OTit FOA AUG18 Gms K B-day Flag
+blitz_sep18frl.zip,fide_monthly,blitz,2018-09-01,2519365,14399750,104345,ID Number Name Fed Sex Tit WTit OTit FOA SEP18 Gms K B-day Flag
+blitz_oct18frl.zip,fide_monthly,blitz,2018-10-01,2521158,14447912,104694,ID Number Name Fed Sex Tit WTit OTit FOA OCT18 Gms K B-day Flag
+blitz_nov18frl.zip,fide_monthly,blitz,2018-11-01,2574334,14757032,106934,ID Number Name Fed Sex Tit WTit OTit FOA NOV18 Gms K B-day Flag
+blitz_dec18frl.zip,fide_monthly,blitz,2018-12-01,2613327,14971760,108490,ID Number Name Fed Sex Tit WTit OTit FOA DEC18 Gms K B-day Flag
+blitz_jan19frl.zip,fide_monthly,blitz,2019-01-01,2697412,15409220,111660,ID Number Name Fed Sex Tit WTit OTit FOA JAN19 Gms K B-day Flag
+blitz_feb19frl.zip,fide_monthly,blitz,2019-02-01,2725458,15574406,112857,ID Number Name Fed Sex Tit WTit OTit FOA FEB19 Gms K B-day Flag
+blitz_mar19frl.zip,fide_monthly,blitz,2019-03-01,2749986,15766640,114250,ID Number Name Fed Sex Tit WTit OTit FOA MAR19 Gms K B-day Flag
+blitz_apr19frl.zip,fide_monthly,blitz,2019-04-01,2786617,15971984,115738,ID Number Name Fed Sex Tit WTit OTit FOA APR19 Gms K B-day Flag
+blitz_may19frl.zip,fide_monthly,blitz,2019-05-01,2826717,16194992,117354,ID Number Name Fed Sex Tit WTit OTit FOA MAY19 Gms K B-day Flag
+blitz_jun19frl.zip,fide_monthly,blitz,2019-06-01,2913206,16682822,120889,ID Number Name Fed Sex Tit WTit OTit FOA JUN19 Gms K B-day Flag
+blitz_jul19frl.zip,fide_monthly,blitz,2019-07-01,2938738,16823858,121911,ID Number Name Fed Sex Tit WTit OTit FOA JUL19 Gms K B-day Flag
+blitz_aug19frl.zip,fide_monthly,blitz,2019-08-01,2997770,17161406,124357,ID Number Name Fed Sex Tit WTit OTit FOA AUG19 Gms K B-day Flag
+blitz_sep19frl.zip,fide_monthly,blitz,2019-09-01,3085580,17673662,128069,ID Number Name Fed Sex Tit WTit OTit FOA SEP19 Gms K B-day Flag
+blitz_oct19frl.zip,fide_monthly,blitz,2019-10-01,3120175,17883284,129588,ID Number Name Fed Sex Tit WTit OTit FOA OCT19 Gms K B-day Flag
+blitz_nov19frl.zip,fide_monthly,blitz,2019-11-01,3161451,18137618,131431,ID Number Name Fed Sex Tit WTit OTit FOA NOV19 Gms K B-day Flag
+blitz_dec19frl.zip,fide_monthly,blitz,2019-12-01,3210193,18426590,133525,ID Number Name Fed Sex Tit WTit OTit FOA DEC19 Gms K B-day Flag
+blitz_jan20frl.zip,fide_monthly,blitz,2020-01-01,3267204,18693758,135461,ID Number Name Fed Sex Tit WTit OTit FOA JAN20 Gms K B-day Flag
+blitz_feb20frl.zip,fide_monthly,blitz,2020-02-01,3303035,18961064,137398,ID Number Name Fed Sex Tit WTit OTit FOA FEB20 Gms K B-day Flag
+blitz_mar20frl.zip,fide_monthly,blitz,2020-03-01,3321901,19110794,138483,ID Number Name Fed Sex Tit WTit OTit FOA MAR20 Gms K B-day Flag
+blitz_apr20frl.zip,fide_monthly,blitz,2020-04-01,3325829,19175654,138953,ID Number Name Fed Sex Tit WTit OTit FOA APR20 Gms K B-day Flag
+blitz_may20frl.zip,fide_monthly,blitz,2020-05-01,3312611,19182278,139001,ID Number Name Fed Sex Tit WTit OTit FOA MAY20 Gms K B-day Flag
+blitz_jun20frl.zip,fide_monthly,blitz,2020-06-01,3311226,19180898,138991,ID Number Name Fed Sex Tit WTit OTit FOA JUN20 Gms K B-day Flag
+blitz_jul20frl.zip,fide_monthly,blitz,2020-07-01,3312889,19186556,139032,ID Number Name Fed Sex Tit WTit OTit FOA JUL20 Gms K B-day Flag
+blitz_aug20frl.zip,fide_monthly,blitz,2020-08-01,3317550,19206428,139176,ID Number Name Fed Sex Tit WTit OTit FOA AUG20 Gms K B-day Flag
+blitz_sep20frl.zip,fide_monthly,blitz,2020-09-01,3331600,19272668,139656,ID Number Name Fed Sex Tit WTit OTit FOA SEP20 Gms K B-day Flag
+blitz_oct20frl.zip,fide_monthly,blitz,2020-10-01,3336332,19317932,139984,ID Number Name Fed Sex Tit WTit OTit FOA OCT20 Gms K B-day Flag
+blitz_nov20frl.zip,fide_monthly,blitz,2020-11-01,3346770,19347326,140197,ID Number Name Fed Sex Tit WTit OTit FOA NOV20 Gms K B-day Flag
+blitz_dec20frl.zip,fide_monthly,blitz,2020-12-01,3354100,19398662,140569,ID Number Name Fed Sex Tit WTit OTit FOA DEC20 Gms K B-day Flag
+blitz_jan21frl.zip,fide_monthly,blitz,2021-01-01,3362374,19439372,140864,ID Number Name Fed Sex Tit WTit OTit FOA JAN21 Gms K B-day Flag
+blitz_feb21frl.zip,fide_monthly,blitz,2021-02-01,3364251,19459382,141009,ID Number Name Fed Sex Tit WTit OTit FOA FEB21 Gms K B-day Flag
+blitz_mar21frl.zip,fide_monthly,blitz,2021-03-01,3368792,19491810,141244,ID Number Name Fed Sex Tit WTit OTit FOA MAR21 Gms K B-day Flag
+blitz_apr21frl.zip,fide_monthly,blitz,2021-04-01,3367681,19560396,141741,ID Number Name Fed Sex Tit WTit OTit FOA APR21 Gms K B-day Flag
+blitz_may21frl.zip,fide_monthly,blitz,2021-05-01,3378272,19631052,142253,ID Number Name Fed Sex Tit WTit OTit FOA MAY21 Gms K B-day Flag
+blitz_jun21frl.zip,fide_monthly,blitz,2021-06-01,3392649,19702674,142772,ID Number Name Fed Sex Tit WTit OTit FOA JUN21 Gms K B-day Flag
+blitz_jul21frl.zip,fide_monthly,blitz,2021-07-01,3418831,19830324,143697,ID Number Name Fed Sex Tit WTit OTit FOA JUL21 Gms K B-day Flag
+blitz_aug21frl.zip,fide_monthly,blitz,2021-08-01,3446058,19982124,144797,ID Number Name Fed Sex Tit WTit OTit FOA AUG21 Gms K B-day Flag
+blitz_sep21frl.zip,fide_monthly,blitz,2021-09-01,3493749,20225556,146561,ID Number Name Fed Sex Tit WTit OTit FOA SEP21 Gms K B-day Flag
+blitz_oct21frl.zip,fide_monthly,blitz,2021-10-01,3521921,20413512,147923,ID Number Name Fed Sex Tit WTit OTit FOA OCT21 Gms K B-day Flag
+blitz_nov21frl.zip,fide_monthly,blitz,2021-11-01,3549713,20590290,149204,ID Number Name Fed Sex Tit WTit OTit FOA NOV21 Gms K B-day Flag
+blitz_dec21frl.zip,fide_monthly,blitz,2021-12-01,3583543,20777556,150561,ID Number Name Fed Sex Tit WTit OTit FOA DEC21 Gms K B-day Flag
+blitz_jan22frl.zip,fide_monthly,blitz,2022-01-01,3643281,21074808,152715,ID Number Name Fed Sex Tit WTit OTit FOA JAN22 Gms K B-day Flag
+blitz_feb22frl.zip,fide_monthly,blitz,2022-02-01,3666689,21273390,154154,ID Number Name Fed Sex Tit WTit OTit FOA FEB22 Gms K B-day Flag
+blitz_mar22frl.zip,fide_monthly,blitz,2022-03-01,3691706,21432504,155307,ID Number Name Fed Sex Tit WTit OTit FOA MAR22 Gms K B-day Flag
+blitz_apr22frl.zip,fide_monthly,blitz,2022-04-01,3729339,21625014,156702,ID Number Name Fed Sex Tit WTit OTit FOA APR22 Gms K B-day Flag
+blitz_may22frl.zip,fide_monthly,blitz,2022-05-01,3784992,21917574,158822,ID Number Name Fed Sex Tit WTit OTit FOA MAY22 Gms K B-day Flag
+blitz_jun22frl.zip,fide_monthly,blitz,2022-06-01,3863254,22347030,161934,ID Number Name Fed Sex Tit WTit OTit FOA JUN22 Gms K B-day Flag
+blitz_jul22frl.zip,fide_monthly,blitz,2022-07-01,3893869,22515252,163153,ID Number Name Fed Sex Tit WTit OTit FOA JUL22 Gms K B-day Flag
+blitz_aug22frl.zip,fide_monthly,blitz,2022-08-01,3961147,22879848,165795,ID Number Name Fed Sex Tit WTit OTit FOA AUG22 Gms K B-day Flag
+blitz_sep22frl.zip,fide_monthly,blitz,2022-09-01,4030947,23265834,168592,ID Number Name Fed Sex Tit WTit OTit FOA SEP22 Gms K B-day Flag
+blitz_oct22frl.zip,fide_monthly,blitz,2022-10-01,4073297,23552184,170667,ID Number Name Fed Sex Tit WTit OTit FOA OCT22 Gms K B-day Flag
+blitz_nov22frl.zip,fide_monthly,blitz,2022-11-01,4130670,23859648,172895,ID Number Name Fed Sex Tit WTit OTit FOA NOV22 Gms K B-day Flag
+blitz_dec22frl.zip,fide_monthly,blitz,2022-12-01,4195287,24147102,174978,ID Number Name Fed Sex Tit WTit OTit FOA DEC22 Gms K B-day Flag
+blitz_jan23frl.zip,fide_monthly,blitz,2023-01-01,4253014,24471678,177330,ID Number Name Fed Sex Tit WTit OTit FOA JAN23 Gms K B-day Flag
+blitz_feb23frl.zip,fide_monthly,blitz,2023-02-01,4299480,24765066,179456,ID Number Name Fed Sex Tit WTit OTit FOA FEB23 Gms K B-day Flag
+blitz_mar23frl.zip,fide_monthly,blitz,2023-03-01,4332667,24989316,181081,ID Number Name Fed Sex Tit WTit OTit FOA MAR23 Gms K B-day Flag
+blitz_apr23frl.zip,fide_monthly,blitz,2023-04-01,4376156,25237440,182879,ID Number Name Fed Sex Tit WTit OTit FOA APR23 Gms K B-day Flag
+blitz_may23frl.zip,fide_monthly,blitz,2023-05-01,4486926,25829736,187171,ID Number Name Fed Sex Tit WTit OTit FOA MAY23 Gms K B-day Flag
+blitz_jun23frl.zip,fide_monthly,blitz,2023-06-01,4567275,26275200,190399,ID Number Name Fed Sex Tit WTit OTit FOA JUN23 Gms K B-day Flag
+blitz_jul23frl.zip,fide_monthly,blitz,2023-07-01,4646567,26716662,193598,ID Number Name Fed Sex Tit WTit OTit FOA JUL23 Gms K B-day Flag
+blitz_aug23frl.zip,fide_monthly,blitz,2023-08-01,4711941,27109272,196443,ID Number Name Fed Sex Tit WTit OTit FOA AUG23 Gms K B-day Flag
+blitz_sep23frl.zip,fide_monthly,blitz,2023-09-01,4766430,27456480,198959,ID Number Name Fed Sex Tit WTit OTit FOA SEP23 Gms K B-day Flag
+blitz_oct23frl.zip,fide_monthly,blitz,2023-10-01,4823475,27798996,201441,ID Number Name Fed Sex Tit WTit OTit FOA OCT23 Gms K B-day Flag
+blitz_nov23frl.zip,fide_monthly,blitz,2023-11-01,4891373,28163178,204080,ID Number Name Fed Sex Tit WTit OTit FOA NOV23 Gms K B-day Flag
+blitz_dec23frl.zip,fide_monthly,blitz,2023-12-01,4920450,28354308,205465,ID Number Name Fed Sex Tit WTit OTit FOA DEC23 Gms K B-day Flag
+blitz_jan24frl.zip,fide_monthly,blitz,2024-01-01,5011891,28820196,208841,ID Number Name Fed Sex Tit WTit OTit FOA JAN24 Gms K B-day Flag
+blitz_feb24frl.zip,fide_monthly,blitz,2024-02-01,5074539,29218740,211729,ID Number Name Fed Sex Tit WTit OTit FOA FEB24 Gms K B-day Flag
+blitz_mar24frl.zip,fide_monthly,blitz,2024-03-01,5110307,29587476,214401,ID Number Name Fed Sex Tit WTit OTit FOA MAR24 Gms K B-day Flag
+blitz_apr24frl.zip,fide_monthly,blitz,2024-04-01,5141962,29822352,216103,ID Number Name Fed Sex Tit WTit OTit FOA APR24 Gms K B-day Flag
+blitz_may24frl.zip,fide_monthly,blitz,2024-05-01,5263750,30309492,219633,ID Number Name Fed Sex Tit WTit OTit FOA MAY24 Gms K B-day Flag
+blitz_jun24frl.zip,fide_monthly,blitz,2024-06-01,5385631,30937808,224186,ID Number Name Fed Sex Tit WTit OTit FOA JUN24 Gms K B-day Flag
+blitz_jul24frl.zip,fide_monthly,blitz,2024-07-01,5414325,31218774,226222,ID Number Name Fed Sex Tit WTit OTit FOA JUL24 Gms K B-day Flag
+blitz_aug24frl.zip,fide_monthly,blitz,2024-08-01,5532621,31824594,230612,ID Number Name Fed Sex Tit WTit OTit FOA AUG24 Gms K B-day Flag
+blitz_sep24frl.zip,fide_monthly,blitz,2024-09-01,5594130,32234316,233581,ID Number Name Fed Sex Tit WTit OTit FOA SEP24 Gms K B-day Flag
+blitz_oct24frl.zip,fide_monthly,blitz,2024-10-01,5644384,32559444,235937,ID Number Name Fed Sex Tit WTit OTit FOA OCT24 Gms K B-day Flag
+blitz_nov24frl.zip,fide_monthly,blitz,2024-11-01,5716490,32951916,238781,ID Number Name Fed Sex Tit WTit OTit FOA NOV24 Gms K B-day Flag
+blitz_dec24frl.zip,fide_monthly,blitz,2024-12-01,5766145,33250963,240948,ID Number Name Fed Sex Tit WTit OTit FOA DEC24 Gms K B-day Flag
+blitz_jan25frl.zip,fide_monthly,blitz,2025-01-01,5876585,33771775,244722,ID Number Name Fed Sex Tit WTit OTit FOA JAN25 Gms K B-day Flag
+blitz_feb25frl.zip,fide_monthly,blitz,2025-02-01,5933032,34166455,247582,ID Number Name Fed Sex Tit WTit OTit FOA FEB25 Gms K B-day Flag
+blitz_mar25frl.zip,fide_monthly,blitz,2025-03-01,5978778,34482613,249873,ID Number Name Fed Sex Tit WTit OTit FOA MAR25 Gms K B-day Flag
+blitz_apr25frl.zip,fide_monthly,blitz,2025-04-01,6046717,34842793,252483,ID Number Name Fed Sex Tit WTit OTit FOA APR25 Gms K B-day Flag
+blitz_may25frl.zip,fide_monthly,blitz,2025-05-01,6141065,35349529,256155,ID Number Name Fed Sex Tit WTit OTit FOA MAY25 Gms K B-day Flag
+blitz_jun25frl.zip,fide_monthly,blitz,2025-06-01,6216657,35798443,259408,ID Number Name Fed Sex Tit WTit OTit FOA JUN25 Gms K B-day Flag
+blitz_jul25frl.zip,fide_monthly,blitz,2025-07-01,6308967,36297037,263021,ID Number Name Fed Sex Tit WTit OTit FOA JUL25 Gms K B-day Flag
+blitz_aug25frl.zip,fide_monthly,blitz,2025-08-01,6457675,37148497,269191,ID Number Name Fed Sex Tit WTit OTit FOA AUG25 Gms K B-day Flag
+blitz_sep25frl.zip,fide_monthly,blitz,2025-09-01,6514313,37468795,271512,ID Number Name Fed Sex Tit WTit OTit FOA SEP25 Gms K B-day Flag
+blitz_oct25frl.zip,fide_monthly,blitz,2025-10-01,6613930,38045635,275692,ID Number Name Fed Sex Tit WTit OTit FOA OCT25 Gms K B-day Flag
+blitz_nov25frl.zip,fide_monthly,blitz,2025-11-01,6678288,38438935,278542,ID Number Name Fed Sex Tit WTit OTit FOA NOV25 Gms K B-day Flag
+blitz_dec25frl.zip,fide_monthly,blitz,2025-12-01,6755821,38867701,281649,ID Number Name Fed Sex Tit WTit OTit FOA DEC25 Gms K B-day Flag
+blitz_jan26frl.zip,fide_monthly,blitz,2026-01-01,6871481,39435020,285760,ID Number Name Fed Sex Tit WTit OTit FOA JAN26 Gms K B-day Flag
+blitz_feb26frl.zip,fide_monthly,blitz,2026-02-01,6940891,39928094,289333,ID Number Name Fed Sex Tit WTit OTit FOA FEB26 Gms K B-day Flag
+blitz_mar26frl.zip,fide_monthly,blitz,2026-03-01,7111233,40890919,296310,ID Number Name Fed Sex Tit WTit OTit FOA MAR26 Gms K B-day Flag
+blitz_apr26frl.zip,fide_monthly,blitz,2026-04-01,7095977,40841239,295950,ID Number Name Fed Sex Tit WTit OTit FOA APR26 Gms K B-day Flag
+blitz_may26frl.zip,fide_monthly,blitz,2026-05-01,7178202,41311958,299361,ID Number Name Fed Sex Tit WTit OTit FOA MAY26 Gms K B-day Flag
+blitz_jun26frl.zip,fide_monthly,blitz,2026-06-01,7267114,41806274,302943,ID Number Name Fed Sex Tit WTit OTit FOA JUN26 Gms K B-day Flag
+blitz_jul26frl.zip,fide_monthly,blitz,2026-07-01,7346204,42262916,306252,ID Number Name Fed Sex Tit WTit OTit FOA JUL26 Gms K B-day Flag
+blitz_aug26frl.zip,fide_monthly,blitz,2026-08-01,7446174,42816158,310261,ID Number Name Fed Sex Tit WTit OTit FOA AUG26 Gms K B-day Flag
+blitz_sep26frl.zip,fide_monthly,blitz,2026-09-01,7554168,43425980,314680,ID Number Name Fed Sex Tit WTit OTit FOA SEP26 Gms K B-day Flag
+blitz_oct26frl.zip,fide_monthly,blitz,2026-10-01,7627463,43883036,317992,ID Number Name Fed Sex Tit WTit OTit FOA OCT26 Gms K B-day Flag
+blitz_nov26frl.zip,fide_monthly,blitz,2026-11-01,7699215,44309594,321083,ID Number Name Fed Sex Tit WTit OTit FOA NOV26 Gms K B-day Flag
+blitz_dec26frl.zip,fide_monthly,blitz,2026-12-01,7786841,44797838,324621,ID Number Name Fed Sex Tit WTit OTit FOA DEC26 Gms K B-day Flag
+rapid_jul12frl.zip,fide_monthly,rapid,2012-07-01,98204,325588,4511,ID number Name TitlFed Jul12 GamesBorn Flag
+rapid_aug12frl.zip,fide_monthly,rapid,2012-08-01,105741,356156,4935,ID number Name TitlFed Aug12 GamesBorn Flag
+rapid_sep12frl.zip,fide_monthly,rapid,2012-09-01,144656,791538,5906,ID Number Name Fed Sex Tit WTit OTit sep12 Gms K B-day Flag
+rapid_oct12frl.zip,fide_monthly,rapid,2012-10-01,167909,916426,6838,ID Number Name Fed Sex Tit WTit OTit oct12 Gms K B-day Flag
+rapid_nov12frl.zip,fide_monthly,rapid,2012-11-01,203798,1110994,8290,ID Number Name Fed Sex Tit WTit OTit nov12 Gms K B-day Flag
+rapid_dec12frl.zip,fide_monthly,rapid,2012-12-01,231829,1266702,9452,ID Number Name Fed Sex Tit WTit OTit dec12 Gms K B-day Flag
+rapid_jan13frl.zip,fide_monthly,rapid,2013-01-01,272886,1487266,11098,ID Number Name Fed Sex Tit WTit OTit jan13 Gms K B-day Flag
+rapid_feb13frl.zip,fide_monthly,rapid,2013-02-01,305712,1670846,12468,ID Number Name Fed Sex Tit WTit OTit feb13 Gms K B-day Flag
+rapid_mar13frl.zip,fide_monthly,rapid,2013-03-01,327470,1791982,13372,ID Number Name Fed Sex Tit WTit OTit mar13 Gms K B-day Flag
+rapid_apr13frl.zip,fide_monthly,rapid,2013-04-01,358146,1955730,14594,ID Number Name Fed Sex Tit WTit OTit apr13 Gms K B-day Flag
+rapid_may13frl.zip,fide_monthly,rapid,2013-05-01,395625,2162090,16134,ID Number Name Fed Sex Tit WTit OTit may13 Gms K B-day Flag
+rapid_jun13frl.zip,fide_monthly,rapid,2013-06-01,448083,2439202,18202,ID Number Name Fed Sex Tit WTit OTit jun13 Gms K B-day Flag
+rapid_jul13frl.zip,fide_monthly,rapid,2013-07-01,485135,2653066,19798,ID Number Name Fed Sex Tit WTit OTit jul13 Gms K B-day Flag
+rapid_aug13frl.zip,fide_monthly,rapid,2013-08-01,516284,2828874,21110,ID Number Name Fed Sex Tit WTit OTit aug13 Gms K B-day Flag
+rapid_sep13frl.zip,fide_monthly,rapid,2013-09-01,557212,3064044,22865,ID Number Name Fed Sex Tit WTit OTit sep13 Gms K B-day Flag
+rapid_oct13frl.zip,fide_monthly,rapid,2013-10-01,620964,3401590,25384,ID Number Name Fed Sex Tit WTit OTit oct13 Gms K B-day Flag
+rapid_nov13frl.zip,fide_monthly,rapid,2013-11-01,629218,3455324,25785,ID Number Name Fed Sex Tit WTit OTit nov13 Gms K B-day Flag
+rapid_dec13frl.zip,fide_monthly,rapid,2013-12-01,658939,3617866,26998,ID Number Name Fed Sex Tit WTit OTit dec13 Gms K B-day Flag
+rapid_jan14frl.zip,fide_monthly,rapid,2014-01-01,720863,3952062,29492,ID Number Name Fed Sex Tit WTit OTit jan14 Gms K B-day Flag
+rapid_feb14frl.zip,fide_monthly,rapid,2014-02-01,733009,4035276,30113,ID Number Name Fed Sex Tit WTit OTit feb14 Gms K B-day Flag
+rapid_mar14frl.zip,fide_monthly,rapid,2014-03-01,750132,4146630,30944,ID Number Name Fed Sex Tit WTit OTit mar14 Gms K B-day Flag
+rapid_apr14frl.zip,fide_monthly,rapid,2014-04-01,780084,4305688,32131,ID Number Name Fed Sex Tit WTit OTit APR14 Gms K B-day Flag
+rapid_may14frl.zip,fide_monthly,rapid,2014-05-01,811632,4479486,33428,ID Number Name Fed Sex Tit WTit OTit MAY14 Gms K B-day Flag
+rapid_jun14frl.zip,fide_monthly,rapid,2014-06-01,841621,4641224,34635,ID Number Name Fed Sex Tit WTit OTit JUN14 Gms K B-day Flag
+rapid_jul14frl.zip,fide_monthly,rapid,2014-07-01,852864,4705544,35115,ID Number Name Fed Sex Tit WTit OTit JUL14 Gms K B-day Flag
+rapid_aug14frl.zip,fide_monthly,rapid,2014-08-01,894119,4947280,36919,ID Number Name Fed Sex Tit WTit OTit AUG14 Gms K B-day Flag
+rapid_sep14frl.zip,fide_monthly,rapid,2014-09-01,926763,5137828,38341,ID Number Name Fed Sex Tit WTit OTit SEP14 Gms K B-day Flag
+rapid_oct14frl.zip,fide_monthly,rapid,2014-10-01,960190,5305194,39590,ID Number Name Fed Sex Tit WTit OTit OCT14 Gms K B-day Flag
+rapid_nov14frl.zip,fide_monthly,rapid,2014-11-01,978874,5421238,40456,ID Number Name Fed Sex Tit WTit OTit NOV14 Gms K B-day Flag
+rapid_dec14frl.zip,fide_monthly,rapid,2014-12-01,1038232,5756640,42959,ID Number Name Fed Sex Tit WTit OTit DEC14 Gms K B-day Flag
+rapid_jan15frl.zip,fide_monthly,rapid,2015-01-01,1075835,5949064,44395,ID Number Name Fed Sex Tit WTit OTit JAN15 Gms K B-day Flag
+rapid_feb15frl.zip,fide_monthly,rapid,2015-02-01,1091184,6071674,45310,ID Number Name Fed Sex Tit WTit OTit FEB15 Gms K B-day Flag
+rapid_mar15frl.zip,fide_monthly,rapid,2015-03-01,1122820,6239174,46560,ID Number Name Fed Sex Tit WTit OTit MAR15 Gms K B-day Flag
+rapid_apr15frl.zip,fide_monthly,rapid,2015-04-01,1155300,6411230,47844,ID Number Name Fed Sex Tit WTit OTit APR15 Gms K B-day Flag
+rapid_may15frl.zip,fide_monthly,rapid,2015-05-01,1188179,6591192,49187,ID Number Name Fed Sex Tit WTit OTit MAY15 Gms K B-day Flag
+rapid_jun15frl.zip,fide_monthly,rapid,2015-06-01,1202068,6672664,49795,ID Number Name Fed Sex Tit WTit OTit JUN15 Gms K B-day Flag
+rapid_jul15frl.zip,fide_monthly,rapid,2015-07-01,1233456,6847534,51100,ID Number Name Fed Sex Tit WTit OTit JUL15 Gms K B-day Flag
+rapid_aug15frl.zip,fide_monthly,rapid,2015-08-01,1297865,7215096,53843,ID Number Name Fed Sex Tit WTit OTit AUG15 Gms K B-day Flag
+rapid_sep15frl.zip,fide_monthly,rapid,2015-09-01,1318010,7334356,54733,ID Number Name Fed Sex Tit WTit OTit SEP15 Gms K B-day Flag
+rapid_oct15frl.zip,fide_monthly,rapid,2015-10-01,1368324,7613076,56813,ID Number Name Fed Sex Tit WTit OTit OCT15 Gms K B-day Flag
+rapid_nov15frl.zip,fide_monthly,rapid,2015-11-01,1450950,8072696,60243,ID Number Name Fed Sex Tit WTit OTit NOV15 Gms K B-day Flag
+rapid_dec15frl.zip,fide_monthly,rapid,2015-12-01,1471459,8204284,61225,ID Number Name Fed Sex Tit WTit OTit DEC15 Gms K B-day Flag
+rapid_jan16frl.zip,fide_monthly,rapid,2016-01-01,1557349,8673284,64725,ID Number Name Fed Sex Tit WTit OTit JAN16 Gms K B-day Flag
+rapid_feb16frl.zip,fide_monthly,rapid,2016-02-01,1571019,8781154,65530,ID Number Name Fed Sex Tit WTit OTit FEB16 Gms K B-day Flag
+rapid_mar16frl.zip,fide_monthly,rapid,2016-03-01,1607022,9008284,67225,ID Number Name Fed Sex Tit WTit OTit MAR16 Gms K B-day Flag
+rapid_apr16frl.zip,fide_monthly,rapid,2016-04-01,1686290,9444990,70484,ID Number Name Fed Sex Tit WTit OTit APR16 Gms K B-day Flag
+rapid_may16frl.zip,fide_monthly,rapid,2016-05-01,1756506,9821664,73295,ID Number Name Fed Sex Tit WTit OTit MAY16 Gms K B-day Flag
+rapid_jun16frl.zip,fide_monthly,rapid,2016-06-01,1782644,9989432,74547,ID Number Name Fed Sex Tit WTit OTit JUN16 Gms K B-day Flag
+rapid_jul16frl.zip,fide_monthly,rapid,2016-07-01,1831556,10285706,76758,ID Number Name Fed Sex Tit WTit OTit JUL16 Gms K B-day Flag
+rapid_aug16frl.zip,fide_monthly,rapid,2016-08-01,1914470,10754706,80258,ID Number Name Fed Sex Tit WTit OTit AUG16 Gms K B-day Flag
+rapid_sep16frl.zip,fide_monthly,rapid,2016-09-01,1965215,11355468,82285,ID Number Name Fed Sex Tit WTit OTit FOA SEP16 Gms K B-day Flag
+rapid_oct16frl.zip,fide_monthly,rapid,2016-10-01,2018210,11660310,84494,ID Number Name Fed Sex Tit WTit OTit FOA OCT16 Gms K B-day Flag
+rapid_nov16frl.zip,fide_monthly,rapid,2016-11-01,2071809,11961702,86678,ID Number Name Fed Sex Tit WTit OTit FOA NOV16 Gms K B-day Flag
+rapid_dec16frl.zip,fide_monthly,rapid,2016-12-01,2135546,12335406,89386,ID Number Name Fed Sex Tit WTit OTit FOA DEC16 Gms K B-day Flag
+rapid_jan17frl.zip,fide_monthly,rapid,2017-01-01,2168023,12516186,90696,ID Number Name Fed Sex Tit WTit OTit FOA JAN17 Gms K B-day Flag
+rapid_feb17frl.zip,fide_monthly,rapid,2017-02-01,2228549,12921768,93635,ID Number Name Fed Sex Tit WTit OTit FOA FEB17 Gms K B-day Flag
+rapid_mar17frl.zip,fide_monthly,rapid,2017-03-01,2270059,13175826,95476,ID Number Name Fed Sex Tit WTit OTit FOA MAR17 Gms K B-day Flag
+rapid_apr17frl.zip,fide_monthly,rapid,2017-04-01,2310956,13391934,97042,ID Number Name Fed Sex Tit WTit OTit FOA APR17 Gms K B-day Flag
+rapid_may17frl.zip,fide_monthly,rapid,2017-05-01,2383462,13832568,100235,ID Number Name Fed Sex Tit WTit OTit FOA MAY17 Gms K B-day Flag
+rapid_jun17frl.zip,fide_monthly,rapid,2017-06-01,2449436,14187366,102806,ID Number Name Fed Sex Tit WTit OTit FOA JUN17 Gms K B-day Flag
+rapid_jul17frl.zip,fide_monthly,rapid,2017-07-01,2469995,14347308,103965,ID Number Name Fed Sex Tit WTit OTit FOA JUL17 Gms K B-day Flag
+rapid_aug17frl.zip,fide_monthly,rapid,2017-08-01,2553751,14842176,107551,ID Number Name Fed Sex Tit WTit OTit FOA AUG17 Gms K B-day Flag
+rapid_sep17frl.zip,fide_monthly,rapid,2017-09-01,2617554,15217674,110272,ID Number Name Fed Sex Tit WTit OTit FOA SEP17 Gms K B-day Flag
+rapid_oct17frl.zip,fide_monthly,rapid,2017-10-01,2669766,15511338,112400,ID Number Name Fed Sex Tit WTit OTit FOA OCT17 Gms K B-day Flag
+rapid_nov17frl.zip,fide_monthly,rapid,2017-11-01,2735807,15897462,115198,ID Number Name Fed Sex Tit WTit OTit FOA NOV17 Gms K B-day Flag
+rapid_dec17frl.zip,fide_monthly,rapid,2017-12-01,2799073,16263024,117847,ID Number Name Fed Sex Tit WTit OTit FOA DEC17 Gms K B-day Flag
+rapid_jan18frl.zip,fide_monthly,rapid,2018-01-01,2880792,16714146,121116,ID Number Name Fed Sex Tit WTit OTit FOA JAN18 Gms K B-day Flag
+rapid_feb18frl.zip,fide_monthly,rapid,2018-02-01,2933140,17076672,123743,ID Number Name Fed Sex Tit WTit OTit FOA FEB18 Gms K B-day Flag
+rapid_mar18frl.zip,fide_monthly,rapid,2018-03-01,2963303,17256624,125047,ID Number Name Fed Sex Tit WTit OTit FOA MAR18 Gms K B-day Flag
+rapid_apr18frl.zip,fide_monthly,rapid,2018-04-01,3029895,17651994,127912,ID Number Name Fed Sex Tit WTit OTit FOA APR18 Gms K B-day Flag
+rapid_may18frl.zip,fide_monthly,rapid,2018-05-01,3078099,17912400,129799,ID Number Name Fed Sex Tit WTit OTit FOA MAY18 Gms K B-day Flag
+rapid_jun18frl.zip,fide_monthly,rapid,2018-06-01,3158138,18380634,133192,ID Number Name Fed Sex Tit WTit OTit FOA JUN18 Gms K B-day Flag
+rapid_jul18frl.zip,fide_monthly,rapid,2018-07-01,3234021,18847214,136573,ID Number Name Fed Sex Tit WTit OTit FOA JUL18 Gms K B-day Flag
+rapid_aug18frl.zip,fide_monthly,rapid,2018-08-01,3278817,19141154,138703,ID Number Name Fed Sex Tit WTit OTit FOA AUG18 Gms K B-day Flag
+rapid_sep18frl.zip,fide_monthly,rapid,2018-09-01,3305789,19309790,139925,ID Number Name Fed Sex Tit WTit OTit FOA SEP18 Gms K B-day Flag
+rapid_oct18frl.zip,fide_monthly,rapid,2018-10-01,3386786,19769330,143255,ID Number Name Fed Sex Tit WTit OTit FOA OCT18 Gms K B-day Flag
+rapid_nov18frl.zip,fide_monthly,rapid,2018-11-01,3445159,20070032,145434,ID Number Name Fed Sex Tit WTit OTit FOA NOV18 Gms K B-day Flag
+rapid_dec18frl.zip,fide_monthly,rapid,2018-12-01,3516506,20504456,148582,ID Number Name Fed Sex Tit WTit OTit FOA DEC18 Gms K B-day Flag
+rapid_jan19frl.zip,fide_monthly,rapid,2019-01-01,3620673,21107102,152949,ID Number Name Fed Sex Tit WTit OTit FOA JAN19 Gms K B-day Flag
+rapid_feb19frl.zip,fide_monthly,rapid,2019-02-01,3656946,21336044,154608,ID Number Name Fed Sex Tit WTit OTit FOA FEB19 Gms K B-day Flag
+rapid_mar19frl.zip,fide_monthly,rapid,2019-03-01,3710407,21689322,157168,ID Number Name Fed Sex Tit WTit OTit FOA MAR19 Gms K B-day Flag
+rapid_apr19frl.zip,fide_monthly,rapid,2019-04-01,3767356,22028388,159625,ID Number Name Fed Sex Tit WTit OTit FOA APR19 Gms K B-day Flag
+rapid_may19frl.zip,fide_monthly,rapid,2019-05-01,3837076,22412304,162407,ID Number Name Fed Sex Tit WTit OTit FOA MAY19 Gms K B-day Flag
+rapid_jun19frl.zip,fide_monthly,rapid,2019-06-01,3960207,23116794,167512,ID Number Name Fed Sex Tit WTit OTit FOA JUN19 Gms K B-day Flag
+rapid_jul19frl.zip,fide_monthly,rapid,2019-07-01,3995086,23339664,169127,ID Number Name Fed Sex Tit WTit OTit FOA JUL19 Gms K B-day Flag
+rapid_aug19frl.zip,fide_monthly,rapid,2019-08-01,4044311,23679834,171592,ID Number Name Fed Sex Tit WTit OTit FOA AUG19 Gms K B-day Flag
+rapid_sep19frl.zip,fide_monthly,rapid,2019-09-01,4122276,24153174,175022,ID Number Name Fed Sex Tit WTit OTit FOA SEP19 Gms K B-day Flag
+rapid_oct19frl.zip,fide_monthly,rapid,2019-10-01,4203958,24593118,178210,ID Number Name Fed Sex Tit WTit OTit FOA OCT19 Gms K B-day Flag
+rapid_nov19frl.zip,fide_monthly,rapid,2019-11-01,4283924,25055556,181561,ID Number Name Fed Sex Tit WTit OTit FOA NOV19 Gms K B-day Flag
+rapid_dec19frl.zip,fide_monthly,rapid,2019-12-01,4349569,25464174,184522,ID Number Name Fed Sex Tit WTit OTit FOA DEC19 Gms K B-day Flag
+rapid_jan20frl.zip,fide_monthly,rapid,2020-01-01,4419193,25861476,187401,ID Number Name Fed Sex Tit WTit OTit FOA JAN20 Gms K B-day Flag
+rapid_feb20frl.zip,fide_monthly,rapid,2020-02-01,4481837,26270508,190365,ID Number Name Fed Sex Tit WTit OTit FOA FEB20 Gms K B-day Flag
+rapid_mar20frl.zip,fide_monthly,rapid,2020-03-01,4517299,26538366,192306,ID Number Name Fed Sex Tit WTit OTit FOA MAR20 Gms K B-day Flag
+rapid_apr20frl.zip,fide_monthly,rapid,2020-04-01,4519433,26633172,192993,ID Number Name Fed Sex Tit WTit OTit FOA APR20 Gms K B-day Flag
+rapid_may20frl.zip,fide_monthly,rapid,2020-05-01,4498235,26643660,193069,ID Number Name Fed Sex Tit WTit OTit FOA MAY20 Gms K B-day Flag
+rapid_jun20frl.zip,fide_monthly,rapid,2020-06-01,4497033,26642004,193057,ID Number Name Fed Sex Tit WTit OTit FOA JUN20 Gms K B-day Flag
+rapid_jul20frl.zip,fide_monthly,rapid,2020-07-01,4499158,26650008,193115,ID Number Name Fed Sex Tit WTit OTit FOA JUL20 Gms K B-day Flag
+rapid_aug20frl.zip,fide_monthly,rapid,2020-08-01,4507405,26680368,193335,ID Number Name Fed Sex Tit WTit OTit FOA AUG20 Gms K B-day Flag
+rapid_sep20frl.zip,fide_monthly,rapid,2020-09-01,4521544,26747574,193822,ID Number Name Fed Sex Tit WTit OTit FOA SEP20 Gms K B-day Flag
+rapid_oct20frl.zip,fide_monthly,rapid,2020-10-01,4537175,26824440,194379,ID Number Name Fed Sex Tit WTit OTit FOA OCT20 Gms K B-day Flag
+rapid_nov20frl.zip,fide_monthly,rapid,2020-11-01,4549766,26887368,194835,ID Number Name Fed Sex Tit WTit OTit FOA NOV20 Gms K B-day Flag
+rapid_dec20frl.zip,fide_monthly,rapid,2020-12-01,4561319,26979690,195504,ID Number Name Fed Sex Tit WTit OTit FOA DEC20 Gms K B-day Flag
+rapid_jan21frl.zip,fide_monthly,rapid,2021-01-01,4574007,27029232,195863,ID Number Name Fed Sex Tit WTit OTit FOA JAN21 Gms K B-day Flag
+rapid_feb21frl.zip,fide_monthly,rapid,2021-02-01,4576149,27072426,196176,ID Number Name Fed Sex Tit WTit OTit FOA FEB21 Gms K B-day Flag
+rapid_mar21frl.zip,fide_monthly,rapid,2021-03-01,4590807,27154812,196773,ID Number Name Fed Sex Tit WTit OTit FOA MAR21 Gms K B-day Flag
+rapid_apr21frl.zip,fide_monthly,rapid,2021-04-01,4596387,27261072,197543,ID Number Name Fed Sex Tit WTit OTit FOA APR21 Gms K B-day Flag
+rapid_may21frl.zip,fide_monthly,rapid,2021-05-01,4619133,27402384,198567,ID Number Name Fed Sex Tit WTit OTit FOA MAY21 Gms K B-day Flag
+rapid_jun21frl.zip,fide_monthly,rapid,2021-06-01,4641726,27520098,199420,ID Number Name Fed Sex Tit WTit OTit FOA JUN21 Gms K B-day Flag
+rapid_jul21frl.zip,fide_monthly,rapid,2021-07-01,4681891,27720474,200872,ID Number Name Fed Sex Tit WTit OTit FOA JUL21 Gms K B-day Flag
+rapid_aug21frl.zip,fide_monthly,rapid,2021-08-01,4722922,27948036,202521,ID Number Name Fed Sex Tit WTit OTit FOA AUG21 Gms K B-day Flag
+rapid_sep21frl.zip,fide_monthly,rapid,2021-09-01,4767401,28204302,204378,ID Number Name Fed Sex Tit WTit OTit FOA SEP21 Gms K B-day Flag
+rapid_oct21frl.zip,fide_monthly,rapid,2021-10-01,4827701,28536054,206782,ID Number Name Fed Sex Tit WTit OTit FOA OCT21 Gms K B-day Flag
+rapid_nov21frl.zip,fide_monthly,rapid,2021-11-01,4877559,28841310,208994,ID Number Name Fed Sex Tit WTit OTit FOA NOV21 Gms K B-day Flag
+rapid_dec21frl.zip,fide_monthly,rapid,2021-12-01,4955563,29268006,212086,ID Number Name Fed Sex Tit WTit OTit FOA DEC21 Gms K B-day Flag
+rapid_jan22frl.zip,fide_monthly,rapid,2022-01-01,5022703,29663514,214952,ID Number Name Fed Sex Tit WTit OTit FOA JAN22 Gms K B-day Flag
+rapid_feb22frl.zip,fide_monthly,rapid,2022-02-01,5052479,29926818,216860,ID Number Name Fed Sex Tit WTit OTit FOA FEB22 Gms K B-day Flag
+rapid_mar22frl.zip,fide_monthly,rapid,2022-03-01,5083948,30147204,218457,ID Number Name Fed Sex Tit WTit OTit FOA MAR22 Gms K B-day Flag
+rapid_apr22frl.zip,fide_monthly,rapid,2022-04-01,5156846,30498552,221003,ID Number Name Fed Sex Tit WTit OTit FOA APR22 Gms K B-day Flag
+rapid_may22frl.zip,fide_monthly,rapid,2022-05-01,5222130,30871152,223703,ID Number Name Fed Sex Tit WTit OTit FOA MAY22 Gms K B-day Flag
+rapid_jun22frl.zip,fide_monthly,rapid,2022-06-01,5331580,31443438,227850,ID Number Name Fed Sex Tit WTit OTit FOA JUN22 Gms K B-day Flag
+rapid_jul22frl.zip,fide_monthly,rapid,2022-07-01,5394444,31837980,230709,ID Number Name Fed Sex Tit WTit OTit FOA JUL22 Gms K B-day Flag
+rapid_aug22frl.zip,fide_monthly,rapid,2022-08-01,5463858,32268678,233830,ID Number Name Fed Sex Tit WTit OTit FOA AUG22 Gms K B-day Flag
+rapid_sep22frl.zip,fide_monthly,rapid,2022-09-01,5541122,32706000,236999,ID Number Name Fed Sex Tit WTit OTit FOA SEP22 Gms K B-day Flag
+rapid_oct22frl.zip,fide_monthly,rapid,2022-10-01,5639680,33257172,240993,ID Number Name Fed Sex Tit WTit OTit FOA OCT22 Gms K B-day Flag
+rapid_nov22frl.zip,fide_monthly,rapid,2022-11-01,5719199,33722784,244367,ID Number Name Fed Sex Tit WTit OTit FOA NOV22 Gms K B-day Flag
+rapid_dec22frl.zip,fide_monthly,rapid,2022-12-01,5837581,34277682,248388,ID Number Name Fed Sex Tit WTit OTit FOA DEC22 Gms K B-day Flag
+rapid_jan23frl.zip,fide_monthly,rapid,2023-01-01,5906904,34741776,251751,ID Number Name Fed Sex Tit WTit OTit FOA JAN23 Gms K B-day Flag
+rapid_feb23frl.zip,fide_monthly,rapid,2023-02-01,5976642,35183928,254955,ID Number Name Fed Sex Tit WTit OTit FOA FEB23 Gms K B-day Flag
+rapid_mar23frl.zip,fide_monthly,rapid,2023-03-01,6055997,35652714,258352,ID Number Name Fed Sex Tit WTit OTit FOA MAR23 Gms K B-day Flag
+rapid_apr23frl.zip,fide_monthly,rapid,2023-04-01,6132553,36104112,261623,ID Number Name Fed Sex Tit WTit OTit FOA APR23 Gms K B-day Flag
+rapid_may23frl.zip,fide_monthly,rapid,2023-05-01,6294286,37026504,268307,ID Number Name Fed Sex Tit WTit OTit FOA MAY23 Gms K B-day Flag
+rapid_jun23frl.zip,fide_monthly,rapid,2023-06-01,6442405,37803306,273936,ID Number Name Fed Sex Tit WTit OTit FOA JUN23 Gms K B-day Flag
+rapid_jul23frl.zip,fide_monthly,rapid,2023-07-01,6535982,38403606,278286,ID Number Name Fed Sex Tit WTit OTit FOA JUL23 Gms K B-day Flag
+rapid_aug23frl.zip,fide_monthly,rapid,2023-08-01,6622899,38963196,282341,ID Number Name Fed Sex Tit WTit OTit FOA AUG23 Gms K B-day Flag
+rapid_sep23frl.zip,fide_monthly,rapid,2023-09-01,6723770,39556596,286641,ID Number Name Fed Sex Tit WTit OTit FOA SEP23 Gms K B-day Flag
+rapid_oct23frl.zip,fide_monthly,rapid,2023-10-01,6847809,40214304,291407,ID Number Name Fed Sex Tit WTit OTit FOA OCT23 Gms K B-day Flag
+rapid_nov23frl.zip,fide_monthly,rapid,2023-11-01,6952452,40838202,295928,ID Number Name Fed Sex Tit WTit OTit FOA NOV23 Gms K B-day Flag
+rapid_dec23frl.zip,fide_monthly,rapid,2023-12-01,7018810,41251374,298922,ID Number Name Fed Sex Tit WTit OTit FOA DEC23 Gms K B-day Flag
+rapid_jan24frl.zip,fide_monthly,rapid,2024-01-01,7124466,41851812,303273,ID Number Name Fed Sex Tit WTit OTit FOA JAN24 Gms K B-day Flag
+rapid_feb24frl.zip,fide_monthly,rapid,2024-02-01,7202654,42365034,306992,ID Number Name Fed Sex Tit WTit OTit FOA FEB24 Gms K B-day Flag
+rapid_mar24frl.zip,fide_monthly,rapid,2024-03-01,7255933,42891918,310810,ID Number Name Fed Sex Tit WTit OTit FOA MAR24 Gms K B-day Flag
+rapid_apr24frl.zip,fide_monthly,rapid,2024-04-01,7368004,43526304,315407,ID Number Name Fed Sex Tit WTit OTit FOA APR24 Gms K B-day Flag
+rapid_may24frl.zip,fide_monthly,rapid,2024-05-01,7539608,44328084,321217,ID Number Name Fed Sex Tit WTit OTit FOA MAY24 Gms K B-day Flag
+rapid_jun24frl.zip,fide_monthly,rapid,2024-06-01,7695400,45116480,326930,ID Number Name Fed Sex Tit WTit OTit FOA JUN24 Gms K B-day Flag
+rapid_jul24frl.zip,fide_monthly,rapid,2024-07-01,7785059,45818484,332017,ID Number Name Fed Sex Tit WTit OTit FOA JUL24 Gms K B-day Flag
+rapid_aug24frl.zip,fide_monthly,rapid,2024-08-01,7887038,46434792,336483,ID Number Name Fed Sex Tit WTit OTit FOA AUG24 Gms K B-day Flag
+rapid_sep24frl.zip,fide_monthly,rapid,2024-09-01,7988081,47060898,341020,ID Number Name Fed Sex Tit WTit OTit FOA SEP24 Gms K B-day Flag
+rapid_oct24frl.zip,fide_monthly,rapid,2024-10-01,8115549,47724264,345827,ID Number Name Fed Sex Tit WTit OTit FOA OCT24 Gms K B-day Flag
+rapid_nov24frl.zip,fide_monthly,rapid,2024-11-01,8244348,48438966,351006,ID Number Name Fed Sex Tit WTit OTit FOA NOV24 Gms K B-day Flag
+rapid_dec24frl.zip,fide_monthly,rapid,2024-12-01,8334802,49015807,355186,ID Number Name Fed Sex Tit WTit OTit FOA DEC24 Gms K B-day Flag
+rapid_jan25frl.zip,fide_monthly,rapid,2025-01-01,8472039,49753417,360531,ID Number Name Fed Sex Tit WTit OTit FOA JAN25 Gms K B-day Flag
+rapid_feb25frl.zip,fide_monthly,rapid,2025-02-01,8547222,50290375,364422,ID Number Name Fed Sex Tit WTit OTit FOA FEB25 Gms K B-day Flag
+rapid_mar25frl.zip,fide_monthly,rapid,2025-03-01,8628762,50794903,368078,ID Number Name Fed Sex Tit WTit OTit FOA MAR25 Gms K B-day Flag
+rapid_apr25frl.zip,fide_monthly,rapid,2025-04-01,8761084,51506845,373237,ID Number Name Fed Sex Tit WTit OTit FOA APR25 Gms K B-day Flag
+rapid_may25frl.zip,fide_monthly,rapid,2025-05-01,8848797,52024345,376987,ID Number Name Fed Sex Tit WTit OTit FOA MAY25 Gms K B-day Flag
+rapid_jun25frl.zip,fide_monthly,rapid,2025-06-01,9015359,52889467,383256,ID Number Name Fed Sex Tit WTit OTit FOA JUN25 Gms K B-day Flag
+rapid_jul25frl.zip,fide_monthly,rapid,2025-07-01,9171211,53831731,390084,ID Number Name Fed Sex Tit WTit OTit FOA JUL25 Gms K B-day Flag
+rapid_aug25frl.zip,fide_monthly,rapid,2025-08-01,9282601,54567547,395416,ID Number Name Fed Sex Tit WTit OTit FOA AUG25 Gms K B-day Flag
+rapid_sep25frl.zip,fide_monthly,rapid,2025-09-01,9380401,55178611,399844,ID Number Name Fed Sex Tit WTit OTit FOA SEP25 Gms K B-day Flag
+rapid_oct25frl.zip,fide_monthly,rapid,2025-10-01,9592027,56255839,407650,ID Number Name Fed Sex Tit WTit OTit FOA OCT25 Gms K B-day Flag
+rapid_nov25frl.zip,fide_monthly,rapid,2025-11-01,9733759,57123169,413935,ID Number Name Fed Sex Tit WTit OTit FOA NOV25 Gms K B-day Flag
+rapid_dec25frl.zip,fide_monthly,rapid,2025-12-01,9878220,57971455,420082,ID Number Name Fed Sex Tit WTit OTit FOA DEC25 Gms K B-day Flag
+rapid_jan26frl.zip,fide_monthly,rapid,2026-01-01,10038664,58844996,426412,ID Number Name Fed Sex Tit WTit OTit FOA JAN26 Gms K B-day Flag
+rapid_feb26frl.zip,fide_monthly,rapid,2026-02-01,10130598,59549486,431517,ID Number Name Fed Sex Tit WTit OTit FOA FEB26 Gms K B-day Flag
+rapid_mar26frl.zip,fide_monthly,rapid,2026-03-01,10257222,60292339,436900,ID Number Name Fed Sex Tit WTit OTit FOA MAR26 Gms K B-day Flag
+rapid_apr26frl.zip,fide_monthly,rapid,2026-04-01,10395452,61054651,442424,ID Number Name Fed Sex Tit WTit OTit FOA APR26 Gms K B-day Flag
+rapid_may26frl.zip,fide_monthly,rapid,2026-05-01,10531442,61851879,448201,ID Number Name Fed Sex Tit WTit OTit FOA MAY26 Gms K B-day Flag
+rapid_jun26frl.zip,fide_monthly,rapid,2026-06-01,10706277,62784345,454958,ID Number Name Fed Sex Tit WTit OTit FOA JUN26 Gms K B-day Flag
+rapid_jul26frl.zip,fide_monthly,rapid,2026-07-01,10878772,63772011,462115,ID Number Name Fed Sex Tit WTit OTit FOA JUL26 Gms K B-day Flag
+rapid_aug26frl.zip,fide_monthly,rapid,2026-08-01,10991616,64550745,467758,ID Number Name Fed Sex Tit WTit OTit FOA AUG26 Gms K B-day Flag
+rapid_sep26frl.zip,fide_monthly,rapid,2026-09-01,11130399,65348385,473538,ID Number Name Fed Sex Tit WTit OTit FOA SEP26 Gms K B-day Flag
+rapid_oct26frl.zip,fide_monthly,rapid,2026-10-01,11289910,66199431,479705,ID Number Name Fed Sex Tit WTit OTit FOA OCT26 Gms K B-day Flag
+rapid_nov26frl.zip,fide_monthly,rapid,2026-11-01,11440414,67070901,486020,ID Number Name Fed Sex Tit WTit OTit FOA NOV26 Gms K B-day Flag
+rapid_dec26frl.zip,fide_monthly,rapid,2026-12-01,11594524,67978389,492596,ID Number Name Fed Sex Tit WTit OTit FOA DEC26 Gms K B-day Flag
+jan01frl.zip,fide_monthly,standard,2001-01-01,696220,2847383,36978,ID_NUMBER NAME TITLE COUNTRY JAN01 GAMES FLAG
+apr01frl.zip,fide_monthly,standard,2001-04-01,829459,3311088,37625,ID_NUMBER NAME TITLE COUNTRY APR01 GAMES BIRTHDAY FLAG
+jul01frl.zip,fide_monthly,standard,2001-07-01,874071,3553316,38622,ID_NUMBER NAME TITLE COUNTRY JUL01 GAMES BIRTHDAY SEX FLAG
+oct01frl.zip,fide_monthly,standard,2001-10-01,894481,3656264,39741,ID_NUMBER NAME TITLE COUNTRY OCT01 GAMES BIRTHDAY SEX FLAG
+jan02frl.zip,fide,standard,2002-01-01,660715,2547708,29283,ID_NUMBER NAME TITLE COUNTRY JAN02 GAMES BIRTHDAY FLAG
+apr02frl.zip,fide_monthly,standard,2002-04-01,936443,3809628,41408,ID_NUMBER NAME TITLE COUNTRY APR02 GAMES BIRTHDAY SEX FLAG
+jul02frl.zip,fide_monthly,standard,2002-07-01,900778,3604392,40958,ID_NUMBER NAME TITLE COUNTRY JUL02 GAMES BIRTHDAY FLAG
+oct02frl.zip,fide_monthly,standard,2002-10-01,928842,3366980,42619,ID_NUMBER NAME TITLE COUNTRY OCT02 GAMES BIRTHDAY FLAG
+jan03frl.zip,fide,standard,2003-01-01,987700,3646378,45016,ID_NUMBER NAME TITLE COUNTRY JAN03 GAMES BIRTHDAY FLAG
+apr03frl.zip,fide_monthly,standard,2003-04-01,1000292,3698782,45663,CODE NAME TITLE COUNTRY APR03 GAMES BIRTHDAY FLAG
+jul03frl.zip,fide_monthly,standard,2003-07-01,1036631,3807487,47007,""
+oct03frl.zip,fide_monthly,standard,2003-10-01,1084108,3990385,49265,""
+jan04frl.zip,fide,standard,2004-01-01,1094221,4087099,50459,""
+apr04frl.zip,fide_monthly,standard,2004-04-01,1105846,4204550,51908,ID_NUMBER NAME TITLE COUNTRY APR04 GAMES BIRTHDAY FLAG
+jul04frl.zip,fide_monthly,standard,2004-07-01,1158956,4354967,53765,ID_NUMBER NAME TITLE COUNTRY JUL04 GAMES BIRTHDAY FLAG
+oct04frl.zip,fide_monthly,standard,2004-10-01,1248323,4611413,56931,ID_NUMBER NAME TITLE COUNTRY OCT04 GAMES BIRTHDAY FLAG
+jan05frl.zip,fide,standard,2005-01-01,1279933,4750653,58650,ID_NUMBER NAME TITLE COUNTRY JAN05 GAMES BIRTHDAY FLAG
+apr05frl.zip,fide_monthly,standard,2005-04-01,1363839,4924396,60796,""
+jul05frl.zip,fide_monthly,standard,2005-07-01,1389217,5124305,63263,ID_NUMBER NAME TITLE COUNTRY JUL05 GAMES BIRTHDAY FLAG
+oct05frl.zip,fide_monthly,standard,2005-10-01,1342985,4934851,65798,ID number Name Title Fed Oct05 Games Born Flag
+jan06frl.zip,fide,standard,2006-01-01,1370735,5057778,67438,ID number Name Title Fed Jan06 Games Born Flag
+apr06frl.zip,fide_monthly,standard,2006-04-01,1365710,5196152,69282,ID number Name TitlFed Apr06 GamesBorn Flag
+jul06frl.zip,fide_monthly,standard,2006-07-01,1478218,5472457,72006,ID number Name TitlFed Jul06 GamesBorn Flag
+oct06frl.zip,fide_monthly,standard,2006-10-01,1490762,5707373,75097,ID number Name TitlFed Oct06 GamesBorn Flag
+jan07frl.zip,fide,standard,2007-01-01,1575764,5856333,77057,ID number Name TitlFed Jan07 GamesBorn Flag
+apr07frl.zip,fide_monthly,standard,2007-04-01,1624312,6031589,79363,ID number Name TitlFed Apr07 GamesBorn Flag
+jul07frl.zip,fide_monthly,standard,2007-07-01,1701901,6282313,82662,ID number Name TitlFed Jul07 GamesBorn Flag
+oct07frl.zip,fide_monthly,standard,2007-10-01,1752950,6486677,85351,ID number Name TitlFed Oct07 GamesBorn Flag
+jan08frl.zip,fide,standard,2008-01-01,1732026,6617777,87076,ID number Name TitlFed Jan08 GamesBorn Flag
+apr08frl.zip,fide_monthly,standard,2008-04-01,1817337,6482619,89430,ID number Name TitlFed Apr08 GamesBorn Flag
+jul08frl.zip,fide_monthly,standard,2008-07-01,1901830,6738963,92971,ID number Name TitlFed Jul08 GamesBorn Flag
+oct08frl.zip,fide_monthly,standard,2008-10-01,1980519,7044443,97177,ID number Name TitlFed Oct08 GamesBorn Flag
+jan09frl.zip,fide,standard,2009-01-01,2018105,7193553,99232,ID number Name TitlFed Jan09 GamesBorn Flag
+apr09frl.zip,fide_monthly,standard,2009-04-01,2035667,7249303,99997,ID number Name TitlFed Apr09 GamesBorn Flag
+jul09frl.zip,fide_monthly,standard,2009-07-01,2159011,7629507,105242,ID number Name TitlFed Jul09 GamesBorn Flag
+sep09frl.zip,fide_monthly,standard,2009-09-01,2181931,7786861,107392,ID number Name TitlFed Sep09 GamesBorn Flag
+nov09frl.zip,fide_monthly,standard,2009-11-01,2002601,7212934,99522,ID number Name TitlFed Nov09 GamesBorn Flag
+jan10frl.zip,fide,standard,2010-01-01,2220410,7942368,109556,ID number Name TitlFed Jan10 GamesBorn Flag
+mar10frl.zip,fide_monthly,standard,2010-03-01,2299551,8230041,113629,ID number Name TitlFed Jan10 GamesBorn Flag
+may10frl.zip,fide_monthly,standard,2010-05-01,2377566,8439769,116524,ID number Name TitlFed May10 GamesBorn Flag
+jul10frl.zip,fide_monthly,standard,2010-07-01,2418995,8625198,119042,ID number Name TitlFed Jul10 GamesBorn Flag
+sep10frl.zip,fide_monthly,standard,2010-09-01,2475332,8831333,121878,ID number Name TitlFed Sep10 GamesBorn Flag
+nov10frl.zip,fide_monthly,standard,2010-11-01,2505970,8950301,123519,ID number Name TitlFed Nov10 GamesBorn Flag
+jan11frl.zip,fide,standard,2011-01-01,2484320,8884132,122615,ID number Name TitlFed Nov10 GamesBorn Flag
+mar11frl.zip,fide_monthly,standard,2011-03-01,2568487,9180512,126695,ID number Name TitlFed Nov10 GamesBorn Flag
+may11frl.zip,fide_monthly,standard,2011-05-01,2656434,9409029,129843,ID number Name TitlFed May10 GamesBorn Flag
+jul11frl.zip,fide_monthly,standard,2011-07-01,2692306,9585399,132263,ID number Name TitlFed July11 GamesBorn Flag
+sep11frl.zip,fide_monthly,standard,2011-09-01,2755171,9809315,135353,ID number Name TitlFed Sep11 GamesBorn Flag
+nov11frl.zip,fide_monthly,standard,2011-11-01,2797639,9978928,137694,ID number Name TitlFed Nov11 GamesBorn Flag
+jan12frl.zip,fide,standard,2012-01-01,2825171,10073947,139007,ID number Name TitlFed Jan12 GamesBorn Flag
+mar12frl.zip,fide_monthly,standard,2012-03-01,2865065,10239418,141286,ID number Name TitlFed Mar12 GamesBorn Flag
+may12frl.zip,fide_monthly,standard,2012-05-01,2971014,10515242,145073,ID number Name TitlFed May12 GamesBorn Flag
+jul12frl.zip,fide_monthly,standard,2012-07-01,3020457,10741188,148194,ID number Name TitlFed Jul12 GamesBorn Flag
+aug12frl.zip,fide_monthly,standard,2012-08-01,3024361,10854525,149715,ID number Name TitlFed Aug12 GamesBorn Flag
+standard_sep12frl.zip,fide_monthly,standard,2012-09-01,3519889,20267768,151251,ID Number Name Fed Sex Tit WTit OTit sep12 Gms K B-day Flag
+standard_oct12frl.zip,fide_monthly,standard,2012-10-01,3533984,20412354,152330,ID Number Name Fed Sex Tit WTit OTit oct12 Gms K B-day Flag
+standard_nov12frl.zip,fide_monthly,standard,2012-11-01,3558873,20542066,153298,ID Number Name Fed Sex Tit WTit OTit nov12 Gms K B-day Flag
+standard_dec12frl.zip,fide_monthly,standard,2012-12-01,3597207,20728192,154687,ID Number Name Fed Sex Tit WTit OTit dec12 Gms K B-day Flag
+standard_jan13frl.zip,fide,standard,2013-01-01,3512617,20273932,151297,ID Number Name Fed Sex Tit WTit OTit jan13 Gms K B-day Flag
+standard_feb13frl.zip,fide_monthly,standard,2013-02-01,3601883,20783266,155098,ID Number Name Fed Sex Tit WTit OTit feb13 Gms K B-day Flag
+standard_mar13frl.zip,fide_monthly,standard,2013-03-01,3627823,20938840,156259,ID Number Name Fed Sex Tit WTit OTit mar13 Gms K B-day Flag
+standard_apr13frl.zip,fide_monthly,standard,2013-04-01,3680606,21175484,158025,ID Number Name Fed Sex Tit WTit OTit apr13 Gms K B-day Flag
+standard_may13frl.zip,fide_monthly,standard,2013-05-01,3729266,21394976,159663,ID Number Name Fed Sex Tit WTit OTit may13 Gms K B-day Flag
+standard_jun13frl.zip,fide_monthly,standard,2013-06-01,3770742,21670346,161718,ID Number Name Fed Sex Tit WTit OTit jun13 Gms K B-day Flag
+standard_jul13frl.zip,fide_monthly,standard,2013-07-01,3789027,21883138,163306,ID Number Name Fed Sex Tit WTit OTit jul13 Gms K B-day Flag
+standard_aug13frl.zip,fide_monthly,standard,2013-08-01,3834382,22092178,164866,ID Number Name Fed Sex Tit WTit OTit aug13 Gms K B-day Flag
+standard_sep13frl.zip,fide_monthly,standard,2013-09-01,3864669,22284066,166298,ID Number Name Fed Sex Tit WTit OTit sep13 Gms K B-day Flag
+standard_oct13frl.zip,fide_monthly,standard,2013-10-01,3898374,22469924,167685,ID Number Name Fed Sex Tit WTit OTit oct13 Gms K B-day Flag
+standard_nov13frl.zip,fide_monthly,standard,2013-11-01,3939716,22654040,169059,ID Number Name Fed Sex Tit WTit OTit nov13 Gms K B-day Flag
+standard_dec13frl.zip,fide_monthly,standard,2013-12-01,3963727,22811892,170237,ID Number Name Fed Sex Tit WTit OTit dec13 Gms K B-day Flag
+standard_jan14frl.zip,fide,standard,2014-01-01,4012055,23026962,171842,ID Number Name Fed Sex Tit WTit OTit jan14 Gms K B-day Flag
+standard_feb14frl.zip,fide_monthly,standard,2014-02-01,4047057,23262266,173598,ID Number Name Fed Sex Tit WTit OTit feb14 Gms K B-day Flag
+standard_mar14frl.zip,fide_monthly,standard,2014-03-01,4071188,23421860,174789,ID Number Name Fed Sex Tit WTit OTit mar14 Gms K B-day Flag
+standard_apr14frl.zip,fide_monthly,standard,2014-04-01,4133611,23713846,176968,ID Number Name Fed Sex Tit WTit OTit APR14 Gms K B-day Flag
+standard_may14frl.zip,fide_monthly,standard,2014-05-01,4199238,24008110,179164,ID Number Name Fed Sex Tit WTit OTit MAY14 Gms K B-day Flag
+standard_jun14frl.zip,fide_monthly,standard,2014-06-01,4213175,24226262,180792,ID Number Name Fed Sex Tit WTit OTit JUN14 Gms K B-day Flag
+standard_jul14frl.zip,fide_monthly,standard,2014-07-01,4247782,24442404,182405,ID Number Name Fed Sex Tit WTit OTit JUL14 Gms K B-day Flag
+standard_aug14frl.zip,fide_monthly,standard,2014-08-01,4297873,24753954,184730,ID Number Name Fed Sex Tit WTit OTit AUG14 Gms K B-day Flag
+standard_sep14frl.zip,fide_monthly,standard,2014-09-01,4360613,25124866,187498,ID Number Name Fed Sex Tit WTit OTit SEP14 Gms K B-day Flag
+standard_oct14frl.zip,fide_monthly,standard,2014-10-01,4417610,25438024,189835,ID Number Name Fed Sex Tit WTit OTit OCT14 Gms K B-day Flag
+standard_nov14frl.zip,fide_monthly,standard,2014-11-01,4486402,25789640,192459,ID Number Name Fed Sex Tit WTit OTit NOV14 Gms K B-day Flag
+standard_dec14frl.zip,fide_monthly,standard,2014-12-01,4536588,26101994,194790,ID Number Name Fed Sex Tit WTit OTit DEC14 Gms K B-day Flag
+standard_jan15frl.zip,fide,standard,2015-01-01,4612778,26474246,197568,ID Number Name Fed Sex Tit WTit OTit JAN15 Gms K B-day Flag
+standard_feb15frl.zip,fide_monthly,standard,2015-02-01,4661336,26804556,200033,ID Number Name Fed Sex Tit WTit OTit FEB15 Gms K B-day Flag
+standard_mar15frl.zip,fide_monthly,standard,2015-03-01,4738129,27121466,202398,ID Number Name Fed Sex Tit WTit OTit MAR15 Gms K B-day Flag
+standard_apr15frl.zip,fide_monthly,standard,2015-04-01,4801689,27457002,204902,ID Number Name Fed Sex Tit WTit OTit APR15 Gms K B-day Flag
+standard_may15frl.zip,fide_monthly,standard,2015-05-01,4904703,27960976,208663,ID Number Name Fed Sex Tit WTit OTit MAY15 Gms K B-day Flag
+standard_jun15frl.zip,fide_monthly,standard,2015-06-01,4962963,28418184,212075,ID Number Name Fed Sex Tit WTit OTit JUN15 Gms K B-day Flag
+standard_jul15frl.zip,fide_monthly,standard,2015-07-01,5012400,28773552,214727,ID Number Name Fed Sex Tit WTit OTit JUL15 Gms K B-day Flag
+standard_aug15frl.zip,fide_monthly,standard,2015-08-01,5084862,29166708,217661,ID Number Name Fed Sex Tit WTit OTit AUG15 Gms K B-day Flag
+standard_sep15frl.zip,fide_monthly,standard,2015-09-01,5159654,29568306,220658,ID Number Name Fed Sex Tit WTit OTit SEP15 Gms K B-day Flag
+standard_oct15frl.zip,fide_monthly,standard,2015-10-01,5208412,29873156,222933,ID Number Name Fed Sex Tit WTit OTit OCT15 Gms K B-day Flag
+standard_nov15frl.zip,fide_monthly,standard,2015-11-01,5279235,30197570,225354,ID Number Name Fed Sex Tit WTit OTit NOV15 Gms K B-day Flag
+standard_dec15frl.zip,fide_monthly,standard,2015-12-01,5340100,30546774,227960,ID Number Name Fed Sex Tit WTit OTit DEC15 Gms K B-day Flag
+standard_jan16frl.zip,fide,standard,2016-01-01,5426890,30977986,231178,ID Number Name Fed Sex Tit WTit OTit JAN16 Gms K B-day Flag
+standard_feb16frl.zip,fide_monthly,standard,2016-02-01,5487251,31389232,234247,ID Number Name Fed Sex Tit WTit OTit FEB16 Gms K B-day Flag
+standard_mar16frl.zip,fide_monthly,standard,2016-03-01,5553846,31754114,236970,ID Number Name Fed Sex Tit WTit OTit MAR16 Gms K B-day Flag
+standard_apr16frl.zip,fide_monthly,standard,2016-04-01,5644881,32218692,240437,ID Number Name Fed Sex Tit WTit OTit APR16 Gms K B-day Flag
+standard_may16frl.zip,fide_monthly,standard,2016-05-01,5702427,32591614,243220,ID Number Name Fed Sex Tit WTit OTit MAY16 Gms K B-day Flag
+standard_jun16frl.zip,fide_monthly,standard,2016-06-01,5763963,33030330,246494,ID Number Name Fed Sex Tit WTit OTit JUN16 Gms K B-day Flag
+standard_jul16frl.zip,fide_monthly,standard,2016-07-01,5802833,33346838,248856,ID Number Name Fed Sex Tit WTit OTit JUL16 Gms K B-day Flag
+standard_aug16frl.zip,fide_monthly,standard,2016-08-01,5880468,33761970,251954,ID Number Name Fed Sex Tit WTit OTit AUG16 Gms K B-day Flag
+standard_sep16frl.zip,fide_monthly,standard,2016-09-01,5954339,35160468,254785,ID Number Name Fed Sex Tit WTit OTit FOA SEP16 Gms K B-day Flag
+standard_oct16frl.zip,fide_monthly,standard,2016-10-01,5991128,35447922,256868,ID Number Name Fed Sex Tit WTit OTit FOA OCT16 Gms K B-day Flag
+standard_nov16frl.zip,fide_monthly,standard,2016-11-01,6070049,35773050,259224,ID Number Name Fed Sex Tit WTit OTit FOA NOV16 Gms K B-day Flag
+standard_dec16frl.zip,fide_monthly,standard,2016-12-01,6135824,36127986,261796,ID Number Name Fed Sex Tit WTit OTit FOA DEC16 Gms K B-day Flag
+standard_jan17frl.zip,fide,standard,2017-01-01,6222122,36585042,265108,ID Number Name Fed Sex Tit WTit OTit FOA JAN17 Gms K B-day Flag
+standard_feb17frl.zip,fide_monthly,standard,2017-02-01,6275923,36984276,268001,ID Number Name Fed Sex Tit WTit OTit FOA FEB17 Gms K B-day Flag
+standard_mar17frl.zip,fide_monthly,standard,2017-03-01,6321536,37297122,270268,ID Number Name Fed Sex Tit WTit OTit FOA MAR17 Gms K B-day Flag
+standard_apr17frl.zip,fide_monthly,standard,2017-04-01,6407039,37694286,273146,ID Number Name Fed Sex Tit WTit OTit FOA APR17 Gms K B-day Flag
+standard_may17frl.zip,fide_monthly,standard,2017-05-01,6475795,38116980,276209,ID Number Name Fed Sex Tit WTit OTit FOA MAY17 Gms K B-day Flag
+standard_jun17frl.zip,fide_monthly,standard,2017-06-01,6518523,38475642,278808,ID Number Name Fed Sex Tit WTit OTit FOA JUN17 Gms K B-day Flag
+standard_jul17frl.zip,fide_monthly,standard,2017-07-01,6555665,38803392,281183,ID Number Name Fed Sex Tit WTit OTit FOA JUL17 Gms K B-day Flag
+standard_aug17frl.zip,fide_monthly,standard,2017-08-01,6634976,39228156,284261,ID Number Name Fed Sex Tit WTit OTit FOA AUG17 Gms K B-day Flag
+standard_sep17frl.zip,fide_monthly,standard,2017-09-01,6694477,39606414,287002,ID Number Name Fed Sex Tit WTit OTit FOA SEP17 Gms K B-day Flag
+standard_oct17frl.zip,fide_monthly,standard,2017-10-01,6636044,39373470,285314,ID Number Name Fed Sex Tit WTit OTit FOA OCT17 Gms K B-day Flag
+standard_nov17frl.zip,fide_monthly,standard,2017-11-01,6798810,40146132,290913,ID Number Name Fed Sex Tit WTit OTit FOA NOV17 Gms K B-day Flag
+standard_dec17frl.zip,fide_monthly,standard,2017-12-01,6866861,40469742,293258,ID Number Name Fed Sex Tit WTit OTit FOA DEC17 Gms K B-day Flag
+standard_jan18frl.zip,fide,standard,2018-01-01,6938198,40855038,296050,ID Number Name Fed Sex Tit WTit OTit FOA JAN18 Gms K B-day Flag
+standard_feb18frl.zip,fide_monthly,standard,2018-02-01,6991850,41219358,298690,ID Number Name Fed Sex Tit WTit OTit FOA FEB18 Gms K B-day Flag
+standard_mar18frl.zip,fide_monthly,standard,2018-03-01,7040387,41548212,301073,ID Number Name Fed Sex Tit WTit OTit FOA MAR18 Gms K B-day Flag
+standard_apr18frl.zip,fide_monthly,standard,2018-04-01,7104144,41883966,303506,ID Number Name Fed Sex Tit WTit OTit FOA APR18 Gms K B-day Flag
+standard_may18frl.zip,fide_monthly,standard,2018-05-01,7178765,42307626,306576,ID Number Name Fed Sex Tit WTit OTit FOA MAY18 Gms K B-day Flag
+standard_jun18frl.zip,fide_monthly,standard,2018-06-01,7228542,42686712,309323,ID Number Name Fed Sex Tit WTit OTit FOA JUN18 Gms K B-day Flag
+standard_jul18frl.zip,fide_monthly,standard,2018-07-01,7258655,42997628,311576,ID Number Name Fed Sex Tit WTit OTit FOA JUL18 Gms K B-day Flag
+standard_aug18frl.zip,fide_monthly,standard,2018-08-01,7335292,43380578,314351,ID Number Name Fed Sex Tit WTit OTit FOA AUG18 Gms K B-day Flag
+standard_sep18frl.zip,fide_monthly,standard,2018-09-01,7386635,43737032,316934,ID Number Name Fed Sex Tit WTit OTit FOA SEP18 Gms K B-day Flag
+standard_oct18frl.zip,fide_monthly,standard,2018-10-01,7407042,43921124,318268,ID Number Name Fed Sex Tit WTit OTit FOA OCT18 Gms K B-day Flag
+standard_nov18frl.zip,fide_monthly,standard,2018-11-01,7483369,44190776,320222,ID Number Name Fed Sex Tit WTit OTit FOA NOV18 Gms K B-day Flag
+standard_dec18frl.zip,fide_monthly,standard,2018-12-01,7555038,44534120,322710,ID Number Name Fed Sex Tit WTit OTit FOA DEC18 Gms K B-day Flag
+standard_jan19frl.zip,fide,standard,2019-01-01,7616587,44876360,325190,ID Number Name Fed Sex Tit WTit OTit FOA JAN19 Gms K B-day Flag
+standard_feb19frl.zip,fide_monthly,standard,2019-02-01,7676238,45249926,327897,ID Number Name Fed Sex Tit WTit OTit FOA FEB19 Gms K B-day Flag
+standard_mar19frl.zip,fide_monthly,standard,2019-03-01,7710199,45533242,329950,ID Number Name Fed Sex Tit WTit OTit FOA MAR19 Gms K B-day Flag
+standard_apr19frl.zip,fide_monthly,standard,2019-04-01,7785674,45894526,332568,ID Number Name Fed Sex Tit WTit OTit FOA APR19 Gms K B-day Flag
+standard_may19frl.zip,fide_monthly,standard,2019-05-01,7871216,46325914,335694,ID Number Name Fed Sex Tit WTit OTit FOA MAY19 Gms K B-day Flag
+standard_jun19frl.zip,fide_monthly,standard,2019-06-01,7884002,46623580,337851,ID Number Name Fed Sex Tit WTit OTit FOA JUN19 Gms K B-day Flag
+standard_jul19frl.zip,fide_monthly,standard,2019-07-01,7942309,46991764,340519,ID Number Name Fed Sex Tit WTit OTit FOA JUL19 Gms K B-day Flag
+standard_aug19frl.zip,fide_monthly,standard,2019-08-01,8013254,47394448,343437,ID Number Name Fed Sex Tit WTit OTit FOA AUG19 Gms K B-day Flag
+standard_sep19frl.zip,fide_monthly,standard,2019-09-01,8066751,47752972,346035,ID Number Name Fed Sex Tit WTit OTit FOA SEP19 Gms K B-day Flag
+standard_oct19frl.zip,fide_monthly,standard,2019-10-01,8093231,47976670,347656,ID Number Name Fed Sex Tit WTit OTit FOA OCT19 Gms K B-day Flag
+standard_nov19frl.zip,fide_monthly,standard,2019-11-01,8174840,48269920,349781,ID Number Name Fed Sex Tit WTit OTit FOA NOV19 Gms K B-day Flag
+standard_dec19frl.zip,fide_monthly,standard,2019-12-01,8243617,48607744,352229,ID Number Name Fed Sex Tit WTit OTit FOA DEC19 Gms K B-day Flag
+standard_jan20frl.zip,fide,standard,2020-01-01,8298708,48933286,354588,ID Number Name Fed Sex Tit WTit OTit FOA JAN20 Gms K B-day Flag
+standard_feb20frl.zip,fide_monthly,standard,2020-02-01,8359988,49302574,357264,ID Number Name Fed Sex Tit WTit OTit FOA FEB20 Gms K B-day Flag
+standard_mar20frl.zip,fide_monthly,standard,2020-03-01,8401467,49595960,359390,ID Number Name Fed Sex Tit WTit OTit FOA MAR20 Gms K B-day Flag
+standard_apr20frl.zip,fide_monthly,standard,2020-04-01,8412836,49787504,360778,ID Number Name Fed Sex Tit WTit OTit FOA APR20 Gms K B-day Flag
+standard_may20frl.zip,fide_monthly,standard,2020-05-01,8338181,49802960,360890,ID Number Name Fed Sex Tit WTit OTit FOA MAY20 Gms K B-day Flag
+standard_jun20frl.zip,fide_monthly,standard,2020-06-01,8332761,49804892,360904,ID Number Name Fed Sex Tit WTit OTit FOA JUN20 Gms K B-day Flag
+standard_jul20frl.zip,fide_monthly,standard,2020-07-01,8345619,49812896,360962,ID Number Name Fed Sex Tit WTit OTit FOA JUL20 Gms K B-day Flag
+standard_aug20frl.zip,fide_monthly,standard,2020-08-01,8348276,49844084,361188,ID Number Name Fed Sex Tit WTit OTit FOA AUG20 Gms K B-day Flag
+standard_sep20frl.zip,fide_monthly,standard,2020-09-01,8363289,49893074,361543,ID Number Name Fed Sex Tit WTit OTit FOA SEP20 Gms K B-day Flag
+standard_oct20frl.zip,fide_monthly,standard,2020-10-01,8374908,49923020,361760,ID Number Name Fed Sex Tit WTit OTit FOA OCT20 Gms K B-day Flag
+standard_nov20frl.zip,fide_monthly,standard,2020-11-01,8402095,49969526,362097,ID Number Name Fed Sex Tit WTit OTit FOA NOV20 Gms K B-day Flag
+standard_dec20frl.zip,fide_monthly,standard,2020-12-01,8389271,50024176,362493,ID Number Name Fed Sex Tit WTit OTit FOA DEC20 Gms K B-day Flag
+standard_jan21frl.zip,fide,standard,2021-01-01,8403338,50080618,362902,ID Number Name Fed Sex Tit WTit OTit FOA JAN21 Gms K B-day Flag
+standard_feb21frl.zip,fide_monthly,standard,2021-02-01,8404894,50131678,363272,ID Number Name Fed Sex Tit WTit OTit FOA FEB21 Gms K B-day Flag
+standard_mar21frl.zip,fide_monthly,standard,2021-03-01,8406918,50175422,363589,ID Number Name Fed Sex Tit WTit OTit FOA MAR21 Gms K B-day Flag
+standard_apr21frl.zip,fide_monthly,standard,2021-04-01,8412923,50303898,364520,ID Number Name Fed Sex Tit WTit OTit FOA APR21 Gms K B-day Flag
+standard_may21frl.zip,fide_monthly,standard,2021-05-01,8440945,50427684,365417,ID Number Name Fed Sex Tit WTit OTit FOA MAY21 Gms K B-day Flag
+standard_jun21frl.zip,fide_monthly,standard,2021-06-01,8449248,50500962,365948,ID Number Name Fed Sex Tit WTit OTit FOA JUN21 Gms K B-day Flag
+standard_jul21frl.zip,fide_monthly,standard,2021-07-01,8504043,50697750,367374,ID Number Name Fed Sex Tit WTit OTit FOA JUL21 Gms K B-day Flag
+standard_aug21frl.zip,fide_monthly,standard,2021-08-01,8536371,50888604,368757,ID Number Name Fed Sex Tit WTit OTit FOA AUG21 Gms K B-day Flag
+standard_sep21frl.zip,fide_monthly,standard,2021-09-01,8590548,51151218,370660,ID Number Name Fed Sex Tit WTit OTit FOA SEP21 Gms K B-day Flag
+standard_oct21frl.zip,fide_monthly,standard,2021-10-01,8618635,51328686,371946,ID Number Name Fed Sex Tit WTit OTit FOA OCT21 Gms K B-day Flag
+standard_nov21frl.zip,fide_monthly,standard,2021-11-01,8670860,51519816,373331,ID Number Name Fed Sex Tit WTit OTit FOA NOV21 Gms K B-day Flag
+standard_dec21frl.zip,fide_monthly,standard,2021-12-01,8734359,51788088,375275,ID Number Name Fed Sex Tit WTit OTit FOA DEC21 Gms K B-day Flag
+standard_jan22frl.zip,fide,standard,2022-01-01,8776100,52097622,377518,ID Number Name Fed Sex Tit WTit OTit FOA JAN22 Gms K B-day Flag
+standard_feb22frl.zip,fide_monthly,standard,2022-02-01,8801777,52342020,379289,ID Number Name Fed Sex Tit WTit OTit FOA FEB22 Gms K B-day Flag
+standard_mar22frl.zip,fide_monthly,standard,2022-03-01,8842212,52548606,380786,ID Number Name Fed Sex Tit WTit OTit FOA MAR22 Gms K B-day Flag
+standard_apr22frl.zip,fide_monthly,standard,2022-04-01,8921531,52855242,383008,ID Number Name Fed Sex Tit WTit OTit FOA APR22 Gms K B-day Flag
+standard_may22frl.zip,fide_monthly,standard,2022-05-01,8997516,53255304,385907,ID Number Name Fed Sex Tit WTit OTit FOA MAY22 Gms K B-day Flag
+standard_jun22frl.zip,fide_monthly,standard,2022-06-01,9038573,53561940,388129,ID Number Name Fed Sex Tit WTit OTit FOA JUN22 Gms K B-day Flag
+standard_jul22frl.zip,fide_monthly,standard,2022-07-01,9085090,53902524,390597,ID Number Name Fed Sex Tit WTit OTit FOA JUL22 Gms K B-day Flag
+standard_aug22frl.zip,fide_monthly,standard,2022-08-01,9148728,54286164,393377,ID Number Name Fed Sex Tit WTit OTit FOA AUG22 Gms K B-day Flag
+standard_sep22frl.zip,fide_monthly,standard,2022-09-01,9224281,54690918,396310,ID Number Name Fed Sex Tit WTit OTit FOA SEP22 Gms K B-day Flag
+standard_oct22frl.zip,fide_monthly,standard,2022-10-01,9268192,54971334,398342,ID Number Name Fed Sex Tit WTit OTit FOA OCT22 Gms K B-day Flag
+standard_nov22frl.zip,fide_monthly,standard,2022-11-01,9341073,55272312,400523,ID Number Name Fed Sex Tit WTit OTit FOA NOV22 Gms K B-day Flag
+standard_dec22frl.zip,fide_monthly,standard,2022-12-01,9425185,55665336,403371,ID Number Name Fed Sex Tit WTit OTit FOA DEC22 Gms K B-day Flag
+standard_jan23frl.zip,fide,standard,2023-01-01,9453464,55960518,405510,ID Number Name Fed Sex Tit WTit OTit FOA JAN23 Gms K B-day Flag
+standard_feb23frl.zip,fide_monthly,standard,2023-02-01,9546383,56381280,408559,ID Number Name Fed Sex Tit WTit OTit FOA FEB23 Gms K B-day Flag
+standard_mar23frl.zip,fide_monthly,standard,2023-03-01,9611683,56762712,411323,ID Number Name Fed Sex Tit WTit OTit FOA MAR23 Gms K B-day Flag
+standard_apr23frl.zip,fide_monthly,standard,2023-04-01,9674783,57124548,413945,ID Number Name Fed Sex Tit WTit OTit FOA APR23 Gms K B-day Flag
+standard_may23frl.zip,fide_monthly,standard,2023-05-01,9749563,57589056,417311,ID Number Name Fed Sex Tit WTit OTit FOA MAY23 Gms K B-day Flag
+standard_jun23frl.zip,fide_monthly,standard,2023-06-01,9812479,58019478,420430,ID Number Name Fed Sex Tit WTit OTit FOA JUN23 Gms K B-day Flag
+standard_jul23frl.zip,fide_monthly,standard,2023-07-01,9862839,58423404,423357,ID Number Name Fed Sex Tit WTit OTit FOA JUL23 Gms K B-day Flag
+standard_aug23frl.zip,fide_monthly,standard,2023-08-01,9943339,58872042,426608,ID Number Name Fed Sex Tit WTit OTit FOA AUG23 Gms K B-day Flag
+standard_sep23frl.zip,fide_monthly,standard,2023-09-01,10030416,59349522,430068,ID Number Name Fed Sex Tit WTit OTit FOA SEP23 Gms K B-day Flag
+standard_oct23frl.zip,fide_monthly,standard,2023-10-01,10060317,59612550,431974,ID Number Name Fed Sex Tit WTit OTit FOA OCT23 Gms K B-day Flag
+standard_nov23frl.zip,fide_monthly,standard,2023-11-01,10166796,60005850,434824,ID Number Name Fed Sex Tit WTit OTit FOA NOV23 Gms K B-day Flag
+standard_dec23frl.zip,fide_monthly,standard,2023-12-01,10234484,60378864,437527,ID Number Name Fed Sex Tit WTit OTit FOA DEC23 Gms K B-day Flag
+standard_jan24frl.zip,fide,standard,2024-01-01,10294252,60773268,440385,ID Number Name Fed Sex Tit WTit OTit FOA JAN24 Gms K B-day Flag
+standard_feb24frl.zip,fide_monthly,standard,2024-02-01,10478487,61739268,447385,ID Number Name Fed Sex Tit WTit OTit FOA FEB24 Gms K B-day Flag
+standard_mar24frl.zip,fide_monthly,standard,2024-03-01,10503641,62208054,450782,ID Number Name Fed Sex Tit WTit OTit FOA MAR24 Gms K B-day Flag
+standard_apr24frl.zip,fide_monthly,standard,2024-04-01,10650927,63026670,456714,ID Number Name Fed Sex Tit WTit OTit FOA APR24 Gms K B-day Flag
+standard_may24frl.zip,fide_monthly,standard,2024-05-01,10782399,63538098,460420,ID Number Name Fed Sex Tit WTit OTit FOA MAY24 Gms K B-day Flag
+standard_jun24frl.zip,fide_monthly,standard,2024-06-01,10868770,64087478,464401,ID Number Name Fed Sex Tit WTit OTit FOA JUN24 Gms K B-day Flag
+standard_jul24frl.zip,fide_monthly,standard,2024-07-01,10894809,64585380,468009,ID Number Name Fed Sex Tit WTit OTit FOA JUL24 Gms K B-day Flag
+standard_aug24frl.zip,fide_monthly,standard,2024-08-01,11003776,65099016,471731,ID Number Name Fed Sex Tit WTit OTit FOA AUG24 Gms K B-day Flag
+standard_sep24frl.zip,fide_monthly,standard,2024-09-01,11070037,65554416,475031,ID Number Name Fed Sex Tit WTit OTit FOA SEP24 Gms K B-day Flag
+standard_oct24frl.zip,fide_monthly,standard,2024-10-01,11124027,65874576,477351,ID Number Name Fed Sex Tit WTit OTit FOA OCT24 Gms K B-day Flag
+standard_nov24frl.zip,fide_monthly,standard,2024-11-01,11225184,66257526,480126,ID Number Name Fed Sex Tit WTit OTit FOA NOV24 Gms K B-day Flag
+standard_dec24frl.zip,fide_monthly,standard,2024-12-01,11311218,66673183,483138,ID Number Name Fed Sex Tit WTit OTit FOA DEC24 Gms K B-day Flag
+standard_jan25frl.zip,fide,standard,2025-01-01,11396767,67197031,486934,ID Number Name Fed Sex Tit WTit OTit FOA JAN25 Gms K B-day Flag
+standard_feb25frl.zip,fide_monthly,standard,2025-02-01,11509447,67744339,490900,ID Number Name Fed Sex Tit WTit OTit FOA FEB25 Gms K B-day Flag
+standard_mar25frl.zip,fide_monthly,standard,2025-03-01,11592980,68267497,494691,ID Number Name Fed Sex Tit WTit OTit FOA MAR25 Gms K B-day Flag
+standard_apr25frl.zip,fide_monthly,standard,2025-04-01,11675079,68714755,497932,ID Number Name Fed Sex Tit WTit OTit FOA APR25 Gms K B-day Flag
+standard_may25frl.zip,fide_monthly,standard,2025-05-01,11779821,69314227,502276,ID Number Name Fed Sex Tit WTit OTit FOA MAY25 Gms K B-day Flag
+standard_jun25frl.zip,fide_monthly,standard,2025-06-01,11853417,69885409,506415,ID Number Name Fed Sex Tit WTit OTit FOA JUN25 Gms K B-day Flag
+standard_jul25frl.zip,fide_monthly,standard,2025-07-01,11923772,70392283,510088,ID Number Name Fed Sex Tit WTit OTit FOA JUL25 Gms K B-day Flag
+standard_aug25frl.zip,fide_monthly,standard,2025-08-01,12026163,70957393,514183,ID Number Name Fed Sex Tit WTit OTit FOA AUG25 Gms K B-day Flag
+standard_sep25frl.zip,fide_monthly,standard,2025-09-01,12115192,71492971,518064,ID Number Name Fed Sex Tit WTit OTit FOA SEP25 Gms K B-day Flag
+standard_oct25frl.zip,fide_monthly,standard,2025-10-01,12186657,71887651,520924,ID Number Name Fed Sex Tit WTit OTit FOA OCT25 Gms K B-day Flag
+standard_nov25frl.zip,fide_monthly,standard,2025-11-01,12291265,72337807,524186,ID Number Name Fed Sex Tit WTit OTit FOA NOV25 Gms K B-day Flag
+standard_dec25frl.zip,fide_monthly,standard,2025-12-01,12393337,72840817,527831,ID Number Name Fed Sex Tit WTit OTit FOA DEC25 Gms K B-day Flag
+standard_jan26frl.zip,fide,standard,2026-01-01,12473276,73336376,531422,ID Number Name Fed Sex Tit WTit OTit FOA JAN26 Gms K B-day Flag
+standard_feb26frl.zip,fide_monthly,standard,2026-02-01,12627922,74162306,537407,ID Number Name Fed Sex Tit WTit OTit FOA FEB26 Gms K B-day Flag
+standard_mar26frl.zip,fide_monthly,standard,2026-03-01,13150086,77081005,558557,ID Number Name Fed Sex Tit WTit OTit FOA MAR26 Gms K B-day Flag
+standard_apr26frl.zip,fide_monthly,standard,2026-04-01,12822078,75229183,545138,ID Number Name Fed Sex Tit WTit OTit FOA APR26 Gms K B-day Flag
+standard_may26frl.zip,fide_monthly,standard,2026-05-01,12888952,75806852,549324,ID Number Name Fed Sex Tit WTit OTit FOA MAY26 Gms K B-day Flag
+standard_jun26frl.zip,fide_monthly,standard,2026-06-01,12988067,76411292,553704,ID Number Name Fed Sex Tit WTit OTit FOA JUN26 Gms K B-day Flag
+standard_jul26frl.zip,fide_monthly,standard,2026-07-01,13104475,77183954,559303,ID Number Name Fed Sex Tit WTit OTit FOA JUL26 Gms K B-day Flag
+standard_aug26frl.zip,fide_monthly,standard,2026-08-01,13177586,77666817,562802,ID Number Name Fed Sex Tit WTit OTit FOA AUG26 Gms K B-day Flag
+standard_sep26frl.zip,fide_monthly,standard,2026-09-01,13286216,78222543,566829,ID Number Name Fed Sex Tit WTit OTit FOA SEP26 Gms K B-day Flag
+standard_oct26frl.zip,fide_monthly,standard,2026-10-01,13346183,78611703,569649,ID Number Name Fed Sex Tit WTit OTit FOA OCT26 Gms K B-day Flag
+standard_nov26frl.zip,fide_monthly,standard,2026-11-01,13479059,79139691,573475,ID Number Name Fed Sex Tit WTit OTit FOA NOV26 Gms K B-day Flag
+standard_dec26frl.zip,fide_monthly,standard,2026-12-01,13569875,79620759,576961,ID Number Name Fed Sex Tit WTit OTit FOA DEC26 Gms K B-day Flag

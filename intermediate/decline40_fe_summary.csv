@@ -1,114 +1,114 @@
 group,variant,quantity,age,value,lo,hi
-ARG,Main model,accel,45,1.7,-16,14
-ARG,Main model + entry controls,accel,45,3.5,-12.8,16.4
-ARG,Player fixed effect,accel,45,-42.8,-233.9,154.8
-ARG,Player fixed effect + entry controls,accel,45,-67.7,-257.6,135
-ARG,"Player fixed effect + entry controls, entry rating 2000+",accel,45,21.5,-194.8,243.9
-ARG,Main model,accel,50,-2.7,-12.2,2.6
-ARG,Main model + entry controls,accel,50,-1.3,-10.8,3.9
-ARG,Player fixed effect,accel,50,-40.3,-189.9,112
-ARG,Player fixed effect + entry controls,accel,50,-58.2,-205,96.8
-ARG,"Player fixed effect + entry controls, entry rating 2000+",accel,50,18.6,-146.4,185.1
-ARG,Main model,accel,60,-5.6,-14.6,2.4
-ARG,Main model + entry controls,accel,60,-3.8,-12.5,3.4
-ARG,Player fixed effect,accel,60,-27.3,-87.6,43
-ARG,Player fixed effect + entry controls,accel,60,-28.1,-87.1,41.5
-ARG,"Player fixed effect + entry controls, entry rating 2000+",accel,60,23.6,-43.6,92.8
-ARG,Main model,accel,70,-13.6,-36.5,7.3
-ARG,Main model + entry controls,accel,70,-13.8,-44.5,9.1
-ARG,Player fixed effect,accel,70,11.4,-43.7,68.7
-ARG,Player fixed effect + entry controls,accel,70,22.4,-33.5,80.4
-ARG,Main model,accel_obs,45,-7,-13.5,-1.7
-ARG,Main model + entry controls,accel_obs,45,-4.3,-9.9,0.9
-ARG,Player fixed effect,accel_obs,45,-5.5,-23.3,10.6
-ARG,Player fixed effect + entry controls,accel_obs,45,3.3,-15.2,18.7
-ARG,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,0.1,-8.2,6.9
-ARG,Main model,accel_obs,50,-7.4,-11.7,-3.3
-ARG,Main model + entry controls,accel_obs,50,-4.9,-9.4,-1
-ARG,Player fixed effect,accel_obs,50,-5.3,-23.9,10.3
-ARG,Player fixed effect + entry controls,accel_obs,50,2,-17,16.2
-ARG,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-4.8,-24.3,15.8
-ARG,Main model,accel_obs,60,-5.3,-12.5,1.3
-ARG,Main model + entry controls,accel_obs,60,-2.6,-10.1,3.3
-ARG,Player fixed effect,accel_obs,60,-2.7,-26.9,19.5
-ARG,Player fixed effect + entry controls,accel_obs,60,6.2,-17.2,29
-ARG,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-19.6,-52.9,13.5
-ARG,Main model,accel_obs,70,-12,-33.4,8.6
-ARG,Main model + entry controls,accel_obs,70,-11.7,-40.6,12
-ARG,Player fixed effect,accel_obs,70,11,-31.7,58.7
-ARG,Player fixed effect + entry controls,accel_obs,70,21,-23.5,68.8
-ARG,Main model,cohort_rel40,45,-0.2,-0.6,0.2
-ARG,Main model + entry controls,cohort_rel40,45,-0.2,-0.5,0.2
-ARG,Player fixed effect,cohort_rel40,45,0.6,-3.7,4.7
-ARG,Player fixed effect + entry controls,cohort_rel40,45,1.3,-3.1,5.4
-ARG,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,-0.2,-3.8,3.5
-ARG,Main model,cohort_rel40,50,-1.8,-3.8,1
-ARG,Main model + entry controls,cohort_rel40,50,-1.6,-3.7,1.3
-ARG,Player fixed effect,cohort_rel40,50,9.2,-40.8,56.3
-ARG,Player fixed effect + entry controls,cohort_rel40,50,16.9,-34.5,62.9
-ARG,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,-6,-63.1,48.9
-ARG,Main model,cohort_rel40,60,-2.5,-6.4,2.3
-ARG,Main model + entry controls,cohort_rel40,60,-1.3,-5.5,3.2
-ARG,Player fixed effect,cohort_rel40,60,32.7,-110.5,170
-ARG,Player fixed effect + entry controls,cohort_rel40,60,52.5,-93.8,184.1
-ARG,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,-27.9,-189.3,128.8
-ARG,Main model,cohort_rel40,70,-7.6,-15.3,1.4
-ARG,Main model + entry controls,cohort_rel40,70,-7.6,-15.1,1.2
-ARG,Player fixed effect,cohort_rel40,70,51.4,-192.2,283.1
-ARG,Player fixed effect + entry controls,cohort_rel40,70,81,-166.5,301
-ARG,Main model,kprime,45,-3.7,-7.9,2.1
-ARG,Main model + entry controls,kprime,45,-3.3,-7.6,2.4
-ARG,Player fixed effect,kprime,45,15.8,-75.2,101.3
-ARG,Player fixed effect + entry controls,kprime,45,30.1,-63.4,114.2
-ARG,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,-10.2,-117.2,92.6
-ARG,Main model,kprime,50,-2.5,-4.8,1.5
-ARG,Main model + entry controls,kprime,50,-1.9,-4.7,1.9
-ARG,Player fixed effect,kprime,50,18.7,-73,106
-ARG,Player fixed effect + entry controls,kprime,50,32.2,-61.8,116.7
-ARG,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,-13.4,-119.7,89.4
-ARG,Main model,kprime,60,0.4,-6.9,8
-ARG,Main model + entry controls,kprime,60,1.3,-5.7,9.2
-ARG,Player fixed effect,kprime,60,27,-68.5,118.3
-ARG,Player fixed effect + entry controls,kprime,60,37.6,-59,123.9
-ARG,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,-50.5,-156.5,44.9
-ARG,Main model,kprime,70,-14.5,-35.4,3.6
-ARG,Main model + entry controls,kprime,70,-18.9,-37.5,-1
-ARG,Player fixed effect,kprime,70,3.4,-113.7,107.1
-ARG,Player fixed effect + entry controls,kprime,70,12.8,-95,112.8
-ARG,Main model,rate_rel50,45,0.1,-4.1,6.8
-ARG,Main model + entry controls,rate_rel50,45,-0.7,-5.1,5.4
-ARG,Player fixed effect,rate_rel50,45,20.8,-67.9,106.9
-ARG,Player fixed effect + entry controls,rate_rel50,45,31.8,-59,117
-ARG,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,-10.1,-108.9,85.9
+ARG,Main model,accel,45,-0.7,-16.8,11.1
+ARG,Main model + entry controls,accel,45,1.4,-14.8,12.8
+ARG,Player fixed effect,accel,45,-11.2,-140.8,97.8
+ARG,Player fixed effect + entry controls,accel,45,-26.4,-173.2,92.2
+ARG,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-77.9,-259.7,82.3
+ARG,Main model,accel,50,-3.3,-9.1,1.6
+ARG,Main model + entry controls,accel,50,-1.7,-8,3.3
+ARG,Player fixed effect,accel,50,-11.8,-118.2,78.5
+ARG,Player fixed effect + entry controls,accel,50,-22.1,-140.4,75.1
+ARG,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-50,-190.5,73
+ARG,Main model,accel,60,-5.1,-10.3,0.7
+ARG,Main model + entry controls,accel,60,-3.5,-8.7,3.8
+ARG,Player fixed effect,accel,60,-13.5,-60.7,30.4
+ARG,Player fixed effect + entry controls,accel,60,-12.8,-60.9,30.3
+ARG,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-27.7,-91.4,25.5
+ARG,Main model,accel,70,-10.3,-26.2,6.1
+ARG,Main model + entry controls,accel,70,-11.9,-30.3,4.9
+ARG,Player fixed effect,accel,70,4.7,-36.3,44.8
+ARG,Player fixed effect + entry controls,accel,70,12.8,-28.9,50.1
+ARG,Main model,accel_obs,45,-6.9,-12.3,-2.1
+ARG,Main model + entry controls,accel_obs,45,-4.4,-9.4,0.2
+ARG,Player fixed effect,accel_obs,45,-7.8,-16.4,2.6
+ARG,Player fixed effect + entry controls,accel_obs,45,-1.7,-10.6,7.7
+ARG,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-4.6,-13,2.5
+ARG,Main model,accel_obs,50,-6.5,-9.2,-3.3
+ARG,Main model + entry controls,accel_obs,50,-4.2,-7.4,-0.8
+ARG,Player fixed effect,accel_obs,50,-6.4,-12.5,1.2
+ARG,Player fixed effect + entry controls,accel_obs,50,-1.4,-7.3,6.6
+ARG,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,1.1,-5.5,8.3
+ARG,Main model,accel_obs,60,-4.8,-10.6,-0.1
+ARG,Main model + entry controls,accel_obs,60,-2.7,-7.9,2.1
+ARG,Player fixed effect,accel_obs,60,-7.2,-22.3,9.5
+ARG,Player fixed effect + entry controls,accel_obs,60,-1.2,-15.5,16.8
+ARG,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-9.9,-28.3,9.1
+ARG,Main model,accel_obs,70,-8,-22.5,9.1
+ARG,Main model + entry controls,accel_obs,70,-9.1,-27.4,8.4
+ARG,Player fixed effect,accel_obs,70,4.9,-27.6,35.2
+ARG,Player fixed effect + entry controls,accel_obs,70,12.1,-20.5,40.9
+ARG,Main model,cohort_rel40,45,-0.2,-0.6,0.3
+ARG,Main model + entry controls,cohort_rel40,45,-0.2,-0.5,0.3
+ARG,Player fixed effect,cohort_rel40,45,0,-2.5,3.1
+ARG,Player fixed effect + entry controls,cohort_rel40,45,0.5,-2.2,4.1
+ARG,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,1.9,-1.6,6
+ARG,Main model,cohort_rel40,50,-1.3,-3.5,1.6
+ARG,Main model + entry controls,cohort_rel40,50,-1.2,-3.3,2
+ARG,Player fixed effect,cohort_rel40,50,1.1,-27,34.7
+ARG,Player fixed effect + entry controls,cohort_rel40,50,6.1,-24.3,44.1
+ARG,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,18.9,-22.3,66.9
+ARG,Main model,cohort_rel40,60,-1.6,-4.7,3.4
+ARG,Main model + entry controls,cohort_rel40,60,-0.8,-3.6,3.8
+ARG,Player fixed effect,cohort_rel40,60,6.6,-79.9,108.9
+ARG,Player fixed effect + entry controls,cohort_rel40,60,19.2,-71.2,127.3
+ARG,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,44,-79,184.3
+ARG,Main model,cohort_rel40,70,-7.4,-12.6,-1.1
+ARG,Main model + entry controls,cohort_rel40,70,-7.6,-13.2,-1.6
+ARG,Player fixed effect,cohort_rel40,70,11.1,-145.3,183.6
+ARG,Player fixed effect + entry controls,cohort_rel40,70,29.9,-124.3,209
+ARG,Main model,kprime,45,-2.7,-7.5,3.7
+ARG,Main model + entry controls,kprime,45,-2.6,-6.8,3.9
+ARG,Player fixed effect,kprime,45,1.5,-48.6,61.6
+ARG,Player fixed effect + entry controls,kprime,45,10.8,-43.7,79.4
+ARG,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,35.8,-39,123.9
+ARG,Main model,kprime,50,-1.8,-4.6,2.2
+ARG,Main model + entry controls,kprime,50,-1.4,-4.1,2.5
+ARG,Player fixed effect,kprime,50,3,-49.7,66.2
+ARG,Player fixed effect + entry controls,kprime,50,11.7,-44.9,80.9
+ARG,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,31.5,-45.7,119.8
+ARG,Main model,kprime,60,0.3,-6.7,6.8
+ARG,Main model + entry controls,kprime,60,1,-5.9,7.6
+ARG,Player fixed effect,kprime,60,7.6,-57.2,81.8
+ARG,Player fixed effect + entry controls,kprime,60,14.1,-52.5,91
+ARG,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,25.2,-57.1,121.5
+ARG,Main model,kprime,70,-15.9,-28.6,1.9
+ARG,Main model + entry controls,kprime,70,-19.6,-33.7,-1.5
+ARG,Player fixed effect,kprime,70,-1.7,-77.7,73.7
+ARG,Player fixed effect + entry controls,kprime,70,4.5,-70.9,77.4
+ARG,Main model,rate_rel50,45,0.9,-3.4,6.4
+ARG,Main model + entry controls,rate_rel50,45,0,-4.2,5.9
+ARG,Player fixed effect,rate_rel50,45,5.7,-44.6,65.4
+ARG,Player fixed effect + entry controls,rate_rel50,45,12.3,-42.3,79.2
+ARG,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,32.8,-38.9,113.6
 ARG,Main model,rate_rel50,50,0,0,0
 ARG,Main model + entry controls,rate_rel50,50,0,0,0
 ARG,Player fixed effect,rate_rel50,50,0,0,0
 ARG,Player fixed effect + entry controls,rate_rel50,50,0,0,0
 ARG,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,50,0,0,0
-ARG,Main model,rate_rel50,60,-5.6,-13.7,-0.2
-ARG,Main model + entry controls,rate_rel50,60,-4.1,-12.9,1.2
-ARG,Player fixed effect,rate_rel50,60,-34.9,-138.3,70.6
-ARG,Player fixed effect + entry controls,rate_rel50,60,-44,-144.8,61.9
-ARG,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,18,-85.8,127.3
-ARG,Main model,rate_rel50,70,-11.8,-18.4,-5.4
-ARG,Main model + entry controls,rate_rel50,70,-9,-15,-2.1
-ARG,Player fixed effect,rate_rel50,70,-43.4,-161.2,80.4
-ARG,Player fixed effect + entry controls,rate_rel50,70,-47,-163.3,77
+ARG,Main model,rate_rel50,60,-5.1,-9.5,-0.1
+ARG,Main model + entry controls,rate_rel50,60,-3.6,-7.8,1.5
+ARG,Player fixed effect,rate_rel50,60,-12.6,-90.3,53.4
+ARG,Player fixed effect + entry controls,rate_rel50,60,-17.2,-98,50.8
+ARG,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-30.9,-128.2,54.1
+ARG,Main model,rate_rel50,70,-9.5,-16,-4.1
+ARG,Main model + entry controls,rate_rel50,70,-7.6,-14.2,-0.6
+ARG,Player fixed effect,rate_rel50,70,-17.6,-106.2,59.6
+ARG,Player fixed effect + entry controls,rate_rel50,70,-17.6,-108.6,63.7
 BRA,Main model,accel,45,-10.1,-23.6,1.7
 BRA,Main model + entry controls,accel,45,-7.3,-20.8,4.5
 BRA,Player fixed effect,accel,45,-39.2,-229.4,142.3
 BRA,Player fixed effect + entry controls,accel,45,-34.3,-213.8,142.4
-BRA,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-22.2,-240.3,208.6
+BRA,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-22.2,-221.7,165.7
 BRA,Main model,accel,50,-4.8,-10.3,0.5
 BRA,Main model + entry controls,accel,50,-2.2,-7.8,2.7
 BRA,Player fixed effect,accel,50,-22.4,-171.2,115.5
 BRA,Player fixed effect + entry controls,accel,50,-17.3,-157.3,118.1
-BRA,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-13.2,-185.8,158.9
+BRA,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-13.2,-174,127.8
 BRA,Main model,accel,60,-4.3,-12.5,1.3
 BRA,Main model + entry controls,accel,60,-1.7,-10.5,4.9
 BRA,Player fixed effect,accel,60,0,-59.8,52.8
 BRA,Player fixed effect + entry controls,accel,60,5.2,-52.9,56.3
-BRA,"Player fixed effect + entry controls, entry rating 2000+",accel,60,3.3,-51.2,74.2
+BRA,"Player fixed effect + entry controls, entry rating 2000+",accel,60,3.3,-52.6,53.7
 BRA,Main model,accel,70,-30.5,-134.9,113.1
 BRA,Main model + entry controls,accel,70,-27,-135.3,112.7
 BRA,Player fixed effect,accel,70,-10.5,-113.4,132.8
@@ -117,17 +117,17 @@ BRA,Main model,accel_obs,45,-5.3,-9.9,-1.5
 BRA,Main model + entry controls,accel_obs,45,-1.3,-5.9,3.4
 BRA,Player fixed effect,accel_obs,45,-4.6,-15.3,4.1
 BRA,Player fixed effect + entry controls,accel_obs,45,1,-10.1,10.9
-BRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-4.2,-32.3,29.4
+BRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-4.2,-32.5,21.9
 BRA,Main model,accel_obs,50,-4.7,-7.5,-1.7
 BRA,Main model + entry controls,accel_obs,50,-1.4,-4.3,1.3
 BRA,Player fixed effect,accel_obs,50,-5.4,-9.5,-0.5
 BRA,Player fixed effect + entry controls,accel_obs,50,-0.3,-5.8,5
-BRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-5.4,-16.2,6.5
+BRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-5.4,-15.6,5.1
 BRA,Main model,accel_obs,60,-9.3,-15.9,-1.2
 BRA,Main model + entry controls,accel_obs,60,-6.8,-13.8,1.5
 BRA,Player fixed effect,accel_obs,60,-6.5,-25,8.1
 BRA,Player fixed effect + entry controls,accel_obs,60,-2.3,-21.7,12.7
-BRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,1.1,-12.1,15.7
+BRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,1.1,-8.5,12.6
 BRA,Main model,accel_obs,70,-31,-135.1,111.8
 BRA,Main model + entry controls,accel_obs,70,-27.5,-135.2,111.9
 BRA,Player fixed effect,accel_obs,70,-11.7,-113.5,128.1
@@ -136,17 +136,17 @@ BRA,Main model,cohort_rel40,45,0.2,-0.1,0.5
 BRA,Main model + entry controls,cohort_rel40,45,0.2,-0.1,0.5
 BRA,Player fixed effect,cohort_rel40,45,0.9,-1.8,3.7
 BRA,Player fixed effect + entry controls,cohort_rel40,45,0.9,-1.7,3.6
-BRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,0.6,-3.3,4.1
+BRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,0.6,-2.6,4.2
 BRA,Main model,cohort_rel40,50,0.9,-1.8,3.4
 BRA,Main model + entry controls,cohort_rel40,50,1.2,-1.4,3.7
 BRA,Player fixed effect,cohort_rel40,50,8,-37.1,56
 BRA,Player fixed effect + entry controls,cohort_rel40,50,8.2,-36.3,52.9
-BRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,4.7,-56.8,63.7
+BRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,4.7,-44.6,57.6
 BRA,Main model,cohort_rel40,60,-2.8,-5.8,1.3
 BRA,Main model + entry controls,cohort_rel40,60,-2.4,-5.7,1.8
 BRA,Player fixed effect,cohort_rel40,60,8.4,-123.5,150.5
 BRA,Player fixed effect + entry controls,cohort_rel40,60,8,-121.8,142.2
-BRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,2.7,-175,176.9
+BRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,2.7,-140,169.3
 BRA,Main model,cohort_rel40,70,-3.3,-14.2,11.2
 BRA,Main model + entry controls,cohort_rel40,70,-2.5,-15,11.7
 BRA,Player fixed effect,cohort_rel40,70,11,-199.6,235
@@ -155,17 +155,17 @@ BRA,Main model,kprime,45,2.3,-3.8,7.8
 BRA,Main model + entry controls,kprime,45,3,-2.9,8.4
 BRA,Player fixed effect,kprime,45,17.1,-67.7,106.6
 BRA,Player fixed effect + entry controls,kprime,45,17.4,-65.6,100.9
-BRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,10.4,-104.9,120.3
+BRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,10.4,-82,108.4
 BRA,Main model,kprime,50,0.1,-2.6,3.4
 BRA,Main model + entry controls,kprime,50,0.5,-2.1,3.8
 BRA,Player fixed effect,kprime,50,10.8,-74,101.8
 BRA,Player fixed effect + entry controls,kprime,50,10.8,-73.8,96.2
-BRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,5.5,-110,117.6
+BRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,5.5,-87.3,110.4
 BRA,Main model,kprime,60,-6.4,-11.1,0.4
 BRA,Main model + entry controls,kprime,60,-6.6,-11.7,0.2
 BRA,Player fixed effect,kprime,60,-8.3,-97.5,89.1
 BRA,Player fixed effect + entry controls,kprime,60,-9.6,-92.6,81.9
-BRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,-4.1,-124,108.6
+BRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,-4.1,-100.1,107.5
 BRA,Main model,kprime,70,9.1,-25.4,45
 BRA,Main model + entry controls,kprime,70,10.3,-26.8,44.6
 BRA,Player fixed effect,kprime,70,22.3,-68.8,138.5
@@ -174,7 +174,7 @@ BRA,Main model,rate_rel50,45,3.9,-0.2,8.6
 BRA,Main model + entry controls,rate_rel50,45,2.5,-1.5,7.2
 BRA,Player fixed effect,rate_rel50,45,15.9,-65.3,101.8
 BRA,Player fixed effect + entry controls,rate_rel50,45,13.4,-65.8,94
-BRA,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,9.1,-93.1,108.1
+BRA,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,9.1,-74.4,99.4
 BRA,Main model,rate_rel50,50,0,0,0
 BRA,Main model + entry controls,rate_rel50,50,0,0,0
 BRA,Player fixed effect,rate_rel50,50,0,0,0
@@ -184,7 +184,7 @@ BRA,Main model,rate_rel50,60,-2.4,-6.7,1.9
 BRA,Main model + entry controls,rate_rel50,60,0.2,-4.6,4.7
 BRA,Player fixed effect,rate_rel50,60,-7.5,-109.4,84.5
 BRA,Player fixed effect + entry controls,rate_rel50,60,-2.4,-98.8,85.4
-BRA,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-3.6,-112.2,109.2
+BRA,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-3.6,-109.6,89.2
 BRA,Main model,rate_rel50,70,-19,-28,-7.6
 BRA,Main model + entry controls,rate_rel50,70,-12.5,-22.1,-0.3
 BRA,Player fixed effect,rate_rel50,70,-22.1,-135.4,72.3
@@ -193,22 +193,22 @@ CZE,Main model,accel,45,-5.2,-8.9,-1.4
 CZE,Main model + entry controls,accel,45,-4.3,-8,-0.3
 CZE,Player fixed effect,accel,45,22.6,-31.2,74.5
 CZE,Player fixed effect + entry controls,accel,45,24,-28.8,75.9
-CZE,"Player fixed effect + entry controls, entry rating 2000+",accel,45,7,-56.9,79.4
+CZE,"Player fixed effect + entry controls, entry rating 2000+",accel,45,7,-54.9,72.4
 CZE,Main model,accel,50,-3.8,-5.9,-2.1
 CZE,Main model + entry controls,accel,50,-2.7,-4.9,-0.8
 CZE,Player fixed effect,accel,50,18.6,-22.8,58.4
 CZE,Player fixed effect + entry controls,accel,50,19.9,-20.7,59.7
-CZE,"Player fixed effect + entry controls, entry rating 2000+",accel,50,7.3,-39.7,60.9
+CZE,"Player fixed effect + entry controls, entry rating 2000+",accel,50,7.3,-40.1,57.9
 CZE,Main model,accel,60,-4.8,-6.4,-3.3
 CZE,Main model + entry controls,accel,60,-3.8,-5.2,-2.3
 CZE,Player fixed effect,accel,60,4,-11.6,19.7
 CZE,Player fixed effect + entry controls,accel,60,5.1,-10.5,20.5
-CZE,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-1.1,-17.6,15.7
+CZE,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-1.1,-16.8,17.3
 CZE,Main model,accel,70,-7.1,-9.7,-5
 CZE,Main model + entry controls,accel,70,-5.6,-8.1,-3.1
 CZE,Player fixed effect,accel,70,-14.6,-25.4,-3.9
 CZE,Player fixed effect + entry controls,accel,70,-13.7,-24.4,-4.6
-CZE,"Player fixed effect + entry controls, entry rating 2000+",accel,70,-7.8,-26.9,9.6
+CZE,"Player fixed effect + entry controls, entry rating 2000+",accel,70,-7.8,-29.2,8.3
 CZE,Main model,accel,80,0.3,-13.9,15.9
 CZE,Main model + entry controls,accel,80,1.7,-12.9,17.4
 CZE,Player fixed effect,accel,80,-15.5,-55.3,23.2
@@ -217,22 +217,22 @@ CZE,Main model,accel_obs,45,-4.2,-5.6,-2.8
 CZE,Main model + entry controls,accel_obs,45,-3.2,-4.7,-1.6
 CZE,Player fixed effect,accel_obs,45,-5.5,-7.2,-3.8
 CZE,Player fixed effect + entry controls,accel_obs,45,-4.9,-6.7,-3
-CZE,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-5.5,-8.2,-2.8
+CZE,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-5.5,-8,-3.3
 CZE,Main model,accel_obs,50,-3.9,-4.8,-2.8
 CZE,Main model + entry controls,accel_obs,50,-2.7,-3.7,-1.7
 CZE,Player fixed effect,accel_obs,50,-5,-6.3,-3.4
 CZE,Player fixed effect + entry controls,accel_obs,50,-4.5,-6,-3
-CZE,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-4,-5.4,-2.7
+CZE,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-4,-5.6,-2.4
 CZE,Main model,accel_obs,60,-6.2,-7.6,-5
 CZE,Main model + entry controls,accel_obs,60,-5,-6.4,-3.5
 CZE,Player fixed effect,accel_obs,60,-9.5,-14.6,-4.6
 CZE,Player fixed effect + entry controls,accel_obs,60,-8.8,-13.5,-4.7
-CZE,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-8.4,-14.9,-3.9
+CZE,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-8.4,-13.4,-3.7
 CZE,Main model,accel_obs,70,-7.1,-9.6,-4.8
 CZE,Main model + entry controls,accel_obs,70,-5.6,-8.1,-3.1
 CZE,Player fixed effect,accel_obs,70,-12.7,-19.9,-5.1
 CZE,Player fixed effect + entry controls,accel_obs,70,-11.7,-18.8,-5.4
-CZE,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,70,-6.1,-18.6,5.3
+CZE,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,70,-6.1,-20.8,3.9
 CZE,Main model,accel_obs,80,-3.4,-13.9,6.8
 CZE,Main model + entry controls,accel_obs,80,-2.3,-12.7,8.2
 CZE,Player fixed effect,accel_obs,80,-6.3,-21,5.9
@@ -241,22 +241,22 @@ CZE,Main model,cohort_rel40,45,0,0,0.1
 CZE,Main model + entry controls,cohort_rel40,45,0,0,0.1
 CZE,Player fixed effect,cohort_rel40,45,-0.3,-1,0.4
 CZE,Player fixed effect + entry controls,cohort_rel40,45,-0.4,-1.1,0.4
-CZE,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,-0.2,-1.4,1
+CZE,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,-0.2,-1.3,0.9
 CZE,Main model,cohort_rel40,50,0.2,-0.5,1
 CZE,Main model + entry controls,cohort_rel40,50,0.2,-0.5,1
 CZE,Player fixed effect,cohort_rel40,50,-7.1,-19.8,6.5
 CZE,Player fixed effect + entry controls,cohort_rel40,50,-7.3,-20,5.8
-CZE,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,-3.5,-22.2,12.8
+CZE,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,-3.5,-20.9,12.7
 CZE,Main model,cohort_rel40,60,-0.8,-1.9,0.5
 CZE,Main model + entry controls,cohort_rel40,60,-0.6,-1.7,0.6
 CZE,Player fixed effect,cohort_rel40,60,-22.9,-60.9,16.4
 CZE,Player fixed effect + entry controls,cohort_rel40,60,-23.5,-60.7,14.5
-CZE,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,-12.6,-64.7,32
+CZE,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,-12.6,-63.3,33.6
 CZE,Main model,cohort_rel40,70,-2.4,-3.8,-0.6
 CZE,Main model + entry controls,cohort_rel40,70,-1.9,-3.5,-0.1
 CZE,Player fixed effect,cohort_rel40,70,-39.9,-104.4,24.8
 CZE,Player fixed effect + entry controls,cohort_rel40,70,-41.3,-103.6,21.9
-CZE,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,70,-22.5,-109.6,53.1
+CZE,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,70,-22.5,-109.4,56
 CZE,Main model,cohort_rel40,80,-0.7,-4.4,3.5
 CZE,Main model + entry controls,cohort_rel40,80,0,-3.7,4.2
 CZE,Player fixed effect,cohort_rel40,80,-51.5,-141.3,39.8
@@ -265,22 +265,22 @@ CZE,Main model,kprime,45,0.5,-0.9,2.1
 CZE,Main model + entry controls,kprime,45,0.5,-0.9,2.2
 CZE,Player fixed effect,kprime,45,-13,-36.9,12.5
 CZE,Player fixed effect + entry controls,kprime,45,-13.4,-37.3,11.4
-CZE,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,-6.2,-41.4,24.6
+CZE,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,-6.2,-38.6,23.8
 CZE,Main model,kprime,50,-0.1,-1.1,1.1
 CZE,Main model + entry controls,kprime,50,0,-1,1.2
 CZE,Player fixed effect,kprime,50,-14.1,-38.4,11.5
 CZE,Player fixed effect + entry controls,kprime,50,-14.5,-38.7,10.3
-CZE,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,-7.3,-41.8,22.6
+CZE,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,-7.3,-40,22.9
 CZE,Main model,kprime,60,-1.9,-3.3,-0.4
 CZE,Main model + entry controls,kprime,60,-1.6,-3.1,-0.1
 CZE,Player fixed effect,kprime,60,-17.5,-43.9,8.3
 CZE,Player fixed effect + entry controls,kprime,60,-18,-43.6,7.3
-CZE,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,-10.7,-44.1,17.8
+CZE,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,-10.7,-45.1,19
 CZE,Main model,kprime,70,-0.4,-2.2,1.3
 CZE,Main model + entry controls,kprime,70,-0.1,-1.9,1.7
 CZE,Player fixed effect,kprime,70,-15.2,-41.5,10.9
 CZE,Player fixed effect + entry controls,kprime,70,-16.2,-41.9,9
-CZE,"Player fixed effect + entry controls, entry rating 2000+",kprime,70,-7.7,-44.5,25.1
+CZE,"Player fixed effect + entry controls, entry rating 2000+",kprime,70,-7.7,-46,26.7
 CZE,Main model,kprime,80,3.4,-2.9,9.7
 CZE,Main model + entry controls,kprime,80,3.7,-2.5,9.5
 CZE,Player fixed effect,kprime,80,-8.4,-35.3,18.7
@@ -289,7 +289,7 @@ CZE,Main model,rate_rel50,45,2.3,0.8,3.7
 CZE,Main model + entry controls,rate_rel50,45,1.8,0.3,3.2
 CZE,Player fixed effect,rate_rel50,45,-10.4,-33.7,13.7
 CZE,Player fixed effect + entry controls,rate_rel50,45,-11.1,-34.4,12.6
-CZE,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,-3.6,-35.6,24.7
+CZE,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,-3.6,-33,24.5
 CZE,Main model,rate_rel50,50,0,0,0
 CZE,Main model + entry controls,rate_rel50,50,0,0,0
 CZE,Player fixed effect,rate_rel50,50,0,0,0
@@ -299,117 +299,117 @@ CZE,Main model,rate_rel50,60,-3.5,-5.2,-2.3
 CZE,Main model + entry controls,rate_rel50,60,-2.4,-4,-0.9
 CZE,Player fixed effect,rate_rel50,60,12,-15.5,39.1
 CZE,Player fixed effect + entry controls,rate_rel50,60,13.1,-14.2,40.2
-CZE,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,4.6,-24.9,38.6
+CZE,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,4.6,-25.7,38
 CZE,Main model,rate_rel50,70,-9.9,-11.7,-8.3
 CZE,Main model + entry controls,rate_rel50,70,-7.7,-9.9,-6.1
 CZE,Player fixed effect,rate_rel50,70,6.7,-24.2,37
 CZE,Player fixed effect + entry controls,rate_rel50,70,8.8,-22.3,38.7
-CZE,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,70,-1.2,-32.8,35.1
+CZE,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,70,-1.2,-32.5,33.5
 CZE,Main model,rate_rel50,80,-14.4,-19.8,-9
 CZE,Main model + entry controls,rate_rel50,80,-10.5,-17,-5.6
 CZE,Player fixed effect,rate_rel50,80,-11,-21.8,-1.1
 CZE,Player fixed effect + entry controls,rate_rel50,80,-9,-20.1,0.9
 ESP,Main model,accel,45,-1.6,-4.3,1.4
 ESP,Main model + entry controls,accel,45,-0.4,-2.9,2.7
-ESP,Player fixed effect,accel,45,-13.8,-48.9,27.9
-ESP,Player fixed effect + entry controls,accel,45,-10.2,-44.8,31.6
-ESP,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-8.4,-63.6,49.3
+ESP,Player fixed effect,accel,45,-14.1,-49.2,27.5
+ESP,Player fixed effect + entry controls,accel,45,-10.3,-45.1,31.3
+ESP,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-8.7,-66.1,30.7
 ESP,Main model,accel,50,-1.2,-2.7,0.4
 ESP,Main model + entry controls,accel,50,0.7,-0.9,2.3
-ESP,Player fixed effect,accel,50,-9.7,-36.4,22.1
-ESP,Player fixed effect + entry controls,accel,50,-5.7,-32,26.3
-ESP,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-7.2,-47.8,34.4
+ESP,Player fixed effect,accel,50,-9.9,-36.7,21.8
+ESP,Player fixed effect + entry controls,accel,50,-5.9,-32.2,26
+ESP,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-7.4,-52.4,20.6
 ESP,Main model,accel,60,-4,-5,-2.8
 ESP,Main model + entry controls,accel,60,-1.2,-2.3,0.1
 ESP,Player fixed effect,accel,60,-7,-17.8,4.9
-ESP,Player fixed effect + entry controls,accel,60,-2.6,-12.6,9.4
-ESP,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-8.7,-22.8,7
+ESP,Player fixed effect + entry controls,accel,60,-2.7,-12.6,9.4
+ESP,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-8.7,-24.6,2.7
 ESP,Main model,accel,70,-6.3,-8.5,-4.4
 ESP,Main model + entry controls,accel,70,-2.4,-4.9,-0.5
-ESP,Player fixed effect,accel,70,-7.3,-14.8,-0.4
-ESP,Player fixed effect + entry controls,accel,70,-3.9,-11.3,4.2
-ESP,"Player fixed effect + entry controls, entry rating 2000+",accel,70,7,-11.9,22.9
+ESP,Player fixed effect,accel,70,-7.2,-14.8,-0.4
+ESP,Player fixed effect + entry controls,accel,70,-3.9,-11.2,4.2
+ESP,"Player fixed effect + entry controls, entry rating 2000+",accel,70,7.1,-6.5,25.2
 ESP,Main model,accel,80,-7.4,-16.1,2.6
 ESP,Main model + entry controls,accel,80,-3.6,-13.4,7
-ESP,Player fixed effect,accel,80,-15.5,-50.7,13.1
-ESP,Player fixed effect + entry controls,accel,80,-15.4,-51.6,13.4
+ESP,Player fixed effect,accel,80,-15.3,-50.5,13.2
+ESP,Player fixed effect + entry controls,accel,80,-15.3,-51.5,13.6
 ESP,Main model,accel_obs,45,-2.8,-3.7,-1.8
-ESP,Main model + entry controls,accel_obs,45,-0.5,-1.5,0.7
+ESP,Main model + entry controls,accel_obs,45,-0.5,-1.5,0.6
 ESP,Player fixed effect,accel_obs,45,-6.3,-7.3,-5.2
 ESP,Player fixed effect + entry controls,accel_obs,45,-2.9,-4,-1.7
-ESP,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-4.7,-7.7,-0.5
+ESP,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-4.7,-8.2,-2.1
 ESP,Main model,accel_obs,50,-2.8,-3.5,-2.3
 ESP,Main model + entry controls,accel_obs,50,0,-0.9,0.8
 ESP,Player fixed effect,accel_obs,50,-4.8,-7,-3
-ESP,Player fixed effect + entry controls,accel_obs,50,-1.4,-3.8,0.8
-ESP,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-3.2,-5,-1.6
+ESP,Player fixed effect + entry controls,accel_obs,50,-1.4,-3.7,0.8
+ESP,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-3.2,-4.3,-1.8
 ESP,Main model,accel_obs,60,-5.8,-6.9,-4.8
 ESP,Main model + entry controls,accel_obs,60,-2.6,-3.6,-1.5
-ESP,Player fixed effect,accel_obs,60,-6.8,-12.4,-1.5
+ESP,Player fixed effect,accel_obs,60,-6.8,-12.4,-1.4
 ESP,Player fixed effect + entry controls,accel_obs,60,-3.4,-8.7,2.5
-ESP,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-5.3,-12.7,1.6
+ESP,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-5.2,-11.2,2.8
 ESP,Main model,accel_obs,70,-6.2,-8.4,-4.3
-ESP,Main model + entry controls,accel_obs,70,-2.3,-4.7,-0.5
-ESP,Player fixed effect,accel_obs,70,-7.1,-13.2,-1.5
-ESP,Player fixed effect + entry controls,accel_obs,70,-3.6,-9.7,3.1
-ESP,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,70,7.2,-5.4,19.3
+ESP,Main model + entry controls,accel_obs,70,-2.3,-4.8,-0.5
+ESP,Player fixed effect,accel_obs,70,-7.1,-13.1,-1.5
+ESP,Player fixed effect + entry controls,accel_obs,70,-3.5,-9.7,3.1
+ESP,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,70,7.3,-2.1,21.2
 ESP,Main model,accel_obs,80,-8,-14.1,-1.3
 ESP,Main model + entry controls,accel_obs,80,-3.8,-9.7,2.9
-ESP,Player fixed effect,accel_obs,80,-11.7,-19.5,-3.4
-ESP,Player fixed effect + entry controls,accel_obs,80,-8,-16.5,0.4
+ESP,Player fixed effect,accel_obs,80,-11.7,-19.5,-3.3
+ESP,Player fixed effect + entry controls,accel_obs,80,-8,-16.4,0.4
 ESP,Main model,cohort_rel40,45,0,0,0.1
 ESP,Main model + entry controls,cohort_rel40,45,0,0,0.1
 ESP,Player fixed effect,cohort_rel40,45,0.1,-0.3,0.5
 ESP,Player fixed effect + entry controls,cohort_rel40,45,0.1,-0.3,0.5
-ESP,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,0.1,-1.1,1.2
+ESP,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,0.1,-0.8,1.2
 ESP,Main model,cohort_rel40,50,-0.3,-0.9,0.2
 ESP,Main model + entry controls,cohort_rel40,50,-0.1,-0.7,0.5
-ESP,Player fixed effect,cohort_rel40,50,1.7,-8.5,10.1
-ESP,Player fixed effect + entry controls,cohort_rel40,50,1.6,-8.5,10.1
-ESP,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,1.1,-13.6,15.5
+ESP,Player fixed effect,cohort_rel40,50,1.8,-8.4,10.1
+ESP,Player fixed effect + entry controls,cohort_rel40,50,1.7,-8.4,10.2
+ESP,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,1.2,-8.9,16.4
 ESP,Main model,cohort_rel40,60,-1.8,-2.8,-0.9
-ESP,Main model + entry controls,cohort_rel40,60,-1.1,-2.1,-0.1
-ESP,Player fixed effect,cohort_rel40,60,3.3,-26,27.7
-ESP,Player fixed effect + entry controls,cohort_rel40,60,2.5,-26.5,27.1
-ESP,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,4.6,-36.3,43.7
+ESP,Main model + entry controls,cohort_rel40,60,-1,-2.1,-0.1
+ESP,Player fixed effect,cohort_rel40,60,3.4,-25.7,27.9
+ESP,Player fixed effect + entry controls,cohort_rel40,60,2.7,-26.2,27.3
+ESP,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,4.8,-23.4,49.8
 ESP,Main model,cohort_rel40,70,-3.7,-5.1,-2.5
 ESP,Main model + entry controls,cohort_rel40,70,-2.6,-4,-1.1
-ESP,Player fixed effect,cohort_rel40,70,2.3,-45.9,43
-ESP,Player fixed effect + entry controls,cohort_rel40,70,0,-47.9,40.9
-ESP,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,70,6.8,-64.4,72.3
+ESP,Player fixed effect,cohort_rel40,70,2.6,-45.5,43.4
+ESP,Player fixed effect + entry controls,cohort_rel40,70,0.2,-47.5,41.2
+ESP,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,70,7.2,-41,79.8
 ESP,Main model,cohort_rel40,80,-4.1,-7.6,-1.3
 ESP,Main model + entry controls,cohort_rel40,80,-3.1,-6,-0.5
-ESP,Player fixed effect,cohort_rel40,80,-0.3,-68.9,57.1
-ESP,Player fixed effect + entry controls,cohort_rel40,80,-5.4,-74.2,53.4
+ESP,Player fixed effect,cohort_rel40,80,0,-68.4,57.5
+ESP,Player fixed effect + entry controls,cohort_rel40,80,-5.1,-73.8,53.9
 ESP,Main model,kprime,45,-0.5,-1.7,0.7
 ESP,Main model + entry controls,kprime,45,-0.1,-1.4,1.2
-ESP,Player fixed effect,kprime,45,3.5,-16.1,19.5
-ESP,Player fixed effect + entry controls,kprime,45,3.4,-16,19.8
-ESP,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,1.9,-25.5,28.4
+ESP,Player fixed effect,kprime,45,3.6,-15.9,19.6
+ESP,Player fixed effect + entry controls,kprime,45,3.5,-15.8,19.9
+ESP,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,2,-16.9,29.8
 ESP,Main model,kprime,50,-0.9,-1.8,-0.1
 ESP,Main model + entry controls,kprime,50,-0.4,-1.3,0.4
-ESP,Player fixed effect,kprime,50,2.8,-16.6,18.8
-ESP,Player fixed effect + entry controls,kprime,50,2.5,-16.7,18.6
-ESP,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,2.5,-24.4,28.5
+ESP,Player fixed effect,kprime,50,2.9,-16.4,18.9
+ESP,Player fixed effect + entry controls,kprime,50,2.6,-16.5,18.8
+ESP,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,2.6,-15.4,31.4
 ESP,Main model,kprime,60,-2,-3,-1
 ESP,Main model + entry controls,kprime,60,-1.5,-2.6,-0.2
-ESP,Player fixed effect,kprime,60,0.2,-18.7,16.7
-ESP,Player fixed effect + entry controls,kprime,60,-0.9,-19.5,15.8
-ESP,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,4.1,-22,28.2
+ESP,Player fixed effect,kprime,60,0.3,-18.6,16.8
+ESP,Player fixed effect + entry controls,kprime,60,-0.8,-19.5,16
+ESP,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,4.2,-15.5,33.8
 ESP,Main model,kprime,70,-1.4,-3,-0.1
 ESP,Main model + entry controls,kprime,70,-1.3,-2.7,0
-ESP,Player fixed effect,kprime,70,-2,-22.5,14.5
-ESP,Player fixed effect + entry controls,kprime,70,-4.1,-24.8,12.8
-ESP,"Player fixed effect + entry controls, entry rating 2000+",kprime,70,-1.2,-36.2,31.6
+ESP,Player fixed effect,kprime,70,-1.9,-22.4,14.6
+ESP,Player fixed effect + entry controls,kprime,70,-4,-24.7,13
+ESP,"Player fixed effect + entry controls, entry rating 2000+",kprime,70,-1,-27.4,25.7
 ESP,Main model,kprime,80,0.5,-4.3,4.5
 ESP,Main model + entry controls,kprime,80,0.2,-5.3,4.2
-ESP,Player fixed effect,kprime,80,-3.2,-29.3,16.9
-ESP,Player fixed effect + entry controls,kprime,80,-6.3,-32.7,14.1
+ESP,Player fixed effect,kprime,80,-3.1,-29.1,17
+ESP,Player fixed effect + entry controls,kprime,80,-6.2,-32.6,14.2
 ESP,Main model,rate_rel50,45,0.7,-0.5,1.7
-ESP,Main model + entry controls,rate_rel50,45,-0.1,-1.2,1
-ESP,Player fixed effect,rate_rel50,45,6,-12.7,21.7
-ESP,Player fixed effect + entry controls,rate_rel50,45,4.1,-14.6,19.6
-ESP,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,3.9,-21.4,28.5
+ESP,Main model + entry controls,rate_rel50,45,0,-1.2,0.9
+ESP,Player fixed effect,rate_rel50,45,6.1,-12.5,21.8
+ESP,Player fixed effect + entry controls,rate_rel50,45,4.2,-14.5,19.7
+ESP,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,4,-13,30
 ESP,Main model,rate_rel50,50,0,0,0
 ESP,Main model + entry controls,rate_rel50,50,0,0,0
 ESP,Player fixed effect,rate_rel50,50,0,0,0
@@ -417,14 +417,14 @@ ESP,Player fixed effect + entry controls,rate_rel50,50,0,0,0
 ESP,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,50,0,0,0
 ESP,Main model,rate_rel50,60,-2,-3,-1.1
 ESP,Main model + entry controls,rate_rel50,60,0.5,-0.7,1.3
-ESP,Player fixed effect,rate_rel50,60,-7,-24.7,13.7
-ESP,Player fixed effect + entry controls,rate_rel50,60,-2.8,-20,18.3
-ESP,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-7.2,-32.1,19.2
+ESP,Player fixed effect,rate_rel50,60,-7.2,-24.9,13.5
+ESP,Player fixed effect + entry controls,rate_rel50,60,-2.9,-20.2,18.1
+ESP,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-7.3,-37.6,11.4
 ESP,Main model,rate_rel50,70,-7.7,-8.8,-6.7
-ESP,Main model + entry controls,rate_rel50,70,-2.1,-3.4,-0.6
-ESP,Player fixed effect,rate_rel50,70,-14.8,-35.2,8.6
-ESP,Player fixed effect + entry controls,rate_rel50,70,-6.5,-25.2,17.6
-ESP,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,70,-9.9,-36.2,16.5
+ESP,Main model + entry controls,rate_rel50,70,-2.1,-3.5,-0.6
+ESP,Player fixed effect,rate_rel50,70,-14.9,-35.3,8.3
+ESP,Player fixed effect + entry controls,rate_rel50,70,-6.6,-25.3,17.4
+ESP,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,70,-9.9,-40,8.1
 ESP,Main model,rate_rel50,80,-14.2,-17.7,-10.3
 ESP,Main model + entry controls,rate_rel50,80,-4.5,-9,-0.6
 ESP,Player fixed effect,rate_rel50,80,-24.5,-34.6,-17.6
@@ -432,18 +432,18 @@ ESP,Player fixed effect + entry controls,rate_rel50,80,-14.3,-24.4,-7.9
 FRA,Main model,accel,45,-1.1,-4.5,2
 FRA,Main model + entry controls,accel,45,0.3,-3.1,3.7
 FRA,Player fixed effect,accel,45,23.7,-15,59.1
-FRA,Player fixed effect + entry controls,accel,45,26.2,-11.6,63.1
-FRA,"Player fixed effect + entry controls, entry rating 2000+",accel,45,15.2,-30,61
+FRA,Player fixed effect + entry controls,accel,45,26.2,-11.5,63.1
+FRA,"Player fixed effect + entry controls, entry rating 2000+",accel,45,15.3,-38.8,69.1
 FRA,Main model,accel,50,-3.1,-4.8,-1.5
 FRA,Main model + entry controls,accel,50,-1.5,-3,0.3
-FRA,Player fixed effect,accel,50,18.4,-11.2,45.8
+FRA,Player fixed effect,accel,50,18.4,-11.1,45.9
 FRA,Player fixed effect + entry controls,accel,50,20.8,-7.9,49.8
-FRA,"Player fixed effect + entry controls, entry rating 2000+",accel,50,13,-22.2,46.4
+FRA,"Player fixed effect + entry controls, entry rating 2000+",accel,50,13.1,-27.4,54.1
 FRA,Main model,accel,60,-5.1,-6.2,-4
 FRA,Main model + entry controls,accel,60,-3,-4.3,-1.8
 FRA,Player fixed effect,accel,60,4.4,-8,14
 FRA,Player fixed effect + entry controls,accel,60,7.2,-4.9,17.9
-FRA,"Player fixed effect + entry controls, entry rating 2000+",accel,60,1.3,-12.1,14.1
+FRA,"Player fixed effect + entry controls, entry rating 2000+",accel,60,1.4,-13.5,16.5
 FRA,Main model,accel,70,-5.7,-7.2,-3.9
 FRA,Main model + entry controls,accel,70,-2.5,-4.2,-0.6
 FRA,Player fixed effect,accel,70,-13.3,-18.8,-5.8
@@ -451,25 +451,25 @@ FRA,Player fixed effect + entry controls,accel,70,-9.6,-15.3,-2
 FRA,Main model,accel,80,-7.4,-16,0.4
 FRA,Main model + entry controls,accel,80,-4.3,-12.7,3.5
 FRA,Player fixed effect,accel,80,-35.4,-60.9,-8.2
-FRA,Player fixed effect + entry controls,accel,80,-32.1,-59,-4.1
+FRA,Player fixed effect + entry controls,accel,80,-32.2,-59,-4.2
 FRA,Main model,accel_obs,45,-3.7,-4.7,-2.8
 FRA,Main model + entry controls,accel_obs,45,-1.6,-2.7,-0.4
-FRA,Player fixed effect,accel_obs,45,-6.1,-7.3,-4.9
+FRA,Player fixed effect,accel_obs,45,-6.1,-7.2,-4.9
 FRA,Player fixed effect + entry controls,accel_obs,45,-3.3,-4.9,-2
-FRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-3.8,-7.3,-0.7
+FRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-3.8,-7.1,-0.7
 FRA,Main model,accel_obs,50,-5.1,-5.9,-4.4
 FRA,Main model + entry controls,accel_obs,50,-2.7,-3.7,-1.9
 FRA,Player fixed effect,accel_obs,50,-7,-7.8,-6.1
 FRA,Player fixed effect + entry controls,accel_obs,50,-4.1,-5.2,-2.8
-FRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-4.2,-5.8,-2.6
+FRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-4.2,-5.8,-2.5
 FRA,Main model,accel_obs,60,-5.8,-6.6,-4.9
 FRA,Main model + entry controls,accel_obs,60,-3.1,-4,-2.2
 FRA,Player fixed effect,accel_obs,60,-11.5,-15.9,-7.4
 FRA,Player fixed effect + entry controls,accel_obs,60,-8.1,-11.8,-4
-FRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-9.7,-15.3,-3.8
+FRA,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-9.7,-16.1,-4.3
 FRA,Main model,accel_obs,70,-5.7,-7.1,-3.9
 FRA,Main model + entry controls,accel_obs,70,-2.5,-4.2,-0.6
-FRA,Player fixed effect,accel_obs,70,-11.5,-15.8,-5.7
+FRA,Player fixed effect,accel_obs,70,-11.6,-15.8,-5.7
 FRA,Player fixed effect + entry controls,accel_obs,70,-7.9,-12.3,-1.9
 FRA,Main model,accel_obs,80,-7.7,-12.3,-3.9
 FRA,Main model + entry controls,accel_obs,80,-4.6,-9.5,-1
@@ -479,176 +479,176 @@ FRA,Main model,cohort_rel40,45,0,-0.1,0
 FRA,Main model + entry controls,cohort_rel40,45,0,-0.1,0
 FRA,Player fixed effect,cohort_rel40,45,-0.4,-0.9,0.2
 FRA,Player fixed effect + entry controls,cohort_rel40,45,-0.4,-0.9,0.2
-FRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,-0.5,-1.7,0.7
+FRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,-0.5,-1.8,1
 FRA,Main model,cohort_rel40,50,-0.6,-1.4,0.1
 FRA,Main model + entry controls,cohort_rel40,50,-0.4,-1.2,0.3
 FRA,Player fixed effect,cohort_rel40,50,-7.6,-16.3,1.8
 FRA,Player fixed effect + entry controls,cohort_rel40,50,-7.5,-16.6,1.7
-FRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,-5.6,-17.9,6.6
+FRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,-5.7,-20,8.8
 FRA,Main model,cohort_rel40,60,-1.7,-2.6,-0.7
 FRA,Main model + entry controls,cohort_rel40,60,-0.9,-1.7,0
-FRA,Player fixed effect,cohort_rel40,60,-24.6,-49.4,2.7
+FRA,Player fixed effect,cohort_rel40,60,-24.6,-49.4,2.6
 FRA,Player fixed effect + entry controls,cohort_rel40,60,-24,-49.8,2.9
-FRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,-19,-53,16.4
+FRA,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,-19.1,-59.7,20.6
 FRA,Main model,cohort_rel40,70,-2.3,-3.6,-1.1
 FRA,Main model + entry controls,cohort_rel40,70,-0.8,-2.2,0.4
-FRA,Player fixed effect,cohort_rel40,70,-44.9,-86.1,1.3
+FRA,Player fixed effect,cohort_rel40,70,-44.9,-86.2,1.2
 FRA,Player fixed effect + entry controls,cohort_rel40,70,-43.7,-86.3,1.8
 FRA,Main model,cohort_rel40,80,-2.3,-4.8,0.2
 FRA,Main model + entry controls,cohort_rel40,80,-0.5,-2.9,1.9
-FRA,Player fixed effect,cohort_rel40,80,-65.7,-120.6,-3.3
+FRA,Player fixed effect,cohort_rel40,80,-65.7,-120.6,-3.4
 FRA,Player fixed effect + entry controls,cohort_rel40,80,-64.3,-121.3,-2.7
 FRA,Main model,kprime,45,-1.2,-2.8,0.4
 FRA,Main model + entry controls,kprime,45,-0.9,-2.4,0.7
-FRA,Player fixed effect,kprime,45,-14,-30.5,3.7
+FRA,Player fixed effect,kprime,45,-14,-30.6,3.7
 FRA,Player fixed effect + entry controls,kprime,45,-13.8,-31.1,3.6
-FRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,-9.8,-32.2,12.2
+FRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,-9.9,-35.5,16.4
 FRA,Main model,kprime,50,-1.2,-2.2,-0.1
 FRA,Main model + entry controls,kprime,50,-0.7,-1.7,0.3
 FRA,Player fixed effect,kprime,50,-15.1,-31.3,2.7
 FRA,Player fixed effect + entry controls,kprime,50,-14.8,-31.7,2.7
-FRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,-11.1,-33,11.2
+FRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,-11.2,-37.4,14.5
 FRA,Main model,kprime,60,-0.9,-2,0.4
 FRA,Main model + entry controls,kprime,60,-0.1,-1.2,1.2
 FRA,Player fixed effect,kprime,60,-19.1,-36,0.2
 FRA,Player fixed effect + entry controls,kprime,60,-18.4,-35.8,0.6
-FRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,-14.9,-38.2,8.2
+FRA,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,-14.9,-40.6,10.6
 FRA,Main model,kprime,70,-0.3,-1.6,0.8
 FRA,Main model + entry controls,kprime,70,0.3,-1,1.3
 FRA,Player fixed effect,kprime,70,-21,-36.4,-2.8
 FRA,Player fixed effect + entry controls,kprime,70,-20.5,-36.4,-2.5
 FRA,Main model,kprime,80,0.2,-4.6,5
 FRA,Main model + entry controls,kprime,80,0.3,-4.6,5.1
-FRA,Player fixed effect,kprime,80,-20.5,-39.1,-0.2
+FRA,Player fixed effect,kprime,80,-20.6,-39.1,-0.3
 FRA,Player fixed effect + entry controls,kprime,80,-20.6,-38.8,0.2
 FRA,Main model,rate_rel50,45,1,-0.3,2.2
 FRA,Main model + entry controls,rate_rel50,45,0.2,-1.1,1.5
 FRA,Player fixed effect,rate_rel50,45,-10.7,-26.6,6.6
 FRA,Player fixed effect + entry controls,rate_rel50,45,-11.9,-28.6,5
-FRA,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,-7.1,-27.2,13.3
+FRA,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,-7.2,-31.2,17
 FRA,Main model,rate_rel50,50,0,0,0
 FRA,Main model + entry controls,rate_rel50,50,0,0,0
 FRA,Player fixed effect,rate_rel50,50,0,0,0
 FRA,Player fixed effect + entry controls,rate_rel50,50,0,0,0
 FRA,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,50,0,0,0
-FRA,Main model,rate_rel50,60,-4.7,-5.7,-3.5
-FRA,Main model + entry controls,rate_rel50,60,-2.8,-3.8,-1.4
+FRA,Main model,rate_rel50,60,-4.6,-5.7,-3.5
+FRA,Main model + entry controls,rate_rel50,60,-2.8,-3.9,-1.5
 FRA,Player fixed effect,rate_rel50,60,11.4,-8.5,29.8
-FRA,Player fixed effect + entry controls,rate_rel50,60,13.9,-5.5,33.8
-FRA,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,8.1,-15.1,30
+FRA,Player fixed effect + entry controls,rate_rel50,60,13.9,-5.5,33.7
+FRA,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,8.2,-17.9,34
 FRA,Main model,rate_rel50,70,-9.8,-11,-8.6
 FRA,Main model + entry controls,rate_rel50,70,-5.4,-6.9,-3.8
 FRA,Player fixed effect,rate_rel50,70,7.5,-15.8,27.6
-FRA,Player fixed effect + entry controls,rate_rel50,70,13.3,-9.4,35.7
+FRA,Player fixed effect + entry controls,rate_rel50,70,13.3,-9.4,35.6
 FRA,Main model,rate_rel50,80,-16.4,-19.4,-13.2
 FRA,Main model + entry controls,rate_rel50,80,-8.5,-12.4,-5.2
 FRA,Player fixed effect,rate_rel50,80,-16.7,-26,-7.2
-FRA,Player fixed effect + entry controls,rate_rel50,80,-7.2,-18.2,3.1
+FRA,Player fixed effect + entry controls,rate_rel50,80,-7.2,-18.3,3.1
 GER,Main model,accel,45,-2.3,-5.1,0
 GER,Main model + entry controls,accel,45,-1.2,-4.1,1
 GER,Player fixed effect,accel,45,-17.9,-49,15
 GER,Player fixed effect + entry controls,accel,45,-15.6,-47,16.7
-GER,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-28.8,-55,3.7
+GER,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-28.8,-62.2,2.4
 GER,Main model,accel,50,-3.4,-4.8,-2.5
-GER,Main model + entry controls,accel,50,-2.2,-3.9,-1.2
+GER,Main model + entry controls,accel,50,-2.3,-3.9,-1.2
 GER,Player fixed effect,accel,50,-15.1,-38.8,9.1
 GER,Player fixed effect + entry controls,accel,50,-12.6,-36.6,11.3
-GER,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-23.4,-43.9,1.5
+GER,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-23.4,-47.7,-0.1
 GER,Main model,accel,60,-4.4,-5.1,-3.6
 GER,Main model + entry controls,accel,60,-2.9,-3.8,-2
 GER,Player fixed effect,accel,60,-8.2,-16,-0.2
 GER,Player fixed effect + entry controls,accel,60,-5.1,-13.1,2.7
-GER,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-10.2,-17.1,-2.7
+GER,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-10.2,-17.4,-2.1
 GER,Main model,accel,70,-10.3,-11.4,-9.2
 GER,Main model + entry controls,accel,70,-7.5,-8.7,-6.2
 GER,Player fixed effect,accel,70,-8.8,-15.7,-1.1
 GER,Player fixed effect + entry controls,accel,70,-5.1,-12,2.3
-GER,"Player fixed effect + entry controls, entry rating 2000+",accel,70,1.1,-7.4,8.1
+GER,"Player fixed effect + entry controls, entry rating 2000+",accel,70,1.1,-7.4,9.5
 GER,Main model,accel,80,-18.6,-23.4,-14.7
 GER,Main model + entry controls,accel,80,-16,-20.6,-12.4
 GER,Player fixed effect,accel,80,-12.6,-40.7,11.2
 GER,Player fixed effect + entry controls,accel,80,-11,-38.3,11.5
-GER,"Player fixed effect + entry controls, entry rating 2000+",accel,80,9,-19,36
+GER,"Player fixed effect + entry controls, entry rating 2000+",accel,80,9,-22.1,40.3
 GER,Main model,accel_obs,45,-5.3,-6.2,-4.3
 GER,Main model + entry controls,accel_obs,45,-3.8,-4.6,-2.7
 GER,Player fixed effect,accel_obs,45,-8.1,-11.6,-4.7
 GER,Player fixed effect + entry controls,accel_obs,45,-5.5,-9,-2
-GER,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-8.3,-12,-3.7
+GER,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-8.3,-12.7,-3.9
 GER,Main model,accel_obs,50,-5.7,-6.2,-5.2
 GER,Main model + entry controls,accel_obs,50,-4.1,-4.8,-3.5
 GER,Player fixed effect,accel_obs,50,-7,-8.1,-6.1
 GER,Player fixed effect + entry controls,accel_obs,50,-4.4,-5.5,-3.3
-GER,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-6,-7.3,-4.3
+GER,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-6,-7.3,-4.7
 GER,Main model,accel_obs,60,-5.3,-5.8,-4.4
 GER,Main model + entry controls,accel_obs,60,-3.6,-4.3,-2.7
 GER,Player fixed effect,accel_obs,60,-4.1,-8.3,-0.1
 GER,Player fixed effect + entry controls,accel_obs,60,-1.2,-5.5,2.8
-GER,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-0.1,-5.2,3.8
+GER,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-0.1,-4.8,4.4
 GER,Main model,accel_obs,70,-9.5,-10.4,-8.3
 GER,Main model + entry controls,accel_obs,70,-6.7,-7.9,-5.5
 GER,Player fixed effect,accel_obs,70,-10.2,-11.9,-8.7
 GER,Player fixed effect + entry controls,accel_obs,70,-6.2,-7.8,-4.7
-GER,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,70,-5.8,-8.1,-3.7
+GER,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,70,-5.8,-7.8,-3.6
 GER,Main model,accel_obs,80,-13,-15.1,-10.7
 GER,Main model + entry controls,accel_obs,80,-10.6,-12.6,-8.3
 GER,Player fixed effect,accel_obs,80,-13.3,-17.1,-9.9
 GER,Player fixed effect + entry controls,accel_obs,80,-9.8,-13.6,-6.5
-GER,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,80,-9,-18.7,0.7
+GER,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,80,-9,-17,-0.9
 GER,Main model,cohort_rel40,45,0,-0.1,0
 GER,Main model + entry controls,cohort_rel40,45,0,-0.1,0
 GER,Player fixed effect,cohort_rel40,45,0.1,-0.2,0.4
 GER,Player fixed effect + entry controls,cohort_rel40,45,0.1,-0.2,0.4
-GER,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,0.3,-0.1,0.7
+GER,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,0.3,-0.1,0.8
 GER,Main model,cohort_rel40,50,-0.8,-1.3,-0.2
 GER,Main model + entry controls,cohort_rel40,50,-0.7,-1.2,0
 GER,Player fixed effect,cohort_rel40,50,2.8,-5.5,10.7
 GER,Player fixed effect + entry controls,cohort_rel40,50,2.8,-5.3,10.9
-GER,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,6.3,-2.2,13.3
+GER,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,6.3,-1.9,14.9
 GER,Main model,cohort_rel40,60,-2.1,-2.8,-1.1
 GER,Main model + entry controls,cohort_rel40,60,-1.7,-2.3,-0.6
 GER,Player fixed effect,cohort_rel40,60,8,-15.4,31
 GER,Player fixed effect + entry controls,cohort_rel40,60,8.1,-14.9,31.4
-GER,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,18.8,-5.5,39.1
+GER,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,18.8,-4.7,42.8
 GER,Main model,cohort_rel40,70,-3.6,-4.2,-2.7
 GER,Main model + entry controls,cohort_rel40,70,-2.8,-3.5,-1.9
 GER,Player fixed effect,cohort_rel40,70,12.3,-26.2,50.2
 GER,Player fixed effect + entry controls,cohort_rel40,70,12.1,-25.9,50.6
-GER,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,70,32.3,-7.7,67.2
+GER,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,70,32.3,-7.1,71.5
 GER,Main model,cohort_rel40,80,-6.9,-8.2,-5.7
 GER,Main model + entry controls,cohort_rel40,80,-5.9,-7.2,-4.5
 GER,Player fixed effect,cohort_rel40,80,14.2,-42,67.9
 GER,Player fixed effect + entry controls,cohort_rel40,80,12.8,-42.4,67.3
-GER,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,80,45.6,-9.3,96.9
+GER,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,80,45.6,-10.7,103.6
 GER,Main model,kprime,45,-1.7,-2.6,-0.3
 GER,Main model + entry controls,kprime,45,-1.4,-2.4,0
 GER,Player fixed effect,kprime,45,5.3,-10.7,20.7
 GER,Player fixed effect + entry controls,kprime,45,5.5,-10.4,21.1
-GER,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,11.7,-4.2,25.1
+GER,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,11.7,-3.6,28.4
 GER,Main model,kprime,50,-1.5,-2.1,-0.5
 GER,Main model + entry controls,kprime,50,-1.2,-1.9,-0.2
 GER,Player fixed effect,kprime,50,5.3,-10.4,20.6
 GER,Player fixed effect + entry controls,kprime,50,5.4,-10.1,20.9
-GER,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,12.1,-3.9,25.3
+GER,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,12.1,-3.3,28.1
 GER,Main model,kprime,60,-1.1,-1.7,-0.5
 GER,Main model + entry controls,kprime,60,-0.8,-1.4,-0.1
 GER,Player fixed effect,kprime,60,5.1,-10,19.8
 GER,Player fixed effect + entry controls,kprime,60,5,-9.7,20
-GER,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,13.2,-2.8,27.3
+GER,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,13.2,-3,28
 GER,Main model,kprime,70,-2.2,-2.8,-1.5
 GER,Main model + entry controls,kprime,70,-1.9,-2.6,-1.2
 GER,Player fixed effect,kprime,70,3.3,-12.8,18.5
 GER,Player fixed effect + entry controls,kprime,70,2.6,-13.2,18.1
-GER,"Player fixed effect + entry controls, entry rating 2000+",kprime,70,13.5,-2.4,28.3
+GER,"Player fixed effect + entry controls, entry rating 2000+",kprime,70,13.5,-2.8,30.1
 GER,Main model,kprime,80,-4.2,-6.8,-2.4
 GER,Main model + entry controls,kprime,80,-4.1,-6.7,-2.2
 GER,Player fixed effect,kprime,80,0.6,-18.4,16.2
 GER,Player fixed effect + entry controls,kprime,80,-0.9,-19.3,14.5
-GER,"Player fixed effect + entry controls, entry rating 2000+",kprime,80,13.1,-3.8,30.4
+GER,"Player fixed effect + entry controls, entry rating 2000+",kprime,80,13.1,-6.6,32.9
 GER,Main model,rate_rel50,45,1.4,0.6,2.5
 GER,Main model + entry controls,rate_rel50,45,0.8,0,2
 GER,Player fixed effect,rate_rel50,45,8.3,-6.2,22.2
 GER,Player fixed effect + entry controls,rate_rel50,45,7.1,-7.2,21.2
-GER,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,13.2,-1.3,25.1
+GER,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,13.2,-0.7,27.9
 GER,Main model,rate_rel50,50,0,0,0
 GER,Main model + entry controls,rate_rel50,50,0,0,0
 GER,Player fixed effect,rate_rel50,50,0,0,0
@@ -658,197 +658,197 @@ GER,Main model,rate_rel50,60,-4.2,-4.9,-3.6
 GER,Main model + entry controls,rate_rel50,60,-2.9,-3.8,-2.3
 GER,Player fixed effect,rate_rel50,60,-11.5,-26.7,3.4
 GER,Player fixed effect + entry controls,rate_rel50,60,-8.8,-24.2,6
-GER,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-16.7,-29.9,-1.1
+GER,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-16.7,-31.6,-1.9
 GER,Main model,rate_rel50,70,-10.5,-11.3,-9.7
 GER,Main model + entry controls,rate_rel50,70,-7.2,-8.3,-6.1
 GER,Player fixed effect,rate_rel50,70,-18.9,-34.6,-2.7
 GER,Player fixed effect + entry controls,rate_rel50,70,-12.8,-28.8,3.2
-GER,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,70,-21,-34.1,-5.7
+GER,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,70,-21,-35.8,-5.6
 GER,Main model,rate_rel50,80,-25.5,-27.7,-24
 GER,Main model + entry controls,rate_rel50,80,-19.1,-21.6,-17.1
 GER,Player fixed effect,rate_rel50,80,-30.1,-34.3,-26.3
 GER,Player fixed effect + entry controls,rate_rel50,80,-20.9,-26.1,-16.5
-GER,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,80,-15.6,-21.2,-9.1
+GER,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,80,-15.6,-21.9,-7.4
 IND,Main model,accel,45,-2.6,-11.3,6.9
 IND,Main model + entry controls,accel,45,5.3,-3.4,14.5
 IND,Player fixed effect,accel,45,133.8,-8.6,307.3
 IND,Player fixed effect + entry controls,accel,45,128.5,-24.2,293.9
-IND,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-25,-246.3,205.2
+IND,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-25,-304.4,271.6
 IND,Main model,accel,50,1.3,-3.7,5.1
 IND,Main model + entry controls,accel,50,2.7,-1.5,7.3
 IND,Player fixed effect,accel,50,102.2,-8.7,236.9
 IND,Player fixed effect + entry controls,accel,50,99.6,-19.5,229.1
-IND,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-13.3,-163.1,153.3
+IND,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-13.3,-216.1,205.9
 IND,Main model,accel,60,-5.4,-10.4,0.1
-IND,Main model + entry controls,accel,60,-9.4,-14.7,-3.6
+IND,Main model + entry controls,accel,60,-9.4,-14.8,-3.6
 IND,Player fixed effect,accel,60,28.9,-14.4,83.5
 IND,Player fixed effect + entry controls,accel,60,35.3,-10,85.7
-IND,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-32.4,-130.5,61.2
+IND,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-32.4,-122.6,64.4
 IND,Main model,accel_obs,45,-3.1,-5.7,-0.5
 IND,Main model + entry controls,accel_obs,45,4.1,1.3,7.4
 IND,Player fixed effect,accel_obs,45,-13.8,-19.9,-8.3
 IND,Player fixed effect + entry controls,accel_obs,45,-7.4,-15.1,-0.4
-IND,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-13.4,-21.8,-4.7
+IND,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-13.4,-22.3,-2.8
 IND,Main model,accel_obs,50,-4.6,-7.8,-2.2
 IND,Main model + entry controls,accel_obs,50,0.2,-3.2,3.2
 IND,Player fixed effect,accel_obs,50,-14.9,-22.1,-8.2
 IND,Player fixed effect + entry controls,accel_obs,50,-9.9,-18.1,-3.4
-IND,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-5.6,-17.4,5.1
+IND,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-5.6,-18.7,4.4
 IND,Main model,accel_obs,60,-10.9,-16.3,-4.3
 IND,Main model + entry controls,accel_obs,60,-8.6,-14.1,-2.4
 IND,Player fixed effect,accel_obs,60,-25.4,-41.6,-11.1
 IND,Player fixed effect + entry controls,accel_obs,60,-18.6,-34.8,-3.6
-IND,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-30.1,-70.3,16.2
+IND,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-30.1,-73.1,17
 IND,Main model,cohort_rel40,45,0.1,-0.3,0.6
 IND,Main model + entry controls,cohort_rel40,45,0,-0.5,0.4
 IND,Player fixed effect,cohort_rel40,45,-5,-11,0.1
 IND,Player fixed effect + entry controls,cohort_rel40,45,-4.6,-10.5,0.8
-IND,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,0.5,-9,10.2
+IND,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,0.5,-11.2,12.6
 IND,Main model,cohort_rel40,50,-0.7,-2.8,1.3
 IND,Main model + entry controls,cohort_rel40,50,-0.5,-2.6,1.5
 IND,Player fixed effect,cohort_rel40,50,-38.5,-85.3,0.2
 IND,Player fixed effect + entry controls,cohort_rel40,50,-35.7,-80.9,5.7
-IND,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,3.3,-62.8,67.1
+IND,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,3.3,-82.5,83.7
 IND,Main model,cohort_rel40,60,-8.6,-12.8,-4.7
 IND,Main model + entry controls,cohort_rel40,60,-2.8,-7,0.9
 IND,Player fixed effect,cohort_rel40,60,-108.2,-238.5,0.6
 IND,Player fixed effect + entry controls,cohort_rel40,60,-102.3,-231.2,13.6
-IND,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,7.1,-173.6,177
+IND,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,7.1,-225.7,225.8
 IND,Main model,kprime,45,-0.2,-4.6,3.9
 IND,Main model + entry controls,kprime,45,-0.5,-5.3,3.5
 IND,Player fixed effect,kprime,45,-66.4,-146.7,0.4
 IND,Player fixed effect + entry controls,kprime,45,-61.2,-139.4,10.2
-IND,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,5.8,-106.7,116.3
+IND,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,5.8,-137.7,145
 IND,Main model,kprime,50,-3.4,-5.7,-1.2
 IND,Main model + entry controls,kprime,50,-1.4,-3.9,0.6
 IND,Player fixed effect,kprime,50,-67.8,-149.6,0.3
 IND,Player fixed effect + entry controls,kprime,50,-63.4,-143,9.3
-IND,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,5.1,-107.3,110.9
+IND,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,5.1,-145.6,142.1
 IND,Main model,kprime,60,-6.9,-12.2,-1.2
 IND,Main model + entry controls,kprime,60,1,-5.1,7.6
 IND,Player fixed effect,kprime,60,-67.8,-154.8,3
 IND,Player fixed effect + entry controls,kprime,60,-67.2,-152.9,8.1
-IND,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,3.3,-168.7,176.1
+IND,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,3.3,-154.5,183.9
 IND,Main model,rate_rel50,45,0.4,-2.6,3.5
 IND,Main model + entry controls,rate_rel50,45,-2.1,-5.3,1
 IND,Player fixed effect,rate_rel50,45,-59.9,-138.4,4.3
 IND,Player fixed effect + entry controls,rate_rel50,45,-57.9,-132.6,11
-IND,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,9.9,-92.1,104.7
+IND,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,9.9,-124.5,131.7
 IND,Main model,rate_rel50,50,0,0,0
 IND,Main model + entry controls,rate_rel50,50,0,0,0
 IND,Player fixed effect,rate_rel50,50,0,0,0
 IND,Player fixed effect + entry controls,rate_rel50,50,0,0,0
 IND,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,50,0,0,0
 IND,Main model,rate_rel50,60,0.6,-4.8,5.3
-IND,Main model + entry controls,rate_rel50,60,-2.5,-7.8,3.3
+IND,Main model + entry controls,rate_rel50,60,-2.6,-7.8,3.3
 IND,Player fixed effect,rate_rel50,60,64,-10.4,155.9
 IND,Player fixed effect + entry controls,rate_rel50,60,65.5,-14.4,155.3
-IND,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-15.4,-120.9,101.5
-Pooled,Main model,accel,45,-3.8,-4.7,-2.8
-Pooled,Main model + entry controls,accel,45,-3,-3.9,-1.9
-Pooled,Player fixed effect,accel,45,-0.6,-13.9,13.7
-Pooled,Player fixed effect + entry controls,accel,45,1.9,-11.8,16.5
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel,45,1.3,-15.3,18.8
-Pooled,Main model,accel,50,-4,-4.6,-3.5
-Pooled,Main model + entry controls,accel,50,-2.8,-3.4,-2.3
-Pooled,Player fixed effect,accel,50,-1.1,-11.5,10
-Pooled,Player fixed effect + entry controls,accel,50,1.5,-9.1,12.7
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel,50,0.2,-12,13.8
+IND,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-15.4,-153.6,127.7
+Pooled,Main model,accel,45,-3.8,-4.8,-3.1
+Pooled,Main model + entry controls,accel,45,-3,-4,-2.2
+Pooled,Player fixed effect,accel,45,-0.2,-12.6,13.6
+Pooled,Player fixed effect + entry controls,accel,45,2.3,-9.7,15.7
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel,45,1.9,-12,14.9
+Pooled,Main model,accel,50,-4,-4.6,-3.7
+Pooled,Main model + entry controls,accel,50,-2.8,-3.4,-2.4
+Pooled,Player fixed effect,accel,50,-0.8,-10.2,9.8
+Pooled,Player fixed effect + entry controls,accel,50,1.9,-7.2,12.1
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel,50,0.7,-10.4,11
 Pooled,Main model,accel,60,-5.2,-5.5,-4.9
-Pooled,Main model + entry controls,accel,60,-3.6,-4,-3.2
-Pooled,Player fixed effect,accel,60,-4.6,-8.6,-0.8
-Pooled,Player fixed effect + entry controls,accel,60,-1.4,-5.5,2.3
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-3.5,-7.5,0.7
-Pooled,Main model,accel,70,-8.4,-8.9,-7.9
+Pooled,Main model + entry controls,accel,60,-3.6,-3.9,-3.3
+Pooled,Player fixed effect,accel,60,-4.5,-7.7,-0.8
+Pooled,Player fixed effect + entry controls,accel,60,-1.3,-4.5,2.4
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-3.3,-7,0
+Pooled,Main model,accel,70,-8.3,-8.8,-7.9
 Pooled,Main model + entry controls,accel,70,-6.2,-6.7,-5.7
-Pooled,Player fixed effect,accel,70,-11.7,-14.5,-8.8
-Pooled,Player fixed effect + entry controls,accel,70,-8.4,-11.3,-5.6
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel,70,-8.6,-12.4,-5.1
-Pooled,Main model,accel,80,-7.7,-9.9,-5.5
-Pooled,Main model + entry controls,accel,80,-5.5,-7.7,-3.3
-Pooled,Player fixed effect,accel,80,-17.1,-28,-7
-Pooled,Player fixed effect + entry controls,accel,80,-15.4,-26.6,-4.9
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel,80,-14.5,-28,-1.2
-Pooled,Main model,accel_obs,45,-4.2,-4.6,-3.8
-Pooled,Main model + entry controls,accel_obs,45,-2.7,-3.1,-2.2
-Pooled,Player fixed effect,accel_obs,45,-6.8,-7.2,-6.4
-Pooled,Player fixed effect + entry controls,accel_obs,45,-4,-4.4,-3.5
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-4.6,-5.9,-3.5
-Pooled,Main model,accel_obs,50,-5,-5.2,-4.7
+Pooled,Player fixed effect,accel,70,-11.8,-14.4,-9.7
+Pooled,Player fixed effect + entry controls,accel,70,-8.6,-11.2,-6.4
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel,70,-8.8,-12.4,-5.1
+Pooled,Main model,accel,80,-7.7,-9.5,-5.9
+Pooled,Main model + entry controls,accel,80,-5.5,-7.4,-3.7
+Pooled,Player fixed effect,accel,80,-17.4,-28.7,-8.3
+Pooled,Player fixed effect + entry controls,accel,80,-15.7,-26.8,-6.6
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel,80,-15.1,-26.7,-2.1
+Pooled,Main model,accel_obs,45,-4.2,-4.6,-3.9
+Pooled,Main model + entry controls,accel_obs,45,-2.7,-3,-2.3
+Pooled,Player fixed effect,accel_obs,45,-6.7,-7.2,-6.3
+Pooled,Player fixed effect + entry controls,accel_obs,45,-4,-4.5,-3.5
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-4.5,-5.6,-3.6
+Pooled,Main model,accel_obs,50,-4.9,-5.2,-4.7
 Pooled,Main model + entry controls,accel_obs,50,-3.2,-3.4,-2.9
-Pooled,Player fixed effect,accel_obs,50,-6.8,-7.1,-6.6
-Pooled,Player fixed effect + entry controls,accel_obs,50,-4.1,-4.4,-3.7
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-4.8,-5.3,-4.1
-Pooled,Main model,accel_obs,60,-6.6,-6.9,-6.2
-Pooled,Main model + entry controls,accel_obs,60,-4.7,-5,-4.3
-Pooled,Player fixed effect,accel_obs,60,-8.8,-10.3,-7.5
-Pooled,Player fixed effect + entry controls,accel_obs,60,-5.9,-7.4,-4.4
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-6.5,-8,-5
-Pooled,Main model,accel_obs,70,-8.1,-8.6,-7.6
-Pooled,Main model + entry controls,accel_obs,70,-6,-6.5,-5.6
-Pooled,Player fixed effect,accel_obs,70,-10.5,-12,-9
-Pooled,Player fixed effect + entry controls,accel_obs,70,-7.1,-8.6,-5.6
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,70,-6.9,-8.2,-5.9
-Pooled,Main model,accel_obs,80,-8.2,-9.1,-7
-Pooled,Main model + entry controls,accel_obs,80,-6.2,-7.1,-5
-Pooled,Player fixed effect,accel_obs,80,-10.9,-13.2,-8.7
-Pooled,Player fixed effect + entry controls,accel_obs,80,-7.7,-10.2,-5.4
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,80,-9,-11.5,-6
+Pooled,Player fixed effect,accel_obs,50,-6.8,-7.2,-6.6
+Pooled,Player fixed effect + entry controls,accel_obs,50,-4.1,-4.4,-3.8
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-4.8,-5.3,-4.2
+Pooled,Main model,accel_obs,60,-6.6,-6.9,-6.3
+Pooled,Main model + entry controls,accel_obs,60,-4.7,-5,-4.4
+Pooled,Player fixed effect,accel_obs,60,-8.9,-10.5,-7.6
+Pooled,Player fixed effect + entry controls,accel_obs,60,-5.9,-7.5,-4.7
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-6.5,-7.7,-4.9
+Pooled,Main model,accel_obs,70,-8.1,-8.5,-7.6
+Pooled,Main model + entry controls,accel_obs,70,-6,-6.5,-5.5
+Pooled,Player fixed effect,accel_obs,70,-10.6,-12,-9.5
+Pooled,Player fixed effect + entry controls,accel_obs,70,-7.2,-8.7,-6
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,70,-7,-8,-5.9
+Pooled,Main model,accel_obs,80,-8.2,-9.2,-7.3
+Pooled,Main model + entry controls,accel_obs,80,-6.2,-7.1,-5.2
+Pooled,Player fixed effect,accel_obs,80,-10.9,-13.3,-8.5
+Pooled,Player fixed effect + entry controls,accel_obs,80,-7.8,-10.1,-5.4
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,80,-9.1,-11.6,-6.3
 Pooled,Main model,cohort_rel40,45,0,0,0
 Pooled,Main model + entry controls,cohort_rel40,45,0,0,0
 Pooled,Player fixed effect,cohort_rel40,45,-0.1,-0.3,0.1
 Pooled,Player fixed effect + entry controls,cohort_rel40,45,-0.1,-0.3,0.1
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,-0.1,-0.4,0.2
-Pooled,Main model,cohort_rel40,50,-0.2,-0.4,0
-Pooled,Main model + entry controls,cohort_rel40,50,0,-0.2,0.2
-Pooled,Player fixed effect,cohort_rel40,50,-1.6,-5.3,1.7
-Pooled,Player fixed effect + entry controls,cohort_rel40,50,-1.6,-5.2,1.9
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,-1.7,-6.4,2.6
-Pooled,Main model,cohort_rel40,60,-1.3,-1.7,-1
-Pooled,Main model + entry controls,cohort_rel40,60,-0.8,-1.1,-0.5
-Pooled,Player fixed effect,cohort_rel40,60,-6,-16.5,4
-Pooled,Player fixed effect + entry controls,cohort_rel40,60,-6.1,-16.5,4.2
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,-5.6,-19,6.6
-Pooled,Main model,cohort_rel40,70,-3,-3.4,-2.6
-Pooled,Main model + entry controls,cohort_rel40,70,-2.2,-2.6,-1.8
-Pooled,Player fixed effect,cohort_rel40,70,-11.9,-28.9,5.3
-Pooled,Player fixed effect + entry controls,cohort_rel40,70,-12.5,-29.4,5.2
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,70,-10.2,-31.8,9.4
-Pooled,Main model,cohort_rel40,80,-3.4,-4.1,-2.7
-Pooled,Main model + entry controls,cohort_rel40,80,-2.4,-3.1,-1.8
-Pooled,Player fixed effect,cohort_rel40,80,-17.6,-41.7,7.4
-Pooled,Player fixed effect + entry controls,cohort_rel40,80,-19.2,-43.6,6.5
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,80,-14.7,-44.6,12.7
-Pooled,Main model,kprime,45,-0.2,-0.6,0.2
-Pooled,Main model + entry controls,kprime,45,0.1,-0.3,0.5
-Pooled,Player fixed effect,kprime,45,-2.9,-9.7,3.4
-Pooled,Player fixed effect + entry controls,kprime,45,-2.8,-9.7,3.7
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,-3.1,-11.8,4.9
-Pooled,Main model,kprime,50,-0.5,-0.8,-0.3
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,-0.1,-0.4,0.1
+Pooled,Main model,cohort_rel40,50,-0.2,-0.3,0
+Pooled,Main model + entry controls,cohort_rel40,50,0,-0.1,0.2
+Pooled,Player fixed effect,cohort_rel40,50,-1.8,-5.3,1.3
+Pooled,Player fixed effect + entry controls,cohort_rel40,50,-1.7,-5.1,1.3
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,-1.9,-5.4,1.8
+Pooled,Main model,cohort_rel40,60,-1.3,-1.5,-1
+Pooled,Main model + entry controls,cohort_rel40,60,-0.8,-1,-0.4
+Pooled,Player fixed effect,cohort_rel40,60,-6.4,-16.2,2.5
+Pooled,Player fixed effect + entry controls,cohort_rel40,60,-6.4,-16,2.1
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,-6.1,-16.3,5.1
+Pooled,Main model,cohort_rel40,70,-3.1,-3.4,-2.6
+Pooled,Main model + entry controls,cohort_rel40,70,-2.2,-2.5,-1.7
+Pooled,Player fixed effect,cohort_rel40,70,-12.4,-28.4,2.3
+Pooled,Player fixed effect + entry controls,cohort_rel40,70,-13,-29.1,1.1
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,70,-11.1,-28.4,8.2
+Pooled,Main model,cohort_rel40,80,-3.4,-4,-2.8
+Pooled,Main model + entry controls,cohort_rel40,80,-2.4,-3,-1.7
+Pooled,Player fixed effect,cohort_rel40,80,-18.4,-41.1,2.1
+Pooled,Player fixed effect + entry controls,cohort_rel40,80,-19.9,-42.4,-0.4
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,80,-16,-40.6,11
+Pooled,Main model,kprime,45,-0.2,-0.5,0.2
+Pooled,Main model + entry controls,kprime,45,0.1,-0.2,0.6
+Pooled,Player fixed effect,kprime,45,-3.1,-9.7,2.7
+Pooled,Player fixed effect + entry controls,kprime,45,-3,-9.4,2.6
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,-3.4,-9.8,3.4
+Pooled,Main model,kprime,50,-0.5,-0.8,-0.2
 Pooled,Main model + entry controls,kprime,50,-0.2,-0.5,0.1
-Pooled,Player fixed effect,kprime,50,-3.5,-10.3,3
-Pooled,Player fixed effect + entry controls,kprime,50,-3.4,-10.2,3.2
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,-3.4,-12.2,4.6
+Pooled,Player fixed effect,kprime,50,-3.7,-10.2,2.1
+Pooled,Player fixed effect + entry controls,kprime,50,-3.6,-9.9,2
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,-3.7,-10.2,3.4
 Pooled,Main model,kprime,60,-1.8,-2.1,-1.4
-Pooled,Main model + entry controls,kprime,60,-1.4,-1.7,-1.1
-Pooled,Player fixed effect,kprime,60,-5.4,-11.9,1.5
-Pooled,Player fixed effect + entry controls,kprime,60,-5.7,-12.2,1.3
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,-4.4,-12.7,3.3
-Pooled,Main model,kprime,70,-1.3,-1.6,-1
+Pooled,Main model + entry controls,kprime,60,-1.4,-1.8,-1
+Pooled,Player fixed effect,kprime,60,-5.6,-12.1,0.2
+Pooled,Player fixed effect + entry controls,kprime,60,-5.9,-12.4,-0.3
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,-4.7,-11.4,3.2
+Pooled,Main model,kprime,70,-1.3,-1.7,-1
 Pooled,Main model + entry controls,kprime,70,-1,-1.4,-0.7
-Pooled,Player fixed effect,kprime,70,-6,-12.8,1.3
-Pooled,Player fixed effect + entry controls,kprime,70,-6.8,-13.7,0.8
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",kprime,70,-4.7,-12.8,3.1
-Pooled,Main model,kprime,80,0.5,-0.7,1.7
-Pooled,Main model + entry controls,kprime,80,0.6,-0.5,1.8
-Pooled,Player fixed effect,kprime,80,-5.4,-13.5,1.5
-Pooled,Player fixed effect + entry controls,kprime,80,-6.6,-14.7,0.6
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",kprime,80,-4.4,-13.1,4.6
-Pooled,Main model,rate_rel50,45,2,1.6,2.3
-Pooled,Main model + entry controls,rate_rel50,45,1.4,1,1.8
-Pooled,Player fixed effect,rate_rel50,45,0.4,-6,6.4
-Pooled,Player fixed effect + entry controls,rate_rel50,45,-0.9,-7.4,5.3
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,-0.4,-8.3,6.9
+Pooled,Player fixed effect,kprime,70,-6.2,-13,-0.6
+Pooled,Player fixed effect + entry controls,kprime,70,-7,-13.7,-1.4
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",kprime,70,-5.1,-12.3,2.9
+Pooled,Main model,kprime,80,0.5,-0.6,1.5
+Pooled,Main model + entry controls,kprime,80,0.6,-0.5,1.6
+Pooled,Player fixed effect,kprime,80,-5.6,-13.1,0.5
+Pooled,Player fixed effect + entry controls,kprime,80,-6.8,-14.2,-0.6
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",kprime,80,-4.8,-12.6,3
+Pooled,Main model,rate_rel50,45,2,1.7,2.4
+Pooled,Main model + entry controls,rate_rel50,45,1.4,1.2,1.8
+Pooled,Player fixed effect,rate_rel50,45,0.2,-6,5.8
+Pooled,Player fixed effect + entry controls,rate_rel50,45,-1,-7.1,4.3
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,-0.7,-6.6,5.6
 Pooled,Main model,rate_rel50,50,0,0,0
 Pooled,Main model + entry controls,rate_rel50,50,0,0,0
 Pooled,Player fixed effect,rate_rel50,50,0,0,0
@@ -856,39 +856,39 @@ Pooled,Player fixed effect + entry controls,rate_rel50,50,0,0,0
 Pooled,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,50,0,0,0
 Pooled,Main model,rate_rel50,60,-4.5,-4.9,-4.2
 Pooled,Main model + entry controls,rate_rel50,60,-3,-3.4,-2.7
-Pooled,Player fixed effect,rate_rel50,60,-2.5,-9.5,4.6
-Pooled,Player fixed effect + entry controls,rate_rel50,60,0.4,-6.8,7.6
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-1.5,-9,7
-Pooled,Main model,rate_rel50,70,-11.1,-11.4,-10.7
+Pooled,Player fixed effect,rate_rel50,60,-2.3,-8.3,4.4
+Pooled,Player fixed effect + entry controls,rate_rel50,60,0.6,-5.2,7.3
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-1.1,-8.5,5.5
+Pooled,Main model,rate_rel50,70,-11.1,-11.4,-10.8
 Pooled,Main model + entry controls,rate_rel50,70,-7.8,-8.2,-7.3
-Pooled,Player fixed effect,rate_rel50,70,-10.4,-18.2,-2.6
-Pooled,Player fixed effect + entry controls,rate_rel50,70,-4.1,-12.1,3.6
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,70,-7.4,-15.6,1.4
-Pooled,Main model,rate_rel50,80,-19.9,-20.9,-18.7
-Pooled,Main model + entry controls,rate_rel50,80,-14.2,-15.3,-13.1
-Pooled,Player fixed effect,rate_rel50,80,-25.3,-27.4,-23.1
-Pooled,Player fixed effect + entry controls,rate_rel50,80,-16.4,-18.7,-14.2
-Pooled,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,80,-18.9,-22,-16.2
+Pooled,Player fixed effect,rate_rel50,70,-10.1,-16.8,-2.8
+Pooled,Player fixed effect + entry controls,rate_rel50,70,-3.9,-10.5,3.5
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,70,-7.1,-14.5,-0.5
+Pooled,Main model,rate_rel50,80,-19.8,-20.8,-19
+Pooled,Main model + entry controls,rate_rel50,80,-14.2,-15.4,-13.1
+Pooled,Player fixed effect,rate_rel50,80,-25.2,-27.1,-23.1
+Pooled,Player fixed effect + entry controls,rate_rel50,80,-16.4,-18.8,-14.1
+Pooled,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,80,-19,-21.2,-16.8
 RUS,Main model,accel,45,-8.6,-14.6,-2.9
 RUS,Main model + entry controls,accel,45,-6,-12.4,-0.5
 RUS,Player fixed effect,accel,45,-31.7,-101.2,36.8
 RUS,Player fixed effect + entry controls,accel,45,-31.2,-102,38.1
-RUS,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-30.6,-100.2,68.3
+RUS,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-30.6,-126.1,43.4
 RUS,Main model,accel,50,-10.1,-11.9,-7.8
 RUS,Main model + entry controls,accel,50,-7.6,-9.7,-4.7
 RUS,Player fixed effect,accel,50,-27.4,-79.1,24.8
 RUS,Player fixed effect + entry controls,accel,50,-25.9,-78.1,25.8
-RUS,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-29,-83.6,45
+RUS,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-29,-99,28.9
 RUS,Main model,accel,60,-12.7,-14.4,-11.4
 RUS,Main model + entry controls,accel,60,-9.7,-11.5,-7.7
 RUS,Player fixed effect,accel,60,-18.3,-32.9,-3.5
 RUS,Player fixed effect + entry controls,accel,60,-14.6,-29.4,0.9
-RUS,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-16,-31.8,2
+RUS,"Player fixed effect + entry controls, entry rating 2000+",accel,60,-16,-33.8,-0.2
 RUS,Main model,accel,70,-15.3,-18.5,-13.6
 RUS,Main model + entry controls,accel,70,-11.9,-14.8,-9.4
 RUS,Player fixed effect,accel,70,-7.5,-29.3,13.7
 RUS,Player fixed effect + entry controls,accel,70,-2.5,-23.6,19.5
-RUS,"Player fixed effect + entry controls, entry rating 2000+",accel,70,-1.4,-33.9,28.8
+RUS,"Player fixed effect + entry controls, entry rating 2000+",accel,70,-1.4,-30.5,32.9
 RUS,Main model,accel,80,-8.9,-23.8,2.9
 RUS,Main model + entry controls,accel,80,-6.9,-22,4.5
 RUS,Player fixed effect,accel,80,25.5,-38,82.6
@@ -897,22 +897,22 @@ RUS,Main model,accel_obs,45,-11.9,-14.8,-9.8
 RUS,Main model + entry controls,accel_obs,45,-8.4,-11.5,-6
 RUS,Player fixed effect,accel_obs,45,-14.2,-20.2,-8.6
 RUS,Player fixed effect + entry controls,accel_obs,45,-10.8,-17,-4.8
-RUS,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-11,-19.5,0
+RUS,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-11,-21.3,-1.7
 RUS,Main model,accel_obs,50,-12.1,-13.3,-10.5
 RUS,Main model + entry controls,accel_obs,50,-8.9,-10.5,-7
 RUS,Player fixed effect,accel_obs,50,-15,-20.9,-8.7
 RUS,Player fixed effect + entry controls,accel_obs,50,-11.4,-17.5,-4.9
-RUS,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-13.6,-22.3,-1.4
+RUS,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,-13.6,-23.8,-3.7
 RUS,Main model,accel_obs,60,-13,-14.6,-11.8
-RUS,Main model + entry controls,accel_obs,60,-9.7,-11.4,-7.9
+RUS,Main model + entry controls,accel_obs,60,-9.8,-11.4,-7.9
 RUS,Player fixed effect,accel_obs,60,-14.5,-16.5,-12.5
 RUS,Player fixed effect + entry controls,accel_obs,60,-10.3,-12.5,-7.7
-RUS,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-11.6,-16.1,-6
+RUS,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,60,-11.6,-17.2,-6.7
 RUS,Main model,accel_obs,70,-15.6,-18.2,-13.8
 RUS,Main model + entry controls,accel_obs,70,-12.3,-14.9,-9.9
 RUS,Player fixed effect,accel_obs,70,-16.4,-18.9,-13.9
 RUS,Player fixed effect + entry controls,accel_obs,70,-11.8,-14.8,-9
-RUS,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,70,-12.5,-18.5,-6.5
+RUS,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,70,-12.5,-18.4,-6
 RUS,Main model,accel_obs,80,-11,-21,-4.8
 RUS,Main model + entry controls,accel_obs,80,-8.2,-18,-1.8
 RUS,Player fixed effect,accel_obs,80,-3.5,-20.1,8
@@ -921,22 +921,22 @@ RUS,Main model,cohort_rel40,45,-0.1,-0.2,0.1
 RUS,Main model + entry controls,cohort_rel40,45,-0.1,-0.2,0.1
 RUS,Player fixed effect,cohort_rel40,45,0.4,-1,1.8
 RUS,Player fixed effect + entry controls,cohort_rel40,45,0.4,-1,1.9
-RUS,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,0.4,-1.8,1.9
+RUS,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,0.4,-1.1,2.5
 RUS,Main model,cohort_rel40,50,-0.9,-2.2,0.4
 RUS,Main model + entry controls,cohort_rel40,50,-0.7,-2,0.7
 RUS,Player fixed effect,cohort_rel40,50,5.2,-14.1,24.6
 RUS,Player fixed effect + entry controls,cohort_rel40,50,6.1,-13.5,26.2
-RUS,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,6.5,-21.7,27.1
+RUS,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,6.5,-14.7,33.7
 RUS,Main model,cohort_rel40,60,-2,-4,-0.2
 RUS,Main model + entry controls,cohort_rel40,60,-1.2,-3.2,0.4
 RUS,Player fixed effect,cohort_rel40,60,14.9,-39.7,69.4
 RUS,Player fixed effect + entry controls,cohort_rel40,60,17.3,-36,73.7
-RUS,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,21.9,-58.5,84.4
+RUS,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,60,21.9,-43.3,98.8
 RUS,Main model,cohort_rel40,70,-2.1,-4,-0.6
 RUS,Main model + entry controls,cohort_rel40,70,-0.9,-3,1
 RUS,Player fixed effect,cohort_rel40,70,26.7,-62.5,116.8
 RUS,Player fixed effect + entry controls,cohort_rel40,70,30.3,-57.4,122.6
-RUS,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,70,39.2,-92.6,144.2
+RUS,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,70,39.2,-73.9,165.3
 RUS,Main model,cohort_rel40,80,-1,-5.7,2.5
 RUS,Main model + entry controls,cohort_rel40,80,0,-4.9,3.4
 RUS,Player fixed effect,cohort_rel40,80,45.4,-81.2,166.6
@@ -945,22 +945,22 @@ RUS,Main model,kprime,45,-1.8,-4.5,0.9
 RUS,Main model + entry controls,kprime,45,-1.3,-4,1.4
 RUS,Player fixed effect,kprime,45,9.7,-26,45.8
 RUS,Player fixed effect + entry controls,kprime,45,11.3,-25.4,48.6
-RUS,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,11.6,-40.5,49
+RUS,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,11.6,-27.1,62.1
 RUS,Main model,kprime,50,-1.6,-3.4,0.2
 RUS,Main model + entry controls,kprime,50,-1.1,-2.9,0.8
 RUS,Player fixed effect,kprime,50,9.7,-26.1,45.4
 RUS,Player fixed effect + entry controls,kprime,50,11.3,-24.3,48.2
-RUS,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,13,-39.1,52.1
+RUS,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,13,-27.5,63
 RUS,Main model,kprime,60,-0.6,-2.8,0.6
 RUS,Main model + entry controls,kprime,60,0,-2.2,1.2
 RUS,Player fixed effect,kprime,60,9.9,-24.9,45.5
 RUS,Player fixed effect + entry controls,kprime,60,11.4,-22.7,48
-RUS,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,17.6,-34.5,59.1
+RUS,"Player fixed effect + entry controls, entry rating 2000+",kprime,60,17.6,-27.9,66.5
 RUS,Main model,kprime,70,0.6,-1.5,2
 RUS,Main model + entry controls,kprime,70,0.7,-1.4,2
 RUS,Player fixed effect,kprime,70,14.7,-21.5,48.1
 RUS,Player fixed effect + entry controls,kprime,70,15.4,-21.1,50.6
-RUS,"Player fixed effect + entry controls, entry rating 2000+",kprime,70,15.2,-35.1,58.6
+RUS,"Player fixed effect + entry controls, entry rating 2000+",kprime,70,15.2,-28.9,64.7
 RUS,Main model,kprime,80,1.6,-4.3,8
 RUS,Main model + entry controls,kprime,80,1,-5.2,7.1
 RUS,Player fixed effect,kprime,80,22.1,-19.4,58.3
@@ -969,7 +969,7 @@ RUS,Main model,rate_rel50,45,4.6,2.6,6.6
 RUS,Main model + entry controls,rate_rel50,45,3.4,1.5,5.5
 RUS,Player fixed effect,rate_rel50,45,14.9,-15.7,45.7
 RUS,Player fixed effect + entry controls,rate_rel50,45,14.4,-16.3,45.7
-RUS,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,15,-29,46.4
+RUS,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,15,-18.4,56.7
 RUS,Main model,rate_rel50,50,0,0,0
 RUS,Main model + entry controls,rate_rel50,50,0,0,0
 RUS,Player fixed effect,rate_rel50,50,0,0,0
@@ -979,83 +979,83 @@ RUS,Main model,rate_rel50,60,-11.6,-12.8,-9.6
 RUS,Main model + entry controls,rate_rel50,60,-9,-10.5,-6.5
 RUS,Player fixed effect,rate_rel50,60,-22.5,-54.2,10.1
 RUS,Player fixed effect + entry controls,rate_rel50,60,-19.9,-51.7,12.5
-RUS,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-23.9,-59.1,20.6
+RUS,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,60,-23.9,-66,13.6
 RUS,Main model,rate_rel50,70,-25.5,-27.5,-23.6
 RUS,Main model + entry controls,rate_rel50,70,-19.5,-21.9,-16.1
 RUS,Player fixed effect,rate_rel50,70,-36,-65.9,-5.8
 RUS,Player fixed effect + entry controls,rate_rel50,70,-29,-58.1,2.1
-RUS,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,70,-31.7,-60.7,6
+RUS,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,70,-31.7,-66.8,0.3
 RUS,Main model,rate_rel50,80,-39.1,-44.9,-33.9
 RUS,Main model + entry controls,rate_rel50,80,-30.2,-36.8,-23.9
 RUS,Player fixed effect,rate_rel50,80,-29.9,-48.2,-15.7
 RUS,Player fixed effect + entry controls,rate_rel50,80,-18,-37.3,-3.8
-TUR,Main model,accel,45,4,-16.3,19.9
-TUR,Main model + entry controls,accel,45,6.8,-13.4,22.1
-TUR,Player fixed effect,accel,45,153.5,-73.6,436.6
-TUR,Player fixed effect + entry controls,accel,45,146.2,-76.6,432.3
-TUR,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-408,-933.6,197.3
-TUR,Main model,accel,50,-2,-11,7.8
-TUR,Main model + entry controls,accel,50,1.9,-7,11.6
-TUR,Player fixed effect,accel,50,110,-64.5,328.8
-TUR,Player fixed effect + entry controls,accel,50,105.8,-66.7,326.5
-TUR,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-331.7,-741.6,115.9
-TUR,Main model,accel,60,-18.1,-31.5,-3.9
-TUR,Main model + entry controls,accel,60,-10.4,-24.3,2.2
-TUR,Player fixed effect,accel,60,36.6,-35.1,133.3
-TUR,Player fixed effect + entry controls,accel,60,40.6,-27.9,132.9
-TUR,Main model,accel_obs,45,-10.9,-17.2,-6.8
-TUR,Main model + entry controls,accel_obs,45,-7.9,-15.2,-2.4
-TUR,Player fixed effect,accel_obs,45,-18.3,-30.2,-9.1
-TUR,Player fixed effect + entry controls,accel_obs,45,-12.8,-28,-2.1
-TUR,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-47.1,-92.8,-0.7
-TUR,Main model,accel_obs,50,-9,-13.9,-2.7
-TUR,Main model + entry controls,accel_obs,50,-5.3,-10.8,1.9
-TUR,Player fixed effect,accel_obs,50,-18.9,-35.1,-8.4
-TUR,Player fixed effect + entry controls,accel_obs,50,-14.3,-32.6,-1.6
-TUR,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,19.1,-23.9,62.8
-TUR,Main model,accel_obs,60,-20.2,-35.5,-5.1
-TUR,Main model + entry controls,accel_obs,60,-12.5,-28,3.2
-TUR,Player fixed effect,accel_obs,60,-24.3,-52.2,-1.6
-TUR,Player fixed effect + entry controls,accel_obs,60,-18.7,-48.2,6
-TUR,Main model,cohort_rel40,45,-0.7,-1.5,0.3
-TUR,Main model + entry controls,cohort_rel40,45,-0.7,-1.5,0.3
-TUR,Player fixed effect,cohort_rel40,45,-6.7,-17.8,2.1
-TUR,Player fixed effect + entry controls,cohort_rel40,45,-6.1,-17.5,2.6
-TUR,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,18.3,-13.3,44
-TUR,Main model,cohort_rel40,50,-3.4,-6.9,0.3
-TUR,Main model + entry controls,cohort_rel40,50,-3.4,-7.1,0.2
-TUR,Player fixed effect,cohort_rel40,50,-44.1,-121.5,16.9
-TUR,Player fixed effect + entry controls,cohort_rel40,50,-40.9,-119.9,19.6
-TUR,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,124.7,-61.5,287.9
-TUR,Main model,cohort_rel40,60,-3.8,-14.6,6.8
-TUR,Main model + entry controls,cohort_rel40,60,-4.1,-15.2,5.4
-TUR,Player fixed effect,cohort_rel40,60,-114.1,-328.7,58.6
-TUR,Player fixed effect + entry controls,cohort_rel40,60,-107.1,-324.5,63.2
-TUR,Main model,kprime,45,-6.6,-13.2,1.3
-TUR,Main model + entry controls,kprime,45,-6.5,-13.1,1.7
-TUR,Player fixed effect,kprime,45,-76.1,-207.3,27.3
-TUR,Player fixed effect + entry controls,kprime,45,-70.4,-204.4,32.2
-TUR,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,193.3,-103.5,452.1
-TUR,Main model,kprime,50,-4,-9.2,0.4
-TUR,Main model + entry controls,kprime,50,-4.1,-9.1,0.1
-TUR,Player fixed effect,kprime,50,-73.4,-207.7,32.8
-TUR,Player fixed effect + entry controls,kprime,50,-68.3,-204.8,36.3
-TUR,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,237.7,-86.3,529
-TUR,Main model,kprime,60,-2.5,-17.7,10.5
-TUR,Main model + entry controls,kprime,60,-2.5,-16.6,9.6
-TUR,Player fixed effect,kprime,60,-74.2,-218.6,38.8
-TUR,Player fixed effect + entry controls,kprime,60,-72.3,-216,37.3
-TUR,Main model,rate_rel50,45,-0.7,-6.4,5.8
-TUR,Main model + entry controls,rate_rel50,45,-2.3,-8.3,4.6
-TUR,Player fixed effect,rate_rel50,45,-67.1,-194.7,34.8
-TUR,Player fixed effect + entry controls,rate_rel50,45,-64.1,-192.7,35.8
-TUR,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,183.3,-80.9,422.3
+TUR,Main model,accel,45,4,-10,24
+TUR,Main model + entry controls,accel,45,6.8,-9.9,26.2
+TUR,Player fixed effect,accel,45,153.5,-74,363.2
+TUR,Player fixed effect + entry controls,accel,45,146.2,-87,370.7
+TUR,"Player fixed effect + entry controls, entry rating 2000+",accel,45,-408,-1113.6,211.5
+TUR,Main model,accel,50,-2,-11,6.4
+TUR,Main model + entry controls,accel,50,1.9,-6.9,10.4
+TUR,Player fixed effect,accel,50,110,-64,269.3
+TUR,Player fixed effect + entry controls,accel,50,105.8,-72.6,274.2
+TUR,"Player fixed effect + entry controls, entry rating 2000+",accel,50,-331.7,-825.1,157
+TUR,Main model,accel,60,-18.1,-34.1,-7.5
+TUR,Main model + entry controls,accel,60,-10.4,-26.7,0.8
+TUR,Player fixed effect,accel,60,36.6,-34.2,110.7
+TUR,Player fixed effect + entry controls,accel,60,40.6,-33.1,113.6
+TUR,Main model,accel_obs,45,-10.9,-15.6,-6.1
+TUR,Main model + entry controls,accel_obs,45,-7.9,-14,-1.3
+TUR,Player fixed effect,accel_obs,45,-18.3,-29,-5.8
+TUR,Player fixed effect + entry controls,accel_obs,45,-12.8,-25.2,2.2
+TUR,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,45,-47.1,-106.7,11.6
+TUR,Main model,accel_obs,50,-9,-15.7,-4.8
+TUR,Main model + entry controls,accel_obs,50,-5.3,-12.5,-0.4
+TUR,Player fixed effect,accel_obs,50,-18.9,-31.7,-5.7
+TUR,Player fixed effect + entry controls,accel_obs,50,-14.3,-26.8,0.4
+TUR,"Player fixed effect + entry controls, entry rating 2000+",accel_obs,50,19.1,-19,66
+TUR,Main model,accel_obs,60,-20.2,-36.7,-7.2
+TUR,Main model + entry controls,accel_obs,60,-12.5,-27.1,0.5
+TUR,Player fixed effect,accel_obs,60,-24.3,-50.2,0.4
+TUR,Player fixed effect + entry controls,accel_obs,60,-18.7,-42.7,8.8
+TUR,Main model,cohort_rel40,45,-0.7,-1.7,0.2
+TUR,Main model + entry controls,cohort_rel40,45,-0.7,-1.7,0.2
+TUR,Player fixed effect,cohort_rel40,45,-6.7,-14.9,2.4
+TUR,Player fixed effect + entry controls,cohort_rel40,45,-6.1,-15,3.3
+TUR,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,45,18.3,-11.3,55.3
+TUR,Main model,cohort_rel40,50,-3.4,-7.6,-0.2
+TUR,Main model + entry controls,cohort_rel40,50,-3.4,-7.5,0
+TUR,Player fixed effect,cohort_rel40,50,-44.1,-101.1,17.9
+TUR,Player fixed effect + entry controls,cohort_rel40,50,-40.9,-101.9,24.1
+TUR,"Player fixed effect + entry controls, entry rating 2000+",cohort_rel40,50,124.7,-65.5,337.1
+TUR,Main model,cohort_rel40,60,-3.8,-13.3,3.8
+TUR,Main model + entry controls,cohort_rel40,60,-4.1,-12.5,3.6
+TUR,Player fixed effect,cohort_rel40,60,-114.1,-273.4,56.6
+TUR,Player fixed effect + entry controls,cohort_rel40,60,-107.1,-272.4,71.7
+TUR,Main model,kprime,45,-6.6,-15.4,-0.1
+TUR,Main model + entry controls,kprime,45,-6.5,-15.1,0.6
+TUR,Player fixed effect,kprime,45,-76.1,-172.9,29.7
+TUR,Player fixed effect + entry controls,kprime,45,-70.4,-174.2,40.3
+TUR,"Player fixed effect + entry controls, entry rating 2000+",kprime,45,193.3,-107,542.7
+TUR,Main model,kprime,50,-4,-9.3,-0.1
+TUR,Main model + entry controls,kprime,50,-4.1,-9,-0.3
+TUR,Player fixed effect,kprime,50,-73.4,-171.5,32.7
+TUR,Player fixed effect + entry controls,kprime,50,-68.3,-173.1,43.3
+TUR,"Player fixed effect + entry controls, entry rating 2000+",kprime,50,237.7,-113,588.2
+TUR,Main model,kprime,60,-2.5,-14,7.8
+TUR,Main model + entry controls,kprime,60,-2.5,-13.8,8.2
+TUR,Player fixed effect,kprime,60,-74.2,-180.7,42.8
+TUR,Player fixed effect + entry controls,kprime,60,-72.3,-182.3,54.9
+TUR,Main model,rate_rel50,45,-0.7,-7.1,4.1
+TUR,Main model + entry controls,rate_rel50,45,-2.3,-9,3.6
+TUR,Player fixed effect,rate_rel50,45,-67.1,-160.8,34.6
+TUR,Player fixed effect + entry controls,rate_rel50,45,-64.1,-164.6,40.3
+TUR,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,45,183.3,-96.3,487.3
 TUR,Main model,rate_rel50,50,0,0,0
 TUR,Main model + entry controls,rate_rel50,50,0,0,0
 TUR,Player fixed effect,rate_rel50,50,0,0,0
 TUR,Player fixed effect + entry controls,rate_rel50,50,0,0,0
 TUR,"Player fixed effect + entry controls, entry rating 2000+",rate_rel50,50,0,0,0
-TUR,Main model,rate_rel50,60,-10.2,-20.5,3.4
-TUR,Main model + entry controls,rate_rel50,60,-4.4,-13.6,7.3
-TUR,Player fixed effect,rate_rel50,60,66.8,-56.3,214.6
-TUR,Player fixed effect + entry controls,rate_rel50,60,66.7,-55.2,214.5
+TUR,Main model,rate_rel50,60,-10.2,-19.5,-1.3
+TUR,Main model + entry controls,rate_rel50,60,-4.4,-14.5,4.8
+TUR,Player fixed effect,rate_rel50,60,66.8,-57.4,179
+TUR,Player fixed effect + entry controls,rate_rel50,60,66.7,-57.1,180.4
