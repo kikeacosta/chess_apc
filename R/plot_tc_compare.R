@@ -52,7 +52,7 @@ pC <- ggplot(eC, aes(value, sample, colour = sys)) + geom_vline(xintercept = 0, 
   geom_pointrange(aes(xmin = lo, xmax = hi), position = position_dodge(width = 0.5), size = 0.35) + facet_wrap(~age, labeller = labeller(age = function(x) paste("Age", x))) + colr +
   labs(title = "C. Fast minus standard, alternative samples", x = "Elo/yr per decade of birth", y = NULL) + theme(legend.position = "none")
 g <- pA / pB / pC + plot_layout(heights = c(1, 1, 0.9)) + plot_annotation(
-  title = "Later-born players decline faster at old ages, more so in rapid and blitz",
+  title = "Relative to their 40s, later-born players lose more at old ages, above all in rapid and blitz",
   subtitle = "Players active in both systems in consecutive January lists, 2013-2026 (2021-22 lists dropped). Below zero in B and C: later cohorts do worse.\nBands and bars: 95% player bootstrap.",
   theme = theme(plot.title = element_text(face = "bold", size = 15)))
 save_plot(g, "tc_pairs.png", w = 11, h = 13)

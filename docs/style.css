@@ -15,7 +15,8 @@ main { max-width: 860px; margin: 0 auto; padding: 40px 16px 80px; }
 h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 6px; }
 h2 { font-size: 1.4rem; margin: 48px 0 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
 h3 { font-size: 1.1rem; margin: 28px 0 8px; }
-h1, h2, h3, .byline, .docs, table, figcaption, nav, .note { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+h4 { font-size: 1rem; margin: 20px 0 6px; }
+h1, h2, h3, h4, .byline, .docs, table, figcaption, nav, .note { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .byline { color: var(--muted); font-size: .9rem; margin-bottom: 12px; }
 .docs { font-size: .85rem; margin-bottom: 24px; }
 .docs a { margin-right: 14px; }
