@@ -7,7 +7,7 @@
 # the decline scripts. Tables: intermediate/reves_lexis_cells.csv, intermediate/reves_age_composition.csv
 # Usage: Rscript R/plot_reves_descriptive.R [feds=ESP,FRA,GER,RUS,CZE] [year_min=2005] [age_min=5] [age_max=89] [min_n=10]
 source("R/plot_common.R")
-opt <- list(feds = "ESP,FRA,GER,RUS,CZE", year_min = 2005, age_min = 5, age_max = 89, min_n = 10)
+opt <- list(feds = "ESP,FRA,GER,RUS,CZE", year_min = 2005, age_min = 5, rmin = sens$rmin, age_max = 89, min_n = 10)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
 for (k in setdiff(names(opt), "feds")) opt[[k]] <- as.numeric(opt[[k]])
 feds <- strsplit(opt$feds, ",")[[1]]
@@ -15,6 +15,7 @@ feds <- strsplit(opt$feds, ",")[[1]]
 p <- active_panel()[federation %in% feds & year >= opt$year_min,
                     .(player_id, federation, year, age, rating = as.numeric(rating))]
 p[year >= 2025 & rating < 2000, rating := (rating - 800) / 0.6]
+p <- p[rating >= opt$rmin]
 p[, country := factor(fed_label(federation), levels = fed_label(feds))]
 years <- opt$year_min:max(p$year); ages <- opt$age_min:opt$age_max
 
@@ -22,7 +23,7 @@ years <- opt$year_min:max(p$year); ages <- opt$age_min:opt$age_max
 cells <- p[between(age, opt$age_min, opt$age_max), .(n = .N, mean_elo = mean(rating)), by = .(country, year, age)]
 cells <- cells[CJ(country = levels(p$country), year = years, age = ages), on = .(country, year, age)][is.na(n), n := 0L]
 cells[, country := factor(country, levels = levels(p$country))]
-fwrite(cells, "intermediate/reves_lexis_cells.csv")
+fwrite(cells, inter_path("reves_lexis_cells.csv"))
 
 lexis_base <- function(ttl, sub) list(
   lexis_cohort_layers(years, ages, step = 20, grid = 10),
@@ -50,7 +51,7 @@ save_plot(g2, "reves_lexis_elo.png", w = 14, h = 9)
 ag_lv <- c("Under 20", "20-39", "40-59", "60+")
 comp <- p[!is.na(age), .N, by = .(country, year, grp = cut(age, c(-Inf, 19, 39, 59, Inf), labels = ag_lv))]
 comp[, share := N / sum(N), by = .(country, year)]
-fwrite(comp[order(country, year, grp)], "intermediate/reves_age_composition.csv")
+fwrite(comp[order(country, year, grp)], inter_path("reves_age_composition.csv"))
 g3 <- ggplot(comp, aes(year, share, fill = grp)) + geom_area(colour = "white", linewidth = 0.2) +
   facet_wrap(~country, nrow = 1) +
   scale_fill_manual(values = c(`Under 20` = "#5BA36B", `20-39` = "#3B6FB6", `40-59` = "#E8A33D", `60+` = "#C4456B"), name = "Age") +

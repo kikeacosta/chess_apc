@@ -19,9 +19,9 @@
 # (R' = 0.6 R + 800 below 2000) is undone in the 2025-26 lists.
 # Usage: Rscript R/plot_decline_cohort_level.R [feds=ESP,GER,FRA,RUS,CZE,IND,BRA,ARG,TUR] [age_min=40] [age_max=89] [min_n=40]
 source("R/plot_common.R")
-opt <- list(feds = paste(decline_feds, collapse = ","), age_min = 40, age_max = 89, min_n = 40, year_min = 2005)
+opt <- list(feds = paste(decline_feds, collapse = ","), age_min = sens$age_min, rmin = sens$rmin, age_max = 89, min_n = 40, year_min = 2005)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
-for (k in c("age_min", "age_max", "min_n", "year_min")) opt[[k]] <- as.numeric(opt[[k]])
+for (k in c("age_min", "rmin", "age_max", "min_n", "year_min")) opt[[k]] <- as.numeric(opt[[k]])
 feds <- strsplit(opt$feds, ",")[[1]]
 fed_names <- c(fed_names, ITA = "Italy", SRB = "Serbia", DEN = "Denmark", HUN = "Hungary", NED = "Netherlands",
                POL = "Poland", USA = "United States", ENG = "England")
@@ -32,6 +32,7 @@ p <- active_panel()[!is.na(birth_year) & year >= opt$year_min & federation %in% 
                       between(age, opt$age_min, opt$age_max),
                     .(player_id, federation, birth_year, year, age, rating = as.numeric(rating))]
 p[year >= 2025 & rating < 2000, rating := (rating - 800) / 0.6]
+p <- p[rating >= opt$rmin]
 p[, `:=`(country = factor(lab_fed(federation), levels = lab_fed(feds)),
          decade = paste0(10 * (birth_year %/% 10), "s"))]
 message(sprintf("%s player-years from %s players aged %d-%d", comma(nrow(p)), comma(uniqueN(p$player_id)),
@@ -48,7 +49,7 @@ g1 <- ggplot(c1, aes(age2, mean, colour = decade, fill = decade)) +
   geom_line(linewidth = 0.7) + geom_point(size = 0.8) +
   facet_wrap(~country, nrow = frow) +
   scale_colour_manual(values = pd, aesthetics = c("colour", "fill"), name = "Born") +
-  scale_x_continuous(breaks = seq(40, 90, 10)) +
+  scale_x_continuous(breaks = age_breaks(10)) +
   scale_y_continuous(labels = comma) +
   guides(colour = guide_legend(nrow = 1), fill = guide_legend(nrow = 1)) +
   labs(title = "Mean Elo after 40, by age and birth decade",
@@ -88,7 +89,7 @@ save_plot(g2, "decline_cohort_level_year.png", w = 16, h = 1.4 + 4.6 * frow)
 # and year compares each cohort with its contemporaries instead. This is an assumption, not a
 # measurement: it treats the 40-49 mean as the calendar level, so any change over time in how
 # good 40-49-year-olds are counts as period, and shows up with the opposite sign in every cohort.
-ref <- p[age <= 49, .(ref = mean(rating), ref_n = .N), by = .(country, year)][ref_n >= opt$min_n]
+ref <- p[between(age, 40, 49), .(ref = mean(rating), ref_n = .N), by = .(country, year)][ref_n >= opt$min_n]
 pr <- merge(p, ref, by = c("country", "year"))[, rel := rating - ref]
 c3 <- pr[, .(n = .N, players = uniqueN(player_id), mean = mean(rel), se = sd(rel) / sqrt(.N)),
          by = .(country, decade, age2 = 2 * (age %/% 2) + 0.5)][n >= opt$min_n]
@@ -99,7 +100,7 @@ g3 <- ggplot(c3, aes(age2, mean, colour = decade, fill = decade)) +
   geom_line(linewidth = 0.7) + geom_point(size = 0.8) +
   facet_wrap(~country, nrow = frow) +
   scale_colour_manual(values = pd, aesthetics = c("colour", "fill"), name = "Born") +
-  scale_x_continuous(breaks = seq(40, 90, 10)) +
+  scale_x_continuous(breaks = age_breaks(10)) +
   scale_y_continuous(labels = comma) +
   guides(colour = guide_legend(nrow = 1), fill = guide_legend(nrow = 1)) +
   labs(title = "Mean Elo after 40 relative to the 40-49s of the same year, by age and birth decade",
@@ -135,8 +136,8 @@ g4 <- ggplot(c4, aes(year, mean, colour = decade, fill = decade)) +
        x = "Year (Jan list)", y = "Elo vs 40-49s of the same year")
 save_plot(g4, "decline_cohort_level_rel_year.png", w = 16, h = 1.4 + 4.6 * frow)
 
-fwrite(c1, "intermediate/decline_cohort_level.csv")
-fwrite(c2, "intermediate/decline_cohort_level_year.csv")
-fwrite(c3, "intermediate/decline_cohort_level_rel.csv")
-fwrite(c4, "intermediate/decline_cohort_level_rel_year.csv")
+fwrite(c1, inter_path("decline_cohort_level.csv"))
+fwrite(c2, inter_path("decline_cohort_level_year.csv"))
+fwrite(c3, inter_path("decline_cohort_level_rel.csv"))
+fwrite(c4, inter_path("decline_cohort_level_rel_year.csv"))
 message("wrote intermediate/decline_cohort_level{,_year,_rel,_rel_year}.csv")

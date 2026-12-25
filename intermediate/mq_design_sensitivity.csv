@@ -1,0 +1,6 @@
+assumption,decline_40s,decline_50s,decline_60s,decline_70s,accel_60s_40s,cohort_60s,cohort_70s,drift,drift_trend
+base,3.38,2.94,3.44,4.94,3.55,10.29,12.3,7.56,3.88
+noisier_games,4.23,3.68,4.3,6.2,4.44,12.95,15.47,9.48,4.89
+quieter_games,2.82,2.46,2.86,4.12,2.97,8.53,10.2,6.29,3.21
+walk_35_elo,3.63,3.18,3.69,5.29,3.84,10.83,12.96,7.56,3.88
+flatter_elo_slope,4.27,3.71,4.35,6.26,4.48,13.08,15.63,9.72,4.99
