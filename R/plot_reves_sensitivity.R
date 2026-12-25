@@ -1,9 +1,9 @@
-# Sensitivity of the REVES cohort result to the sample (docs/reves.html, section 11): cohort change in the
+# Sensitivity of the REVES cohort result to the sample (docs/decline_sm.html, section 11.4, and docs/decline_main.html, section 7): cohort change in the
 # annual Elo change at 60 and 70 (per decade of birth, beyond the 40-49 gap: anchor40), without controls and
 # with the rating + entry controls, for the main sample and each DECLINE_SENS sample of R/plot_common.R.
 # Estimates resting on fewer than min_n changes within two years of the age are dropped.
 # Output: plots/reves_sensitivity.png, intermediate/reves_sensitivity_{cohort,rate}.csv
-# Usage: Rscript R/plot_reves_sensitivity.R [min_n=100]   (after the fits, see docs/reves.html, section 14)
+# Usage: Rscript R/plot_reves_sensitivity.R [min_n=100]   (after the fits, see docs/decline_sm.html, section 15)
 source("R/plot_common.R")
 min_n <- { a <- grep("^min_n=", commandArgs(TRUE), value = TRUE); if (length(a)) as.numeric(sub(".*=", "", a)) else 100 }
 smp <- c(main = "Main: 40-89, all ratings", allages = "All ages (5-89)", allagesc = "All ages, common year shocks", adults20 = "Ages 20-89",

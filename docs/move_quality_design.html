@@ -11,7 +11,7 @@
 
 <h1>Move quality and age: sampling design</h1>
 <div class="byline">Classical over-the-board games from The Week in Chess, 2012&ndash;2026 &middot; design of 25 December 2026, with the sample drawn and before the main run</div>
-<div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline.html">Decline after 40</a><a href="rapid_blitz.html">Rapid and blitz</a><strong>Move quality</strong></div>
+<div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline_main.html">Decline after 40</a><a href="decline_sm.html">Supplement</a><a href="rapid_blitz.html">Rapid and blitz</a><strong>Move quality</strong></div>
 
 <nav>
 <strong>Contents</strong>
@@ -52,8 +52,8 @@
 <tr><td>Do later cohorts decline faster in their 60s?</td><td class="num">about 1 per year, per decade of birth</td><td class="num">10.3</td><td><strong>No</strong></td></tr>
 <tr><td>Do later cohorts decline faster at 70+?</td><td class="num">about 3 per year, per decade of birth</td><td class="num">12.3</td><td><strong>No</strong></td></tr>
 </tbody></table></div>
-<p><small>Expected age effects are the yearly rating changes of these TWIC players in 2012&ndash;2023: &minus;0.7 at 25&ndash;39, &minus;7.1 in the 40s, &minus;9.5 in the 50s, &minus;13.4 in the 60s and &minus;17.0 at 70+. Cohort figures, and the 2 Elo gap between the two identifying assumptions, come from <a href="decline.html">Decline after 40</a>.</small></p>
-<div class="note"><strong>The cohort question stays with the rating lists.</strong> Fourteen years of games are too short to compare the decline of different birth cohorts directly, even with 400,000 games. What the games can add is a test of the assumption the rating analysis rests on, that average drift is zero. Settling whether drift is changing, which is what separates the two cohort readings in <a href="decline.html">Decline after 40</a>, would take roughly 800,000 games (extrapolated from the table in section 4).</div>
+<p><small>Expected age effects are the yearly rating changes of these TWIC players in 2012&ndash;2023: &minus;0.7 at 25&ndash;39, &minus;7.1 in the 40s, &minus;9.5 in the 50s, &minus;13.4 in the 60s and &minus;17.0 at 70+. Cohort figures, and the 2 Elo gap between the two identifying assumptions, come from <a href="decline_sm.html">Decline after 40</a>.</small></p>
+<div class="note"><strong>The cohort question stays with the rating lists.</strong> Fourteen years of games are too short to compare the decline of different birth cohorts directly, even with 400,000 games. What the games can add is a test of the assumption the rating analysis rests on, that average drift is zero. Settling whether drift is changing, which is what separates the two cohort readings in <a href="decline_sm.html">Decline after 40</a>, would take roughly 800,000 games (extrapolated from the table in section 4).</div>
 
 <h2 id="sample">3. Sample</h2>
 <p>The source is every classical over-the-board TWIC game from 2012 to 2026 with both ratings, both birth years, a recorded result and at least 20 moves: 1,757,155 games. Older players are not scarce: 467,000 of these games have a player aged 50 or more.</p>
@@ -128,7 +128,7 @@
   <li><strong>Decline with age (main result).</strong> Loss per player and game, with a fixed effect for each player, a spline in age and an effect for each year. Elo is not used, so rating drift cannot enter. The result is the change relative to ages 25&ndash;39.</li>
   <li><strong>Opponents.</strong> As players weaken they meet weaker opponents, who are easier to play against. In the Lichess games, 100 Elo less in the opponent lowers a player's own loss by about a fifth of what 100 Elo of the player's own strength is worth. Ignoring this would understate decline by up to that share. The model therefore includes both players of each game and a term for the game itself.</li>
   <li><strong>Drift.</strong> Loss at a fixed Elo by calendar year, for players aged 25+. If a 2200 player of 2026 loses more than one of 2012, a 2200 rating now stands for less skill.</li>
-  <li><strong>Link to the rating lists.</strong> The estimated drift replaces the zero-drift assumption in <a href="decline.html">Decline after 40</a>, with its uncertainty carried through.</li>
+  <li><strong>Link to the rating lists.</strong> The estimated drift replaces the zero-drift assumption in <a href="decline_sm.html">Decline after 40</a>, with its uncertainty carried through.</li>
 </ol>
 <div class="note"><strong>What stays an assumption.</strong> Age, period and cohort still cannot be fully separated. The engine removes drift in the rating scale, but not real changes in how everyone plays, such as better preparation or faster time controls. The design treats the change among 25&ndash;39-year-olds as that common trend.</div>
 
@@ -146,8 +146,8 @@
 
 <h2 id="run">8. Run plan</h2>
 <ol>
-  <li><strong>Preparation.</strong> Sample drawn and its order fixed, opening filter added, and evaluator saving 25 games per file. The test of all of it on the 500 check games is running (25 December 2026); its results will be added here.</li>
-  <li><strong>First 50,000 games</strong> (about 12 to 16 hours) plus the 500-game check at 1M nodes. Continue only if:
+  <li><strong>Preparation (done).</strong> Sample drawn and its order fixed, opening filter added, evaluator saving 25 games per file, and all of it tested on the 500 check games. All 500 were evaluated with no missing or repeated position, across a deliberate stop and restart. 100 Elo was worth 0.27 points (0.14 needed). The spread around the Elo line was 1.26 points; the spread between a player's own games, which has the 1.4 limit, needs the larger batch. With the laptop in use, each game took 1.4 to 1.7 seconds, against 0.9 in the pilot.</li>
+  <li><strong>First 50,000 games</strong> (about 13 hours with the laptop free, up to 24 while it is in use) plus the 500-game check at 1M nodes. Continue only if:
     <ul>
       <li>the variation between a player's games is 1.4 points or less (1.1 assumed);</li>
       <li>100 Elo is worth at least 0.14 points (0.18 assumed);</li>
@@ -178,7 +178,7 @@
 <tr><td>Budget comparison</td><td><code>Rscript R/mq_pilot_compare.R . 25000 1000000</code></td><td>printed tables, <code>player_games.csv</code>, <code>players.csv</code></td></tr>
 <tr><td>Design options</td><td><code>Rscript R/mq_panel_design.R</code></td><td><code>intermediate/mq_design_*.csv</code></td></tr>
 <tr><td>Panel sample</td><td><code>Rscript R/mq_panel_sample.R</code>, then <code>python py/mq_panel_games.py .</code></td><td><code>data/move_quality_panel/sample.csv.gz</code>, <code>games.csv.gz</code></td></tr>
-<tr><td>Panel evaluation</td><td><code>python py/mq_panel_eval.py . 25000 --first 50000</code></td><td><code>data/move_quality_panel/evals_25000/</code></td></tr>
+<tr><td>Panel evaluation</td><td><code>python py/mq_panel_eval.py . 25000 --first 50000</code>; engine check: <code>python py/mq_panel_eval.py . 1000000 --check --size 5</code></td><td><code>data/move_quality_panel/evals_*/</code></td></tr>
 <tr><td>Loss per player and game, checks</td><td><code>Rscript R/mq_panel_loss.R</code></td><td><code>data/move_quality_panel/player_games_25000.csv.gz</code></td></tr>
 </tbody></table></div>
 
