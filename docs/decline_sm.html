@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chess Elo: Decline after 40</title>
+<title>Chess Elo: Decline after 40, supplementary materials</title>
 <link rel="stylesheet" href="style.css">
 <script>
   window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };
@@ -13,9 +13,19 @@
 <body>
 <main>
 
-<h1>Chess Elo across age, period and cohort: Decline after 40</h1>
+<h1>Decline after 40: supplementary materials</h1>
 <div class="byline">FIDE standard ratings, 2005&ndash;2026 &middot; within-player annual changes, ages 40&ndash;89 &middot; draft of 25 December 2026</div>
-<div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><strong>Decline after 40</strong><a href="rapid_blitz.html">Rapid and blitz</a><a href="move_quality_design.html">Move quality</a></div>
+<div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline_main.html">Decline after 40</a><strong>Supplement</strong><a href="rapid_blitz.html">Rapid and blitz</a><a href="move_quality_design.html">Move quality</a></div>
+
+<div class="note" id="guide">
+<p><strong>Three documents, in reading order</strong></p>
+<ol>
+  <li><a href="decline_main.html">Main document</a>: the question, the main results and the conclusions, for five European federations and for all federations together. Start here.</li>
+  <li><strong>Supplement</strong> (you are here): every method, result and check, with worked examples. Look things up here; the main document links to the right section.</li>
+  <li><a href="rapid_blitz.html">Rapid and blitz</a>: the same questions for the faster games, compared with standard.</li>
+</ol>
+<p>Each result on standard ratings is explained once, in the supplement, and quoted in the main document. The other pages linked above are background.</p>
+</div>
 
 <nav>
 <strong>Contents</strong>
@@ -43,7 +53,7 @@
 <div class="note">
 <p><strong>In short.</strong> After 40, players lose rating faster and faster. There is no sign that later generations lose it more slowly. At 70 they lose it faster than their own 40s would suggest: clearly so in all federations together and in Germany. In Spain it depends on the sample. In France, Russia and the Czech Republic the difference is within the noise once rating and entry into the lists are controlled.</p>
 </div>
-<p>This is the complete report on standard ratings: every method and every result is explained here once. <a href="reves.html">REVES 2027</a> is the short version for five European federations and takes its figures from here. Sections 11 and 12 cover those five federations, plus all federations together where stated. Terms such as cohort, annual change and rating drift are explained with examples in <a href="#terms">section 2.1</a>.</p>
+<p>Sections 2 to 10 cover nine federations and all federations together. Sections 11 and 12 cover the five European federations of the <a href="decline_main.html">main document</a>, plus all federations together where stated. Terms such as cohort, annual change and rating drift are explained with examples in <a href="#terms">section 2.1</a>.</p>
 
 <h4>Level: how high each generation is</h4>
 <ul>
@@ -970,7 +980,7 @@
 <tr><td>Rating threshold (Figure 17) and summary of samples (Figure 24)</td><td><code>Rscript R/plot_reves_selection.R</code>, <code>Rscript R/plot_reves_sensitivity.R</code></td><td><code>plots/reves_{selection,sensitivity}.png</code>, <code>intermediate/reves_{selection,sensitivity}_*.csv</code></td></tr>
 <tr><td>Other reference ages (section 11.5, Figure 25)</td><td><code>Rscript R/fit_decline40.R feds=ESP,GER,FRA,RUS,CZE pooled=0 write=0 dump=data/anchor_none</code> and its variants (listed in the script), then <code>Rscript R/plot_reves_anchor.R</code></td><td><code>plots/reves_anchor.png</code>, <code>intermediate/reves_anchor.csv</code></td></tr>
 <tr><td>Weights for dropout and entry (section 12, Figure 26)</td><td><code>Rscript R/fit_selection_models.R set=knots</code>, then <code>set=ESP,GER,FRA,RUS,CZE</code> (can be split and run side by side) and <code>set=returners</code>; <code>Rscript R/fit_selection_levels.R</code>; <code>Rscript R/plot_reves_selection_models.R</code></td><td><code>data/selection_*.csv</code>, <code>intermediate/reves_selmodel_*.csv</code>, <code>plots/reves_selection_models.png</code></td></tr>
-<tr><td>Five-country versions of the figures (sections 11 and <a href="reves.html">REVES 2027</a>)</td><td><code>DECLINE_FEDS=ESP,GER,FRA,RUS,CZE PLOT_TAG=_reves Rscript R/&lt;script&gt;.R</code></td><td><code>plots/*_reves*.png</code></td></tr>
+<tr><td>Five-country versions of the figures (section 11 and the <a href="decline_main.html">main document</a>)</td><td><code>DECLINE_FEDS=ESP,GER,FRA,RUS,CZE PLOT_TAG=_reves Rscript R/&lt;script&gt;.R</code></td><td><code>plots/*_reves*.png</code></td></tr>
 </tbody></table></div>
 <p>With <code>DECLINE_FEDS</code> set, the plot scripts also rewrite their tables in <code>intermediate/</code> for those federations only. Restore the nine-country tables with <code>git checkout -- intermediate/</code> or run the scripts again without the variable.</p>
 <p>All numbers in this document come from these outputs: the tables in sections 5 and 8 from <code>data/decline40_effects.csv</code>, section 6.2&ndash;6.3 from <code>data/decline40_effects_{lag,base}.csv</code>, the raw band means in section 2 from <code>intermediate/decline_cohort_cells.csv</code>. The mean ratings in section 6.1 are from the active panel (first list of 2006, 2015 and 2025, reform undone). Section 7 is from <code>data/decline40_effects_{entry,lag_entry,r2000,r2200}.csv</code> and <code>intermediate/decline_entry_by_cohort.csv</code>. Section 9 is from <code>intermediate/decline40_fe_summary.csv</code>; section 10 from <code>intermediate/decline_lexis_cohort.csv</code>. Section 11 is from <code>intermediate/reves_{selection,sensitivity,anchor}*.csv</code> and section 12 from <code>intermediate/reves_selmodel_*.csv</code>.</p>

@@ -1,4 +1,4 @@
-# Descriptive overview of the five federations of the REVES 2027 abstract (docs/reves.html, section 3, and docs/decline.html, section 6.1):
+# Descriptive overview of the five federations of the REVES 2027 abstract (docs/decline_main.html, section 3, and docs/decline_sm.html, section 6.1):
 #   plots/reves_lexis_players.png   active players by age and year (Lexis surface), one panel per country
 #   plots/reves_lexis_elo.png       mean Elo of active players by age and year, one panel per country
 #   plots/reves_age_composition.png share of active players in four age groups by year, per country

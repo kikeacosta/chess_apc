@@ -1,4 +1,4 @@
-# Sensitivity of the REVES cohort result to the reference ages (docs/decline.html, section 11.5). anchor40 assumes no
+# Sensitivity of the REVES cohort result to the reference ages (docs/decline_sm.html, section 11.5). anchor40 assumes no
 # cohort change in the annual rate at 40-49. A different reference band only shifts the curve k(age) by a constant, so
 # it changes the level of the cohort gap at 70 but not its shape. Computed from the replicates of R/fit_decline40.R:
 #   gap    k(70) minus the mean of k over the band (weighted by annual changes, as in the main fit)

@@ -1,4 +1,4 @@
-# Two checks behind section 4.1 of docs/decline.html (mean Elo by birth cohort), standard ratings, January lists 2005-2026,
+# Two checks behind section 4.1 of docs/decline_sm.html (mean Elo by birth cohort), standard ratings, January lists 2005-2026,
 # active players, 2024 reform undone.
 #   change mean within-player annual change by age, 8-89, all federations and Spain: where the change turns negative
 #   young  Spain, born 1990s-2010s: mean Elo of the cohort by year, mean change of those already listed, and number and

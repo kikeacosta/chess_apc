@@ -1,5 +1,5 @@
 # Models of dropout and of entry into the lists, and what they do to the cohort change in the annual Elo change
-# after 40 (docs/decline.html, section 12). The outcome model is that of R/fit_decline40.R (same basis, shocks and
+# after 40 (docs/decline_sm.html, section 12). The outcome model is that of R/fit_decline40.R (same basis, shocks and
 # controls, taken from that file); only the weights change.
 #
 # Dropout. At risk: active in the January list of t-1, aged 40-89. Observed (obs = 1): active also in the list of
@@ -25,7 +25,7 @@
 # Uncertainty: Poisson bootstrap over players; dropout logits updated in each replicate by one Newton step, entropy
 #   balancing solved again. part=1,2,... runs B replicates each with its own seed, to run them side by side;
 #   the parts are joined by set=<group> combine=<number of parts>. skip=entry_age,... leaves variants out.
-#   docs/decline.html uses the five countries only. set=Pooled also works but takes 6 GB: run it alone, e.g. with skip=entry_age,entry_rating,entry_drop B=60.
+#   docs/decline_sm.html uses the five countries only. set=Pooled also works but takes 6 GB: run it alone, e.g. with skip=entry_age,entry_rating,entry_drop B=60.
 #
 # Output: data/selection_{effects,weights,balance,dropout}_<group>.csv, data/selection_returners.csv (set=returners)
 # Usage: Rscript R/fit_selection_models.R set=knots (first, once) | set=ESP,GER | set=returners [B=100] [seed=1] [cut=0.01]

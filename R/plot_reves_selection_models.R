@@ -1,4 +1,4 @@
-# Dropout and entry models of R/fit_selection_models.R and R/fit_selection_levels.R (docs/decline.html, section 12):
+# Dropout and entry models of R/fit_selection_models.R and R/fit_selection_levels.R (docs/decline_sm.html, section 12):
 #   A  cohort change in the annual rate at 70 (beyond the gap at 40-49), unweighted and under each set of weights
 #   B  how much entry differs between cohorts at the same age (60-74), before and after the entry weights
 #   C  the cohort change at 70 if those who drop out had hidden losses that grow by x Elo/yr per decade of birth
