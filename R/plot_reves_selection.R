@@ -1,5 +1,5 @@
 # Which rating threshold deals best with changing selection into the lists? Compares sample definitions
-# for the REVES decline analysis (docs/decline_sm.html, section 11.1; the gaps in levels of A also in section 4.1): no threshold, 2000+, 2200+ (rating on the
+# for the REVES decline analysis (docs/decline_sm.html, section 10.1; the gaps in levels of A also in section 4.1): no threshold, 2000+, 2200+ (rating on the
 # earlier list of each change) and "entered at 2000+" (the entry rule of R/fit_decline40.R sel=r2000).
 #   A  same-age gap in mean Elo between birth cohorts under several sample definitions (levels). A cohort
 #      pattern that shrinks when weaker entrants are kept out is composition, not behaviour.
