@@ -1,62 +1,125 @@
-"""Evaluate the panel games with Stockfish at fixed nodes, saving 25 games per file.
+"""Evaluate the panel games with Stockfish on a small fixed budget, last position first.
 
-Usage:  python py/mq_panel_eval.py ROOT NODES [--workers 6] [--first N] [--max-hours H] [--check]
-Input   ROOT/data/move_quality_panel/games.csv.gz   (py/mq_panel_games.py), evaluated in file order
-Output  ROOT/data/move_quality_panel/evals_<NODES>/batch_NNNNN.csv.gz   one row per position, columns
-        as in py/mq_eval.py
+Usage:  python py/mq_panel_eval.py ROOT [NODES=1000] [--workers 6] [--first N] [--max-hours H]
+Input   ROOT/data/move_quality_panel/moves/batch_NNNNN.csv.gz   (py/mq_panel_games.py), 200 games each,
+        in the frozen order
+Output  ROOT/data/move_quality_panel/evals_<NODES>_back/batch_NNNNN.csv.gz   one row per game:
+        game_id, first_ply, evals, best   (both lists run forward, one entry per position)
+          evals  centipawns for White; "#3" / "#-3" = mate for White / Black; the result if the game is over
+          best   the engine's move, "=" when it is the move played, "-" if the game is over
 
---first N   only the first N games of the order; --check = the 500 check games (the first 500)
-Finished batches are skipped, so the run can be stopped at any time and restarted with the same
-command; at most the batches in progress are lost. To stop cleanly, create a file named STOP in
-the output folder: each worker finishes its batch first. The file is removed at the next start.
+Each game starts from an empty hash table and is searched from its last position back to the first. The
+engine then already knows what followed a move when it judges the position before it, so a game evaluated
+at 1,000 nodes says about 90% of what it says at 25,000 (docs/move_quality_design.html). One single-threaded
+engine per worker and fixed nodes: results do not depend on the machine or its load.
+
+Finished batches are skipped, so the run can be stopped at any time and restarted with the same command.
+To stop cleanly, create a file named STOP in the output folder: each worker finishes its batch first. The
+file is removed at the next start.
 """
-import argparse, csv, gzip, io, os, time
+import argparse, csv, gzip, io, os, subprocess, time
 from multiprocessing import Pool
 from pathlib import Path
-import chess
-import mq_eval as e
 
-SIZE = 25
+SIZE = 200                      # games per batch, as written by py/mq_panel_games.py
+FIRST_PLY, LAST_PLY = 18, 200   # half-moves already played before the position
+
+
+class Engine:
+    """Stockfish over a plain pipe. python-chess would parse every info line, which costs as much as a
+    search this short."""
+    def __init__(self, exe, nodes):
+        self.p = subprocess.Popen([exe], stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0,
+                                  creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))
+        self.out, self.nodes = io.BufferedReader(self.p.stdout, 1 << 16), nodes
+        self.send("uci\nsetoption name Threads value 1\nsetoption name Hash value 4\n"); self.ready()
+
+    def send(self, text):
+        self.p.stdin.write(text.encode())
+
+    def line(self):
+        x = self.out.readline()
+        if not x:
+            raise RuntimeError("the engine stopped")
+        return x
+
+    def ready(self):
+        self.send("isready\n")
+        while self.line().strip() != b"readyok":
+            pass
+
+    def search(self, moves):
+        """(score for the side to move as [b"cp" or b"mate", value], best move)"""
+        self.send(f"position startpos moves {moves}\ngo nodes {self.nodes}\n")
+        info = None
+        while True:
+            x = self.line()
+            if x.startswith(b"bestmove"):
+                return info.split(b" score ", 1)[1].split(None, 2)[:2], x.split()[1].decode()
+            if b" score " in x:
+                info = x
+
+    def game(self, moves, over):
+        """Evaluations and engine moves of one game, in the order played."""
+        self.send("ucinewgame\n"); self.ready()
+        evals, best = [], []
+        for ply in range(min(len(moves), LAST_PLY), FIRST_PLY - 1, -1):
+            if ply == len(moves) and over:
+                evals.append(over); best.append("-"); continue
+            (kind, v), b = self.search(" ".join(moves[:ply]))
+            v = int(v) if ply % 2 == 0 else -int(v)
+            evals.append(str(v) if kind == b"cp" else f"#{v}")
+            best.append("=" if ply < len(moves) and b == moves[ply] else b)
+        return " ".join(reversed(evals)), " ".join(reversed(best)), len(evals)
+
+
+def init(exe, nodes):
+    global ENG, START
+    START = (exe, nodes); ENG = Engine(*START)
 
 
 def batch(job):
-    out, b, games, stop_at = Path(job[0]), *job[1:]
-    if time.time() > stop_at or (out / "STOP").exists():
-        return b, 0, 0, 0, 0.0, os.getpid(), e.engine_pid()
-    cpu0, rows, nodes = e.cpu_seconds(e.engine_pid()), [], 0
-    for gid, moves in games:
-        r, n = e.positions(gid, chess.Board(), [chess.Move.from_uci(m) for m in moves.split()])
-        rows += r; nodes += n
-    buf = io.StringIO(newline=""); w = csv.DictWriter(buf, rows[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(rows)
-    tmp = out / f"batch_{b:05d}.tmp"
-    tmp.write_bytes(gzip.compress(buf.getvalue().encode())); os.replace(tmp, out / f"batch_{b:05d}.csv.gz")
-    return b, len(games), len(rows), nodes, e.cpu_seconds(e.engine_pid()) - cpu0, os.getpid(), e.engine_pid()
+    global ENG
+    src, dst, stop_at = job
+    if time.time() > stop_at or (dst.parent / "STOP").exists():
+        return 0, 0, []
+    buf, games, pos, failed = io.StringIO(newline=""), 0, 0, []
+    w = csv.writer(buf, lineterminator="\n"); w.writerow(["game_id", "first_ply", "evals", "best"])
+    with gzip.open(src, "rt", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            try:
+                evals, best, n = ENG.game(r["moves"].split(), r["over"])
+            except (RuntimeError, OSError):   # the engine quit on this game: leave it out, go on with a new one
+                failed.append(r["game_id"]); ENG.p.kill(); ENG = Engine(*START); continue
+            w.writerow([r["game_id"], FIRST_PLY, evals, best]); games += 1; pos += n
+    tmp = dst.with_suffix(".tmp")
+    tmp.write_bytes(gzip.compress(buf.getvalue().encode())); os.replace(tmp, dst)
+    return games, pos, failed
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("root", type=Path); ap.add_argument("nodes", type=int)
+    ap.add_argument("root", type=Path); ap.add_argument("nodes", type=int, nargs="?", default=1000)
     ap.add_argument("--workers", type=int, default=6); ap.add_argument("--first", type=int, default=10**9)
-    ap.add_argument("--max-hours", type=float, default=1e6); ap.add_argument("--check", action="store_true")
+    ap.add_argument("--max-hours", type=float, default=1e6)
     a = ap.parse_args(); d = a.root / "data/move_quality_panel"
-    out = d / f"evals_{a.nodes}"; out.mkdir(exist_ok=True); (out / "STOP").unlink(missing_ok=True)
-    todo = {}
-    for r in csv.DictReader(gzip.open(d / "games.csv.gz", "rt", encoding="utf-8", newline="")):
-        o = int(r["order"])                       # batches follow the frozen order, whatever was dropped
-        if o <= (500 if a.check else a.first):
-            todo.setdefault((o - 1) // SIZE + 1, []).append((r["game_id"], r["moves"]))
-    todo = {b: g for b, g in todo.items() if not (out / f"batch_{b:05d}.csv.gz").exists()}
-    total = sum(map(len, todo.values())); print(f"{total} games to evaluate in {len(todo)} batches", flush=True)
+    out = d / f"evals_{a.nodes}_back"; out.mkdir(exist_ok=True); (out / "STOP").unlink(missing_ok=True)
+    src = [f for f in sorted((d / "moves").glob("batch_*.csv.gz")) if (int(f.name[6:11]) - 1) * SIZE < a.first]
+    todo = [f for f in src if not (out / f.name).exists()]
+    print(f"{len(todo)} of {len(src)} batches to evaluate, about {SIZE} games each", flush=True)
     exe = next((a.root / "raw/tools/stockfish19").rglob("*.exe"))
-    p = Pool(a.workers, e.init, (str(exe), a.nodes, str(out))); t0 = last = time.time()
-    games = pos = nodes = cpu = 0; pids = set()
-    for b, g, k, n, c, *pid in p.imap_unordered(batch, [(str(out), b, g, t0 + a.max_hours * 3600) for b, g in sorted(todo.items())]):
-        pids.update(pid); games += g; pos += k; nodes += n; cpu += c
-        if g and (time.time() - last > 600 or len(todo) <= 40):
-            last = time.time(); s = last - t0
-            print(f"{games}/{total} games, {pos} positions, {s / 3600:.2f} h, {s / games:.2f} s per game, "
-                  f"about {(total - games) * s / games / 3600:.1f} h left", flush=True)
-    s = time.time() - t0
-    print(f"END {games}/{total} games, {pos} positions, {nodes / 1e6:.0f}M nodes, {s / 60:.1f} min, "
-          f"{s / max(games, 1):.2f} s per game, {nodes / max(cpu, 1e-9) / 1e6:.3f} Mnodes per CPU second", flush=True)
-    e.end_run(pids)
+    t0 = last = time.time(); done = games = pos = 0; lost = []
+    with Pool(a.workers, init, (str(exe), a.nodes)) as p:
+        for g, n, failed in p.imap_unordered(batch, [(f, out / f.name, t0 + a.max_hours * 3600) for f in todo]):
+            done += g > 0; games += g; pos += n; lost += failed
+            if failed:
+                print("the engine quit on games", *failed, flush=True)
+            if len(lost) > 100:
+                raise SystemExit("the engine quit on more than 100 games: check it before going on")
+            if g and (time.time() - last > 300 or len(todo) <= 40):
+                last = time.time(); s = last - t0
+                print(f"{done}/{len(todo)} batches, {games} games, {s / 3600:.2f} h, {games / s:.1f} games/s, "
+                      f"about {(len(todo) - done) * s / done / 3600:.1f} h left", flush=True)
+        s = time.time() - t0
+        print(f"END {done}/{len(todo)} batches, {games} games, {pos} positions, {s / 60:.1f} min, "
+              f"{games / s:.1f} games/s, {pos / s:.0f} positions/s, {len(lost)} games left out", flush=True)

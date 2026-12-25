@@ -1,17 +1,22 @@
 """Moves of the panel games, checked for legality, and where each game leaves opening theory.
 
-Usage:  python py/mq_panel_games.py ROOT [--workers 6]
-Input   ROOT/data/move_quality_panel/{sample,reference}.csv.gz  (R/mq_panel_sample.R)
+Usage:  python py/mq_panel_games.py ROOT [--workers 6] [--first N] [--out moves]
+Input   ROOT/data/move_quality_panel/{sample,extension,reference}.csv.gz  (R/mq_panel_sample.R and
+        R/mq_panel_extend.R; the extension is optional)
         ROOT/raw/twic/twicNNNNg.zip
-Output  ROOT/data/move_quality_panel/games.csv.gz   order, check, game_id, n_ply, theory_ply, moves (UCI)
-        ROOT/data/move_quality_panel/dropped.csv    games not found or with an illegal move
+Output  ROOT/data/move_quality_panel/moves/batch_NNNNN.csv.gz   order, game_id, n_ply, theory_ply, over
+        (result if the game ends on the board), moves (UCI); 200 games per file, in the frozen order
+        ROOT/data/move_quality_panel/moves/dropped.csv          games not found or with an illegal move
 
 theory_ply = first position (number of half-moves played, 10 or more) that occurs in fewer than
 5 reference games other than the game itself. The reference has the same number of games from every
 year, so the filter is equally strict in 2012 and 2026. A position is identified by the moves
 each side has played, in any order, which also catches transpositions.
+
+Two passes over the zips: the first counts the positions of the reference games and keeps only the
+known ones, the second replays the panel games. Only the moves of the panel games stay in memory.
 """
-import argparse, csv, gzip, hashlib, re, time, zipfile
+import argparse, csv, ctypes, gzip, hashlib, io, os, re, time, zipfile
 from array import array
 from collections import Counter, defaultdict
 from functools import lru_cache
@@ -19,12 +24,16 @@ from multiprocessing import Pool
 from pathlib import Path
 import chess
 
-LO, HI, KNOWN = 10, 60, 5
-KEY = ("white", "black", "round", "event")
+LO, HI, KNOWN, SIZE = 10, 60, 5, 200
+GAME = re.compile(r"(?=^\[Event )", re.M)
+TAG = re.compile(r'^\s*\[(White|Black|Round|Event|Result|FEN) "(.*)"\]\s*$', re.M)
+TAGS = re.compile(r"^\s*\[.*\]\s*$", re.M)
+NOISE, VARIATION, NUMBER = re.compile(r"\{[^}]*\}|;[^\n]*|\$\d+"), re.compile(r"\([^()]*\)"), re.compile(r"\b\d+\.+")
+END = {"1-0", "0-1", "1/2-1/2", "*"}
 
 
 def norm(s):
-    return re.sub(r"\s+", " ", (s or "").replace("\ufffd", "?")).strip()
+    return " ".join((s or "").replace("\ufffd", "?").split())
 
 
 @lru_cache(maxsize=None)
@@ -33,88 +42,140 @@ def h(side, san):
 
 
 def tokens(text):
-    text = re.sub(r"\{[^}]*\}|;[^\n]*|\$\d+", " ", text)
+    text = NOISE.sub(" ", text)
     while "(" in text:
-        new = re.sub(r"\([^()]*\)", " ", text)
+        new = VARIATION.sub(" ", text)
         if new == text:
             break
         text = new
     out = []
-    for t in text.split():
-        t = re.sub(r"^\d+\.+", "", t).rstrip("+#!?")
-        if t in ("1-0", "0-1", "1/2-1/2", "*"):
+    for t in NUMBER.sub(" ", text).split():
+        t = t.rstrip("+#!?")
+        if t in END:
             break
         if t:
-            out.append(t.replace("0-0-0", "O-O-O").replace("0-0", "O-O"))
+            out.append(t.replace("0-0-0", "O-O-O").replace("0-0", "O-O") if t[0] == "0" else t)
     return out
 
 
-def issue(job):
-    root, n, want = job          # want: key -> [(game_id, result, in_sample, in_reference)]
+def hashes(san):
+    """One hash per position from half-move LO to HI: the sum of the hashes of the moves played"""
+    x, out = 0, []
+    for i, m in enumerate(san[:HI]):
+        x = (x + h(i % 2, m)) & 0xFFFFFFFFFFFFFFFF
+        if i + 1 >= LO:
+            out.append(x)
+    return out
+
+
+def found(root, n, rows):
+    """{game_id: (order, starts from a given position?, movetext)}. A game printed twice in an issue counts
+    once, with its last text. `rows` = lines of game_id, order, result, white, black, round, event"""
+    want, seen = defaultdict(list), {}
+    for r in rows.split("\n"):
+        gid, order, result, *key = r.split("\t")
+        want[tuple(key)].append((gid, int(order), result))
     z = zipfile.ZipFile(Path(root) / f"raw/twic/twic{n}g.zip")
     txt = z.read(next(x for x in z.namelist() if x.lower().endswith(".pgn"))).decode("utf-8", errors="replace")
-    games, cols, seen = {}, defaultdict(lambda: array("Q")), {}
-    for chunk in re.split(r"(?=^\[Event )", txt.replace("\r\n", "\n"), flags=re.M):
-        tag = {k: norm(v) for k, v in re.findall(r'^\s*\[(\w+) "(.*)"\]\s*$', chunk, flags=re.M)}
-        for gid, result, s, r in want.get(tuple(tag.get(x, "") for x in ("White", "Black", "Round", "Event")), ()):
-            if tag.get("Result") == result:
-                seen[gid] = (s, r, "FEN" in tag, re.sub(r"^\s*\[.*\]\s*$", "", chunk, flags=re.M))
-    for gid, (s, r, fen, body) in seen.items():
-        san, x, hs = tokens(body), 0, array("Q")
-        for i, m in enumerate(san[:HI]):
-            x = (x + h(i % 2, m)) & 0xFFFFFFFFFFFFFFFF
-            if i + 1 >= LO:
-                hs.append(x)
-        if r:
-            for k, v in enumerate(hs):
-                cols[k].append(v)
-        if s:
-            board, uci, err = chess.Board(), [], "starts from a set position" if fen else ""
-            try:
-                for m in san if not fen else []:
-                    uci.append(board.push_san(m).uci())
-            except ValueError as e:
-                err = f"half-move {len(uci) + 1}: {e}"[:80]
-            games[gid] = (" ".join(uci), len(uci), err, hs, r)
-    return games, dict(cols)
+    for chunk in GAME.split(txt.replace("\r\n", "\n")):
+        tag = dict(TAG.findall(chunk))
+        for gid, order, result in want.get(tuple(norm(tag.get(x)) for x in ("White", "Black", "Round", "Event")), ()):
+            if norm(tag.get("Result")) == result:
+                seen[gid] = (order, "FEN" in tag, TAGS.sub("", chunk))
+    return seen, [(o, g, "not found") for v in want.values() for g, o, _ in v if g not in seen]
+
+
+def reference(job):
+    """Pass 1: one array of position hashes per half-move, and the number of games read"""
+    cols, (seen, _) = defaultdict(lambda: array("Q")), found(*job)
+    for _, _, body in seen.values():
+        for k, v in enumerate(hashes(tokens(body))):
+            cols[k].append(v)
+    return dict(cols), len(seen)
+
+
+def low_priority():
+    if os.name == "nt":
+        ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1), 0x00004000)   # below normal
+
+
+def init(known, inref):
+    global KNOWN_POS, INREF
+    KNOWN_POS, INREF = known, inref; low_priority()
+
+
+def panel(job):
+    """Pass 2: games of one TWIC issue as (order, game_id, n_ply, theory_ply, over, moves), and the dropped"""
+    out, (seen, bad) = [], found(*job)
+    for gid, (order, fen, body) in seen.items():
+        if fen:
+            bad.append((order, gid, "starts from a set position")); continue
+        san, board, uci = tokens(body), chess.Board(), []
+        try:
+            for m in san:
+                x = board.push_san(m)
+                if not x:                    # "--": TWIC lacks a move, and Stockfish quits on it
+                    raise ValueError("move missing")
+                uci.append(x.uci())
+        except ValueError as e:
+            bad.append((order, gid, f"half-move {len(uci) + 1}: {e}"[:80])); continue
+        theory, hs = HI, hashes(san)
+        for k in range(HI - LO + 1):
+            if k >= len(hs) or KNOWN_POS[k].get(hs[k], 0) - (gid in INREF) < KNOWN:
+                theory = LO + k; break
+        out.append((order, gid, len(uci), theory, board.result() if board.is_game_over() else "", " ".join(uci)))
+    return out, bad
+
+
+def by_issue(root, files, first=10**9):
+    """One job per TWIC issue. Games travel as text: a dictionary per game would take over 1 GB."""
+    want = defaultdict(list)
+    for f in files:
+        with gzip.open(f, "rt", encoding="utf-8", newline="") as x:
+            for r in csv.DictReader(x):
+                if int(r.get("order") or 0) > first:
+                    break
+                want[int(r["issue"])].append("\t".join([r["game_id"], r.get("order") or "0", r["result"],
+                                                        *(norm(r[k]) for k in ("white", "black", "round", "event"))]))
+    return [(str(root), n, "\n".join(want.pop(n))) for n in sorted(want)]
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("root", type=Path); ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--first", type=int, default=10**9); ap.add_argument("--out", default="moves")
     a = ap.parse_args(); d = a.root / "data/move_quality_panel"; t0 = time.time()
-    read = lambda f: list(csv.DictReader(gzip.open(d / f, "rt", encoding="utf-8", newline="")))
-    sample, ref = read("sample.csv.gz"), read("reference.csv.gz")
-    inref = {r["game_id"] for r in ref}; insample = {r["game_id"] for r in sample}
-    want = defaultdict(lambda: defaultdict(list))
-    for r in sample + [r for r in ref if r["game_id"] not in insample]:
-        g = r["game_id"]
-        want[int(r["issue"])][tuple(norm(r[k]) for k in KEY)].append((g, r["result"], g in insample, g in inref))
-    games, cols = {}, defaultdict(lambda: array("Q"))
-    with Pool(a.workers) as p:
-        for g, c in p.imap_unordered(issue, [(str(a.root), n, dict(w)) for n, w in sorted(want.items())], chunksize=4):
-            games.update(g)
+    out = d / a.out; out.mkdir(exist_ok=True)
+
+    jobs = by_issue(a.root, [d / "reference.csv.gz"])
+    inref = frozenset(r.split("\t", 1)[0] for j in jobs for r in j[2].split("\n"))
+    cols, n = defaultdict(lambda: array("Q")), 0
+    with Pool(a.workers, low_priority) as p:
+        for c, m in p.imap_unordered(reference, jobs, chunksize=4):
+            n += m
             for k, v in c.items():
                 cols[k].extend(v)
-    print(f"{len(cols[0])} of {len(ref)} reference games read, {time.time() - t0:.0f}s", flush=True)
-    theory, active = {}, {g: v for g, v in games.items() if not v[2]}
-    for k in range(HI - LO + 1):
-        n = Counter(cols.get(k, ()))
-        for g in [g for g, v in active.items() if k >= len(v[3]) or n[v[3][k]] - v[4] < KNOWN]:
-            theory[g] = LO + k; del active[g]
-    theory.update({g: HI for g in active})
-    bad, ok, year = [], 0, defaultdict(list)
-    with gzip.open(d / "games.csv.gz", "wt", encoding="utf-8", newline="") as f:
-        w = csv.writer(f); w.writerow(["order", "check", "game_id", "n_ply", "theory_ply", "moves"])
-        for r in sample:
-            g = games.get(r["game_id"])
-            if g is None or g[2]:
-                bad.append([r["order"], r["game_id"], r["issue"], g[2] if g else "not found"]); continue
-            w.writerow([r["order"], r["check"], r["game_id"], g[1], theory[r["game_id"]], g[0]]); ok += 1
-            year[r["year"]].append((theory[r["game_id"]], abs((g[1] + 1) // 2 - int(r["n_moves"])) > 1))
-    with open(d / "dropped.csv", "w", encoding="utf-8", newline="") as f:
-        csv.writer(f).writerows([["order", "game_id", "issue", "reason"]] + bad)
-    print(f"END {ok} games written, {len(bad)} dropped, {time.time() - t0:.0f}s; reasons:", Counter(b[3].split(":")[0].split(" ")[0] for b in bad))
-    for y in sorted(year):
-        v = [x[0] for x in year[y]]
-        print(y, f"{len(v)} games, leave theory after {sum(v) / len(v) / 2:.1f} moves on average, "
-                 f"{100 * sum(x > 18 for x in v) / len(v):.0f}% after move 9; {sum(x[1] for x in year[y])} with a different length than twic_games")
+    # One half-move at a time: counting all of them together takes several GB.
+    known = [{x: c for x, c in Counter(cols.pop(k, ())).items() if c >= KNOWN} for k in range(HI - LO + 1)]
+    print(f"{n} of {len(inref)} reference games read, {sum(map(len, known))} known positions, {time.time() - t0:.0f}s", flush=True)
+
+    jobs = by_issue(a.root, [f for f in (d / "sample.csv.gz", d / "extension.csv.gz") if f.exists()], a.first)
+    size = Counter((int(r.split("\t", 2)[1]) - 1) // SIZE + 1 for j in jobs for r in j[2].split("\n"))
+    waiting, dropped, ok = defaultdict(list), [], 0       # games wait only until their batch is complete
+    with Pool(a.workers, init, (known, inref)) as p:
+        for games, bad in p.imap_unordered(panel, jobs, chunksize=4):
+            dropped += bad; touched = set()
+            for g in games:
+                b = (g[0] - 1) // SIZE + 1; waiting[b].append(g); touched.add(b)
+            for g in bad:
+                b = (g[0] - 1) // SIZE + 1; size[b] -= 1; touched.add(b)
+            for b in touched:
+                if len(waiting[b]) == size[b]:
+                    rows = sorted(waiting.pop(b)); ok += len(rows)
+                    buf = io.StringIO(newline=""); w = csv.writer(buf, lineterminator="\n")
+                    w.writerow(["order", "game_id", "n_ply", "theory_ply", "over", "moves"]); w.writerows(rows)
+                    (out / f"batch_{b:05d}.csv.gz").write_bytes(gzip.compress(buf.getvalue().encode(), 6))
+    assert not waiting, f"{len(waiting)} batches incomplete"
+    with open(out / "dropped.csv", "w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows([["order", "game_id", "reason"]] + sorted(dropped))
+    print(f"END {ok} games in {len(size)} batches, {len(dropped)} dropped, {time.time() - t0:.0f}s; reasons:",
+          Counter(x[2].split(":")[0].split(" ")[0] for x in dropped))

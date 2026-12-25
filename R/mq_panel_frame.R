@@ -1,6 +1,6 @@
 # Move-quality panel: the eligible games, the qualifying players and the rule that
-# picks games. Sourced by R/mq_panel_design.R (precision of each option) and
-# R/mq_panel_sample.R (the sample itself), so both use exactly the same draw.
+# picks games. Sourced by R/mq_panel_design.R and R/mq_panel_size.R (precision), and by
+# R/mq_panel_sample.R and R/mq_panel_extend.R (the games), so all use exactly the same draw.
 # Needs `root` (project root). Do not change the order of the random draws below.
 g <- setDT(read_parquet(file.path(root, "data/twic_games.parquet"),
   col_select = c("game_id", "date", "tc", "online", "white_fide_id", "black_fide_id", "white_elo", "black_elo",

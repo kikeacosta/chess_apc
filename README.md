@@ -134,8 +134,10 @@ Source: escacs.cat archive (`raw/fce/`): 2–3 lists/year 2004–2014, monthly f
 ### Move quality (in progress)
 | Script | Output |
 |---|---|
-| `Rscript R/mq_panel_design.R`, then `Rscript R/mq_panel_sample.R` | Precision of each sampling option (`intermediate/mq_design_*.csv`) and the sample of TWIC games to evaluate; the rule that picks games is in `R/mq_panel_frame.R` |
-| `python py/mq_panel_games.py ROOT`, `python py/mq_panel_eval.py ROOT NODES`, then `Rscript R/mq_panel_loss.R` | Moves of the sampled games, Stockfish evaluation of each position, and expected score lost per player and game (`data/move_quality_panel/`) |
+| `Rscript R/mq_panel_design.R`, `Rscript R/mq_panel_size.R` | Precision of each way of choosing games and of each number of games (`intermediate/mq_design_*.csv`). Both use the model in `R/mq_panel_precision.R` and the draw in `R/mq_panel_frame.R` |
+| `Rscript R/mq_panel_sample.R`, then `Rscript R/mq_panel_extend.R` | Games to evaluate, in a frozen order: first the panel sample (200,000), then every other eligible game (1,058,332). `R/mq_panel_twic.R` leaves out probable rapid games |
+| `python py/mq_panel_games.py ROOT`, then `python py/mq_panel_eval.py ROOT 1000` | Moves of those games, and the Stockfish evaluation of every position at 1,000 nodes (about 15 hours in all; it can be stopped and resumed) |
+| `Rscript R/mq_panel_loss.R ROOT RUN`, then `Rscript R/mq_panel_budget.R` | Expected score lost per player and game (`data/move_quality_panel/loss_<run>.csv.gz`), and whether the small engine budget agrees with 25,000 nodes at every age (`intermediate/mq_budget_check_25000.csv`) |
 | `py/mq_lichess_index.py`, `R/mq_pilot_sample.R`, `py/mq_eval.py`, `R/mq_pilot_compare.R` | Pilot of 200 games: how much the engine budget changes the result |
 
 ### Rapid and blitz
