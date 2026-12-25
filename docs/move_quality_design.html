@@ -146,8 +146,8 @@
 
 <h2 id="run">8. Run plan</h2>
 <ol>
-  <li><strong>Preparation.</strong> Sample drawn and its order fixed, opening filter added, and evaluator saving 25 games per file. The test of all of it on the 500 check games is running (25 December 2026); its results will be added here.</li>
-  <li><strong>First 50,000 games</strong> (about 12 to 16 hours) plus the 500-game check at 1M nodes. Continue only if:
+  <li><strong>Preparation (done).</strong> Sample drawn and its order fixed, opening filter added, evaluator saving 25 games per file, and all of it tested on the 500 check games. All 500 were evaluated with no missing or repeated position, across a deliberate stop and restart. 100 Elo was worth 0.27 points (0.14 needed). The spread around the Elo line was 1.26 points; the spread between a player's own games, which has the 1.4 limit, needs the larger batch. With the laptop in use, each game took 1.4 to 1.7 seconds, against 0.9 in the pilot.</li>
+  <li><strong>First 50,000 games</strong> (about 13 hours with the laptop free, up to 24 while it is in use) plus the 500-game check at 1M nodes. Continue only if:
     <ul>
       <li>the variation between a player's games is 1.4 points or less (1.1 assumed);</li>
       <li>100 Elo is worth at least 0.14 points (0.18 assumed);</li>
@@ -178,7 +178,7 @@
 <tr><td>Budget comparison</td><td><code>Rscript R/mq_pilot_compare.R . 25000 1000000</code></td><td>printed tables, <code>player_games.csv</code>, <code>players.csv</code></td></tr>
 <tr><td>Design options</td><td><code>Rscript R/mq_panel_design.R</code></td><td><code>intermediate/mq_design_*.csv</code></td></tr>
 <tr><td>Panel sample</td><td><code>Rscript R/mq_panel_sample.R</code>, then <code>python py/mq_panel_games.py .</code></td><td><code>data/move_quality_panel/sample.csv.gz</code>, <code>games.csv.gz</code></td></tr>
-<tr><td>Panel evaluation</td><td><code>python py/mq_panel_eval.py . 25000 --first 50000</code></td><td><code>data/move_quality_panel/evals_25000/</code></td></tr>
+<tr><td>Panel evaluation</td><td><code>python py/mq_panel_eval.py . 25000 --first 50000</code>; engine check: <code>python py/mq_panel_eval.py . 1000000 --check --size 5</code></td><td><code>data/move_quality_panel/evals_*/</code></td></tr>
 <tr><td>Loss per player and game, checks</td><td><code>Rscript R/mq_panel_loss.R</code></td><td><code>data/move_quality_panel/player_games_25000.csv.gz</code></td></tr>
 </tbody></table></div>
 

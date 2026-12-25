@@ -1,11 +1,12 @@
 """Evaluate the panel games with Stockfish at fixed nodes, saving 25 games per file.
 
-Usage:  python py/mq_panel_eval.py ROOT NODES [--workers 6] [--first N] [--max-hours H] [--check]
+Usage:  python py/mq_panel_eval.py ROOT NODES [--workers 6] [--first N] [--max-hours H] [--check] [--size 25]
 Input   ROOT/data/move_quality_panel/games.csv.gz   (py/mq_panel_games.py), evaluated in file order
 Output  ROOT/data/move_quality_panel/evals_<NODES>/batch_NNNNN.csv.gz   one row per position, columns
         as in py/mq_eval.py
 
 --first N   only the first N games of the order; --check = the 500 check games (the first 500)
+--size N    games per file. Use 5 for slow runs (1M nodes), and never change it within a folder
 Finished batches are skipped, so the run can be stopped at any time and restarted with the same
 command; at most the batches in progress are lost. To stop cleanly, create a file named STOP in
 the output folder: each worker finishes its batch first. The file is removed at the next start.
@@ -16,7 +17,6 @@ from pathlib import Path
 import chess
 import mq_eval as e
 
-SIZE = 25
 
 
 def batch(job):
@@ -38,13 +38,14 @@ if __name__ == "__main__":
     ap.add_argument("root", type=Path); ap.add_argument("nodes", type=int)
     ap.add_argument("--workers", type=int, default=6); ap.add_argument("--first", type=int, default=10**9)
     ap.add_argument("--max-hours", type=float, default=1e6); ap.add_argument("--check", action="store_true")
+    ap.add_argument("--size", type=int, default=25)
     a = ap.parse_args(); d = a.root / "data/move_quality_panel"
     out = d / f"evals_{a.nodes}"; out.mkdir(exist_ok=True); (out / "STOP").unlink(missing_ok=True)
     todo = {}
     for r in csv.DictReader(gzip.open(d / "games.csv.gz", "rt", encoding="utf-8", newline="")):
         o = int(r["order"])                       # batches follow the frozen order, whatever was dropped
         if o <= (500 if a.check else a.first):
-            todo.setdefault((o - 1) // SIZE + 1, []).append((r["game_id"], r["moves"]))
+            todo.setdefault((o - 1) // a.size + 1, []).append((r["game_id"], r["moves"]))
     todo = {b: g for b, g in todo.items() if not (out / f"batch_{b:05d}.csv.gz").exists()}
     total = sum(map(len, todo.values())); print(f"{total} games to evaluate in {len(todo)} batches", flush=True)
     exe = next((a.root / "raw/tools/stockfish19").rglob("*.exe"))
