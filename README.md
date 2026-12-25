@@ -10,11 +10,12 @@ An age–period–cohort (APC) study of chess ratings. The project:
 | Folder | Content | In git? |
 |---|---|---|
 | `R/` | all scripts (run from the project root) | yes |
+| `py/` | Python scripts of the move-quality study: read the games and run Stockfish | yes |
 | `raw/` | downloaded source files: `olimpbase/`, `fide/` (January lists used by the build), `fide_monthly/` (every other FIDE list, zipped, 2.6 GB), `twic/`, `fce/`, `worldbank/`, `wpp/` (≈5 GB in all) | no — re-download, see Sources |
 | `data/` | the built database and model results (`.csv.gz` / `.parquet` / `.csv`, ≈220 MB) | no — rebuild with the scripts |
 | `intermediate/` | small CSV tables behind the descriptive plots (counts, Lexis matrices, age distributions) | yes |
 | `plots/` | figures (`.png`) | yes |
-| `docs/` | write-up as HTML pages: `data.html` (sources, database, samples, data challenges) and one page per analysis with its methods and results: `descriptive.html`, `apc.html`, `games.html`, `countries.html`, `decline.html` (standard ratings: main results, terms and full methods), `rapid_blitz.html` (its companion for rapid and blitz, compared with standard), and `reves.html` (the REVES 2027 abstract developed for five European federations) | yes |
+| `docs/` | write-up as HTML pages: `data.html` (sources, database, samples, data challenges) and one page per analysis with its methods and results: `descriptive.html`, `apc.html`, `games.html`, `countries.html`, `decline.html` (standard ratings: main results, terms and full methods), `rapid_blitz.html` (its companion for rapid and blitz, compared with standard), `move_quality_design.html` (sampling design for scoring games with an engine; no results yet), and `reves.html` (the REVES 2027 abstract developed for five European federations) | yes |
 
 ## Pipeline
 ```
@@ -129,6 +130,13 @@ Source: escacs.cat archive (`raw/fce/`): 2–3 lists/year 2004–2014, monthly f
 | Lexis scripts with `floor=2200` (e.g. `Rscript R/plot_lexis_elo.R 5 floor=2200`) | `lexis*_floor2200.png` (+ CSVs) — the same four Lexis surfaces restricted to ratings >= floor; use a lower `min_n` (5) so women's cells are not blanked |
 | `Rscript R/plot_lexis.R` | `lexis.png` (+ age × year count CSVs) — Lexis surfaces of active players, All / Women / Men side by side, shared colour scale, cohort labels on the edges |
 | `Rscript R/plot_lexis_change.R [k=3] [min_n=20]` | `lexis_change.png` (+ CSVs) — annual change in players, 100·log(N[a,t]/N[a,t−1]), All / Women / Men side by side; counts smoothed over `k` ages, cells < `min_n` blank. Red vertical bands are list artefacts: 2002 (Jan list limited to Elo 2000+), 2009 (drop in active flags), 2022 (COVID-19 inactivity) |
+
+### Move quality (in progress)
+| Script | Output |
+|---|---|
+| `Rscript R/mq_panel_design.R`, then `Rscript R/mq_panel_sample.R` | Precision of each sampling option (`intermediate/mq_design_*.csv`) and the sample of TWIC games to evaluate; the rule that picks games is in `R/mq_panel_frame.R` |
+| `python py/mq_panel_games.py ROOT`, `python py/mq_panel_eval.py ROOT NODES`, then `Rscript R/mq_panel_loss.R` | Moves of the sampled games, Stockfish evaluation of each position, and expected score lost per player and game (`data/move_quality_panel/`) |
+| `py/mq_lichess_index.py`, `R/mq_pilot_sample.R`, `py/mq_eval.py`, `R/mq_pilot_compare.R` | Pilot of 200 games: how much the engine budget changes the result |
 
 ### Rapid and blitz
 Set the environment variable `TIME_CONTROL=rapid`, `blitz` or `standard` (standard ratings from 2013 only, for comparison) before `fit_decline40.R`, `plot_decline40.R`, `fit_apc_fe_spline.R`, `plot_apc_fe.R`, `fit_apc_elo_spline.R`, `plot_apc_models.R` `plot_decline_cohorts.R` or `plot_decline_cohort_level.R`; use `year_min=2013`. Outputs get the suffix `_rapid`, `_blitz` or `_standard13`. Unset, the scripts behave as before. Do not use it with the other scripts: their output names carry no suffix for tables.
