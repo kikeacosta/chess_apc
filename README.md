@@ -15,7 +15,7 @@ An age–period–cohort (APC) study of chess ratings. The project:
 | `data/` | the built database and model results (`.csv.gz` / `.parquet` / `.csv`, ≈220 MB) | no — rebuild with the scripts |
 | `intermediate/` | small CSV tables behind the descriptive plots (counts, Lexis matrices, age distributions) | yes |
 | `plots/` | figures (`.png`) | yes |
-| `docs/` | write-up as HTML pages: `data.html` (sources, database, samples, data challenges) and one page per analysis with its methods and results: `descriptive.html`, `apc.html`, `games.html`, `countries.html`, `move_quality_design.html` (sampling design for scoring games with an engine; no results yet), and three documents on decline after 40, to be read in this order: `decline_main.html` (main document, develops the REVES 2027 abstract: question, main results and conclusions), `decline_sm.html` (supplementary materials on standard ratings: terms, methods, results and every check) and `rapid_blitz.html` (the same questions for rapid and blitz, compared with standard). A changed result goes into `decline_sm.html` or `rapid_blitz.html` first; `decline_main.html` only quotes them | yes |
+| `docs/` | write-up as HTML pages: `data.html` (sources, database, samples, data challenges) and one page per analysis with its methods and results: `descriptive.html`, `apc.html`, `games.html`, `countries.html`, `move_quality_design.html` (sampling design for scoring games with an engine), `move_quality.html` (its preliminary results: decline with age measured by the engine, first 200,000 games), and three documents on decline after 40, to be read in this order: `decline_main.html` (main document, develops the REVES 2027 abstract: question, main results and conclusions), `decline_sm.html` (supplementary materials on standard ratings: terms, methods, results and every check) and `rapid_blitz.html` (the same questions for rapid and blitz, compared with standard). A changed result goes into `decline_sm.html` or `rapid_blitz.html` first; `decline_main.html` only quotes them | yes |
 
 ## Pipeline
 ```
@@ -138,6 +138,8 @@ Source: escacs.cat archive (`raw/fce/`): 2–3 lists/year 2004–2014, monthly f
 | `Rscript R/mq_panel_sample.R`, then `Rscript R/mq_panel_extend.R` | Games to evaluate, in a frozen order: first the panel sample (200,000), then every other eligible game (1,058,332). `R/mq_panel_twic.R` leaves out probable rapid games |
 | `python py/mq_panel_games.py ROOT`, then `python py/mq_panel_eval.py ROOT 1000` | Moves of those games, and the Stockfish evaluation of every position at 1,000 nodes (about 15 hours in all; it can be stopped and resumed) |
 | `Rscript R/mq_panel_loss.R ROOT RUN`, then `Rscript R/mq_panel_budget.R` | Expected score lost per player and game (`data/move_quality_panel/loss_<run>.csv.gz`), and whether the small engine budget agrees with 25,000 nodes at every age (`intermediate/mq_budget_check_25000.csv`) |
+| `Rscript R/mq_panel_age.R ROOT`, then `Rscript R/plot_mq_age.R` | Yearly decline by age band measured by the engine and by the rating of the same players, with every check (`intermediate/mq_age_decline.csv`, `mq_age_curve.csv`, `plots/mq_age.png`) |
+| `Rscript R/mq_panel_nodes.R ROOT` | The same 2,400 games scored with 300 to 25,000 nodes per position (`intermediate/mq_nodes.csv`) |
 | `py/mq_lichess_index.py`, `R/mq_pilot_sample.R`, `py/mq_eval.py`, `R/mq_pilot_compare.R` | Pilot of 200 games: how much the engine budget changes the result |
 
 ### Rapid and blitz

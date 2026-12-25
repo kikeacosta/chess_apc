@@ -1,0 +1,126 @@
+measure,band,decline,se,player_games,players,low,high
+Engine: main,40s,-3.762,0.862,319162,28957,-5.451,-2.073
+Engine: main,50s,-4.89,0.73,319162,28957,-6.32,-3.459
+Engine: main,60s,-6.448,0.904,319162,28957,-8.22,-4.675
+Engine: main,70+,-11.978,1.249,319162,28957,-14.427,-9.529
+Engine: main,60s minus 40s,-2.686,0.938,319162,28957,-4.523,-0.848
+Rating: main,40s,-4.412,0.321,319162,28957,-5.041,-3.783
+Rating: main,50s,-5.744,0.287,319162,28957,-6.307,-5.182
+Rating: main,60s,-8.428,0.377,319162,28957,-9.166,-7.69
+Rating: main,70+,-12.063,0.547,319162,28957,-13.136,-10.99
+Rating: main,60s minus 40s,-4.016,0.385,319162,28957,-4.77,-3.262
+Engine minus rating,40s,0.65,0.836,319162,28957,-0.988,2.288
+Engine minus rating,50s,0.855,0.723,319162,28957,-0.562,2.271
+Engine minus rating,60s,1.98,0.883,319162,28957,0.249,3.712
+Engine minus rating,70+,0.085,1.277,319162,28957,-2.418,2.588
+Engine minus rating,60s minus 40s,1.33,0.92,319162,28957,-0.473,3.133
+Without the opponent's loss,40s,-3.818,0.995,319162,28957,-5.767,-1.868
+Without the opponent's loss,50s,-4.519,0.854,319162,28957,-6.193,-2.846
+Without the opponent's loss,60s,-5.671,1.079,319162,28957,-7.785,-3.556
+Without the opponent's loss,70+,-11.448,1.493,319162,28957,-14.375,-8.521
+Without the opponent's loss,60s minus 40s,-1.853,1.116,319162,28957,-4.04,0.335
+Without the limit per move,40s,-3.506,0.891,319162,28957,-5.253,-1.76
+Without the limit per move,50s,-4.653,0.756,319162,28957,-6.134,-3.171
+Without the limit per move,60s,-6.447,0.941,319162,28957,-8.292,-4.602
+Without the limit per move,70+,-11.798,1.339,319162,28957,-14.423,-9.174
+Without the limit per move,60s minus 40s,-2.941,0.973,319162,28957,-4.848,-1.034
+Opening moves included,40s,-3.618,0.846,319162,28957,-5.276,-1.96
+Opening moves included,50s,-4.842,0.718,319162,28957,-6.25,-3.434
+Opening moves included,60s,-6.291,0.894,319162,28957,-8.043,-4.539
+Opening moves included,70+,-11.89,1.242,319162,28957,-14.324,-9.457
+Opening moves included,60s minus 40s,-2.673,0.925,319162,28957,-4.486,-0.861
+Share of best moves,40s,-4.732,1.328,319162,28957,-7.334,-2.13
+Share of best moves,50s,-4.404,1.107,319162,28957,-6.573,-2.235
+Share of best moves,60s,-6.012,1.36,319162,28957,-8.678,-3.347
+Share of best moves,70+,-9.586,1.959,319162,28957,-13.426,-5.747
+Share of best moves,60s minus 40s,-1.28,1.417,319162,28957,-4.057,1.498
+Share of serious errors,40s,-3.413,1.045,319162,28957,-5.461,-1.365
+Share of serious errors,50s,-4.512,0.902,319162,28957,-6.28,-2.744
+Share of serious errors,60s,-5.894,1.142,319162,28957,-8.133,-3.655
+Share of serious errors,70+,-11.934,1.617,319162,28957,-15.103,-8.765
+Share of serious errors,60s minus 40s,-2.482,1.173,319162,28957,-4.781,-0.183
+Engine: reference ages 30-39,40s,-1.611,1.04,287050,25120,-3.65,0.428
+Engine: reference ages 30-39,50s,-3.108,0.873,287050,25120,-4.819,-1.397
+Engine: reference ages 30-39,60s,-4.631,1.031,287050,25120,-6.652,-2.61
+Engine: reference ages 30-39,70+,-10.115,1.337,287050,25120,-12.735,-7.496
+Engine: reference ages 30-39,60s minus 40s,-3.02,0.933,287050,25120,-4.849,-1.19
+Rating: reference ages 30-39,40s,-2.746,0.379,287050,25120,-3.489,-2.003
+Rating: reference ages 30-39,50s,-4.349,0.336,287050,25120,-5.007,-3.69
+Rating: reference ages 30-39,60s,-6.964,0.416,287050,25120,-7.779,-6.148
+Rating: reference ages 30-39,70+,-10.623,0.575,287050,25120,-11.75,-9.495
+Rating: reference ages 30-39,60s minus 40s,-4.218,0.385,287050,25120,-4.973,-3.462
+Engine: years 2012-2023,40s,-4.67,1.059,269742,25843,-6.746,-2.595
+Engine: years 2012-2023,50s,-5.838,0.942,269742,25843,-7.684,-3.992
+Engine: years 2012-2023,60s,-7.238,1.157,269742,25843,-9.505,-4.97
+Engine: years 2012-2023,70+,-12.334,1.622,269742,25843,-15.514,-9.155
+Engine: years 2012-2023,60s minus 40s,-2.567,1.207,269742,25843,-4.932,-0.203
+Rating: years 2012-2023,40s,-4.338,0.346,269742,25843,-5.016,-3.661
+Rating: years 2012-2023,50s,-5.843,0.316,269742,25843,-6.463,-5.224
+Rating: years 2012-2023,60s,-8.856,0.414,269742,25843,-9.668,-8.044
+Rating: years 2012-2023,70+,-12.909,0.647,269742,25843,-14.177,-11.641
+Rating: years 2012-2023,60s minus 40s,-4.518,0.419,269742,25843,-5.34,-3.695
+Engine: playing in 2024 or later,40s,-3.441,0.933,228197,13632,-5.27,-1.613
+Engine: playing in 2024 or later,50s,-4.206,0.789,228197,13632,-5.752,-2.661
+Engine: playing in 2024 or later,60s,-6.351,1.013,228197,13632,-8.336,-4.365
+Engine: playing in 2024 or later,70+,-9.608,1.446,228197,13632,-12.442,-6.773
+Engine: playing in 2024 or later,60s minus 40s,-2.909,1.043,228197,13632,-4.954,-0.864
+Rating: playing in 2024 or later,40s,-4.379,0.35,228197,13632,-5.065,-3.693
+Rating: playing in 2024 or later,50s,-5.655,0.312,228197,13632,-6.266,-5.043
+Rating: playing in 2024 or later,60s,-8.108,0.425,228197,13632,-8.942,-7.274
+Rating: playing in 2024 or later,70+,-10.986,0.653,228197,13632,-12.266,-9.706
+Rating: playing in 2024 or later,60s minus 40s,-3.729,0.436,228197,13632,-4.584,-2.874
+Engine: stopped before 2024,40s,-7.148,2.503,90965,15325,-12.053,-2.243
+Engine: stopped before 2024,50s,-9.837,2.167,90965,15325,-14.085,-5.589
+Engine: stopped before 2024,60s,-8.848,2.314,90965,15325,-13.384,-4.313
+Engine: stopped before 2024,70+,-19.351,2.722,90965,15325,-24.686,-14.016
+Engine: stopped before 2024,60s minus 40s,-1.7,2.463,90965,15325,-6.528,3.128
+Rating: stopped before 2024,40s,-4.819,0.742,90965,15325,-6.275,-3.364
+Rating: stopped before 2024,50s,-6.685,0.703,90965,15325,-8.062,-5.308
+Rating: stopped before 2024,60s,-10.527,0.799,90965,15325,-12.093,-8.96
+Rating: stopped before 2024,70+,-15.406,0.976,90965,15325,-17.319,-13.493
+Rating: stopped before 2024,60s minus 40s,-5.707,0.728,90965,15325,-7.134,-4.281
+Engine: panel players only,40s,-3.821,0.865,286806,10701,-5.516,-2.126
+Engine: panel players only,50s,-4.771,0.732,286806,10701,-6.205,-3.337
+Engine: panel players only,60s,-6.427,0.906,286806,10701,-8.204,-4.651
+Engine: panel players only,70+,-11.7,1.253,286806,10701,-14.157,-9.244
+Engine: panel players only,60s minus 40s,-2.606,0.938,286806,10701,-4.445,-0.767
+Rating: panel players only,40s,-4.359,0.326,286806,10701,-4.999,-3.719
+Rating: panel players only,50s,-5.686,0.292,286806,10701,-6.258,-5.115
+Rating: panel players only,60s,-8.376,0.382,286806,10701,-9.124,-7.627
+Rating: panel players only,70+,-11.977,0.556,286806,10701,-13.067,-10.888
+Rating: panel players only,60s minus 40s,-4.017,0.389,286806,10701,-4.78,-3.255
+"Games at both budgets: 1,000 nodes",40s,-0.946,1.911,60958,14466,-4.692,2.8
+"Games at both budgets: 1,000 nodes",50s,-3.916,1.676,60958,14466,-7.2,-0.631
+"Games at both budgets: 1,000 nodes",60s,-3.262,1.993,60958,14466,-7.168,0.645
+"Games at both budgets: 1,000 nodes",70+,-13.686,2.787,60958,14466,-19.149,-8.224
+"Games at both budgets: 1,000 nodes",60s minus 40s,-2.316,2.034,60958,14466,-6.302,1.67
+"Games at both budgets: 25,000 nodes",40s,-1.603,1.792,60958,14466,-5.114,1.909
+"Games at both budgets: 25,000 nodes",50s,-4.768,1.544,60958,14466,-7.794,-1.742
+"Games at both budgets: 25,000 nodes",60s,-4.311,1.855,60958,14466,-7.948,-0.675
+"Games at both budgets: 25,000 nodes",70+,-12.526,2.771,60958,14466,-17.957,-7.094
+"Games at both budgets: 25,000 nodes",60s minus 40s,-2.709,1.914,60958,14466,-6.46,1.042
+"Games at both budgets: 25,000 minus 1,000",40s,-0.657,1.025,60958,14466,-2.666,1.353
+"Games at both budgets: 25,000 minus 1,000",50s,-0.852,0.88,60958,14466,-2.577,0.873
+"Games at both budgets: 25,000 minus 1,000",60s,-1.05,1.025,60958,14466,-3.059,0.96
+"Games at both budgets: 25,000 minus 1,000",70+,1.161,1.468,60958,14466,-1.716,4.037
+"Games at both budgets: 25,000 minus 1,000",60s minus 40s,-0.393,1.046,60958,14466,-2.443,1.657
+"Games at both budgets: 25,000 minus 1,000, between players",40s,-0.448,0.629,60958,14466,-1.681,0.785
+"Games at both budgets: 25,000 minus 1,000, between players",50s,-0.206,0.463,60958,14466,-1.113,0.701
+"Games at both budgets: 25,000 minus 1,000, between players",60s,-0.54,0.573,60958,14466,-1.663,0.584
+"Games at both budgets: 25,000 minus 1,000, between players",70+,1.248,0.756,60958,14466,-0.233,2.728
+"Games at both budgets: 25,000 minus 1,000, between players",60s minus 40s,-0.091,0.567,60958,14466,-1.203,1.02
+"Engine: corrected to 25,000 nodes",40s,-4.419,1.245,319162,28957,-6.858,-1.979
+"Engine: corrected to 25,000 nodes",50s,-5.742,1.075,319162,28957,-7.849,-3.635
+"Engine: corrected to 25,000 nodes",60s,-7.497,1.257,319162,28957,-9.961,-5.033
+"Engine: corrected to 25,000 nodes",70+,-10.817,1.82,319162,28957,-14.385,-7.249
+"Engine: corrected to 25,000 nodes",60s minus 40s,-3.079,1.29,319162,28957,-5.607,-0.55
+"Engine: corrected to 25,000 nodes, between players",40s,-4.21,1.026,319162,28957,-6.221,-2.199
+"Engine: corrected to 25,000 nodes, between players",50s,-5.095,0.836,319162,28957,-6.734,-3.456
+"Engine: corrected to 25,000 nodes, between players",60s,-6.987,1.032,319162,28957,-9.009,-4.965
+"Engine: corrected to 25,000 nodes, between players",70+,-10.73,1.418,319162,28957,-13.509,-7.952
+"Engine: corrected to 25,000 nodes, between players",60s minus 40s,-2.777,1.055,319162,28957,-4.845,-0.709
+Engine corrected minus rating,40s,-0.007,1.232,319162,28957,-2.421,2.408
+Engine corrected minus rating,50s,0.003,1.069,319162,28957,-2.093,2.098
+Engine corrected minus rating,60s,0.931,1.252,319162,28957,-1.523,3.384
+Engine corrected minus rating,70+,1.246,1.84,319162,28957,-2.36,4.851
+Engine corrected minus rating,60s minus 40s,0.937,1.278,319162,28957,-1.568,3.442
