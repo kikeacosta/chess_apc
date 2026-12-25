@@ -11,7 +11,7 @@
 
 <h1>Chess Elo across age, period and cohort: Data</h1>
 <div class="byline">FIDE standard ratings, 1967&ndash;2026 &middot; sources, database, samples and data problems &middot; draft of 24 December 2026</div>
-<div class="docs"><strong>Data</strong><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline.html">Decline after 40</a><a href="rapid_blitz.html">Rapid and blitz</a><a href="move_quality_design.html">Move quality</a></div>
+<div class="docs"><strong>Data</strong><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline_main.html">Decline after 40</a><a href="decline_sm.html">Supplement</a><a href="rapid_blitz.html">Rapid and blitz</a><a href="move_quality_design.html">Move quality</a></div>
 
 <nav>
 <strong>Contents</strong>
@@ -37,7 +37,7 @@
 <tr><td><a href="apc.html">APC models</a></td><td>How do age, period and cohort shape Elo among strong players? Mean-Elo, rate and top-rank APCs, and a within-player model of the career curve.</td><td>2200+ panel, 1969&ndash;2026; all active players 2005&ndash;2026 for the within-player model</td></tr>
 <tr><td><a href="games.html">Games</a></td><td>Do players score more or less than their Elo predicts, by age and cohort?</td><td>Classical over-the-board games from The Week in Chess, 2012&ndash;2026</td></tr>
 <tr><td><a href="countries.html">Countries</a></td><td>How do federations differ in size, age, strength and APC patterns?</td><td>Active players by federation; 2200+ panel for five federations</td></tr>
-<tr><td><a href="decline.html">Decline after 40</a></td><td>How fast does strength fall after 40, and has that changed across birth cohorts?</td><td>Within-player annual changes, ages 40&ndash;89, 2005&ndash;2026</td></tr>
+<tr><td><a href="decline_main.html">Decline after 40</a> and its <a href="decline_sm.html">supplement</a></td><td>How fast does strength fall after 40, and has that changed across birth cohorts?</td><td>Within-player annual changes, ages 40&ndash;89, 2005&ndash;2026</td></tr>
 <tr><td><a href="rapid_blitz.html">Rapid and blitz</a></td><td>Is the decline after 40, or its change across cohorts, different when there is less time to think? A companion to Decline after 40.</td><td>Players active in standard and in rapid or blitz, ages 40&ndash;85, 2013&ndash;2026</td></tr>
 </tbody></table></div>
 
@@ -167,7 +167,7 @@
   <li>This is the sample of the mean-Elo APC.</li>
   <li>The rate and top-rank APCs start in 1971, keep cohorts with &ge; 50 player-years, and need a country for each player-year.</li>
   <li>The within-player model uses its own sample (<a href="apc.html#models">APC models, section 3.4</a>).</li>
-  <li>The decline-after-40 analyses use their own sample of within-player annual changes of players aged 40&ndash;89 (<a href="decline.html#methods">Decline after 40</a>).</li>
+  <li>The decline-after-40 analyses use their own sample of within-player annual changes of players aged 40&ndash;89 (<a href="decline_sm.html#methods">Decline after 40, supplement</a>).</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -193,7 +193,7 @@
 <tr><td>C5</td><td><strong>Varying list frequency.</strong> 1&ndash;4 lists per year before 2002, and a single January list per year in the downloaded FIDE series. The lists in between are used for games and K (section 2.1) and to fill federations left out of a January list (C14).</td>
 <td>Mixing list months would put players at different points within a year and change the meaning of age.</td>
 <td>One rating per player-year: the <em>first</em> published list of the year (January from 1975; May or July before then).</td></tr>
-<tr><td>C6</td><td><strong>Changing rating floor.</strong> Only players above a minimum rating appear. The floor was 2200 in 1971 and fell step by step: about 2000 around 2001&ndash;2002, 1400 around 2008, 1200 in 2012 and 1000 in 2013. The 2024 reform raised it to 1400 (first visible in the January 2025 list) and adjusted low ratings upward. Women's lists had lower floors in the 1970s and 1980s.</td>
+<tr><td>C6</td><td><strong>Changing rating floor.</strong> Only players above a minimum rating appear. The floor was 2200 in 1971 and fell step by step: about 2000 around 2001&ndash;2002, about 1600 in 2005, 1400 in 2007, 1200 in 2010 and 1000 in 2013. The 2024 reform raised it to 1400 (first visible in the January 2025 list) and adjusted low ratings upward. Women's lists had lower floors in the 1970s and 1980s.</td>
 <td>The single largest threat. Whole-population mean Elo falls from about 2,450 (1960s) to about 1,660 (2020s) mostly because weaker players were admitted, not because players got weaker. That composition change loads onto the period and cohort effects.</td>
 <td>The APC models use only ratings &ge; 2200, so every year is truncated at the same threshold. The within-player model and the decline-after-40 analyses start in 2005, when the lists reach well below 2000, and undo the 2024 adjustment.</td></tr>
 <tr><td>C7</td><td><strong>Inactive players keep frozen ratings.</strong> 47% of all player-years are flagged inactive. Kasparov, for example, is still listed at 2812.</td>
