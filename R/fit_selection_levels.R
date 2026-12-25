@@ -1,4 +1,4 @@
-# Same-age gap in mean Elo between birth cohorts (Figure 4 of docs/reves.html) when both cohorts are given the
+# Same-age gap in mean Elo between birth cohorts (Figure 1 of docs/decline.html, section 12.3) when both cohorts are given the
 # same entry into the lists. Ages 58-62, born 1945-49 (lists 2005-11) against born 1960-64 (lists 2020-26), as
 # in R/plot_reves_selection.R. Entropy balancing gives weights to the later cohort so that its means match those
 # of the earlier one in:
