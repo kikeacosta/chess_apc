@@ -27,7 +27,7 @@
 # Usage: Rscript R/plot_decline_lexis.R [feds=ESP,GER,FRA,RUS,CZE,IND,BRA,ARG,TUR] [age_min=40] [age_max=89] [k=3]
 #        [kd=5] [min_n=30] [B=100] [seed=1]
 source("R/plot_common.R")
-opt <- list(feds = paste(decline_feds, collapse = ","), age_min = 40, age_max = 89, k = 3, kd = 5, min_n = 30, B = 100, seed = 1, year_min = 2005)
+opt <- list(feds = paste(decline_feds, collapse = ","), age_min = sens$age_min, rmin = sens$rmin, age_max = 89, k = 3, kd = 5, min_n = 30, B = 100, seed = 1, year_min = 2005)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
 for (k in setdiff(names(opt), "feds")) opt[[k]] <- as.numeric(opt[[k]])
 feds <- strsplit(opt$feds, ",")[[1]]
@@ -40,7 +40,7 @@ p <- active_panel()[!is.na(birth_year) & !is.na(federation) & year >= opt$year_m
 p[year >= 2025 & rating < 2000, rating := (rating - 800) / 0.6]
 setkey(p, player_id, year)
 p[, `:=`(prev = shift(rating), prev_year = shift(year)), by = player_id]
-d <- p[!is.na(prev) & prev_year == year - 1]
+d <- p[!is.na(prev) & prev_year == year - 1 & prev >= opt$rmin]
 d[, `:=`(age = (year - 1) - birth_year, change = rating - prev)]
 d <- d[between(age, opt$age_min, opt$age_max)]
 d[, pid := as.integer(factor(player_id))]
@@ -60,7 +60,7 @@ pdiff <- function(cm) {
   cm <- cm[n > 0][, m := s / n]
   x <- merge(cm, cm[, .(federation, age, year = year + 1, m0 = m, n0 = n)], by = c("federation", "age", "year"))
   x <- x[n >= opt$min_n & n0 >= opt$min_n]
-  x[, `:=`(D = m - m0, wD = n * n0 / (n + n0), cohort = year - 1 - age)]
+  x[, `:=`(young = age < sens$young, D = m - m0, wD = n * n0 / (n + n0), cohort = year - 1 - age)]
   x
 }
 
@@ -70,7 +70,7 @@ pdiff <- function(cm) {
 cohort_curve <- function(x, cohorts, wc) {
   x <- x[cohort %in% cohorts]
   if (nrow(x) < 50) return(NULL)
-  fy <- as.integer(factor(paste(x$federation, x$year)))
+  fy <- as.integer(factor(paste(x$federation, x$year, x$young)))
   X <- outer(x$cohort, cohorts[-1], `==`) * 1
   M <- cbind(x$D, X); sw <- rowsum(x$wD, fy)[, 1]
   M <- M - (rowsum(M * x$wD, fy) / sw)[fy, , drop = FALSE]
@@ -111,7 +111,7 @@ cc <- rbindlist(lapply(which(keep), function(i) {
              lo = apply(bm, 1, quantile, 0.025, na.rm = TRUE), hi = apply(bm, 1, quantile, 0.975, na.rm = TRUE))
 }))
 cc[, grp := factor(lab(group), levels = lab(groups))]
-fwrite(cc, "intermediate/decline_lexis_cohort.csv")
+fwrite(cc, inter_path("decline_lexis_cohort.csv"))
 
 # Surfaces -------------------------------------------------------------------------------------
 years <- (opt$year_min + 1):max(d$year); ages <- opt$age_min:opt$age_max
@@ -127,13 +127,13 @@ gc_ <- rbind(est_cells[federation %in% feds, .(group = federation, age, year, n,
              est_cells[, .(group = "ALL", n = sum(n), s = sum(s)), by = .(age, year)])
 sf <- smooth_age(gc_)
 fwrite(sf[, .(group, age, year, n = nraw, mean_change = fifelse(nraw > 0, s / nraw, NA_real_), rate_smoothed = rate)],
-       "intermediate/decline_lexis_cells.csv")
+       inter_path("decline_lexis_cells.csv"))
 
 # B: period differences of the unsmoothed cells (x_est, both cells with min_n+ changes), minus each
 # country-year's weighted mean over ages, then smoothed along the cohort diagonal (weighted moving
 # average over kd adjacent years of the same birth year), which keeps cohort structure and averages
 # out cell noise. All federations: country-level values averaged by (age, year) with weights wD.
-xb <- copy(x_est)[, Dd := D - weighted.mean(D, wD), by = .(federation, year)]
+xb <- copy(x_est)[, Dd := D - weighted.mean(D, wD), by = .(federation, year, young)]
 xb <- rbind(xb[federation %in% feds, .(group = federation, age, year, cohort, Dd, wD)],
             xb[, .(group = "ALL", Dd = weighted.mean(Dd, wD), wD = sum(wD)), by = .(age, year, cohort)])
 g <- CJ(group = groups, year = years, age = ages)[, cohort := year - 1 - age]
@@ -150,7 +150,7 @@ lexis_panel <- function(dat, var, title, pal, lim, name, show_y) {
                          limits = lim, oob = squish, name = name,
                          guide = guide_colourbar(title.position = "top", title.hjust = 0.5, barwidth = 16, barheight = 0.6)) +
     lexis_cohort_layers(years, ages, step = 10) +
-    scale_x_continuous(breaks = seq(2010, 2025, 5)) + scale_y_continuous(breaks = seq(40, 90, 10)) +
+    scale_x_continuous(breaks = seq(2010, 2025, 5)) + scale_y_continuous(breaks = seq(0, 90, 10)) +
     labs(title = title, x = NULL, y = if (show_y) "Age" else NULL) +
     theme(panel.grid = element_blank(), panel.background = element_rect(fill = "grey92", colour = NA),
           plot.title = element_text(size = 11, margin = margin(b = 18)), plot.margin = margin(5, 22, 5, 5),
@@ -158,7 +158,7 @@ lexis_panel <- function(dat, var, title, pal, lim, name, show_y) {
 }
 pal_rate <- c("#67001F", "#B2182B", "#D6604D", "#F4A582", "#FDDBC7", "#F7F7F7", "#D1E5F0", "#4393C3", "#053061")
 pal_diff <- c("#40004B", "#762A83", "#9970AB", "#C2A5CF", "#E7D4E8", "#F7F7F7", "#A6DBA0", "#5AAE61", "#00441B")
-rowA <- lapply(seq_along(groups), function(i) lexis_panel(sf[group == groups[i]], "rate", lab(groups[i]), pal_rate, c(-35, 10),
+rowA <- lapply(seq_along(groups), function(i) lexis_panel(sf[group == groups[i]], "rate", lab(groups[i]), pal_rate, if (opt$age_min < 20) c(-35, 80) else c(-35, 10),
                                                           "Mean annual Elo change (Elo/yr)", i == 1))
 rowB <- lapply(seq_along(groups), function(i) lexis_panel(xb[group == groups[i]], "Dds", lab(groups[i]), pal_diff, c(-6, 6),
                                                           "Change in the annual rate from the previous year, minus that year's mean over ages (Elo/yr)", i == 1))
@@ -188,7 +188,7 @@ pc <- ggplot(cc, aes(cohort, value, colour = grp, fill = grp)) +
   geom_line(linewidth = 0.7) +
   facet_wrap(~grp, nrow = 2) +
   scale_colour_manual(values = pal, aesthetics = c("colour", "fill"), guide = "none") +
-  scale_x_continuous(breaks = seq(1920, 1990, 10)) +
+  scale_x_continuous(breaks = seq(1920, 2020, if (opt$age_min < 40) 20 else 10)) +
   labs(title = "Nonlinear cohort effect in the annual Elo change after 40",
        subtitle = paste0("From the period differences of the Lexis surface (panel B of decline_lexis.png): D(age, year) ~ year + cohort fixed effects ",
                          "(country x year for all federations), cohort steps cumulated and linearly detrended.\n",

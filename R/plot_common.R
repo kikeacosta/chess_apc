@@ -33,6 +33,32 @@ decline_subset <- Sys.getenv("DECLINE_FEDS")
 if (nzchar(decline_subset)) decline_feds <- strsplit(decline_subset, ",")[[1]]
 keep_feds <- function(dt) if (nzchar(decline_subset) && "group" %in% names(dt)) dt[group %in% decline_feds] else dt
 plot_tag <- paste0(tc_tag, Sys.getenv("PLOT_TAG"))
+# Sensitivity analyses of the decline-after-40 scripts (docs/reves.html, section 11), chosen with the
+# environment variable DECLINE_SENS. It sets the default age range (age_min) and rating threshold (rmin),
+# and adds a suffix to every output (data/decline40_*, intermediate/, plots/), so the main analysis stays.
+#   allages   all ages, 5-89, with separate year shocks and controls under 20 (young = 20): the yearly shocks of
+#             juniors are not those of adults, and a common shock would push the difference into the adult ages
+#   allagesc  as allages, with shocks and controls common to all ages (to show what that does)
+#   adults20  ages 20-89 (all ages without juniors)
+#   elo2000   ages 40-89, rated 2000+   elo2200   ages 40-89, rated 2200+
+#   elo2000l2 as elo2000, but the threshold is applied one list earlier (regression-to-the-mean check)
+# For annual changes the threshold applies to the rating on the EARLIER list of the change (rlag = 1), never
+# to the later one: requiring both would drop exactly the players who fell below it.
+sens_name <- Sys.getenv("DECLINE_SENS")
+sens <- switch(if (nzchar(sens_name)) sens_name else "main",
+  main      = list(age_min = 40, rmin = 0,    rlag = 1, when = "after 40"),
+  allages   = list(age_min = 5,  rmin = 0,    rlag = 1, when = "at all ages", young = 20),
+  allagesc  = list(age_min = 5,  rmin = 0,    rlag = 1, when = "at all ages, common year shocks"),
+  adults20  = list(age_min = 20, rmin = 0,    rlag = 1, when = "after 20"),
+  elo2000   = list(age_min = 40, rmin = 2000, rlag = 1, when = "after 40, players rated 2000+"),
+  elo2200   = list(age_min = 40, rmin = 2200, rlag = 1, when = "after 40, players rated 2200+"),
+  elo2000l2 = list(age_min = 40, rmin = 2000, rlag = 2, when = "after 40, players rated 2000+ (one list earlier)"),
+  stop("unknown DECLINE_SENS: ", sens_name))
+if (is.null(sens$young)) sens$young <- 0   # ages below this get their own year shocks and controls
+sens_tag <- if (nzchar(sens_name)) paste0("_", sens_name) else ""
+inter_path <- function(f) file.path("intermediate", sub("[.]csv$", paste0(tc_tag, sens_tag, ".csv"), f))
+fit_path <- function(kind, tag = "") sprintf("data/decline40_%s%s%s.csv", kind, tag, sens_tag)
+age_breaks <- function(by) if (sens$age_min < 40) seq(0, 90, 20) else seq(40, 90, by)
 # One fixed colour per federation, so adding a federation never recolours the others.
 fed_pal <- c(Spain = "#C4456B", Germany = "#E8A33D", France = "#3B6FB6", Russia = "#5BA36B", `Czech Republic` = "#7A1F5C",
              India = "#D9622B", Brazil = "#2A9D8F", Argentina = "#7FA7D9", Turkey = "#8C564B", `All federations` = "grey15")
@@ -84,12 +110,20 @@ lexis_cohort_layers <- function(years, ages, step = 10, colour = "grey50", grid 
   )
 }
 
+# Sensitivity runs: "after 40" in the title becomes the sample actually used.
+sens_title <- function(p) {
+  if (!nzchar(sens_tag)) return(p)
+  f <- function(x) if (grepl("after 40", x)) sub("after 40", sens$when, x) else paste0(x, " (", sub("^after", "ages after", sens$when), ")")
+  if (inherits(p, "patchwork")) p + plot_annotation(title = f(p$patches$annotation$title)) else p + labs(title = f(p$labels$title))
+}
+
 save_plot <- function(p, file, w = 9, h = 6) {
   if (nzchar(time_control)) {   # the shared titles say "Elo": name the rating system
     cap <- sprintf("Rating system: FIDE %s, January lists 2013-2026.", time_control)
     p <- p + if (inherits(p, "patchwork")) plot_annotation(caption = cap) else labs(caption = cap)
   }
-  file <- sub("[.]png$", paste0(plot_tag, ".png"), file)
+  file <- sub("[.]png$", paste0(plot_tag, sens_tag, ".png"), file)
+  p <- sens_title(p)
   ggsave(file.path("plots", file), p, width = w, height = h, dpi = 150, bg = "white")
   message("saved plots/", file)
 }

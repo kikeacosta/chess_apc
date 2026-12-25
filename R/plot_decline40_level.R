@@ -6,14 +6,14 @@
 # Usage: Rscript R/plot_decline40_level.R (after the three fits)
 source("R/plot_common.R")
 rd <- function(tag, lab) {
-  f <- sprintf("data/decline40_effects%s.csv", tag)
+  f <- fit_path("effects", tag)
   if (!file.exists(f)) stop("missing ", f)
   fread(f)[, control := lab]
 }
 eff <- rbind(rd("", "No level control"), rd("_lag", "Current rating"), rd("_base", "Rating at entry"), fill = TRUE)
-fit <- rbind(fread("data/decline40_fit.csv")[, control := "No level control"],
-             fread("data/decline40_fit_lag.csv")[, control := "Current rating"],
-             fread("data/decline40_fit_base.csv")[, control := "Rating at entry"])
+fit <- rbind(fread(fit_path("fit"))[, control := "No level control"],
+             fread(fit_path("fit", "_lag"))[, control := "Current rating"],
+             fread(fit_path("fit", "_base"))[, control := "Rating at entry"])
 eff <- keep_feds(eff); fit <- keep_feds(fit)
 lv <- unname(fed_label(c(setdiff(unique(eff$group), "Pooled"), "Pooled")))
 eff[, grp := factor(fed_label(group), levels = lv)]
@@ -30,16 +30,19 @@ p1 <- ggplot(k, aes(age, value, colour = control, fill = control)) +
   geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.12, colour = NA) + geom_line(linewidth = 0.7) +
   facet_grid(variant ~ grp) + coord_cartesian(ylim = c(-14, 4)) +
   scale_colour_manual(values = pal, aesthetics = c("colour", "fill"), name = NULL) +
-  scale_x_continuous(breaks = seq(40, 90, 20)) +
+  scale_x_continuous(breaks = age_breaks(20)) +
   labs(title = "A. Cohort change in the annual Elo change, per decade of birth", x = "Age", y = "Elo/yr per decade of birth")
-g <- base_eff[quantity == "rate" & variant == "drift0"]
+rq <- if (sens$age_min < 40) "rate_obs" else "rate"   # at the mean observed cohort when ages start before 40
+lev_ref <- if (sens$rmin >= 2000) 2200 else 1800     # as in R/fit_decline40.R
+g <- base_eff[quantity == rq & variant == "drift0"]
 p2 <- ggplot(g, aes(age, value, colour = control, fill = control)) +
   geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
   geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.12, colour = NA) + geom_line(linewidth = 0.7) +
   facet_wrap(~grp, nrow = 1) +
   scale_colour_manual(values = pal, aesthetics = c("colour", "fill"), name = NULL) +
-  scale_x_continuous(breaks = seq(40, 90, 20)) +
-  labs(title = "B. Annual Elo change by age, 1950 cohort (at rating 1800 when level is controlled; drift0)", x = "Age", y = "Elo per year")
+  scale_x_continuous(breaks = age_breaks(20)) +
+  labs(title = sprintf("B. Annual Elo change by age, %s (at rating %d when level is controlled; drift0)",
+                       if (sens$age_min < 40) "mean cohort observed at each age" else "1950 cohort", lev_ref), x = "Age", y = "Elo per year")
 h <- base_eff[quantity == "level"]
 p3 <- ggplot(h, aes(lev, value, colour = control, fill = control)) +
   geom_hline(yintercept = 0, colour = "grey60", linewidth = 0.3) +
@@ -47,10 +50,10 @@ p3 <- ggplot(h, aes(lev, value, colour = control, fill = control)) +
   facet_wrap(~grp, nrow = 1) +
   scale_colour_manual(values = pal, limits = ctl, aesthetics = c("colour", "fill"), name = NULL) +
   scale_x_continuous(breaks = seq(1000, 2600, 400)) +
-  labs(title = "C. Annual Elo change by rating level, relative to 1800", x = "Rating", y = "Elo per year")
+  labs(title = paste("C. Annual Elo change by rating level, relative to", lev_ref), x = "Rating", y = "Elo per year")
 v <- base_eff[quantity == "levxage", .(grp, control, txt = sprintf("%+.2f [%+.2f, %+.2f]", value, lo, hi))]
 sub <- paste0(
-  "Same model as decline40_model.png, adding h(rating) + v x (rating - 1800)/100 x (age - 60)/10. Current rating: the rating on the earlier list of each annual change ",
+  "Same model as decline40_model.png, adding h(rating) + v x (rating - ", lev_ref, ")/100 x (age - 60)/10. Current rating: the rating on the earlier list of each annual change ",
   "(its curve includes regression to the mean).\nRating at entry: the player's rating before their first change in 2005-2026 (fixed per player). ",
   "All federations, v (change in the age gradient per 100 Elo, Elo/yr per decade of age): ",
   v[control == "Current rating" & grp == "All federations", txt], " (current rating), ",
