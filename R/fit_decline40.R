@@ -12,7 +12,8 @@
 #   k(a)  change in that annual rate per decade of birth at age a (cohort x age interaction:
 #         k > 0 = later cohorts decline more slowly at that age), = c * (1 + spline in a)
 #   S(t)  country-specific year shocks: year dummies with each country's mean and linear trend
-#         projected out (COVID lists, the 2024 reform, Russia after 2022 ...)
+#         projected out (COVID lists, the 2024 reform, Russia after 2022 ...); in the pooled fit only the
+#         mean and trend common to all countries are projected out (see Groups)
 #
 # Identification. In annual changes, year = age + cohort + const, so two quantities need an
 # assumption, both about pool-wide rating drift D(t) (inflation/deflation that hits every age):
@@ -96,21 +97,37 @@
 # Quantity "rate_obs" (in column age) = g(a) + cbar(a) k(a), the rate at the mean cohort observed at age a:
 # at young ages g(a) alone is an extrapolation (nobody born in 1950 is seen at 15 in 2005-2026).
 #
+# Practice (play=, skip=, year_min=). Ratings move only with games, and how far depends on the K-factor.
+# data/player_year_activity.parquet (R/build_fide_monthly.R) has the rated games behind each annual change.
+#   play=played  drops the changes of people without rated games that year, whose rating could not move (about
+#                20% of the changes into the lists of 2006-08 and 35-39% of those into 2021-22, almost none otherwise);
+#   play=games   keeps everyone and adds the number of games as a control: log games and its square, how both
+#                effects vary with age, and an indicator of no games. g(a) is then the rate at 10 games a year;
+#   skip=2021,2022  drops the changes into those lists (pandemic); year_min=2015 keeps the changes from 2015-16
+#                on, all under one K-factor rule (K after 40, weighted by games, rose from about 15.5 to 21 in 2014-15).
+# Suffixes _played, _games, _from2015, _skip2021-2022.
+#
 # Groups: each federation in feds= separately, plus "Pooled" = all federations with year shocks
 # by country (federations with < pool_min changes, default 500, share one "other" set of shocks).
+# In the pooled fit each federation also has its own level and its own linear trend of drift; only the
+# common level and the common trend stay in the model, as g(a) and as the shift of k(a) that drift0 and
+# anchor40 split. The trends differ a lot (anchor40: about +0.6 Elo/yr per decade in Spain, -8.3 in Russia), and
+# so does the mix of federations by age and cohort. With one trend for all, those differences go into k(a):
+# until 26 December 2026 the pooled cohort change at 70 was estimated in that way, about 0.8 too small.
 # Years 2006-2026 changes (lists 2005-2026); 2024 reform boost undone in 2025-26 lists.
 # Uncertainty: Poisson bootstrap over players (B replicates), 95% intervals.
 #
 # Output: data/decline40_effects.csv, data/decline40_fit.csv; plots via R/plot_decline40.R.
 # Usage: Rscript R/fit_decline40.R [feds=ESP,GER,FRA,RUS,CZE,IND,BRA,ARG,TUR] [pooled=1] [age_min=40] [age_max=89]
 #        [df_age=6] [df_k=3] [exit_max=2023] [B=100] [seed=1] [min_n=200] [min_n_small=50] [level=none|lag|base] [df_level=5]
-#        [entry=0|1] [sel=none|r2000|r2200] [fe=0|1] [pool_min=500] [dump=path] [write=0|1]
+#        [entry=0|1] [sel=none|r2000|r2200] [fe=0|1] [play=none|played|games] [skip=2021,2022] [year_min=2005]
+#        [pool_min=500] [dump=path] [write=0|1]
 source("R/plot_common.R"); suppressPackageStartupMessages(library(splines))
 opt <- list(feds = "ESP,GER,FRA,RUS,CZE,IND,BRA,ARG,TUR", pooled = 1, age_min = sens$age_min, rmin = sens$rmin, rlag = sens$rlag, young = sens$young, age_max = 89, df_age = 6, df_k = 3,
             exit_max = 2023, B = 100, seed = 1, min_n = 200, min_n_small = 50, year_min = 2005,
-            level = "none", lev_ref = if (sens$rmin >= 2000) 2200 else 1800, df_level = 5, entry = 0, sel = "none", fe = 0, pool_min = 500, write = 1)
+            level = "none", lev_ref = if (sens$rmin >= 2000) 2200 else 1800, df_level = 5, entry = 0, sel = "none", play = "none", skip = "", fe = 0, pool_min = 500, write = 1)
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
-for (k in setdiff(names(opt), c("feds", "level", "sel", "dump"))) opt[[k]] <- as.numeric(opt[[k]])
+for (k in setdiff(names(opt), c("feds", "level", "sel", "play", "skip", "dump"))) opt[[k]] <- as.numeric(opt[[k]])
 feds <- strsplit(opt$feds, ",")[[1]]
 set.seed(opt$seed)
 if (opt$fe == 1 && opt$level == "lag") stop("fe=1 is not combined with level=lag (the lagged rating is correlated with the within-player error)")
@@ -138,6 +155,13 @@ if (opt$entry == 1 || opt$sel != "none") {
   rm(yl, en); invisible(gc())
   if (opt$sel == "r2000") d <- d[entry_rating >= 2000]
   if (opt$sel == "r2200") d <- d[entry_rating >= 2200]
+}
+if (nzchar(opt$skip)) d <- d[!year %in% as.integer(strsplit(opt$skip, ",")[[1]])]
+# Rated games behind each change (play=); the few changes without a count are dropped.
+if (opt$play != "none") {
+  stopifnot(opt$play %in% c("played", "games"), time_control %in% c("", "standard"))
+  d <- merge(d, load_tbl("player_year_activity")[, .(player_id, year, games)], by = c("player_id", "year"))[!is.na(games)]
+  if (opt$play == "played") d <- d[games > 0]
 }
 d[, pid := as.integer(factor(player_id))]
 setkey(d, pid, year)
@@ -170,13 +194,19 @@ if (opt$entry == 1) {
   add_smooth("gap", d$gap, 3, 300, seq(0, 1000, 50))
   ctrl <- c(ctrl, "ea40", "ea55", "ea65")
 }
+if (opt$play == "games") {
+  d[, `:=`(lg = log(pmax(games, 1) / 10), nogames = as.numeric(games == 0), a10 = (age - 60) / 10)]
+  d[, `:=`(lg2 = lg^2, lgxage = lg * a10, lgxage2 = lg * a10^2, nogamesxage = nogames * a10)]
+  ctrl <- c(ctrl, "lg", "lg2", "lgxage", "lgxage2", "nogames", "nogamesxage")
+}
 ctrl <- c(unlist(lapply(smooths, `[[`, "cols"), use.names = FALSE), ctrl)
 if (opt$young > 0 && length(ctrl)) {
   cy <- setdiff(ctrl, c("ea40", "ea55", "ea65"))
   d[, paste0("young_", cy) := lapply(.SD, function(x) x * (age < opt$young)), .SDcols = cy]
   ctrl <- c(ctrl, paste0("young_", cy))
 }
-parts <- c(if (opt$fe == 1) "fe", if (opt$level != "none") opt$level, if (opt$entry == 1) "entry", if (opt$sel != "none") opt$sel)
+parts <- c(if (opt$fe == 1) "fe", if (opt$level != "none") opt$level, if (opt$entry == 1) "entry", if (opt$sel != "none") opt$sel,
+           if (opt$play != "none") opt$play, if (opt$year_min > 2005 && !nzchar(time_control)) paste0("from", opt$year_min), if (nzchar(opt$skip)) paste0("skip", gsub(",", "-", opt$skip)))
 tag <- paste0(tc_tag, if (length(parts)) paste0("_", paste(parts, collapse = "_")))
 rm(p); invisible(gc())
 message(sprintf("%s annual changes, %s players, ages %d-%d", comma(nrow(d)), comma(uniqueN(d$pid)), opt$age_min, opt$age_max))
@@ -224,10 +254,12 @@ replicate_sums <- function(M, pid, cell, W, block = 4000) {
 gram_of <- function(rs, b) { A <- matrix(0, rs$p, rs$p); A[rs$ij] <- rs$gram[, b]; A[rs$ij[, 2:1]] <- rs$gram[, b]; A }
 cells_of <- function(rs, b) t(vapply(rs$cs, function(x) x[, b], numeric(rs$p)))
 
-# Partial out country-specific year shocks: residual = v - (cell means) + (within-country linear
-# fit on year), i.e. projection off span(country x year dummies) minus span(country x [1, t]).
+# Partial out country-specific year shocks: residual = v - (cell means) + (linear fit on year within
+# `kept`), i.e. projection off span(country x year dummies) minus span(kept x [1, t]). `kept` holds the groups
+# whose level and linear trend stay in the model: the country itself in a single-country fit, one group for
+# all in the pooled fit (kept_group), so that each country's own level and trend are absorbed there.
 # Returns the cross-products of the residuals for replicate b.
-shock_gram <- function(rs, b, cell_cty, cell_t) {
+shock_gram <- function(rs, b, cell_cty, cell_t) {      # cell_cty: the `kept` group of each cell
   cs <- cells_of(rs, b); cw <- rs$cw[, b]
   sw_cell <- pmax(cw, 1e-12)                                    # zero-weight cells (bootstrap) have no effect
   sw_c <- pmax(rowsum(cw, cell_cty)[, 1], 1e-12); tc <- cell_t - (rowsum(cw * cell_t, cell_cty)[, 1] / sw_c)[cell_cty]
@@ -253,6 +285,8 @@ age_range <- function(dd, label) {
 
 # Year shocks are shared within these groups: country, or country x (under `young` or not).
 shock_group <- function(dd) if (opt$young > 0) paste(dd$cty, dd$age < opt$young) else dd$cty
+# Groups whose level and linear trend stay in the model (see shock_gram): one for all in the pooled fit.
+kept_group <- function(dd) as.integer(factor(if (uniqueN(dd$cty) == 1) shock_group(dd) else if (opt$young > 0) dd$age < opt$young else rep(1, nrow(dd))))
 
 fit_group <- function(dd, label) {
   ok <- age_range(dd, label); if (is.null(ok)) return(NULL)
@@ -272,11 +306,11 @@ fit_group <- function(dd, label) {
   cbar <- dd[, .(cb = mean(coh)), by = age][match(a_in, age), cb]   # mean cohort observed at each age
   tbar <- mean(t)
 
-  first <- match(seq_len(max(cell)), cell); cell_cty <- cty[first]; cell_t <- t[first]
+  first <- match(seq_len(max(cell)), cell); cell_kept <- kept_group(dd)[first]; cell_t <- t[first]
   W <- cbind(1, matrix(rpois(max(dd$pid2) * opt$B, 1), ncol = opt$B))
   rs <- replicate_sums(cbind(y, X), dd$pid2, cell, W)
   one_fit <- function(r) {
-    A <- shock_gram(rs, r, cell_cty, cell_t)
+    A <- shock_gram(rs, r, cell_kept, cell_t)
     b_base <- solve_gram(A, base); b_ex <- solve_gram(A, rep(TRUE, ncol(X)))
     out <- function(b, cols) {
       bb <- setNames(numeric(ncol(X)), colnames(X)); bb[colnames(X)[cols]] <- b
@@ -371,7 +405,7 @@ fit_group_fe <- function(dd, label) {
   dd[, pid2 := as.integer(factor(pid))]
   sg <- shock_group(dd); cty <- as.integer(factor(sg)); cellf <- factor(paste(sg, dd$year)); cell <- as.integer(cellf)
   t <- as.numeric(dd$year)
-  first <- match(seq_len(nlevels(cellf)), cell); cell_cty <- cty[first]; cell_t <- t[first]
+  first <- match(seq_len(nlevels(cellf)), cell); cell_cty <- cty[first]; cell_kept <- kept_group(dd)[first]; cell_t <- t[first]
   np <- max(dd$pid2); n_i <- tabulate(dd$pid2, np)
   S <- sparseMatrix(i = dd$pid2, j = cell, x = 1, dims = c(np, nlevels(cellf)))
   X <- design(dd); y <- dd$change
@@ -399,7 +433,7 @@ fit_group_fe <- function(dd, label) {
   rso <- replicate_sums(M, dd$pid2, cell, W)
   rsf <- replicate_sums(M - rowsum(M, dd$pid2)[dd$pid2, , drop = FALSE] / n_i[dd$pid2], dd$pid2, cell, W)
   one_fit <- function(r) {
-    Ao <- shock_gram(rso, r, cell_cty, cell_t); Af <- fe_gram(rsf, r, cell_cty, cell_t, W[, r], S, n_i, uniqueN(dd$cty) > 1)
+    Ao <- shock_gram(rso, r, cell_kept, cell_t); Af <- fe_gram(rsf, r, cell_cty, cell_t, W[, r], S, n_i, uniqueN(dd$cty) > 1)
     list(ols = derived(solve_gram(Ao, base), base),
          fe = derived(solve_gram(Af, base & fe_cols), base & fe_cols),
          fe_ex = derived(solve_gram(Af, fe_cols), fe_cols))

@@ -5,9 +5,11 @@
 # Writes intermediate/mq_age_decline.csv   yearly decline by age band, for every measure and check
 #        intermediate/mq_age_curve.csv     cumulative change since age 40, engine and rating
 #        intermediate/mq_age_total.csv     yearly change of the same player with no reference group: no year effects,
-#                                          so it mixes ageing with whatever changes for everyone over time
+#                                          so it mixes ageing with whatever changes for everyone over time. The
+#                                          opponent's Elo is first put on the scale of 2012 with the drift of
+#                                          intermediate/mq_drift.csv, so run R/mq_panel_drift.R before this script
 #
-# Model (docs/move_quality_design.html, section 6), one row per player and game, ages 25 and over:
+# Model (docs/move_quality.html, section 6), one row per player and game, ages 25 and over:
 #   loss = player + year + age bands + opponent's Elo + opponent's loss
 # The bands count the years lived in the 40s, 50s, 60s and from 70, so each coefficient is the yearly change on
 # top of that of ages 25-39. The player's own Elo is not used. Losses are turned into Elo with the difference
@@ -74,6 +76,11 @@ add("Without the limit per move", d, y = "loss_raw")
 add("Opening moves included", d, y = "loss_all")
 if ("run" %in% names(d)) add("Without probable transcription errors", d[run < 6])
 add("Adjusted for the type of position", d, extra = c("balance", "ply", "moves"))   # how level, how late in the game, how many moves
+# The drift differs by level of Elo (R/mq_panel_drift.R), and older players and their opponents are lower rated.
+# Here each level has its own straight trend, for the player (mean Elo) and for the opponent.
+x <- copy(d)[, me := mean(elo), by = id]; y0 <- x$year - 2019; lv <- function(v, a, b) (v >= a & v < b) * y0
+x[, `:=`(p1 = lv(me, 0, 2000), p2 = lv(me, 2000, 2200), p3 = lv(me, 2200, 2400), o1 = lv(opp_elo, 0, 2000), o2 = lv(opp_elo, 2000, 2200), o3 = lv(opp_elo, 2200, 2400))]
+f0 <- fit(x, extra = c("p1", "p2", "p3", "o1", "o2", "o3"), scale = scale_of(d, "loss", TRUE)); out$levels <- tab("Each level of Elo with its own trend", f0, x); rm(x, f0); invisible(gc())
 x <- copy(d)[, miss := -100 * best]; add("Share of best moves", x, y = "miss")
 x <- copy(d)[, err := 100 * serious]; add("Share of serious errors", x, y = "err")
 for (g in list(list("reference ages 30-39", d[age >= 30]), list("years 2012-2023", d[year <= 2023]), list("playing in 2024 or later", d[last >= 2024]),
@@ -121,7 +128,20 @@ fwrite(z[, `:=`(change = round(change, 1), se = round(se, 1))], "intermediate/mq
 print(dcast(z[age %% 5 == 0], age ~ measure, value.var = c("change", "se")))
 
 # The same player from one year to the next, with nobody as reference.
+# A stronger opponent makes a player lose more per move, so the opponent's Elo is in the equation. But a given Elo
+# stands for better play every year (R/mq_panel_drift.R). Without year effects, that rise in the opponents' play would
+# be read as the player getting worse. So the opponent's Elo is raised by the drift since 2012 before fitting.
+# Rows: Engine = corrected with the main drift; "low drift" = with the smaller conversion into Elo (own Elo only,
+# 62 per decade instead of 105); "uncorrected" = opponents' Elo as listed, published until 26 December 2026;
+# "Rating plus drift" = the change in rating plus the drift, a second route to the same quantity.
 full <- function(age) { x <- cbind(pmin(age, 40) - 40, banded(age)); colnames(x) <- c("25-39", bands); x }
-tot <- rbindlist(list(Engine = fit(d, basis = full(d$age), adj = FALSE, years = FALSE), Rating = rating(d, full(d$age), years = FALSE)) |>
-  lapply(function(f) data.table(band = c("25-39", bands), change = as.vector(f$b), se = sqrt(diag(two_way(f$psi, d$id, d$game_id))))), idcol = "measure")
-fwrite(tot[, `:=`(change = round(change, 2), se = round(se, 2))], "intermediate/mq_age_total.csv"); print(tot)
+g <- fread("intermediate/mq_drift.csv")[measure == "Main"]; drift <- g$drift_decade / 10; sd_drift <- max(g$se, g$se_years) / 10
+low_drift <- drift * g$elo100 / 100 / fm$scale                       # the loss change divided by the slope of the own Elo alone
+same <- function(k) fit(copy(d)[, opp_elo := opp_elo + k * (year - 2012)], basis = full(d$age), adj = FALSE, years = FALSE)
+b0 <- same(0); b1 <- same(drift); b2 <- same(low_drift); rr <- rating(d, full(d$age), years = FALSE)
+one <- function(f, extra = 0) data.table(band = c("25-39", bands), change = as.vector(f$b), se = sqrt(diag(two_way(f$psi, d$id, d$game_id)) + extra^2))
+by_drift <- as.vector(b1$b - b0$b) / drift                            # Elo a year per Elo a year of drift
+tot <- rbindlist(list(Engine = one(b1, by_drift * sd_drift), "Engine, low drift" = one(b2, by_drift * sd_drift), "Engine, uncorrected" = one(b0), Rating = one(rr),
+                      "Rating plus drift" = one(rr, sd_drift)[, change := change + drift]), idcol = "measure")
+fwrite(tot[, `:=`(change = round(change, 2), se = round(se, 2))], "intermediate/mq_age_total.csv"); print(dcast(tot[, .(measure = factor(measure, unique(measure)), band, v = sprintf("%.1f (%.1f)", change, se))], measure ~ band, value.var = "v"))
+cat(sprintf("Drift used: %.1f and %.1f Elo a year (SE %.2f)\n", drift, low_drift, sd_drift))

@@ -39,6 +39,11 @@ Adjusted for the type of position,50s,-4.14,0.374,1775318,53624,-4.874,-3.407
 Adjusted for the type of position,60s,-5.884,0.542,1775318,53624,-6.947,-4.821
 Adjusted for the type of position,70+,-11.548,0.857,1775318,53624,-13.228,-9.869
 Adjusted for the type of position,60s minus 40s,-2.282,0.577,1775318,53624,-3.413,-1.15
+Each level of Elo with its own trend,40s,-3.451,0.37,1775318,53624,-4.176,-2.726
+Each level of Elo with its own trend,50s,-3.941,0.37,1775318,53624,-4.667,-3.216
+Each level of Elo with its own trend,60s,-5.758,0.543,1775318,53624,-6.822,-4.695
+Each level of Elo with its own trend,70+,-11.077,0.851,1775318,53624,-12.746,-9.409
+Each level of Elo with its own trend,60s minus 40s,-2.307,0.569,1775318,53624,-3.423,-1.191
 Share of best moves,40s,-3.596,0.558,1775318,53624,-4.69,-2.503
 Share of best moves,50s,-3.649,0.552,1775318,53624,-4.73,-2.568
 Share of best moves,60s,-6.106,0.74,1775318,53624,-7.556,-4.656

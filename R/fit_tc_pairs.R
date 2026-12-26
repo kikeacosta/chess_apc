@@ -3,7 +3,7 @@
 # R/fit_decline40.R run with TIME_CONTROL=rapid|blitz compares whole rating pools, which contain different
 # people. Here the sample is the player-years active in both systems in two consecutive January lists, and
 # the model of fit_decline40.R (annual change = g(age) + cohort x k(age) + women + country x year shocks
-# without each country's mean and linear trend) is fitted to three outcomes on identical rows:
+# without the mean and linear trend common to all countries) is fitted to three outcomes on identical rows:
 #   standard, fast (rapid or blitz), and diff = fast change - standard change.
 # In diff everything that moves both ratings of a player alike (talent, health, who stays in the lists,
 # selection by cohort) cancels.
@@ -41,7 +41,10 @@ pl <- load_tbl("players")[!is.na(birth_year) & sex %in% c("M", "F") & !is.na(fed
 ages <- 40:85
 Ba <- cbind(1, unclass(ns(ages, df = 4))); Bk <- cbind(1, unclass(ns(ages, df = 2)))
 
-partial_out <- function(M, cell, cty, t, w) {   # as in fit_decline40.R
+# As in the pooled fit of fit_decline40.R: each country's own level and trend of drift are absorbed with its
+# year shocks, and only what is common to all stays (kept = one group for everyone). Until 26 December 2026 each
+# country's level and trend were left in the model, where they went into the age and cohort terms.
+partial_out <- function(M, cell, cty, t, w) {   # cty: the group whose level and trend stay in the model
   mc <- rowsum(M * w, cell) / pmax(rowsum(w, cell)[, 1], 1e-12)
   sc <- pmax(rowsum(w, cty)[, 1], 1e-12); tc <- t - (rowsum(w * t, cty)[, 1] / sc)[cty]
   bv <- rowsum(M * (w * tc), cty) / pmax(rowsum(w * tc^2, cty)[, 1], 1e-12)
@@ -65,7 +68,7 @@ res <- lapply(c("rapid", "blitz"), function(tc) {
   Y <- cbind(standard = d$s, fast = d$f, diff = d$f - d$s)
   n_age <- tabulate(ia, length(ages)); b40 <- ages < 50; ig <- 1:ncol(Ba); ik <- ncol(Ba) + 1:ncol(Bk)
   one <- function(w) {
-    M <- partial_out(cbind(Y, X), d$cell, d$cty, as.numeric(d$year), w); Z <- M[, -(1:3)]
+    M <- partial_out(cbind(Y, X), d$cell, rep(1L, nrow(d)), as.numeric(d$year), w); Z <- M[, -(1:3)]
     b <- solve(crossprod(Z * w, Z), crossprod(Z * w, M[, 1:3]))
     g <- Ba %*% b[ig, ]; k <- Bk %*% b[ik, ]
     as.vector(rbind(g, k, sweep(k, 2, colSums(k[b40, ] * n_age[b40]) / sum(n_age[b40]))))

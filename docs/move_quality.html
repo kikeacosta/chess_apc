@@ -3,25 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chess Elo: Move quality and age</title>
+<title>S4. Move quality and age</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
 
-<h1>Move quality and age</h1>
-<div class="byline">Classical over-the-board games from The Week in Chess, 2012&ndash;2026, scored by an engine &middot; draft of 26 December 2026</div>
-<div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline_main.html">Decline after 40</a><a href="decline_sm.html">Supplement</a><a href="rapid_blitz.html">Rapid and blitz</a><strong>Move quality</strong><a href="move_quality_design.html">Move quality: design</a></div>
+<h1>S4. Move quality and age</h1>
+<div class="byline">Supplement 4 &middot; Classical over-the-board games from The Week in Chess, 2012&ndash;2026, scored by an engine &middot; draft of 26 December 2026</div>
+<div class="docs"><a href="index.html">Start</a><a href="decline_main.html">Main document</a><a href="data_and_players.html">S1 Data and players</a><a href="decline_sm.html">S2 Decline after 40</a><a href="rapid_blitz.html">S3 Rapid and blitz</a><strong>S4 Move quality</strong><a href="whole_career.html">S5 Whole career</a></div>
 
 <div class="note" id="guide">
-<p><strong>Four documents, in reading order</strong></p>
-<ol>
-  <li><a href="decline_main.html">Main document</a>: the question, the main results and the conclusions, for five European federations and for all federations together. Start here.</li>
-  <li><a href="decline_sm.html">Supplement</a>: every method, result and check on the rating lists, with worked examples.</li>
-  <li><a href="rapid_blitz.html">Rapid and blitz</a>: the same questions for the faster games, compared with standard.</li>
-  <li><strong>Move quality and age</strong> (you are here): the moves of 1.26 million games scored by an engine. Whether the play itself gets worse with age, and whether the Elo scale moves.</li>
-</ol>
-<p>Each result is explained once, in the supplement or in the last two documents, and quoted in the main document. The other pages linked above are background.</p>
+<p><strong>What it answers.</strong> Whether players really play worse as they age, or only lose rating, and whether the same Elo means the same over time.</p>
+<p><strong>What the main document takes from it.</strong> Section 9 of the main document: decline measured by the moves, and the drift of the Elo scale. <a href="decline_sm.html#measured">S2, section 3.4</a> uses the drift too.</p>
+<p><strong>What you can skip.</strong> Section 5 follows one game move by move and needs no chess. If you trust the measure, go from section 1 to sections 7 and 8. Sections 9 to 11 and the appendix are checks and design.</p>
 </div>
 
 <nav>
@@ -42,15 +37,16 @@
   <li><a href="#repro">Reproducibility</a></li>
   <li><a href="#refs">References</a></li>
 </ol>
+Appendix: <a href="#design">How the study was designed</a>
 </nav>
 
 <h2 id="key">1. Key findings</h2>
 <p>The question: do players really play worse as they age, or do their ratings fall for other reasons? A rating only compares players with each other. An engine judges the moves themselves, so its yardstick does not move.</p>
 <ul>
-  <li><strong>The engine confirms the decline after 40.</strong> Compared with ages 25&ndash;39, move quality falls each year by the equivalent of 3.5 Elo in the 40s, 4.1 in the 50s, 6.0 in the 60s and 11.5 from 70. Decline speeds up with age.</li>
+  <li><strong>The engine confirms the decline after 40, compared with younger players.</strong> Beyond the change at ages 25&ndash;39 over the same years, move quality falls each year by the equivalent of 3.5 Elo in the 40s, 4.1 in the 50s, 6.0 in the 60s and 11.5 from 70. Decline speeds up with age.</li>
   <li><strong>Ratings fall somewhat faster than move quality between 40 and 69.</strong> For the same players and games they fall by 4.9, 5.9, 8.8 and 11.9. The gap is 1 to 3 Elo a year. Part of it comes from the small engine budget, and after correcting for that it is no longer clear (<a href="#decline">section 7</a>).</li>
   <li><strong>The same Elo stands for better play than before.</strong> Players with a given Elo made better moves in 2026 than in 2012, by the equivalent of 105 [97, 113] Elo per decade (<a href="#drift">section 8</a>). It appears at every level of Elo and in every check.</li>
-  <li><strong>So most of the rating lost before 70 does not seem to be worse play.</strong> In their 60s, players lose 11.9 Elo a year in rating, but only the equivalent of 3.9 in the quality of their own moves. The rest comes from the scale, probably because the others now play better. From 70, the player's own decline is the larger part.</li>
+  <li><strong>In absolute terms, a player's own moves hardly get worse before 70.</strong> Everyone plays better every year, and that makes up for ageing. From 40 to 69 the yearly change is between +2 and &minus;2 Elo, depending on the age and on how moves are turned into Elo, while the rating falls by 8 to 12. From 70 the player's own moves get worse by 6 to 7 a year (<a href="#own">section 8.4</a>). So the rating lost before 70 is mostly falling behind others who improve.</li>
 </ul>
 
 <h2 id="background">2. Background</h2>
@@ -236,7 +232,7 @@
   <li><strong>The player's own Elo is not used,</strong> so rating drift cannot enter through it.</li>
 </ul>
 <h3>6.2 From loss to Elo</h3>
-<p>A second regression compares different players of the same age band in the same year, with the same variables for the opponent. Players rated 100 Elo higher lose 0.24 points fewer per 100 moves (the table of section 5.7 shows the same without a model). Each <em>&beta;<sub>b</sub></em> is divided by that figure to express it in Elo. Example: if the loss of a player rises by 0.024 points a year, that is worth 10 Elo a year.</p>
+<p>A second regression compares different players of the same age band in the same year, with the same variables for the opponent. Against the same opponent, players rated 100 Elo higher lose 0.24 points fewer per 100 moves. The table of section 5.7 shows a smaller step, 0.14 per 100 Elo, because there the opponent is stronger too, and a stronger opponent makes a player lose more. Each <em>&beta;<sub>b</sub></em> is divided by that figure to express it in Elo. Example: if the loss of a player rises by 0.024 points a year, that is worth 10 Elo a year.</p>
 <h3>6.3 The rating of the same players</h3>
 <p>The same equation, without the two terms for the opponent, is fitted to the ratings in the same games. In March 2024 FIDE raised the ratings under 2000 by 0.4 &times; (2000 &minus; rating) (FIDE 2024). The raise is undone first; otherwise older players, who are more often under 2000, would seem to decline more slowly.</p>
 <h3>6.4 Correction for the small budget</h3>
@@ -273,7 +269,7 @@
 <div class="ask">
 <p><strong>Question.</strong> Does 2200 stand for the same play in 2012 and in 2026? What does that mean for decline after 40?</p>
 <p><strong>How.</strong> Players of the same Elo and age are compared in different years.</p>
-<p><strong>Answer.</strong> No: the same Elo stands for better play now. So people lose more rating than strength.</p>
+<p><strong>Answer.</strong> No: the same Elo stands for better play now. So people lose more rating than strength. Until about 70 their own moves hardly get worse.</p>
 </div>
 <h3>8.1 The model</h3>
 <p>Elo has no fixed unit: it only orders the players of one moment. If everyone improves equally, no rating changes. The engine can tell whether 2200 stands for the same play in 2012 and in 2026.</p>
@@ -309,20 +305,27 @@
   <li><strong>Other tournaments in the source.</strong> The type of tournaments in TWIC may have changed. The rise also appears within each level of Elo and among players seen in 5 or more years, but this cannot be ruled out completely.</li>
 </ul>
 <p>The direction is solid. The size in Elo is less so, because it depends on how loss is converted. With the effect of the player's own Elo alone, it would be about 62 per decade instead of 105.</p>
-<h3>8.4 What it means for decline after 40</h3>
-<p>A falling rating can mean that a player plays worse, or that the others play better. Here the same player is followed with no reference group and no year effects:</p>
+<h3 id="own">8.4 What it means for decline after 40</h3>
+<p>A falling rating can mean that a player plays worse, or that the others play better. Section 7 compares each age with 25&ndash;39. Here the same player is followed from year to year with no reference group and no year effects, to see whether their own moves get worse.</p>
+<p><strong>The opponents need a correction.</strong> A stronger opponent makes a player lose more per move, so the model takes the opponent's Elo into account. But an opponent rated 2000 in 2026 plays better than one rated 2000 in 2012 (section 8.2). Left as it is, that would look like the player getting worse. Each opponent's Elo is therefore first put on the scale of 2012, by adding 10.5 points for every year since then.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Elo a year, same player, no reference group</th><th class="num">25&ndash;39</th><th class="num">40s</th><th class="num">50s</th><th class="num">60s</th><th class="num">70+</th></tr></thead>
 <tbody>
-<tr class="hl"><td>Quality of the moves</td><td class="num">1.4 [0.9, 1.8]</td><td class="num">&minus;2.0 [&minus;2.6, &minus;1.3]</td><td class="num">&minus;2.2 [&minus;3.0, &minus;1.5]</td><td class="num">&minus;3.9 [&minus;5.0, &minus;2.7]</td><td class="num">&minus;9.7 [&minus;11.6, &minus;7.7]</td></tr>
 <tr><td>Rating</td><td class="num">&minus;3.2 [&minus;3.4, &minus;2.9]</td><td class="num">&minus;7.8 [&minus;8.2, &minus;7.5]</td><td class="num">&minus;8.9 [&minus;9.3, &minus;8.6]</td><td class="num">&minus;11.9 [&minus;12.4, &minus;11.4]</td><td class="num">&minus;14.9 [&minus;15.7, &minus;14.1]</td></tr>
+<tr class="hl"><td>Quality of the moves</td><td class="num">5.3 [4.8, 5.8]</td><td class="num">1.9 [1.2, 2.7]</td><td class="num">1.7 [0.9, 2.5]</td><td class="num">0.1 [&minus;1.1, 1.3]</td><td class="num">&minus;5.7 [&minus;7.7, &minus;3.8]</td></tr>
+<tr><td>The same, with the smaller drift (62 per decade)</td><td class="num">3.7 [3.1, 4.2]</td><td class="num">0.3 [&minus;0.4, 1.1]</td><td class="num">0.1 [&minus;0.7, 0.8]</td><td class="num">&minus;1.6 [&minus;2.8, &minus;0.4]</td><td class="num">&minus;7.4 [&minus;9.3, &minus;5.4]</td></tr>
+<tr><td>A second route: rating plus the drift of 10.5</td><td class="num">7.3 [6.5, 8.2]</td><td class="num">2.7 [1.8, 3.6]</td><td class="num">1.6 [0.6, 2.5]</td><td class="num">&minus;1.4 [&minus;2.4, &minus;0.5]</td><td class="num">&minus;4.4 [&minus;5.5, &minus;3.2]</td></tr>
 </tbody></table></div>
+<p><small>Negative: worse than the year before. 95% intervals in brackets; they include the error of the drift but not the choice of conversion, which the third row shows.</small></p>
 <ul>
-  <li><strong>From 25 to 39,</strong> players improve a little while their ratings fall.</li>
-  <li><strong>In the 40s and 50s,</strong> their play gets worse by about 2 Elo a year, about a quarter of what they lose in rating.</li>
-  <li><strong>In the 60s</strong> it is about a third, and from 70 about two thirds.</li>
+  <li><strong>From 25 to 39,</strong> players improve while their ratings fall.</li>
+  <li><strong>From 40 to 69,</strong> their own moves hardly change: between 3 Elo a year better and 2 worse, depending on the age and the row. Their rating falls by 8 to 12.</li>
+  <li><strong>From 70,</strong> their own moves clearly get worse, by about 6 to 7 a year (4 by the second route). That is a third to a half of what they lose in rating.</li>
+  <li><strong>The decline still speeds up with age</strong> in every row.</li>
+  <li><strong>The two routes agree.</strong> The second one does not use the player's own moves, only the change in rating and the drift. They differ by 2 Elo a year or less at every age.</li>
 </ul>
-<p>These figures mix ageing with better knowledge over time. Without that improvement, ageing alone would take away more. The comparison with ages 25&ndash;39 in section 7 removes what is common to all ages.</p>
+<p><strong>This does not mean that ageing starts at 70.</strong> These figures mix ageing with everything that improves play over time, such as training with engines. Players aged 25&ndash;39 gain 5.3 a year; those in their 60s gain nothing. The distance between them, about 5 a year, is what section 7 measures (6.0 there, with a model that lets each year differ).</p>
+<p><small>Until 26 December 2026 this table was given without the correction for the opponents: 1.4, &minus;2.0, &minus;2.2, &minus;3.9 and &minus;9.7. Those figures overstated the loss. Section 7 is not affected, because its year effects remove what is common to all ages. If each level of Elo is also given its own trend, its results hardly change (section 10.2).</small></p>
 <h3>8.5 Is the drift the same at every age, and is it speeding up?</h3>
 <p>The study of the rating lists (<a href="decline_main.html">Decline after 40</a>) needs an answer to both. It compares generations under one of two assumptions: that the drift has no trend (<strong>drift0</strong>), or that the drift may have a trend, equal at all ages, which it reads from the 40&ndash;49s (<strong>anchor40</strong>).</p>
 <div class="table-wrap"><table>
@@ -337,9 +340,9 @@
 </tbody></table></div>
 <p><small>95% intervals in brackets. The first column counts strength: positive means that ratings fell behind. The other two count ratings: negative means that they fall behind faster each decade. All ages use the same conversion into Elo.</small></p>
 <ul>
-  <li><strong>The drift seems to be speeding up,</strong> by 4.2 Elo a year per decade. anchor40 needs 2.0 for all federations together, which fits well; drift0 needs 0. But without 2020 and 2021 the interval includes zero, and up to 2023 there is no sign of it (0.6, SE 3.5). This leans towards anchor40 and does not settle it.</li>
+  <li><strong>The drift seems to be speeding up,</strong> by 4.2 Elo a year per decade. anchor40 needs 1.4 for all federations together, which is inside the interval; drift0 needs 0, which is just outside. But without 2020 and 2021 the interval includes zero, and up to 2023 there is no sign of it (0.6, SE 3.5). This leans towards anchor40 and does not settle it.</li>
   <li><strong>The drift is larger at older ages:</strong> 128 per decade from 70 against 106 in the 40s. So part of the faster loss of rating at older ages, about 2 Elo a year, may come from the scale (SE 1.2).</li>
-  <li><strong>Whether its trend is the same at 70 as in the 40s cannot be told.</strong> The difference is 4.2 Elo a year per decade, with an SE of 6.5. The cohort differences under study are of 1 to 3.</li>
+  <li><strong>Whether its trend is the same at 70 as in the 40s cannot be told.</strong> The difference is 4.2 Elo a year per decade, with an SE of 6.5. The cohort differences under study are of 1 to 4.</li>
 </ul>
 
 <h2 id="nodes">9. Does the engine's budget matter?</h2>
@@ -420,6 +423,7 @@
 <tr><td>Without the limit of 0.20 per move</td><td class="num">&minus;3.4</td><td class="num">&minus;3.9</td><td class="num">&minus;6.1</td><td class="num">&minus;11.0</td><td class="num">&minus;2.7</td></tr>
 <tr><td>Opening moves included</td><td class="num">&minus;3.4</td><td class="num">&minus;4.0</td><td class="num">&minus;5.9</td><td class="num">&minus;11.3</td><td class="num">&minus;2.4</td></tr>
 <tr><td>Same type of position (how level, how late, how many moves)</td><td class="num">&minus;3.6</td><td class="num">&minus;4.1</td><td class="num">&minus;5.9</td><td class="num">&minus;11.5</td><td class="num">&minus;2.3</td></tr>
+<tr><td>Each level of Elo with its own trend, for the player and for the opponent</td><td class="num">&minus;3.5</td><td class="num">&minus;3.9</td><td class="num">&minus;5.8</td><td class="num">&minus;11.1</td><td class="num">&minus;2.3</td></tr>
 <tr><td>Without probable transcription errors</td><td class="num">&minus;3.5</td><td class="num">&minus;4.1</td><td class="num">&minus;6.0</td><td class="num">&minus;11.5</td><td class="num">&minus;2.5</td></tr>
 <tr><td>Share of moves equal to the engine's</td><td class="num">&minus;3.6</td><td class="num">&minus;3.6</td><td class="num">&minus;6.1</td><td class="num">&minus;9.1</td><td class="num">&minus;2.5</td></tr>
 <tr><td>Share of serious errors</td><td class="num">&minus;2.8</td><td class="num">&minus;3.7</td><td class="num">&minus;5.4</td><td class="num">&minus;10.8</td><td class="num">&minus;2.6</td></tr>
@@ -464,14 +468,14 @@
 <tr><td>Moves and opening theory</td><td><code>python py/mq_panel_games.py .</code></td><td><code>moves/</code></td></tr>
 <tr><td>Engine</td><td><code>python py/mq_panel_eval.py . 1000</code></td><td><code>evals_1000_back/</code></td></tr>
 <tr><td>Loss per player and game</td><td><code>Rscript R/mq_panel_loss.R . 1000_back</code> (also <code>25000</code>)</td><td><code>data/move_quality_panel/loss_*.csv.gz</code></td></tr>
-<tr><td>Decline with age and checks</td><td><code>Rscript R/mq_panel_age.R</code></td><td><code>intermediate/mq_age_decline.csv</code>, <code>mq_age_curve.csv</code>, <code>mq_age_total.csv</code></td></tr>
+<tr><td>Decline with age and checks</td><td><code>Rscript R/mq_panel_age.R</code></td><td><code>intermediate/mq_age_decline.csv</code>, <code>mq_age_curve.csv</code>, <code>mq_age_total.csv</code> (section 8.4; it needs <code>mq_drift.csv</code>, so run the next row first)</td></tr>
 <tr><td>Rating drift and Figure 3</td><td><code>Rscript R/mq_panel_drift.R</code>, <code>Rscript R/plot_mq_drift.R</code></td><td><code>intermediate/mq_drift.csv</code>, <code>mq_drift_years.csv</code>, <code>plots/mq_drift.png</code></td></tr>
 <tr><td>The 100 largest losses</td><td><code>python py/mq_panel_outliers.py .</code></td><td><code>intermediate/mq_outliers.csv</code></td></tr>
 <tr><td>Figure 2</td><td><code>Rscript R/plot_mq_age.R</code></td><td><code>plots/mq_age.png</code></td></tr>
 <tr><td>Budgets from 300 to 25,000 nodes</td><td><code>python py/mq_panel_eval.py . 300 --first 2400</code> (also 3000 and 10000), <code>R/mq_panel_loss.R</code> for each, then <code>Rscript R/mq_panel_nodes.R</code></td><td><code>intermediate/mq_nodes.csv</code></td></tr>
 </tbody></table></div>
 <p>The code is at <a href="https://github.com/kikeacosta/chess_apc">github.com/kikeacosta/chess_apc</a>. It uses Stockfish 19, python-chess and R.</p>
-<p>Sample, scoring and the precision expected beforehand are in the <a href="move_quality_design.html">design</a>. The errors obtained match it: with all the games it expected to detect 1.2, 1.2, 1.5 and 2.5 Elo a year in the four bands, and the main result allows 1.0, 1.0, 1.5 and 2.3.</p>
+<p>Sample, scoring and the precision expected beforehand are in the <a href="#design">appendix</a>. The errors obtained match it: with all the games it expected to detect 1.2, 1.2, 1.5 and 2.5 Elo a year in the four bands, and the main result allows 1.0, 1.0, 1.5 and 2.3.</p>
 
 <h2 id="refs">References</h2>
 <ul>
@@ -486,6 +490,177 @@
   <li>The Week in Chess. <a href="https://theweekinchess.com/">theweekinchess.com</a>. Source of the games.</li>
   <li>Vaci, N., Gula, B., &amp; Bilali&#263;, M. (2015). <a href="https://nrl.northumbria.ac.uk/id/eprint/36592">Is age really cruel to experts? Compensatory effects of activity</a>. <em>Psychology and Aging</em>, 30(4), 740&ndash;754.</li>
 </ul>
+
+<h2 id="design">Appendix. How the study was designed</h2>
+<p>The plan was written before the run, on 25 December 2026. It answers three questions: how many games, which ones first, and how deep the engine should look. The method as carried out is in sections 4 to 6; this appendix keeps the reasons and the precision expected. The figures are those of the plan, so a few differ slightly from the final ones. The <a href="https://github.com/kikeacosta/chess_apc/blob/98bbda5/docs/move_quality_design.html">full plan</a> is in the history of the repository.</p>
+<ul>
+  <li><strong>Many games with a shallow search, not few with a deep one.</strong> The first design had 200,000 games at 25,000 nodes. A player's loss changes far more from game to game than between a small and a large search, so all 1.26 million games at 1,000 nodes say more, in about 15 hours of a laptop and not 2 to 3 days.</li>
+  <li><strong>The same players over the years come first.</strong> Compared with random games, following players cuts the smallest acceleration that can be detected from 8.8 to about 5 Elo a year, with 100,000 games.</li>
+  <li><strong>What it could not answer was known beforehand.</strong> Whether later cohorts decline faster stays with the rating lists: 14 years of games are too short.</li>
+</ul>
+<details><summary>First design and final design</summary>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th class="num">First design</th><th class="num">Revised</th></tr></thead>
+<tbody>
+<tr><td>Nodes per position</td><td class="num">25,000, forwards</td><td class="num">1,000, backwards</td></tr>
+<tr><td>Games</td><td class="num">200,000</td><td class="num">1,258,332</td></tr>
+<tr><td>Laptop time</td><td class="num">2&ndash;3 days</td><td class="num">about 15 hours</td></tr>
+<tr><td>Computing per game</td><td class="num">5.6 s</td><td class="num">0.27 s</td></tr>
+<tr><td>Information per game on ageing, first design = 1</td><td class="num">1</td><td class="num">1.4</td></tr>
+<tr><td>Smallest extra yearly decline found in the 60s</td><td class="num">3.1 Elo</td><td class="num">1.5 Elo</td></tr>
+<tr><td>Smallest rating drift found, per decade</td><td class="num">9.2 Elo</td><td class="num">5.0 Elo</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>What each design could detect</summary>
+<p>Ratings are relative: if the whole pool drifts, every rating moves. A fixed engine is a yardstick that does not drift. The table compares the smallest effect each design would find (80% power, 5% level) with the effect to expect from ratings. Effects are in Elo equivalents, and age effects are relative to players aged 25&ndash;39.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Question</th><th class="num">Expected</th><th class="num">First design</th><th class="num">Revised</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Extra yearly decline in the 40s</td><td class="num">6.4 per year</td><td class="num">3.1</td><td class="num">1.2</td><td>Yes</td></tr>
+<tr><td>Extra yearly decline in the 50s</td><td class="num">8.8 per year</td><td class="num">2.7</td><td class="num">1.2</td><td>Yes</td></tr>
+<tr><td>Extra yearly decline in the 60s</td><td class="num">12.7 per year</td><td class="num">3.1</td><td class="num">1.5</td><td>Yes</td></tr>
+<tr><td>Extra yearly decline at 70+</td><td class="num">16.3 per year</td><td class="num">4.5</td><td class="num">2.5</td><td>Yes</td></tr>
+<tr><td>Does decline accelerate (60s against 40s)?</td><td class="num">6.3 per year</td><td class="num">3.2</td><td class="num">1.7</td><td>Yes</td></tr>
+<tr><td>Has the meaning of a given Elo drifted?</td><td class="num">unknown</td><td class="num">9.2 per decade</td><td class="num">5.0 per decade</td><td>Yes, if drift is about 0.5 Elo a year or more</td></tr>
+<tr><td>Is that drift itself speeding up or slowing down?</td><td class="num">about 2 per year, per decade</td><td class="num">4.8</td><td class="num">2.6</td><td>Only if larger than expected</td></tr>
+<tr><td>Do later cohorts decline faster in their 60s?</td><td class="num">about 1 per year, per decade of birth</td><td class="num">9.4</td><td class="num">4.6</td><td><strong>No</strong></td></tr>
+<tr><td>Do later cohorts decline faster at 70+?</td><td class="num">about 3 per year, per decade of birth</td><td class="num">11.2</td><td class="num">6.0</td><td><strong>No</strong></td></tr>
+</tbody></table></div>
+<p><small>Expected age effects are the yearly rating changes of these TWIC players in 2012&ndash;2023: &minus;0.7 at 25&ndash;39, &minus;7.1 in the 40s, &minus;9.5 in the 50s, &minus;13.4 in the 60s and &minus;17.0 at 70+. Cohort figures, and the 2 Elo gap between the two identifying assumptions, come from <a href="decline_sm.html">Decline after 40</a>. Both designs use the measured noise (under &ldquo;Precision&rdquo; below); an earlier version of the plan assumed 611 Elo for every question.</small></p>
+<p><small>The expected effects are changes from one year to the next. The analysis model (section 6) gives smaller ones for the same ratings: 4.4, 5.7, 8.4 and 12.1 a year. Its reference is players followed for many years, who already lose about 3 Elo a year at 25&ndash;39. All the verdicts stay the same.</small></p>
+<div class="note"><strong>The cohort question still stays with the rating lists.</strong> Fourteen years of games are too short to compare the decline of different birth cohorts directly, even with every game. The games can say how much a rating point has drifted, which the rating analysis assumes to be zero. Whether that drift is changing, which separates the two cohort readings in <a href="decline_sm.html">Decline after 40</a>, stays at the limit: a change of 2 would be found about 60% of the time.</div>
+</details>
+<details><summary>Which games to score first, and how many</summary>
+<p>Each option was drawn from the real games, and its precision was computed from the noise measured in the pilot. Figures are the smallest detectable effects in Elo per year, so lower is better.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>100,000 games each</th><th class="num">40s</th><th class="num">50s</th><th class="num">60s</th><th class="num">70+</th><th class="num">Acceleration</th></tr></thead>
+<tbody>
+<tr><td>Random games</td><td class="num">5.6</td><td class="num">5.8</td><td class="num">8.3</td><td class="num">13.9</td><td class="num">8.8</td></tr>
+<tr><td>Panel, same share of all ages, 10 per season</td><td class="num">4.4</td><td class="num">4.3</td><td class="num">5.5</td><td class="num">9.2</td><td class="num">5.9</td></tr>
+<tr class="hl"><td>Panel, 50+ first, 10 per season</td><td class="num">5.0</td><td class="num">4.2</td><td class="num">5.0</td><td class="num">7.2</td><td class="num">5.1</td></tr>
+<tr><td>Panel, 50+ first, 6 per season</td><td class="num">4.9</td><td class="num">4.2</td><td class="num">4.9</td><td class="num">6.9</td><td class="num">5.0</td></tr>
+<tr><td>Panel, 50+ first, 20 per season</td><td class="num">5.0</td><td class="num">4.2</td><td class="num">5.0</td><td class="num">7.7</td><td class="num">5.3</td></tr>
+<tr><td>Panel, 50+ first, 10 per season, every second year</td><td class="num">4.7</td><td class="num">4.1</td><td class="num">4.9</td><td class="num">7.0</td><td class="num">5.0</td></tr>
+<tr><td>Panel, almost only 60+</td><td class="num">5.9</td><td class="num">4.5</td><td class="num">4.8</td><td class="num">6.5</td><td class="num">5.3</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Following the same players matters most.</strong> Compared with random games, the panel cuts the smallest detectable acceleration from 8.8 to about 5.</li>
+  <li><strong>The number of games per season hardly matters</strong> between 6 and 20. Ten is a compromise that also gives usable figures for single players.</li>
+  <li><strong>Every second year is slightly more precise,</strong> but it loses the year-by-year view and makes gaps in a career harder to see. I kept every year.</li>
+</ul>
+<p>These comparisons were made for the first design, with 1.1 points of noise per game. They decide which games go first. How many games to evaluate is a separate choice:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Games, in the frozen order</th><th class="num">40s</th><th class="num">50s</th><th class="num">60s</th><th class="num">70+</th><th class="num">Acceleration</th><th class="num">Drift per decade</th><th class="num">Change in drift</th><th class="num">Hours</th></tr></thead>
+<tbody>
+<tr><td>200,000 at 25,000 nodes (first design)</td><td class="num">3.1</td><td class="num">2.7</td><td class="num">3.1</td><td class="num">4.5</td><td class="num">3.2</td><td class="num">9.2</td><td class="num">4.8</td><td class="num">50&ndash;65</td></tr>
+<tr><td>200,000</td><td class="num">2.7</td><td class="num">2.3</td><td class="num">2.7</td><td class="num">3.9</td><td class="num">2.8</td><td class="num">11.5</td><td class="num">6.0</td><td class="num">2.4</td></tr>
+<tr><td>400,000</td><td class="num">1.9</td><td class="num">1.7</td><td class="num">2.1</td><td class="num">3.3</td><td class="num">2.3</td><td class="num">8.3</td><td class="num">4.4</td><td class="num">4.7</td></tr>
+<tr><td>800,000</td><td class="num">1.4</td><td class="num">1.4</td><td class="num">1.8</td><td class="num">2.8</td><td class="num">1.9</td><td class="num">6.1</td><td class="num">3.2</td><td class="num">9.5</td></tr>
+<tr class="hl"><td>All 1,258,332</td><td class="num">1.2</td><td class="num">1.2</td><td class="num">1.5</td><td class="num">2.5</td><td class="num">1.7</td><td class="num">5.0</td><td class="num">2.6</td><td class="num">15</td></tr>
+</tbody></table></div>
+<p>All rows except the first are at 1,000 nodes. The age questions are already well covered with 400,000 games. The rest of the run mainly serves the questions about drift.</p>
+</details>
+<details><summary>How deep the engine should look</summary>
+<p>The first design judged a budget by how closely it matches a 1M-node search. What the study needs is different: how much one evaluated game says about a player's strength. That is measured by how clearly loss follows Elo, on the same games at each budget. Below, 2,300 panel games; the noise of one game is given in Elo, so lower is better.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Nodes per position</th><th class="num">Noise, plain loss</th><th class="num">Noise, adjusted loss</th><th class="num">Information kept</th><th class="num">Effect of Elo on loss, against 25,000</th><th class="num">Computing per game</th></tr></thead>
+<tbody>
+<tr><td>25,000, forwards (first design)</td><td class="num">516</td><td class="num">436</td><td class="num">100%</td><td class="num">1</td><td class="num">5.6 s</td></tr>
+<tr class="hl"><td>1,000, backwards</td><td class="num">537</td><td class="num">460</td><td class="num">90%</td><td class="num">0.97</td><td class="num">0.27 s</td></tr>
+<tr><td>1,000, forwards</td><td class="num">594</td><td class="num">487</td><td class="num">80%</td><td class="num">0.81</td><td class="num">0.27 s</td></tr>
+<tr><td>300, backwards</td><td class="num">674</td><td class="num">504</td><td class="num">75%</td><td class="num">0.93</td><td class="num">0.14 s</td></tr>
+</tbody></table></div>
+<p><small>Information kept refers to the adjusted loss and to questions about age.</small></p>
+<ul>
+  <li><strong>1,000 nodes keep about 90% of the information</strong> per game for about 1/20 of the computing.</li>
+  <li><strong>Why.</strong> From 1,000 nodes up, one player-game carries about 450 to 550 Elo of noise, because a player's games differ. Even at 25,000 nodes, a single game says little; precision comes from the number of games.</li>
+  <li><strong>Backwards is better than forwards.</strong> When the engine judges a position it has already searched what followed, so the two evaluations that make up a loss are consistent. The cost is that a strong opponent, who punishes mistakes, makes them easier for the engine to see: 100 Elo more in the opponent adds 0.07 points to a player's loss, against 0.04 at 25,000 nodes. The opponent's Elo is therefore always in the model. In the 200 pilot games alone, forwards looked better; that did not hold in the 2,300 games.</li>
+  <li><strong>300 nodes would finish in half the time</strong> but lose a sixth of the information that 1,000 keep. As every eligible game already fits in less than a day, 1,000 is the better use of it.</li>
+  <li><strong>Little is wasted already.</strong> Only 10% of the evaluated positions are later discarded (opening theory or decided games), and in the Lichess games, evaluating a few moves per game instead of all of them gained nothing.</li>
+</ul>
+</details>
+<details><summary>The first part of the sample, by age</summary>
+<p>The source is every classical over-the-board TWIC game from 2012 to 2026 with both ratings, both birth years, a recorded result and at least 20 moves: 1,757,155 games. Older players are not scarce: 467,000 of these games have a player aged 50 or more.</p>
+<ul>
+  <li><strong>First part, 200,000 games:</strong> the panel sample described below. It follows players aged 25+ with at least 3 seasons of 5 or more games, the first and last at least 3 years apart, with up to 10 games per player and season.</li>
+  <li><strong>Second part, 1,058,332 games:</strong> every other game with a player aged 25 or more, in random order. Games between two players under 25 are left out.</li>
+</ul>
+<p>The table describes the first part. When the second part is complete there is nothing left to weight; if the run stops earlier, the share evaluated is known for every game.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Age at the game</th><th class="num">Available player-games</th><th class="num">In the first part</th><th class="num">Share taken</th><th class="num">Players followed</th><th class="num">Mean Elo</th></tr></thead>
+<tbody>
+<tr><td>25&ndash;39 (reference)</td><td class="num">959,958</td><td class="num">91,276</td><td class="num">10%</td><td class="num">1,077</td><td class="num">2282</td></tr>
+<tr><td>40&ndash;49</td><td class="num">380,172</td><td class="num">66,856</td><td class="num">18%</td><td class="num">1,551</td><td class="num">2227</td></tr>
+<tr><td>50&ndash;59</td><td class="num">311,292</td><td class="num">83,164</td><td class="num">27%</td><td class="num">2,177</td><td class="num">2167</td></tr>
+<tr><td>60&ndash;69</td><td class="num">183,398</td><td class="num">62,556</td><td class="num">34%</td><td class="num">1,826</td><td class="num">2088</td></tr>
+<tr><td>70+</td><td class="num">68,297</td><td class="num">26,025</td><td class="num">38%</td><td class="num">742</td><td class="num">2004</td></tr>
+</tbody></table></div>
+<p><small>"Players followed" have at least 3 seasons with 5+ sampled games inside that age band, so a player can count in two bands. The rest are mostly their opponents. Opponents under 25 are evaluated too but are not shown.</small></p>
+<ul>
+  <li><strong>Priority weights in the first part:</strong> 1 for players whose oldest qualifying age is 60+, 0.6 for 50&ndash;59, 0.3 for 40&ndash;49 and 0.2 for 25&ndash;39. Because the shares are known, results can be weighted back to all qualifying players.</li>
+  <li><strong>Drawn first part:</strong> 199,960 usable games. It follows 3,957 players, 2,975 of whom reach 50; with their opponents, 29,450 players aged 25+ are scored.</li>
+  <li><strong>Rapid play left out:</strong> TWIC does not state the time control. Games were dropped when a player has 3 or more on one date in the same event and TWIC issue (64,972 in all of TWIC, about 2.4% of the first draw) and replaced by the next in line. Leagues are kept, because TWIC often dates all their rounds to the first one.</li>
+  <li><strong>Under 25:</strong> not followed. Their improvement is a different question. With the small budget it could be added for about 6 more hours.</li>
+  <li><strong>Women:</strong> only 3 to 5% of the player-games at 50+, so the design cannot compare decline by sex.</li>
+  <li><strong>Uneven years:</strong> 2020 has about 6,600 sampled games and 2021 about 8,500, against 9,000 to 17,500 in the others. Year effects absorb this, but those two seasons carry less information.</li>
+</ul>
+</details>
+<details><summary>How the loss was defined, and why</summary>
+<ul>
+  <li><strong>Loss per move:</strong> the drop in expected score after the move, using Lichess's curve from centipawns to expected score. The engine's own choice counts as zero, and one move counts at most 0.20, so a single blunder does not decide a whole game.</li>
+  <li><strong>The opponent's loss in the same game:</strong> some games are harder than others for both players, and the losses of the two sides are correlated (0.43 at 25,000 nodes, 0.30 at 1,000). Including the opponent's loss and Elo in the model removes that shared part.</li>
+  <li><strong>Together, these two changes</strong> are worth 1.5 times as many games for the age questions. They were chosen by how well loss follows Elo in 6,718 classical Lichess games, without looking at age.</li>
+  <li><strong>Moves used:</strong> 10 to 100, while the expected score before the move is between 0.10 and 0.90. A game needs at least 10 such moves by the player.</li>
+  <li><strong>Opening theory:</strong> starting at move 10 is not enough, because strong players know theory well beyond it. Moves are skipped while the position still appears in at least 5 other games of a reference set with the same number of games from every year (50,347). Counting only <em>earlier</em> games, as first planned, would have been stricter in 2026 than in 2012, because the database starts in 2012, and would have created a false trend. With the balanced set, 30 to 35% of games are still in theory after move 9, with no clear trend between 2012 and 2026.</li>
+  <li><strong>Secondary measures:</strong> loss without the limit per move, share of best moves, for comparison with the PNAS paper, and share of moves losing 0.10 or more (serious errors).</li>
+</ul>
+</details>
+<details><summary>Risks seen beforehand, and what the checks gave</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Risk</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td>The small engine budget is less fair at some ages</td><td><strong>Done on 37,002 games also evaluated at 25,000 nodes.</strong> At equal Elo, the gap between the two budgets changes by &minus;0.24 Elo per year of age (standard error 0.07), so 1,000 nodes make the decline look slightly too small. The gap is uneven: about &minus;12 Elo in the 60s (standard error 3) and &minus;3 to &minus;5 in the other bands from 40 up. The correction therefore follows the age curve instead of a straight line. That is little next to the 6 to 16 Elo expected, and the correction in section 6.4 allows for it. Against 1M nodes, on the 200 pilot games, the change is &minus;0.19 (standard error 0.61).</td></tr>
+<tr><td>Both budgets miss the same thing</td><td>The comparison with 1M nodes rests on 200 games. Evaluating the first 2,400 games at 100,000 nodes (about 3 hours) would settle it. This replaces the 500 games at 1M nodes planned in the first design, which would take twice as long and say less.</td></tr>
+<tr><td>Only players who keep playing are followed</td><td>Compare the decline of players who stop before 2024 with those who continue, as in the rating analysis.</td></tr>
+<tr><td>Older players choose quieter positions</td><td>Repeat with an adjustment for position difficulty, and compare the share of moves scored by age.</td></tr>
+<tr><td>Short draws hide poor form</td><td>Games under 20 moves are left out. They are 9&ndash;10% of games in every age group from 40 up and about 7% at 25&ndash;39, stable since 2012. Report the share alongside the results.</td></tr>
+<tr><td>Rapid games labelled as classical</td><td>One-day events are already out (section 4.1). Lichess clock times can check what is left in recent years.</td></tr>
+<tr><td>Transcription errors in the moves</td><td>Every sampled game was replayed: 20 that do not start from the normal position and 1 not found were dropped, none had an illegal move, and 19 lack a move in TWIC and are now dropped too, because Stockfish quits on them. The 100 largest single-game losses were then inspected: a wrong move in the source affects about 0.2% of the player-games and changes no result (<a href="move_quality.html#checks">results, section 10</a>).</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>Precision: what was assumed</summary>
+<p>Precision rests on the noise of one player-game, measured in 37,002 games evaluated at both budgets. It depends on the question:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Noise of one player-game, in Elo</th><th class="num">First design</th><th class="num">Revised</th></tr></thead>
+<tbody>
+<tr><td>For ageing, which differs between the two players of a game</td><td class="num">551</td><td class="num">466</td></tr>
+<tr><td>For drift, which moves both players at once</td><td class="num">753</td><td class="num">952</td></tr>
+</tbody></table></div>
+<p>Drift is harder than ageing because a stronger pool also means stronger opponents, because the small budget reacts more to the opponent, and because the two players of a game are not independent. The opponent's loss does not help there, so drift uses the loss without that adjustment. The first design assumed 611 Elo for everything, which was slightly pessimistic for ageing and too optimistic for drift. Three other values are still assumed: a yearly random change of 20 Elo in true strength, lasting differences of about 55 Elo between the quality of players of equal rating, and about 40 Elo from one season to the next.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>All games, if one player-game has&hellip;</th><th class="num">40s</th><th class="num">50s</th><th class="num">60s</th><th class="num">70+</th><th class="num">Acceleration</th><th class="num">Drift per decade</th><th class="num">Change in drift</th></tr></thead>
+<tbody>
+<tr class="hl"><td>the measured noise</td><td class="num">1.2</td><td class="num">1.2</td><td class="num">1.5</td><td class="num">2.5</td><td class="num">1.7</td><td class="num">5.0</td><td class="num">2.6</td></tr>
+<tr><td>15% more noise</td><td class="num">1.3</td><td class="num">1.3</td><td class="num">1.7</td><td class="num">2.8</td><td class="num">1.9</td><td class="num">5.7</td><td class="num">3.0</td></tr>
+</tbody></table></div>
+<p>The precision figures cover random noise only. They do not include the systematic risks checked in sections 9 and 10, nor the error of the correction for the small budget. That correction rests on the 38,594 games scored at 25,000 nodes and has a standard error of 0.9 to 1.5 Elo a year (<a href="move_quality.html#nodes">results, section 9</a>), so with all games it will be the larger part of the error. More games at 25,000 nodes would reduce it.</p>
+</details>
+<details><summary>Commands of the pilot and the design</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>Pilot sample</td><td><code>python py/mq_lichess_index.py . 2026-11</code>, then <code>Rscript R/mq_pilot_sample.R</code></td><td><code>data/move_quality_pilot/sample.csv</code></td></tr>
+<tr><td>Engine runs</td><td><code>python py/mq_eval.py . 25000</code> (also 100000 and 1000000)</td><td><code>data/move_quality_pilot/evals_*</code></td></tr>
+<tr><td>Budget comparison</td><td><code>Rscript R/mq_pilot_compare.R . 25000 1000000</code></td><td>printed tables, <code>player_games.csv</code>, <code>players.csv</code></td></tr>
+<tr><td>Design options</td><td><code>Rscript R/mq_panel_design.R</code></td><td><code>intermediate/mq_design_*.csv</code></td></tr>
+<tr><td>Games to evaluate</td><td><code>Rscript R/mq_panel_sample.R</code>, then <code>Rscript R/mq_panel_extend.R</code></td><td><code>data/move_quality_panel/sample.csv.gz</code>, <code>extension.csv.gz</code></td></tr>
+<tr><td>Precision by number of games</td><td><code>Rscript R/mq_panel_size.R</code></td><td><code>intermediate/mq_design_size.csv</code></td></tr>
+<tr><td>Moves and opening theory</td><td><code>python py/mq_panel_games.py .</code></td><td><code>data/move_quality_panel/moves/</code></td></tr>
+<tr><td>Panel evaluation</td><td><code>python py/mq_panel_eval.py . 1000</code> (add <code>--first 200000</code> for the first part)</td><td><code>data/move_quality_panel/evals_1000_back/</code></td></tr>
+<tr><td>Loss per player and game</td><td><code>Rscript R/mq_panel_loss.R . 1000_back</code> (also <code>25000</code>)</td><td><code>data/move_quality_panel/loss_*.csv.gz</code></td></tr>
+<tr><td>Check of the small budget</td><td><code>Rscript R/mq_panel_budget.R</code></td><td><code>intermediate/mq_budget_check_25000.csv</code></td></tr>
+</tbody></table></div>
+</details>
 
 </main>
 </body>

@@ -1,13 +1,15 @@
 # Sensitivity of the REVES cohort result to the sample (docs/decline_sm.html, section 10.4, and docs/decline_main.html, section 7): cohort change in the
 # annual Elo change at 60 and 70 (per decade of birth, beyond the 40-49 gap: anchor40), without controls and
-# with the rating + entry controls, for the main sample and each DECLINE_SENS sample of R/plot_common.R.
+# with the rating + entry controls, for the main sample, each DECLINE_SENS sample of R/plot_common.R and the practice
+# checks of R/fit_decline40.R (play=played, play=games, play=played year_min=2015 skip=2021,2022; docs/decline_sm.html, section 10.6).
 # Estimates resting on fewer than min_n changes within two years of the age are dropped.
 # Output: plots/reves_sensitivity.png, intermediate/reves_sensitivity_{cohort,rate}.csv
 # Usage: Rscript R/plot_reves_sensitivity.R [min_n=100]   (after the fits, see docs/decline_sm.html, section 14)
 source("R/plot_common.R")
 min_n <- { a <- grep("^min_n=", commandArgs(TRUE), value = TRUE); if (length(a)) as.numeric(sub(".*=", "", a)) else 100 }
 smp <- c(main = "Main: 40-89, all ratings", allages = "All ages (5-89)", allagesc = "All ages, common year shocks", adults20 = "Ages 20-89",
-         elo2000 = "Rated 2000+", elo2000l2 = "Rated 2000+ one list earlier", elo2200 = "Rated 2200+")
+         elo2000 = "Rated 2000+", elo2000l2 = "Rated 2000+ one list earlier", elo2200 = "Rated 2200+",
+         played = "Only years with games", games = "Number of games controlled", "played_from2015_skip2021-2022" = "Years with games, 2015-26, no pandemic")
 ctl <- c("No controls" = "", "Rating + entry controls" = "_lag_entry")
 grp <- c("ESP", "GER", "FRA", "RUS", "CZE", "Pooled")
 eff <- rbindlist(lapply(names(smp), function(s) rbindlist(lapply(names(ctl), function(k)
@@ -30,7 +32,7 @@ g <- ggplot(k[n5 >= min_n], aes(value, sample, colour = control)) +
        subtitle = paste0("Elo/yr per decade of birth, beyond the gap at 40-49 (anchor40); negative = later cohorts decline faster. Bars: 95% player bootstrap (axis cut at -9 and 6).\n",
                          "Estimates resting on fewer than ", min_n, " changes within two years of the age are not shown. The all-ages samples were not fitted for all federations together."),
        x = "Cohort change (Elo/yr per decade of birth)", y = NULL)
-save_plot(g, "reves_sensitivity.png", w = 17, h = 8)
+save_plot(g, "reves_sensitivity.png", w = 17, h = 10)
 f <- function(v, l, h, n) ifelse(n < min_n, "-", sprintf("%.1f [%.1f, %.1f]", v, l, h))
 options(width = 250)
 print(dcast(k, age + control + sample ~ country, value.var = "value", fun.aggregate = function(x) x[1]), digits = 2)
