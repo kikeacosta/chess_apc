@@ -13,7 +13,16 @@
 <div class="byline">Classical over-the-board games from The Week in Chess, 2012&ndash;2026, scored by an engine &middot; draft of 26 December 2026</div>
 <div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline_main.html">Decline after 40</a><a href="decline_sm.html">Supplement</a><a href="rapid_blitz.html">Rapid and blitz</a><strong>Move quality</strong><a href="move_quality_design.html">Move quality: design</a></div>
 
-<div class="note"><strong>Draft with all the games.</strong> It replaces the version of 25 December, which used the first 199,960 of the 1,258,193 games. The evaluation ended on 26 December.</div>
+<div class="note" id="guide">
+<p><strong>Four documents, in reading order</strong></p>
+<ol>
+  <li><a href="decline_main.html">Main document</a>: the question, the main results and the conclusions, for five European federations and for all federations together. Start here.</li>
+  <li><a href="decline_sm.html">Supplement</a>: every method, result and check on the rating lists, with worked examples.</li>
+  <li><a href="rapid_blitz.html">Rapid and blitz</a>: the same questions for the faster games, compared with standard.</li>
+  <li><strong>Move quality and age</strong> (you are here): the moves of 1.26 million games scored by an engine. Whether the play itself gets worse with age, and whether the Elo scale moves.</li>
+</ol>
+<p>Each result is explained once, in the supplement or in the last two documents, and quoted in the main document. The other pages linked above are background.</p>
+</div>
 
 <nav>
 <strong>Contents</strong>
@@ -89,6 +98,11 @@
 <p><small>Mean loss: expected score lost per 100 moves. Players can count in more than one band. The table compares different people, so it does not measure decline.</small></p>
 
 <h2 id="moves">5. How each move is analysed</h2>
+<div class="ask">
+<p><strong>Question.</strong> How is the quality of a player in one game measured?</p>
+<p><strong>How.</strong> An engine judges each position. The measure is how much each move worsens the chances of the player who made it.</p>
+<p><strong>Answer.</strong> One number per player and game: the mean loss per 100 moves. The section follows a real game to the end.</p>
+</div>
 <div class="note"><strong>In one sentence.</strong> An engine judges the position before and after each move; the drop in the player's chances is the loss of that move; and the mean loss of a player's moves is their quality of play in that game.</div>
 
 <h3>5.1 What the engine does with a position</h3>
@@ -234,6 +248,11 @@
 <div class="note"><strong>These are not total declines.</strong> They are measured on top of ages 25&ndash;39, when the ratings of these players already fall by about 3 Elo a year. <a href="#drift">Section 8</a> gives the change of the same player with no reference group.</div>
 
 <h2 id="decline">7. Decline with age</h2>
+<div class="ask">
+<p><strong>Question.</strong> Does the quality of the moves fall with age, and as fast as the rating?</p>
+<p><strong>How.</strong> The model of section 6, for the engine and for the rating of the same players in the same games.</p>
+<p><strong>Answer.</strong> Yes, faster and faster. Up to 69 the rating falls somewhat more.</p>
+</div>
 <figure><img src="../plots/mq_age.png" alt="Yearly change by age and accumulated change since age 40, measured by the engine and by the rating"><figcaption><strong>Figure 2.</strong> Decline measured by the engine (1,000 nodes) and by the rating of the same players in the same games. Bars and bands are 95% intervals. The curve bends every five years by construction.</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>Elo a year, relative to ages 25&ndash;39</th><th class="num">40s</th><th class="num">50s</th><th class="num">60s</th><th class="num">70+</th><th class="num">60s minus 40s</th></tr></thead>
@@ -251,7 +270,12 @@
 </ul>
 
 <h2 id="drift">8. Does Elo keep its meaning over time?</h2>
-<h3>8.1 The question and the model</h3>
+<div class="ask">
+<p><strong>Question.</strong> Does 2200 stand for the same play in 2012 and in 2026? What does that mean for decline after 40?</p>
+<p><strong>How.</strong> Players of the same Elo and age are compared in different years.</p>
+<p><strong>Answer.</strong> No: the same Elo stands for better play now. So people lose more rating than strength.</p>
+</div>
+<h3>8.1 The model</h3>
 <p>Elo has no fixed unit: it only orders the players of one moment. If everyone improves equally, no rating changes. The engine can tell whether 2200 stands for the same play in 2012 and in 2026.</p>
 <p>This model compares different players with the same Elo in different years: loss on the year, the player's Elo, the opponent's Elo, the player's age and the colour of the pieces. There is no level for each player. Differences between years are turned into Elo with the effects of both ratings together, because a change of the scale affects the two players of a game.</p>
 <h3>8.2 Result</h3>
@@ -319,6 +343,11 @@
 </ul>
 
 <h2 id="nodes">9. Does the engine's budget matter?</h2>
+<div class="ask">
+<p><strong>Question.</strong> Would the results change if the engine looked deeper?</p>
+<p><strong>How.</strong> The same games are scored with 300 to 25,000 nodes, and 200 of them with 1 million.</p>
+<p><strong>Answer.</strong> Little. 1,000 nodes make yearly decline look about 0.2 Elo too small.</p>
+</div>
 <p>Scoring all games is only possible with a small budget: 1,000 nodes per position, about 1/20 of the computing of 25,000. This section checks what that costs, in three ways.</p>
 <h3>9.1 The same decline with 25 times more nodes</h3>
 <p>37,002 games were scored with both budgets. The same model, fitted to the same games:</p>
@@ -357,6 +386,11 @@
 <div class="note"><strong>What limits precision now.</strong> The error of the main result is 0.4 to 0.8 Elo a year. The correction for the budget rests on the 38,594 games scored at 25,000 nodes, and its own error is larger: 0.9 to 1.5 within players, 0.5 to 0.8 between players. Scoring more games at 25,000 nodes would reduce it.</div>
 
 <h2 id="checks">10. Other checks</h2>
+<div class="ask">
+<p><strong>Question.</strong> Do the results depend on who is included, on how loss is measured or on errors in the data?</p>
+<p><strong>How.</strong> The model is repeated changing one thing at a time.</p>
+<p><strong>Answer.</strong> The shape holds in every version. The size depends most on the reference ages.</p>
+</div>
 <h3>10.1 Who is counted, and when</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Who or when</th><th>Measure</th><th class="num">40s</th><th class="num">50s</th><th class="num">60s</th><th class="num">70+</th><th class="num">60s minus 40s</th></tr></thead>

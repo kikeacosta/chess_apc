@@ -14,17 +14,18 @@
 <main>
 
 <h1>Decline after 40: supplementary materials</h1>
-<div class="byline">FIDE standard ratings, 2005&ndash;2026 &middot; within-player annual changes, ages 40&ndash;89 &middot; draft of 25 December 2026</div>
-<div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline_main.html">Decline after 40</a><strong>Supplement</strong><a href="rapid_blitz.html">Rapid and blitz</a><a href="move_quality_design.html">Move quality</a></div>
+<div class="byline">FIDE standard ratings, 2005&ndash;2026 &middot; within-player annual changes, ages 40&ndash;89 &middot; draft of 26 December 2026</div>
+<div class="docs"><a href="data.html">Data</a><a href="descriptive.html">Descriptive analysis</a><a href="apc.html">APC models</a><a href="games.html">Games</a><a href="countries.html">Countries</a><a href="decline_main.html">Decline after 40</a><strong>Supplement</strong><a href="rapid_blitz.html">Rapid and blitz</a><a href="move_quality.html">Move quality</a></div>
 
 <div class="note" id="guide">
-<p><strong>Three documents, in reading order</strong></p>
+<p><strong>Four documents, in reading order</strong></p>
 <ol>
   <li><a href="decline_main.html">Main document</a>: the question, the main results and the conclusions, for five European federations and for all federations together. Start here.</li>
   <li><strong>Supplement</strong> (you are here): every method, result and check, with worked examples. Look things up here; the main document links to the right section.</li>
   <li><a href="rapid_blitz.html">Rapid and blitz</a>: the same questions for the faster games, compared with standard.</li>
+  <li><a href="move_quality.html">Move quality and age</a>: the moves of 1.26 million games scored by an engine. Whether the play itself gets worse with age, and whether the Elo scale moves.</li>
 </ol>
-<p>Each result on standard ratings is explained once, in the supplement, and quoted in the main document. The other pages linked above are background.</p>
+<p>Each result is explained once, in the supplement or in the last two documents, and quoted in the main document. The other pages linked above are background.</p>
 </div>
 
 <nav>
@@ -115,7 +116,7 @@ Appendices: <a href="#small">A. India, Brazil, Argentina and Turkey</a> &middot;
 <tbody>
 <tr><td><strong>Who gets into the lists</strong> (selection)</td><td>The floor fell, so later generations include many weaker players. Active players aged 70&ndash;79 averaged 2,050 in 2006 and 1,620 in 2025, and went from 1,591 to 10,625.</td><td>Following the same people instead of comparing averages; controls for how each player entered, and the same entry rule for everyone (section 7); weights that give every generation the same entry (section 11.2)</td></tr>
 <tr><td><strong>Weaker players change differently</strong></td><td>A player near the floor cannot fall below it, and meets other opponents.</td><td>Controls for each player's rating (section 6)</td></tr>
-<tr><td><strong>Inflation or deflation of Elo</strong> (drift)</td><td>If the scale falls over the years, whoever is seen later looks worse. Later generations reach any age later.</td><td>Its ups and downs are removed. Its steady trend <em>cannot</em> be separated from a cohort trend, so two assumptions are compared (section 3.3). Only the comparison <em>between ages</em> is safe, and only if drift is the same at every age</td></tr>
+<tr><td><strong>Inflation or deflation of Elo</strong> (drift)</td><td>If the scale falls over the years, whoever is seen later looks worse. Later generations reach any age later.</td><td>Its ups and downs are removed. Its steady trend <em>cannot</em> be separated from a cohort trend, so two assumptions are compared (section 3.3). Only the comparison <em>between ages</em> is safe, and only if drift is the same at every age. The moves, scored by an engine, measure it outside the ratings (section 3.4)</td></tr>
 <tr><td><strong>Those who decline stop playing</strong> (dropout)</td><td>Only the best-preserved players remain, and ageing looks milder than it is.</td><td>The last years before stopping are modelled separately (section 8); players are weighted by how likely they were to stay (section 11.1)</td></tr>
 <tr><td><strong>Choosing players by their rating</strong> (regression to the mean)</td><td>A rating that is high by chance this year tends to be lower next year, so a group picked for its high ratings seems to fall.</td><td>The threshold is moved one list earlier as a check (section 10.1)</td></tr>
 <tr><td><strong>Playing less</strong></td><td>Ratings move only with games. A generation that plays less may lose practice, or its rating may lag behind its strength.</td><td><strong>Not controlled yet.</strong> The games of each year are now counted (<a href="data.html#activity">Data, section 2.1</a>). Among those who keep playing they fall little with age: in 2025, 14.2 a year at 40&ndash;49 and 12.9 at 80&ndash;89</td></tr>
@@ -147,6 +148,7 @@ Appendices: <a href="#small">A. India, Brazil, Argentina and Turkey</a> &middot;
 <tr><td>Lexis surface</td><td>Is there one particular generation that departs from the trend?</td><td>The trend itself</td><td>9, Appendix C</td></tr>
 <tr><td>Other samples and reference ages</td><td>Does the result hold with everyone under 40 added, among players rated 2,000 or more, and with another reference age?</td><td>Drift that hits every age; small groups at 70</td><td>10</td></tr>
 <tr><td>Weights for dropout and entry</td><td>What would we see if dropping out were unrelated to rating, and if all generations had entered the lists alike?</td><td>Differences that the lists do not record; people never listed</td><td>11</td></tr>
+<tr><td>Quality of the moves</td><td>Does the play itself get worse with age? Does the Elo scale drift?</td><td>Whether the drift has the same trend at every age; whether generations differ</td><td>3.4, <a href="move_quality.html">Move quality and age</a></td></tr>
 </tbody></table></div>
 <p><strong>Names used from here on.</strong> The <strong>main model</strong> is the one of section 3.2, <em>without</em> controls. <strong>With controls</strong> means the same model plus rating (section 6) and entry into the lists (section 7). The main document leads with the version with controls. The <strong>cohort difference</strong> (also &ldquo;cohort change&rdquo; or &ldquo;gap&rdquo;) at an age is the extra annual change per decade of later birth. Unless drift0 is mentioned, it is measured beyond the change at 40&ndash;49.</p>
 <h3>3.1 Unit of analysis and sample</h3>
@@ -222,7 +224,7 @@ Appendices: <a href="#small">A. India, Brazil, Argentina and Turkey</a> &middot;
 
 <p><strong>The two assumptions.</strong> The drift's mean level and its linear trend each need an assumption.</p>
 <ol>
-  <li><strong>Mean level \(d_0\) (assumed 0 in every variant).</strong> A constant drift shifts every \(g(a)\) by the same amount. This is the linear age/period confound of the level models. The model assumes \(d_0 = 0\), as in the within-player model (<a href="apc.html#models">APC models, section 3.4</a>): a true inflation of \(x\) Elo per year would make the real decline \(x\) Elo per year steeper at every age.</li>
+  <li><strong>Mean level \(d_0\) (assumed 0 in every variant).</strong> A constant drift shifts every \(g(a)\) by the same amount. This is the linear age/period confound of the level models. The model assumes \(d_0 = 0\), as in the within-player model (<a href="apc.html#models">APC models, section 3.4</a>): a true inflation of \(x\) Elo per year would make the real decline \(x\) Elo per year steeper at every age, and a deflation less steep. Section 3.4 gives a measured value.</li>
   <li><strong>Linear trend \(\delta\) (two variants).</strong> The variants put the ambiguous linear trend at opposite ends:
     <ul>
       <li><strong>drift0</strong> (&ldquo;drift trend = 0&rdquo;): \(\delta = 0\). The pool-wide drift has no trend over 2005&ndash;2026, so <em>all</em> of the linear trend is read as cohort change. This is the cohort story above.</li>
@@ -240,7 +242,7 @@ Appendices: <a href="#small">A. India, Brazil, Argentina and Turkey</a> &middot;
 
 <p><strong>Two cautions on this comparison.</strong></p>
 <ul>
-  <li><strong>It assumes that drift is the same at every age.</strong> If something made older players lose more over the years than those in their 40s, without anyone ageing differently, it would be read as a cohort difference. Changes in how much older people play, or in how fast their ratings react, could do this (section 2.3).</li>
+  <li><strong>It assumes that drift is the same at every age.</strong> If something made older players lose more over the years than those in their 40s, without anyone ageing differently, it would be read as a cohort difference. Changes in how much older people play, or in how fast their ratings react, could do this (section 2.3). Section 3.4 tests it with the moves, with little precision.</li>
   <li><strong>It does not follow the same people from 45 to 70.</strong> The lists cover 21 years. Those seen at 45 were born in about 1960&ndash;80, and those seen at 70 in about 1935&ndash;55. The model joins them by assuming that, at each age, the difference per decade of birth is the same for all generations; section 9 checks that this is a fair summary.</li>
 </ul>
 <p><strong>What depends on the choice and what does not.</strong></p>
@@ -250,6 +252,35 @@ Appendices: <a href="#small">A. India, Brazil, Argentina and Turkey</a> &middot;
   <li><em>Implied drift trend:</em> the \(\delta\) that anchor40 needs is reported for every fit. A value near 0 (Spain +0.6, France &minus;0.7) means the two variants nearly coincide; a large value (Russia &minus;8.3) means the two readings differ a lot, and the choice matters.</li>
 </ul>
 <p>The model's \(g(a)\) is a reference curve for the 1950 cohort. Over 2005&ndash;2026 that cohort is observed at ages 54&ndash;75. Outside that range, \(g\) is the model's projection from the other cohorts under the linear-in-cohort term. The cohort figure shows each cohort only over the ages it actually reaches.</p>
+
+<h3 id="measured">3.4 What the moves say about the drift</h3>
+<div class="ask">
+<p><strong>Question.</strong> How large is the drift of the scale, does it have a trend, and is it the same at every age?</p>
+<p><strong>How.</strong> An engine scored the moves of 1.26 million classical games, 2012&ndash;2026. If players of the same Elo make better moves in later years, ratings have fallen behind. The method and all results are in <a href="move_quality.html#drift">Move quality and age, section 8</a>; here is only what they mean for this model.</p>
+<p><strong>Answer.</strong> There is a clear deflation. It seems to be growing, as anchor40 assumes, but this is not settled. Whether its trend is the same at every age cannot be told.</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>What the model assumes</th><th>What the moves give, 2012&ndash;2026</th><th>What follows</th></tr></thead>
+<tbody>
+<tr><td><strong>Mean level</strong> \(d_0 = 0\), in every variant</td><td>\(d_0 = -10.5\) Elo/yr [&minus;11.3, &minus;9.7]; about &minus;6 with another conversion into Elo</td><td>Not supported. \(g(a)\) is a loss of rating. The loss of strength is smaller at every age</td></tr>
+<tr><td><strong>Trend</strong> \(\delta = 0\) (drift0)</td><td rowspan="2">\(\delta = -4.2\) Elo/yr per decade [&minus;8.0, &minus;0.4]; &minus;2.0 [&minus;5.0, 1.0] without 2020 and 2021; 0.6 (SE 3.5) up to 2023</td><td>Fits less well, but is not excluded in every version</td></tr>
+<tr><td><strong>Trend</strong> \(\delta = -2.0\) (anchor40, all federations)</td><td>Inside the interval in every version</td></tr>
+<tr><td><strong>Same trend at every age</strong> (both, for the comparison of 70 with the 40s)</td><td>40&ndash;49: &minus;3.5 [&minus;7.9, 0.9]. 70+: 0.7 [&minus;11.2, 12.6]</td><td>Cannot be told: the interval at 70 is much wider than the cohort difference of 2.9. A smaller trend at 70, as these values suggest, would make that difference larger</td></tr>
+</tbody></table></div>
+<p><strong>Example of what the level means.</strong> The 1950 cohort loses 16.1 Elo a year at 70 in all federations together (drift0). If the scale fell by 10.5 a year for everyone, its loss of strength would be 16.1 &minus; 10.5 = 5.6. With a fall of 6 it would be about 10.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>1950 cohort, all federations, Elo/yr</th><th class="num">Age 60</th><th class="num">70</th><th class="num">80</th></tr></thead>
+<tbody>
+<tr><td>Loss of rating (section 5.1)</td><td class="num">&minus;9.4</td><td class="num">&minus;16.1</td><td class="num">&minus;25.1</td></tr>
+<tr><td>Loss of strength if the drift is &minus;6 a year</td><td class="num">&minus;3.4</td><td class="num">&minus;10.1</td><td class="num">&minus;19.1</td></tr>
+<tr><td>Loss of strength if the drift is &minus;10.5 a year</td><td class="num">+1.1</td><td class="num">&minus;5.6</td><td class="num">&minus;14.6</td></tr>
+</tbody></table></div>
+<p>This is an illustration of size and not a new estimate. The scored games come from stronger players than those of the lists, from tournaments and from 2012 on, while the model uses the lists since 2005. Under 2000 Elo the drift measured is about twice as large.</p>
+<ul>
+  <li><strong>What does not change:</strong> no fit of this document uses the measured drift, so all its estimates stay as they are. The acceleration of the decline and the cohort difference under anchor40 do not depend on the level of the drift.</li>
+  <li><strong>What changes is the words.</strong> The curves describe loss of rating. Part of it is that the other players have improved.</li>
+  <li><strong>The acceleration may be a little smaller in strength.</strong> The deflation seems larger from 70 than in the 40s, by about 2 Elo a year (SE 1.2).</li>
+</ul>
 
 <!-- ============================================================ -->
 <h2 id="descriptive">4. Level and decline by age and cohort: descriptive</h2>
@@ -858,7 +889,8 @@ Appendices: <a href="#small">A. India, Brazil, Argentina and Turkey</a> &middot;
 <tr><td>Later generations decline more slowly</td><td><strong>No sign of it</strong></td><td>At 70 no country and no sample shows it clearly, once juniors are given their own year shocks (sections 7.3 and 10.4)</td></tr>
 <tr><td>Later generations decline faster at 70, beyond the change seen at 40&ndash;49</td><td><strong>Depends on where</strong></td><td>Clear in all federations together (&minus;1.2 Elo/yr per decade of birth with rating and entry controlled) and in Germany (&minus;2.3), in nearly every check. In Spain clear in the main sample (&minus;2.2) but not among players rated 2,000+. In France, Russia and the Czech Republic within the noise once rating and entry are controlled (sections 7.3, 10 and 11)</td></tr>
 <tr><td>The strongest players show no such difference</td><td><strong>Not settled</strong></td><td>Above 2,200 the answer changes with the controls (section 7.3)</td></tr>
-<tr><td>Later generations also decline faster in their 40s</td><td><strong>Cannot be known from ratings</strong></td><td>It looks exactly like a slow deflation of the Elo scale (section 3.3)</td></tr>
+<tr><td>Later generations also decline faster in their 40s</td><td><strong>Cannot be known from ratings</strong></td><td>It looks exactly like a slow deflation of the Elo scale (section 3.3). The moves show a deflation of that kind, with a trend that is not settled (section 3.4)</td></tr>
+<tr><td>What people lose in rating is what they lose in strength</td><td><strong>No</strong></td><td>The same Elo stands for better play in 2026 than in 2012, so ratings fall more than the quality of the moves (section 3.4)</td></tr>
 <tr><td>Each generation plays worse than the last</td><td><strong>No</strong></td><td>Two thirds or more of the gap in levels comes from who is in the lists (section 4.1)</td></tr>
 </tbody></table></div>
 <p>To read these results:</p>
@@ -868,13 +900,13 @@ Appendices: <a href="#small">A. India, Brazil, Argentina and Turkey</a> &middot;
   <li><strong>Composition of later cohorts.</strong> A 70-year-old on the 2025 list is more often a 1,600-rated club player than one on the 2006 list, and more often recently listed. In all federations together, rating level removes about a third of the cohort difference (section 6.3), and rating and entry together, or an entry rating of 2,000+ for everyone, about half (section 7.3). The two shares overlap, because weak entrants are also low-rated players, so they cannot be added up. What is left, 1&ndash;1.5 Elo/yr per decade of birth at 70, could still be selection on traits not observed at entry, such as health or motivation, or a real change.</li>
   <li><strong>Practice.</strong> Annual changes mix ageing with how much people play. A cohort that plays less in retirement would look like one that ages faster. Games per year are now available (<a href="data.html#activity">Data, section 2.1</a>) but are not yet in the model.</li>
   <li><strong>Rating lag.</strong> Ratings follow strength with a delay, so a player who gets weaker is over-rated for a while and short drops are smoothed out. The delay became shorter when the K-factor after 40 rose around 2014&ndash;15, from about 15.5 to 21. Losses that were hidden before may show sooner since then, and later cohorts are seen mostly after that date. How much this adds to the cohort difference has not been tested.</li>
-  <li><strong>Reading the curves as cognitive ageing.</strong> The curves describe the playing strength of people who keep playing rated chess. They are a proxy for change in a demanding cognitive skill among the practised, not population estimates of cognitive decline.</li>
+  <li><strong>Reading the curves as cognitive ageing.</strong> The curves describe the ratings of people who keep playing rated chess, and ratings fall more than strength (section 3.4). They are a proxy for change in a demanding cognitive skill among the practised, not population estimates of cognitive decline.</li>
 </ul>
 
 <!-- ============================================================ -->
 <h2 id="next">13. Next steps</h2>
 <ol>
-  <li><strong>A yardstick outside Elo.</strong> No choice of sample can separate a slow drift of the scale from a cohort trend. Two sources can bound it: the quality of the moves, scored by an engine at fixed ages (<a href="move_quality_design.html">Move quality</a>, designed and piloted, not yet run in full), and the game-level model of score against expectation, where drift cancels within each game (<a href="games.html">Games</a>).</li>
+  <li><strong>Drift by age, with more precision.</strong> The moves give the level of the drift, but not whether its trend is the same at 70 as in the 40s (section 3.4). Scoring more games with a larger engine budget (<a href="move_quality.html#plan">Move quality and age, section 11</a>), and the game-level model of score against expectation, where drift cancels within each game (<a href="games.html">Games</a>), could narrow it.</li>
   <li><strong>Games per year and K-factor as controls.</strong> Both are already counted for every annual change since 2006 (K since 2012; <a href="data.html#activity">Data, section 2.1</a>). Adding them to the model would separate practice, and the faster reaction of ratings since 2014&ndash;15, from ageing.</li>
   <li><strong>Cohort change by level.</strong> Let \(k(a)\) itself vary with entry rating (fit by band, e.g. below 1,600, 1,600&ndash;1,999, 2,000+), to find out whether the difference is concentrated among club players (section 7.3).</li>
   <li><strong>More overlap between generations.</strong> National rating lists reach below the FIDE floor and would show weaker players of earlier generations, who are missing here (section 11.2).</li>
