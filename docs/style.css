@@ -39,3 +39,25 @@ figcaption { font-size: .82rem; color: var(--muted); margin-top: 6px; }
 .eq { overflow-x: auto; }
 ol li, ul li { margin-bottom: 6px; }
 @media (max-width: 600px) { nav ol { columns: 1; } h1 { font-size: 1.6rem; } }
+
+/* Section openers (question, method, answer), collapsible tables and inline diagrams. */
+.ask { border: 1px solid var(--rule); border-radius: 6px; padding: 10px 14px 2px; margin: 0 0 18px; font: .9rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.ask p { margin: 0 0 8px; }
+.ask strong:first-child { color: var(--accent); }
+details { border: 1px solid var(--rule); border-radius: 6px; padding: 8px 14px; margin: 12px 0 20px; }
+summary { cursor: pointer; font: 600 .9rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--accent); }
+details[open] > summary { margin-bottom: 8px; }
+.diagram { overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.diagram text { fill: var(--fg); font-size: 13px; }
+.diagram .b { font-weight: 600; }
+.diagram .m { fill: var(--muted); font-size: 12px; }
+.diagram .box { fill: var(--note-bg); stroke: var(--rule); }
+.diagram .q { fill: var(--tbl-head); stroke: var(--accent); stroke-width: 1.5; }
+.diagram .ans { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+.diagram .arr { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.diagram .head { fill: var(--muted); }
+.diagram .grid { stroke: var(--rule); }
+.diagram .s1 { stroke: #3B6FB6; fill: #3B6FB6; } .diagram .s2 { stroke: #C4456B; fill: #C4456B; }
+.diagram line.s1, .diagram line.s2 { stroke-width: 2; }
+@media (prefers-color-scheme: dark) { .diagram .s1 { stroke: #5b8fd6; fill: #5b8fd6; } .diagram .s2 { stroke: #d9658a; fill: #d9658a; } }
