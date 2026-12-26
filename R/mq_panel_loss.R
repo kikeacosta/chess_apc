@@ -13,6 +13,11 @@
 #   best       share of moves equal to the engine's choice
 #   serious    share of moves losing 0.10 or more
 #   loss_all   `loss` without the theory filter
+#   run        longest series in the game of consecutive moves, by both players in turn, that lose 0.15 or
+#              more each: long series mean that a move was recorded wrongly and nobody 'sees' a hanging piece
+#   balance    how level the positions were: mean distance of the expected score from 0.5 before the move
+#   loss_late  `loss` in moves 31-100 only, beyond the reach of most home preparation; moves_late = their number
+#   ply        mean half-move number of the scored moves
 suppressPackageStartupMessages({ library(data.table); library(parallel) })
 a <- commandArgs(trailingOnly = TRUE)
 root <- if (length(a) >= 1) a[1] else "."
@@ -45,10 +50,14 @@ score_batch <- function(f, by_game, dir) {
   d[, ew2 := shift(ew, -1L), by = game_id]
   d <- d[!is.na(ew2) & ply <= 199L]                       # the last position of a game has no move
   d[, white := ply %% 2L == 0L][, b := fifelse(white, ew, 1 - ew)]
+  d[, big := fifelse(white, ew - ew2, ew2 - ew) >= 0.15]
+  runs <- d[, .(n = .N, big = big[1L]), by = .(game_id, rleid(game_id, big))][, .(run = max(n * big)), by = game_id]
   d <- d[b >= 0.10 & b <= 0.90][, l := fifelse(hit, 0, pmax(0, fifelse(white, ew - ew2, ew2 - ew)))]
   d[, `:=`(k = pmin(l, 0.20), out = ply >= th$theory_ply[match(game_id, th$game_id)])]
-  d[, .(moves = sum(out), loss = 100 * mean(k[out]), loss_raw = 100 * mean(l[out]), best = mean(hit[out]),
-        serious = mean((l >= 0.10)[out]), moves_all = .N, loss_all = 100 * mean(k)), by = .(game_id, white)]
+  d <- d[, .(moves = sum(out), loss = 100 * mean(k[out]), loss_raw = 100 * mean(l[out]), best = mean(hit[out]),
+        serious = mean((l >= 0.10)[out]), balance = mean(abs(b - 0.5)[out]), ply = mean(ply[out]),
+        moves_late = sum(out & ply >= 60L), loss_late = 100 * mean(k[out & ply >= 60L]), moves_all = .N, loss_all = 100 * mean(k)), by = .(game_id, white)]
+  d[, run := runs$run[match(game_id, runs$game_id)]][]
 }
 
 f <- list.files(file.path(dir, paste0("evals_", run)), "^batch_.*\\.csv\\.gz$", full.names = TRUE)
@@ -67,7 +76,7 @@ side <- function(me, op, w) s[, .(game_id, order, part, check, year, white = w, 
 d <- merge(rbind(side("white", "black", TRUE), side("black", "white", FALSE)), d, by = c("game_id", "white"))
 d <- merge(d, d[moves >= 10, .(game_id, white = !white, opp_loss = loss)], by = c("game_id", "white"), all.x = TRUE)
 setorder(d, order, -white)
-num <- c("loss", "loss_raw", "opp_loss", "best", "serious", "loss_all"); d[, (num) := lapply(.SD, round, 4), .SDcols = num]
+num <- c("loss", "loss_raw", "opp_loss", "best", "serious", "loss_all", "loss_late", "balance", "ply"); d[, (num) := lapply(.SD, round, 4), .SDcols = num]
 fwrite(d, file.path(dir, paste0("loss_", run, ".csv.gz")))
 
 # Noise and scale only; no result by age is printed.

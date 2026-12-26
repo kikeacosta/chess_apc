@@ -174,7 +174,7 @@
 <tr><td>Older players choose quieter positions</td><td>Repeat with an adjustment for position difficulty, and compare the share of moves scored by age.</td></tr>
 <tr><td>Short draws hide poor form</td><td>Games under 20 moves are left out. They are 9&ndash;10% of games in every age group from 40 up and about 7% at 25&ndash;39, stable since 2012. Report the share alongside the results.</td></tr>
 <tr><td>Rapid games labelled as classical</td><td>One-day events are already out (section 3). Lichess clock times can check what is left in recent years.</td></tr>
-<tr><td>Transcription errors in the moves</td><td>Every sampled game was replayed: 20 that do not start from the normal position and 1 not found were dropped, none had an illegal move, and 19 lack a move in TWIC and are now dropped too, because Stockfish quits on them. Inspect the 100 largest single-game losses by hand.</td></tr>
+<tr><td>Transcription errors in the moves</td><td>Every sampled game was replayed: 20 that do not start from the normal position and 1 not found were dropped, none had an illegal move, and 19 lack a move in TWIC and are now dropped too, because Stockfish quits on them. The 100 largest single-game losses were then inspected: a wrong move in the source affects about 0.2% of the player-games and changes no result (<a href="move_quality.html#checks">results, section 10</a>).</td></tr>
 </tbody></table></div>
 
 <h2 id="run">8. Run plan</h2>
@@ -185,8 +185,8 @@
       <li>the noise of one player-game had to stay below 550 Elo for ageing: it is 468;</li>
       <li>the gap by age against 25,000 nodes had to stay below 0.5 Elo per year: it is 0.24 (section 7).</li>
     </ul>
-    These checks look at noise and scale only, not at the age results, so they do not bias the decision. The age results were looked at only after the second part had started: <a href="move_quality.html">preliminary results</a>.</li>
-  <li><strong>Second part, 1,058,332 games</strong> (about 12.5 hours at the same speed). Started on 25 December 2026.</li>
+    These checks look at noise and scale only, not at the age results, so they do not bias the decision. The age results were looked at only after the second part had started: <a href="move_quality.html">results</a>.</li>
+  <li><strong>Second part, 1,058,332 games</strong> (about 12.5 hours at the same speed). Done on 26 December 2026: 1,058,233 games in 11.9 hours (24.8 per second), with none left out by the engine.</li>
 </ol>
 <p>The run at 25,000 nodes that started under the first design becomes the check of the small budget. It was stopped at 38,594 games of the 50,000 planned, more than enough for that; the 37,002 with 10 or more scored moves on both sides at both budgets are used in section 7. It was made with the first version of <code>py/mq_panel_eval.py</code> (commit d5e637b); the current version writes a different, more compact format.</p>
 <p>After the 500 check games, which come first, games run in random order within each part, so any stopping point leaves a valid smaller sample.</p>
@@ -206,7 +206,7 @@
 <tr class="hl"><td>the measured noise</td><td class="num">1.2</td><td class="num">1.2</td><td class="num">1.5</td><td class="num">2.5</td><td class="num">1.7</td><td class="num">5.0</td><td class="num">2.6</td></tr>
 <tr><td>15% more noise</td><td class="num">1.3</td><td class="num">1.3</td><td class="num">1.7</td><td class="num">2.8</td><td class="num">1.9</td><td class="num">5.7</td><td class="num">3.0</td></tr>
 </tbody></table></div>
-<p>The precision figures cover random noise only. They do not include the systematic risks of section 7, nor the error of the correction for the small budget. That correction rests on the 38,594 games scored at 25,000 nodes and has a standard error of 0.9 to 1.5 Elo a year (<a href="move_quality.html#nodes">preliminary results, section 5</a>), so with all games it will be the larger part of the error. More games at 25,000 nodes would reduce it.</p>
+<p>The precision figures cover random noise only. They do not include the systematic risks of section 7, nor the error of the correction for the small budget. That correction rests on the 38,594 games scored at 25,000 nodes and has a standard error of 0.9 to 1.5 Elo a year (<a href="move_quality.html#nodes">results, section 9</a>), so with all games it will be the larger part of the error. More games at 25,000 nodes would reduce it.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
 <tbody>

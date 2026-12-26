@@ -4,6 +4,8 @@
 # Reads  data/move_quality_panel/loss_<run>.csv.gz for both runs (R/mq_panel_loss.R)
 # Writes intermediate/mq_age_decline.csv   yearly decline by age band, for every measure and check
 #        intermediate/mq_age_curve.csv     cumulative change since age 40, engine and rating
+#        intermediate/mq_age_total.csv     yearly change of the same player with no reference group: no year effects,
+#                                          so it mixes ageing with whatever changes for everyone over time
 #
 # Model (docs/move_quality_design.html, section 6), one row per player and game, ages 25 and over:
 #   loss = player + year + age bands + opponent's Elo + opponent's loss
@@ -27,16 +29,16 @@ banded <- function(age) { x <- cbind(pmin(pmax(age - 40, 0), 10), pmin(pmax(age 
 within <- function(x, id) { x <- as.matrix(x); m <- rowsum(x, id) / as.vector(table(id)); x - m[match(id, rownames(m)), , drop = FALSE] }
 
 # Loss points per Elo point, between players, at the same age and year.
-scale_of <- function(d, y, adj) {
-  X <- cbind(1, d$elo, d$opp_elo, if (adj) d$opp_loss, banded(d$age), outer(d$year, sort(unique(d$year))[-1], "==") * 1)
+scale_of <- function(d, y, adj, extra = NULL) {
+  X <- cbind(1, d$elo, d$opp_elo, if (adj) d$opp_loss, if (!is.null(extra)) scale(as.matrix(d[, ..extra])), banded(d$age), outer(d$year, sort(unique(d$year))[-1], "==") * 1)
   -solve(crossprod(X), crossprod(X, d[[y]]))[2]
 }
 
 # One fit: estimates in Elo per year, and each row's contribution to them (for standard errors).
-fit <- function(d, y = "loss", basis = banded(d$age), adj = TRUE, scale = scale_of(d, y, adj)) {
-  A <- cbind(basis, opp_elo = d$opp_elo / 100, if (adj) cbind(opp_loss = d$opp_loss))
+fit <- function(d, y = "loss", basis = banded(d$age), adj = TRUE, extra = NULL, years = TRUE, scale = scale_of(d, y, adj, extra)) {
+  A <- cbind(basis, opp_elo = d$opp_elo / 100, if (adj) cbind(opp_loss = d$opp_loss), if (!is.null(extra)) scale(as.matrix(d[, ..extra])))
   Y <- outer(d$year, sort(unique(d$year))[-1], "==") * 1; colnames(Y) <- paste0("y", sort(unique(d$year))[-1])
-  X <- within(cbind(A, Y), d$id); z <- within(d[[y]], d$id)
+  X <- within(if (years) cbind(A, Y) else A, d$id); z <- within(d[[y]], d$id)
   B <- solve(crossprod(X)); b <- B %*% crossprod(X, z); j <- seq_len(ncol(basis))
   list(b = -b[j] / scale, psi = -(X * as.vector(z - X %*% b)) %*% B[, j, drop = FALSE] / scale, n = nrow(d), players = uniqueN(d$id), scale = scale)
 }
@@ -57,8 +59,8 @@ out <- list(); add <- function(m, x, ...) out[[m]] <<- tab(m, fit(x, ...), x)
 add("Engine: main", d)
 # The rating of the same players in the same games, with the same equation, except that the opponent does not
 # belong in it: whom a player meets depends on the rating itself.
-rating <- function(x, basis = banded(x$age)) {
-  Y <- outer(x$year, sort(unique(x$year))[-1], "==") * 1; X <- within(cbind(basis, Y), x$id); z <- within(x$elo, x$id)
+rating <- function(x, basis = banded(x$age), years = TRUE) {
+  Y <- outer(x$year, sort(unique(x$year))[-1], "==") * 1; X <- within(if (years) cbind(basis, Y) else basis, x$id); z <- within(x$elo, x$id)
   B <- solve(crossprod(X)); b <- B %*% crossprod(X, z); j <- seq_len(ncol(basis))
   list(b = b[j], psi = (X * as.vector(z - X %*% b)) %*% B[, j, drop = FALSE], n = nrow(x), players = uniqueN(x$id))
 }
@@ -70,6 +72,8 @@ out$diff <- tab("Engine minus rating", df, d)
 add("Without the opponent's loss", d, adj = FALSE)
 add("Without the limit per move", d, y = "loss_raw")
 add("Opening moves included", d, y = "loss_all")
+if ("run" %in% names(d)) add("Without probable transcription errors", d[run < 6])
+add("Adjusted for the type of position", d, extra = c("balance", "ply", "moves"))   # how level, how late in the game, how many moves
 x <- copy(d)[, miss := -100 * best]; add("Share of best moves", x, y = "miss")
 x <- copy(d)[, err := 100 * serious]; add("Share of serious errors", x, y = "err")
 for (g in list(list("reference ages 30-39", d[age >= 30]), list("years 2012-2023", d[year <= 2023]), list("playing in 2024 or later", d[last >= 2024]),
@@ -115,3 +119,9 @@ cv <- function(name, f) { V <- two_way(f$psi, d$id, d$game_id); data.table(measu
 z <- rbind(cv("Engine", fit(d, basis = hinge(d$age, kn))), cv("Rating", rating(d, hinge(d$age, kn))))
 fwrite(z[, `:=`(change = round(change, 1), se = round(se, 1))], "intermediate/mq_age_curve.csv")
 print(dcast(z[age %% 5 == 0], age ~ measure, value.var = c("change", "se")))
+
+# The same player from one year to the next, with nobody as reference.
+full <- function(age) { x <- cbind(pmin(age, 40) - 40, banded(age)); colnames(x) <- c("25-39", bands); x }
+tot <- rbindlist(list(Engine = fit(d, basis = full(d$age), adj = FALSE, years = FALSE), Rating = rating(d, full(d$age), years = FALSE)) |>
+  lapply(function(f) data.table(band = c("25-39", bands), change = as.vector(f$b), se = sqrt(diag(two_way(f$psi, d$id, d$game_id))))), idcol = "measure")
+fwrite(tot[, `:=`(change = round(change, 2), se = round(se, 2))], "intermediate/mq_age_total.csv"); print(tot)
