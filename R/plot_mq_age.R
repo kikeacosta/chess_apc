@@ -1,4 +1,4 @@
-# Decline with age measured by the engine and by the rating of the same players (docs/move_quality.html).
+# Decline with age measured by the engine and by the rating of the same players (docs/S4_move_quality.html).
 # Usage: Rscript R/plot_mq_age.R          after R/mq_panel_age.R
 # Reads intermediate/mq_age_decline.csv, intermediate/mq_age_curve.csv; writes plots/mq_age.png
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })

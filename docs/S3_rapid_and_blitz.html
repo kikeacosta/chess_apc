@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3. Rapid and blitz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<h1>S3. Rapid and blitz</h1>
+<div class="byline">Supplement 3 &middot; FIDE rapid and blitz ratings against standard ratings, January lists 2013&ndash;2026 &middot; draft of 26 December 2026</div>
+<div class="docs"><a href="index.html">Start</a><a href="main_document.html">Main document</a><a href="S1_data_and_players.html">S1 Data and players</a><a href="S2_decline_after_40.html">S2 Decline after 40</a><strong>S3 Rapid and blitz</strong><a href="S4_move_quality.html">S4 Move quality</a><a href="S5_whole_career.html">S5 Whole career</a></div>
+
+<div class="note" id="guide">
+<p><strong>What it answers.</strong> Whether ratings fall faster with age when there is less time to think, and whether recent generations hold up better there.</p>
+<p><strong>What the main document takes from it.</strong> Section 8 of the main document: the comparison of the same players in both systems, and the cohort difference at 65.</p>
+<p><strong>What you can skip.</strong> Section 3 explains the method step by step; if you know the main document, go from section 1 to sections 4 and 6. The appendix has the graphs by country.</p>
+</div>
+
+<nav>
+<strong>Contents</strong>
+<ol>
+  <li><a href="#key">Key findings</a></li>
+  <li><a href="#data">Data</a></li>
+  <li><a href="#methods">Methods, step by step</a></li>
+  <li><a href="#decline">Decline with age</a></li>
+  <li><a href="#curves">Decline curves by cohort: level and change</a></li>
+  <li><a href="#cohort">Do recent cohorts hold up better in fast chess?</a></li>
+  <li><a href="#level">Level at the same age</a></li>
+  <li><a href="#limits">Limits</a></li>
+  <li><a href="#repro">Reproducibility</a></li>
+</ol>
+Appendix: <a href="#country">By country</a>
+</nav>
+
+<h2 id="key">1. Key findings</h2>
+<p>The question: do recent birth cohorts (generations) do relatively better than older ones when there is less time to think?</p>
+<p>Here standard ratings serve only as the yardstick for rapid and blitz.</p>
+<ul>
+  <li><strong>Ratings fall faster with age in fast chess, above all in blitz.</strong> The same players aged 60&ndash;69 lose 18.0 Elo a year in standard and 20.2 in rapid; among blitz players, 17.6 in standard and 24.4 in blitz.</li>
+  <li><strong>With age, recent cohorts lose ground in fast chess, not the other way round.</strong> At 65, beyond the change seen at 40&ndash;49, each later decade of birth adds 3.9 Elo/yr more loss in rapid than in standard [1.9, 6.1], and 5.1 more in blitz [2.5, 8.2].</li>
+  <li><strong>That size depends on one assumption:</strong> that the change seen at 40&ndash;49 is drift of the scale and not a difference between cohorts. Without it, the rapid difference at 65 is close to zero (&minus;0.3 [&minus;1.5, 0.9]). What holds either way is that the cohort difference gets worse from the 40s to the 70s (<a href="#methods">section 3.4</a>).</li>
+  <li><strong>This cannot yet be called a cohort effect.</strong> With the lists before the pandemic only, the estimates at 65 have the same sign (&minus;4.0 in rapid, &minus;2.5 in blitz), but their intervals include zero.</li>
+  <li><strong>In level, recent cohorts look better in fast chess only when whole pools are compared.</strong> Their advantage per decade of birth is 74 Elo in rapid and 66 in blitz, against 32 in standard. Among the same players it is nearly equal (48 against 43; 45 against 44): the gap comes from who plays fast chess.</li>
+</ul>
+
+<h2 id="data">2. Data</h2>
+<p>FIDE's first rapid and blitz lists are from July 2012, so the first January list is 2013. As for standard, one list a year is used (January). Three features make the systems comparable:</p>
+<ul>
+  <li><strong>Active players.</strong> The inactive flag works alike in the three systems: outside the pandemic lists, about 99% of players active in two consecutive lists have a changed rating.</li>
+  <li><strong>The 2024 reform</strong> raised ratings under 2000 by the same formula in all three, and is undone the same way.</li>
+  <li><strong>The pandemic.</strong> In the 2021 list 65% of rapid, 71% of blitz and 45% of standard ratings were unchanged. The changes into the 2021 and 2022 lists are left out of the same-player model.</li>
+</ul>
+<p>In 2026 there are 182,940 active players in rapid, 112,457 in blitz and 211,925 in standard. IDs with conflicting birth years (988 in rapid, 766 in blitz) are dropped.</p>
+<figure><img src="../plots/tc_active.png" alt="Active players and mean Elo by year in standard, rapid and blitz"><figcaption><strong>Figure 1.</strong> Active players and mean Elo. Mean Elo falls in all three systems as they take in weaker players, fastest in rapid and blitz.</figcaption></figure>
+
+<h2 id="methods">3. Methods, step by step</h2>
+<p>This section can be read without knowing the other reports. The general terms (Elo rating, active player, annual change, cohort, rating drift, 95% interval) are explained with examples in <a href="S2_decline_after_40.html#terms">S2, section 2.1</a>. Four matter most here:</p>
+<ul>
+  <li><strong>Standard, rapid and blitz</strong> are three separate FIDE ratings, by thinking time. Blitz games give each player 10 minutes or less, rapid games between 10 and 60, and standard games longer. A player can have one, two or all three. &ldquo;Fast&rdquo; here means rapid or blitz.</li>
+  <li><strong>Annual change:</strong> a player's rating in one January list minus the same player's rating the January before.</li>
+  <li><strong>Cohort</strong> (generation): people born in the same period.</li>
+  <li><strong>Rating drift:</strong> a shift of a whole rating scale that is not a change in anyone's strength. The three scales can drift differently.</li>
+</ul>
+
+<h3>3.1 The question and what would answer it</h3>
+<p>Recent generations grew up with computers and online chess, where most games are fast. One could therefore expect them to hold up better than older generations when there is little time. This can mean two different things, which need different analyses:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Question</th><th>If the expectation were right</th><th>Analysis</th></tr></thead>
+<tbody>
+<tr><td><strong>Level:</strong> at the same age, do recent generations have higher ratings, compared with others of their time, and more so in fast chess?</td><td>Their advantage would be larger in rapid and blitz than in standard, also among the same players</td><td>3.5, results in <a href="#level">section 7</a></td></tr>
+<tr><td><strong>Speed:</strong> at the same age, do recent generations lose fewer points per year, and more so in fast chess?</td><td>&ldquo;Fast minus standard&rdquo; would become less negative with each later generation</td><td>3.2&ndash;3.4, results in <a href="#cohort">section 6</a></td></tr>
+</tbody></table></div>
+<p>The report answers them in four steps:</p>
+<ol>
+  <li><strong>Do ratings fall faster with age in fast chess?</strong> The same players, no cohorts yet (<a href="#decline">section 4</a>).</li>
+  <li><strong>What do the generations look like?</strong> Level and annual change by birth decade, everyone in each system, no model (<a href="#curves">section 5</a>).</li>
+  <li><strong>Speed:</strong> the same players, with a model that separates age from generation (<a href="#cohort">section 6</a>). This is the main result.</li>
+  <li><strong>Level:</strong> the same comparison for how high ratings are, first with everyone and then with the same players (<a href="#level">section 7</a>).</li>
+</ol>
+<p>Level and speed can differ: a generation can have a high level and still lose points quickly (<a href="S2_decline_after_40.html#levelspeed">example</a>).</p>
+
+<h3>3.2 Whole pools and same players</h3>
+<p>The simplest comparison takes everyone with a rapid rating and everyone with a standard rating (<strong>whole pools</strong>). But these are different people. If the older players who take up rapid are weaker, or play less, rapid would seem to age people faster without doing so. The main comparison therefore uses the <strong>same players in the same years</strong>: a change counts only if the player was active in both systems in both Januaries. Each such pair gives three numbers: the standard change, the fast change, and the difference between them.</p>
+<div class="note">
+<p><strong>Example (a real player, born in 1954).</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>January list</th><th class="num">2016</th><th class="num">2017</th><th class="num">2018</th><th class="num">2019</th><th class="num">2020</th></tr></thead>
+<tbody>
+<tr><td>Standard rating</td><td class="num">1,861</td><td class="num">1,837</td><td class="num">1,815</td><td class="num">1,764</td><td class="num">1,791</td></tr>
+<tr><td>Rapid rating</td><td class="num">1,754</td><td class="num">1,725</td><td class="num">not active</td><td class="num">1,737</td><td class="num">1,742</td></tr>
+<tr><td>Standard change</td><td class="num"></td><td class="num">&minus;24</td><td class="num">(&minus;22)</td><td class="num">(&minus;51)</td><td class="num">+27</td></tr>
+<tr><td>Rapid change</td><td class="num"></td><td class="num">&minus;29</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">+5</td></tr>
+<tr><td><strong>Rapid minus standard</strong></td><td class="num"></td><td class="num"><strong>&minus;5</strong></td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num"><strong>&minus;22</strong></td></tr>
+</tbody></table></div>
+<p>This player adds two pairs. The standard changes in parentheses are left out, because there is no rapid change to set against them.</p>
+</div>
+<p>The difference is the key number. Whatever moves both ratings of a person alike, such as talent, health or a year of heavy practice, is in both changes and cancels. What stays is what is particular to fast chess. The price is that people who keep both ratings for years are not typical players (<a href="#limits">section 8</a>).</p>
+
+<h3>3.3 The model</h3>
+<p>A person aged 65 in 2015 was born in 1950, and one aged 65 in 2025 was born in 1960. The model of <a href="S2_decline_after_40.html#methods">S2</a> describes all ages and birth years at once:</p>
+<p style="text-align:center">annual change = curve by age + decades born after 1950 &times; cohort change at that age + women + country and year + rest</p>
+<ul>
+  <li><strong>Curve by age:</strong> the change expected at each age for someone born in 1950.</li>
+  <li><strong>Cohort change:</strong> how much that differs, at the same age, for someone born ten years later. <strong>Below zero, later generations lose more points per year; above zero, fewer.</strong></li>
+  <li><strong>Country and year:</strong> good or bad years shared by everyone in a country, such as the pandemic, and also how much faster or slower the ratings of that country drift than those of the rest.</li>
+  <li><strong>Rest:</strong> one player's good or bad year.</li>
+</ul>
+<p>The same model is fitted three times to the same pairs: to the standard change, to the fast change and to the difference. The third is exactly the second minus the first, so it answers directly whether the cohort change is larger in fast chess.</p>
+
+<h3>3.4 The reference group: why everything is compared with ages 40&ndash;49</h3>
+<p>There is one thing that ratings alone cannot tell. If later generations lose 2 more points per year <em>at every age</em>, it may be the generation, or it may be that the whole scale has started to fall faster. Both give exactly the same numbers. The way out is an assumption: <strong>that the generations did not differ in their 40s, so any change seen there is drift</strong>. It is then subtracted from every age. The main document explains this comparison with a <a href="main_document.html#measure">table and a figure</a>. It also assumes that drift is the same at every age.</p>
+<div class="note">
+<p><strong>Example with the real estimates (rapid minus standard, Elo per year for each decade of later birth).</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th class="num">40&ndash;49</th><th class="num">55</th><th class="num">65</th><th class="num">75</th></tr></thead>
+<tbody>
+<tr><td>Without a reference group</td><td class="num">+3.7</td><td class="num">+2.3</td><td class="num">&minus;0.3</td><td class="num">&minus;4.2</td></tr>
+<tr><td>Minus the value at 40&ndash;49</td><td class="num">0</td><td class="num">&minus;1.4</td><td class="num">&minus;3.9</td><td class="num">&minus;7.8</td></tr>
+</tbody></table></div>
+<p>The first row alone would say: compared with standard, rapid has become <em>kinder</em> to later generations in their 40s and 50s, neutral at 65 and harsher at 75. The second row says that the +3.7 is the rapid scale settling down, not people, and that without it later generations lose more at every older age. The two rows agree on one thing only: <strong>the figures fall with age</strong>, by about 8 points from the 40s to 75.</p>
+</div>
+<p><strong>Why we prefer the second row.</strong> A trait of a generation should not depend on which lists are used. The first row does: in the 40s it is &minus;9.7 with the lists up to 2020 and +10.6 with those from 2016. That is what a young rating system finding its level looks like. The second row is far more stable at 65 (&minus;4.0 and &minus;4.8). At 75 it is not: &minus;2.0 with the lists up to 2020 and &minus;12.5 with those from 2016, so we rely on 65. It remains an assumption, however: if recent generations really did hold up better in rapid already in their 40s, this method would not see it.</p>
+
+<h3>3.5 Level compared with others of the same time</h3>
+<p>Mean ratings fall over the years because weaker players join the lists, so raw levels of two generations cannot be compared (<a href="S2_decline_after_40.html#levels">S2, section 4.1</a>). Each rating is therefore expressed as the distance to the mean of the active 40&ndash;49-year-olds of the same country and year.</p>
+<div class="note">
+<p><strong>Example (Russia, players aged 64&ndash;66).</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th class="num">2015 (born about 1950)</th><th class="num">2025 (born about 1960)</th><th class="num">Difference</th></tr></thead>
+<tbody>
+<tr><td>Standard: mean at 64&ndash;66</td><td class="num">1,925</td><td class="num">1,723</td><td class="num">&minus;202</td></tr>
+<tr><td>Standard: mean at 40&ndash;49</td><td class="num">2,036</td><td class="num">1,769</td><td class="num"></td></tr>
+<tr><td><strong>Standard: distance</strong></td><td class="num">&minus;111</td><td class="num">&minus;46</td><td class="num"><strong>+65</strong></td></tr>
+<tr><td>Rapid: mean at 64&ndash;66</td><td class="num">1,941</td><td class="num">1,653</td><td class="num">&minus;288</td></tr>
+<tr><td>Rapid: mean at 40&ndash;49</td><td class="num">2,075</td><td class="num">1,647</td><td class="num"></td></tr>
+<tr><td><strong>Rapid: distance</strong></td><td class="num">&minus;134</td><td class="num">+5</td><td class="num"><strong>+140</strong></td></tr>
+</tbody></table></div>
+<p>As listed, the later generation is 200 to 300 points lower in both systems. Against its contemporaries it is <em>higher</em>, and much more so in rapid. But the two systems hold different people: in 2025, 257 Russians of this age are active in rapid and only 116 in standard. That is why section 7 repeats the comparison with the same players. (Distances are rounded after subtracting. Russia is used because it has the most rapid players of this age in 2015.)</p>
+</div>
+<p>To combine all ages from 50 to 85, a regression compares only people of exactly the same age and gives the average difference per decade of later birth.</p>
+
+<h3>3.6 Checks with other samples</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Sample</th><th>What it rules out if the result stays</th></tr></thead>
+<tbody>
+<tr><td><strong>Mature pool:</strong> lists from 2016, players with 3 or more years of fast rating</td><td>That the result comes from the start of the system, when first ratings were taken from the standard one and moved slowly</td></tr>
+<tr><td><strong>Lists up to 2020</strong></td><td>That it comes from something that happened after the pandemic, such as older players returning out of practice</td></tr>
+<tr><td><strong>Both ratings moved</strong></td><td>That it comes from players who hardly play one of the two</td></tr>
+<tr><td><strong>With the pandemic lists</strong> (2021 and 2022)</td><td>That it depends on having left them out</td></tr>
+</tbody></table></div>
+
+<h3>3.7 Uncertainty</h3>
+<p>Brackets are 95% intervals from a bootstrap: the model is refitted 200 times (100 for the checks), each time giving every player a random weight and keeping all of a player's changes together. For example, &minus;3.9 [&minus;6.1, &minus;1.9] means that with other players of the same kind the figure could well have been between &minus;6.1 and &minus;1.9. When zero is inside the interval, the data are compatible with no difference. The interval does not cover the assumption of section 3.4.</p>
+
+<h2 id="decline">4. Decline with age</h2>
+<div class="ask">
+<p><strong>Question.</strong> Do the same people lose more points per year in fast chess than in standard?</p>
+<p><strong>How.</strong> Mean annual change by age in both ratings of the same players.</p>
+<p><strong>Answer.</strong> Yes. At 60&ndash;69 they lose about 2 Elo/yr more in rapid and 7 more in blitz, and in blitz the gap grows with age.</p>
+</div>
+<p>Whole pools contain different people, so the main comparison uses the same players: those active in both systems in two consecutive January lists (97,144 paired changes from 35,998 players for rapid; 54,410 from 21,745 for blitz; ages 40&ndash;85; <a href="#methods">section 3.2</a>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Age</th><th>Standard</th><th>Rapid</th><th>Standard (blitz players)</th><th>Blitz</th></tr></thead>
+<tbody>
+<tr><td>40&ndash;49</td><td>&minus;8.2</td><td>&minus;9.4</td><td>&minus;8.4</td><td>&minus;12.0</td></tr>
+<tr><td>50&ndash;59</td><td>&minus;12.9</td><td>&minus;14.3</td><td>&minus;12.5</td><td>&minus;17.4</td></tr>
+<tr><td>60&ndash;69</td><td>&minus;18.0</td><td>&minus;20.2</td><td>&minus;17.6</td><td>&minus;24.4</td></tr>
+<tr><td>70&ndash;85</td><td>&minus;24.5</td><td>&minus;27.3</td><td>&minus;24.6</td><td>&minus;30.9</td></tr>
+</tbody></table></div>
+<p>Mean annual Elo change. How to read it: people in their 60s who are active in both systems lose on average 18.0 points a year in standard and 20.2 in rapid.</p>
+<ul>
+  <li><strong>The gap between columns can be partly drift.</strong> If the rapid scale falls 1 point a year more than the standard one, everyone loses 1 point more, whatever their age.</li>
+  <li><strong>A gap that grows with age is not explained that way.</strong> In blitz it goes from 3.6 Elo/yr in the 40s to 6.7 in the 60s.</li>
+</ul>
+<p><strong>Why these losses are larger than in the main document.</strong> There, people in their 60s lose 13.3 points a year in standard; here, 18.0. The calculation is the same; the years and the players are not:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Standard ratings, mean annual change</th><th class="num">40&ndash;49</th><th class="num">50&ndash;59</th><th class="num">60&ndash;69</th><th class="num">70&ndash;85</th></tr></thead>
+<tbody>
+<tr><td>Main document and S2: all players, 2005&ndash;2026</td><td class="num">&minus;6.7</td><td class="num">&minus;9.7</td><td class="num">&minus;13.3</td><td class="num">&minus;17.0</td></tr>
+<tr><td>Only 2013&ndash;2026</td><td class="num">&minus;7.3</td><td class="num">&minus;10.2</td><td class="num">&minus;13.9</td><td class="num">&minus;17.8</td></tr>
+<tr><td>And without the pandemic lists</td><td class="num">&minus;8.2</td><td class="num">&minus;11.6</td><td class="num">&minus;15.8</td><td class="num">&minus;20.8</td></tr>
+<tr><td>And active in rapid too (this report)</td><td class="num">&minus;8.2</td><td class="num">&minus;12.9</td><td class="num">&minus;18.0</td><td class="num">&minus;24.5</td></tr>
+</tbody></table></div>
+<p>About half of the extra loss at 60&ndash;69 comes from the years, above all from leaving out the pandemic lists, in which many ratings did not move. The other half comes from the players: those active in both systems lose more points per year than the rest. The levels here and there should therefore not be compared; the columns of the first table can.</p>
+
+<h2 id="curves">5. Decline curves by cohort: level and change</h2>
+<div class="ask">
+<p><strong>Question.</strong> What do the generations look like in each system, before any model?</p>
+<p><strong>How.</strong> Mean rating and mean annual change by birth decade, for everyone active in each system.</p>
+<p><strong>Answer.</strong> Later generations lose more per year at the same age in all three systems. This is only a first look: the people differ between systems, and a later generation is also seen in later years.</p>
+</div>
+<p>These are the graphs of the <a href="main_document.html">main document</a> and <a href="S2_decline_after_40.html">S2</a>, for the three systems over the same years. Each line is a birth decade, followed over the ages it reached in 2013&ndash;2026. The samples are whole pools, so the players differ between columns.</p>
+
+<h3>5.1 Level</h3>
+<figure><img src="../plots/tc_cohort_level.png" alt="Mean Elo after 40 by age and birth decade in standard, rapid and blitz"><figcaption><strong>Figure 2.</strong> Mean Elo of active players by age, all federations. Top: as listed. Bottom: minus the mean of the active 40&ndash;49-year-olds of the same country and year.</figcaption></figure>
+<ul>
+  <li><strong>As listed, each later decade is lower at the same age, in all three systems.</strong> At 66&ndash;67 in rapid, the 1940s average 1,864, the 1950s 1,677 and the 1960s 1,608. This does not show weaker cohorts: later cohorts reach an age in later years, when the lists include many more low-rated players.</li>
+  <li><strong>Against contemporaries the order reverses, and the gaps are wider in fast chess.</strong> At 66&ndash;67, the 1960s are 50 Elo below the 40&ndash;49s in standard, but level with them in rapid (+1) and 15 below in blitz. The 1940s are 121, 134 and 135 below.</li>
+  <li><strong>The wider gaps come mostly from who plays.</strong> They nearly disappear among the same players (<a href="#level">section 7</a>).</li>
+</ul>
+
+<h3>5.2 Annual change</h3>
+<figure><img src="../plots/tc_cohort_change.png" alt="Annual Elo change after 40 and cumulative change by age and birth decade in standard, rapid and blitz"><figcaption><strong>Figure 3.</strong> Top: mean within-player annual change. Bottom: the same changes added up from age 40; grey is all cohorts together. Pandemic lists left out, year shocks removed.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Elo per year at ages 74&ndash;75</th><th>Standard</th><th>Rapid</th><th>Blitz</th></tr></thead>
+<tbody>
+<tr><td>Born in the 1940s</td><td>&minus;19.3</td><td>&minus;25.9</td><td>&minus;28.9</td></tr>
+<tr><td>Born in the 1950s</td><td>&minus;26.8</td><td>&minus;34.7</td><td>&minus;50.0</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>From the 50s on, the later decade loses more per year in nearly every comparison at the same age, in all three systems.</strong> There is no sign that recent cohorts hold up better in fast chess. The blitz value for the 1950s rests on 422 changes and is imprecise (95% interval about &minus;57 to &minus;43).</li>
+  <li><strong>Added up from 40 to 70, the average loss is 357 Elo in standard, 470 in rapid and 567 in blitz.</strong> These sums include each system's own rating drift and different players; <a href="#decline">section 4</a> compares the same players.</li>
+  <li><strong>A trend in rating drift would look the same.</strong> At a given age, a later decade is also a later year. The model in <a href="#cohort">section 6</a> addresses this by comparing with ages 40&ndash;49.</li>
+</ul>
+
+<h2 id="cohort">6. Do recent cohorts hold up better in fast chess?</h2>
+<div class="ask">
+<p><strong>Question.</strong> At the same age, do later generations lose fewer points in fast chess than one would expect from their standard rating?</p>
+<p><strong>How.</strong> The model of section 3.3 on the difference &ldquo;fast minus standard&rdquo; of the same players, beyond the change at 40&ndash;49 (section 3.4). Then the same with four other samples (section 3.6).</p>
+<p><strong>Answer.</strong> No. They lose more, by about 4&ndash;5 Elo/yr per decade of birth at 65. With the lists before the pandemic alone this is not clearly different from zero.</p>
+</div>
+<p>This section compares the speed of decline of the generations, with the model of <a href="#methods">section 3.3</a> on the same players. All figures are relative to ages 40&ndash;49 (section 3.4). Negative means that later generations lose more.</p>
+<figure><img src="../plots/tc_pairs.png" alt="Same-player comparison of annual change and cohort change in standard, rapid and blitz"><figcaption><strong>Figure 4.</strong> Same players. A: annual change by age. B: extra change per decade of later birth. C: fast minus standard under alternative samples.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Fast minus standard, Elo/yr per decade of later birth</th><th>Age 55</th><th>Age 65</th><th>Age 75</th></tr></thead>
+<tbody>
+<tr><td>Rapid</td><td>&minus;1.4 [&minus;3.0, 0.2]</td><td>&minus;3.9 [&minus;6.1, &minus;1.9]</td><td>&minus;7.8 [&minus;11.1, &minus;5.4]</td></tr>
+<tr><td>Rapid, mature pool (from 2016, 3+ years listed)</td><td>&minus;0.8 [&minus;3.5, 2.0]</td><td>&minus;4.8 [&minus;8.7, &minus;1.2]</td><td>&minus;12.5 [&minus;17.2, &minus;7.3]</td></tr>
+<tr><td>Rapid, lists to 2020</td><td>&minus;3.2 [&minus;7.9, 0.5]</td><td>&minus;4.0 [&minus;9.9, 1.0]</td><td>&minus;2.0 [&minus;9.7, 5.1]</td></tr>
+<tr><td>Rapid, both ratings moved</td><td>&minus;1.4 [&minus;3.3, 0.3]</td><td>&minus;3.9 [&minus;6.5, &minus;1.5]</td><td>&minus;7.9 [&minus;10.6, &minus;5.2]</td></tr>
+<tr><td>Rapid, with the pandemic lists</td><td>&minus;1.4 [&minus;3.1, 0.1]</td><td>&minus;3.9 [&minus;5.9, &minus;1.9]</td><td>&minus;7.6 [&minus;10.8, &minus;4.8]</td></tr>
+<tr><td>Blitz</td><td>&minus;2.0 [&minus;4.9, 0.3]</td><td>&minus;5.1 [&minus;8.2, &minus;2.5]</td><td>&minus;9.9 [&minus;13.6, &minus;6.1]</td></tr>
+<tr><td>Blitz, mature pool</td><td>&minus;4.2 [&minus;8.0, &minus;0.4]</td><td>&minus;10.6 [&minus;15.3, &minus;5.5]</td><td>&minus;19.8 [&minus;27.6, &minus;12.1]</td></tr>
+<tr><td>Blitz, lists to 2020</td><td>&minus;2.0 [&minus;5.9, 3.4]</td><td>&minus;2.5 [&minus;7.9, 3.6]</td><td>&minus;1.3 [&minus;11.7, 7.2]</td></tr>
+<tr><td>Blitz, both ratings moved</td><td>&minus;1.9 [&minus;4.2, 0.2]</td><td>&minus;5.0 [&minus;7.5, &minus;2.1]</td><td>&minus;9.6 [&minus;14.2, &minus;4.7]</td></tr>
+<tr><td>Blitz, with the pandemic lists</td><td>&minus;1.8 [&minus;4.1, &minus;0.2]</td><td>&minus;4.8 [&minus;8.0, &minus;2.3]</td><td>&minus;9.3 [&minus;14.4, &minus;5.2]</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>How to read the first row.</strong> Take two people aged 65, one born in 1950 and one in 1960. The one born in 1960 loses 3.9 points a year more in rapid, over and above any difference in standard and after taking away the change seen at 40&ndash;49.</li>
+  <li><strong>The expectation is not confirmed.</strong> If recent generations held up better in fast chess, the figures would be positive. None of them is.</li>
+  <li><strong>The start of the system does not explain it.</strong> Without the first years and the newly rated players (mature pool), the result at 65 and 75 is as strong or stronger.</li>
+  <li><strong>The pandemic is not ruled out.</strong> With the lists up to 2020 the figures at 65 are similar in rapid and half as large in blitz, and too imprecise to tell them from zero. At 75 they are small.</li>
+</ul>
+<p>The whole-pool models give the same picture (Figure 5), also when the player's first rating is controlled for.</p>
+<figure><img src="../plots/tc_pools.png" alt="Cohort change in the annual decline by age in the whole rating pools"><figcaption><strong>Figure 5.</strong> Whole pools, 2013&ndash;2026, all federations.</figcaption></figure>
+
+<h2 id="level">7. Level at the same age</h2>
+<div class="ask">
+<p><strong>Question.</strong> At the same age, do later generations stand higher in fast chess than in standard, compared with others of their time?</p>
+<p><strong>How.</strong> Distance to the 40&ndash;49s of the same country and year (section 3.5), first with everyone and then with the same players.</p>
+<p><strong>Answer.</strong> Only when different people are compared. Among the same players the advantage is nearly equal in both.</p>
+</div>
+<p>Ratings are compared with the mean of the active 40&ndash;49-year-olds of the same country and year, for ages 50&ndash;85. <a href="#methods">Section 3.5</a> has a worked example. At the same age, later-born players stand higher:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sample</th><th>Standard</th><th>Fast</th></tr></thead>
+<tbody>
+<tr><td>Whole pools, rapid</td><td>32 [30, 35]</td><td>74 [70, 77]</td></tr>
+<tr><td>Whole pools, blitz</td><td>32 [30, 35]</td><td>66 [60, 71]</td></tr>
+<tr><td>Same players, rapid</td><td>43 [38, 47]</td><td>48 [43, 53]</td></tr>
+<tr><td>Same players, blitz</td><td>44 [36, 50]</td><td>45 [38, 51]</td></tr>
+</tbody></table></div>
+<p>Elo per decade of later birth, for example someone aged 65 born in 1960 against someone aged 65 born in 1950.</p>
+<ul>
+  <li><strong>With whole pools, the expectation seems right.</strong> The advantage of the later generation is 74 points in rapid and only 32 in standard.</li>
+  <li><strong>With the same players, it does not.</strong> The advantage is nearly equal, 48 and 43. So the first comparison mostly reflects who takes up fast chess in each generation, not what fast chess does to them.</li>
+  <li><strong>The advantage itself is not proof of better generations.</strong> It is measured against the 40&ndash;49s, so if that group has become weaker over time, everyone else looks better.</li>
+</ul>
+<p>Players born in the 1990s and 2000s have rapid and blitz ratings well below their standard rating in their twenties (Figure 6). Much of this may be lag: improving players' less-played ratings trail. It shrinks among players with a stable standard rating but does not vanish.</p>
+<figure><img src="../plots/tc_gap.png" alt="Rapid and blitz rating minus standard rating by age and birth decade"><figcaption><strong>Figure 6.</strong> Fast minus standard rating of the same player.</figcaption></figure>
+
+<h2 id="limits">8. Limits</h2>
+<ul>
+  <li><strong>Thirteen years are short.</strong> Players of the same age differ by at most 13 birth years, so &ldquo;per decade&rdquo; compares the start and the end of the period. An age-specific change over time, such as older players' return after the pandemic, looks the same as a cohort effect.</li>
+  <li><strong>The number of games is not in the analysis.</strong> January lists show only the latest month's games, and the monthly rapid and blitz lists have not been counted yet. If older players now play more rated rapid, their ratings catch up faster with a decline that had already happened. In standard, where the games are counted, taking them into account does not reduce the cohort difference (<a href="S2_decline_after_40.html#practice">S2, section 10.6</a>).</li>
+  <li><strong>The same-player sample is selected:</strong> people who keep playing both forms every year.</li>
+  <li><strong>Not replicated:</strong> population-rate, top-rank and game-level models, the Lexis surfaces and the entry-selection checks.</li>
+</ul>
+
+<h2 id="repro">9. Reproducibility</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td><code>Rscript R/build_rapid_blitz.R tc=rapid download=TRUE</code> (and <code>tc=blitz</code>)</td><td><code>data/{ratings_yearly,players}_{rapid,blitz}.parquet</code></td></tr>
+<tr><td><code>Rscript R/fit_tc_pairs.R B=200</code>; also with <code>from=2016 tenure=3</code> (B=200), <code>played=1</code>, <code>covid=1</code>, <code>to=2020</code> (B=100)</td><td><code>data/tc_pairs_{effects,fit}*.csv</code></td></tr>
+<tr><td><code>Rscript R/fit_tc_level.R</code></td><td><code>intermediate/tc_level.csv</code></td></tr>
+<tr><td>With <code>TIME_CONTROL=standard|rapid|blitz</code>: <code>R/fit_decline40.R year_min=2013</code> (also <code>level=base</code>; pooled B=60, countries B=100), <code>R/plot_decline_cohort_level.R year_min=2013</code>, <code>R/plot_decline_cohorts.R year_min=2013</code></td><td>same files as the standard analyses, with suffix <code>_standard13</code>, <code>_rapid</code> or <code>_blitz</code></td></tr>
+<tr><td><code>Rscript R/plot_tc_cohorts.R</code></td><td><code>plots/tc_cohort_{level,change}.png</code>, <code>intermediate/tc_cohort_{level,change}.csv</code></td></tr>
+<tr><td><code>Rscript R/plot_tc_compare.R</code></td><td><code>plots/tc_{active,pairs,gap,pools}.png</code></td></tr>
+</tbody></table></div>
+
+<h2 id="country">Appendix. By country</h2>
+<p>The graphs of <a href="#curves">section 5</a> for nine federations, whole pools. In rapid and blitz many cells are small, and Argentina and Turkey have very few, so no conclusion of this report rests on them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Graph</th><th>Files</th></tr></thead>
+<tbody>
+<tr><td>Mean Elo by age</td><td><a href="../plots/decline_cohort_level_standard13.png">standard</a>, <a href="../plots/decline_cohort_level_rapid.png">rapid</a>, <a href="../plots/decline_cohort_level_blitz.png">blitz</a></td></tr>
+<tr><td>Mean Elo by age, against the 40&ndash;49s</td><td><a href="../plots/decline_cohort_level_rel_standard13.png">standard</a>, <a href="../plots/decline_cohort_level_rel_rapid.png">rapid</a>, <a href="../plots/decline_cohort_level_rel_blitz.png">blitz</a></td></tr>
+<tr><td>Mean Elo by calendar year</td><td><a href="../plots/decline_cohort_level_year_standard13.png">standard</a>, <a href="../plots/decline_cohort_level_year_rapid.png">rapid</a>, <a href="../plots/decline_cohort_level_year_blitz.png">blitz</a></td></tr>
+<tr><td>Annual change by age</td><td><a href="../plots/decline_cohort_rate_standard13.png">standard</a>, <a href="../plots/decline_cohort_rate_rapid.png">rapid</a>, <a href="../plots/decline_cohort_rate_blitz.png">blitz</a></td></tr>
+<tr><td>Cumulative change since 40</td><td><a href="../plots/decline_cohort_cumulative_standard13.png">standard</a>, <a href="../plots/decline_cohort_cumulative_rapid.png">rapid</a>, <a href="../plots/decline_cohort_cumulative_blitz.png">blitz</a></td></tr>
+<tr><td>Annual change at fixed ages, by year</td><td><a href="../plots/decline_cohort_fixed_age_standard13.png">standard</a>, <a href="../plots/decline_cohort_fixed_age_rapid.png">rapid</a>, <a href="../plots/decline_cohort_fixed_age_blitz.png">blitz</a></td></tr>
+</tbody></table></div>
+<figure><img src="../plots/decline_cohort_level_rapid.png" alt="Mean rapid Elo by age and birth decade, nine federations"><figcaption><strong>Figure A1.</strong> Rapid, mean Elo by age and birth decade, by country.</figcaption></figure>
+<figure><img src="../plots/decline_cohort_rate_rapid.png" alt="Mean annual rapid Elo change by age and birth decade, nine federations"><figcaption><strong>Figure A2.</strong> Rapid, annual change by age and birth decade, by country. Unlike Figure 3, the pandemic lists are included, as in the standard version.</figcaption></figure>
+<figure><img src="../plots/decline_cohort_level_blitz.png" alt="Mean blitz Elo by age and birth decade, nine federations"><figcaption><strong>Figure A3.</strong> Blitz, mean Elo by age and birth decade, by country.</figcaption></figure>
+<figure><img src="../plots/decline_cohort_rate_blitz.png" alt="Mean annual blitz Elo change by age and birth decade, nine federations"><figcaption><strong>Figure A4.</strong> Blitz, annual change by age and birth decade, by country.</figcaption></figure>
+
+</main>
+</body>
+</html>

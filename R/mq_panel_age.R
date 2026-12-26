@@ -9,7 +9,7 @@
 #                                          opponent's Elo is first put on the scale of 2012 with the drift of
 #                                          intermediate/mq_drift.csv, so run R/mq_panel_drift.R before this script
 #
-# Model (docs/move_quality.html, section 6), one row per player and game, ages 25 and over:
+# Model (docs/S4_move_quality.html, section 6), one row per player and game, ages 25 and over:
 #   loss = player + year + age bands + opponent's Elo + opponent's loss
 # The bands count the years lived in the 40s, 50s, 60s and from 70, so each coefficient is the yearly change on
 # top of that of ages 25-39. The player's own Elo is not used. Losses are turned into Elo with the difference

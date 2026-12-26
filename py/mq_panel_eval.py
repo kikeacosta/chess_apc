@@ -10,7 +10,7 @@ Output  ROOT/data/move_quality_panel/evals_<NODES>_back/batch_NNNNN.csv.gz   one
 
 Each game starts from an empty hash table and is searched from its last position back to the first. The
 engine then already knows what followed a move when it judges the position before it, so a game evaluated
-at 1,000 nodes says about 90% of what it says at 25,000 (docs/move_quality.html, appendix). One single-threaded
+at 1,000 nodes says about 90% of what it says at 25,000 (docs/S4_move_quality.html, appendix). One single-threaded
 engine per worker and fixed nodes: results do not depend on the machine or its load.
 
 Finished batches are skipped, so the run can be stopped at any time and restarted with the same command.

@@ -1,10 +1,10 @@
-# Sensitivity of the REVES cohort result to the sample (docs/decline_sm.html, section 10.4, and docs/decline_main.html, section 7): cohort change in the
+# Sensitivity of the REVES cohort result to the sample (docs/S2_decline_after_40.html, section 10.4, and docs/main_document.html, section 7): cohort change in the
 # annual Elo change at 60 and 70 (per decade of birth, beyond the 40-49 gap: anchor40), without controls and
 # with the rating + entry controls, for the main sample, each DECLINE_SENS sample of R/plot_common.R and the practice
-# checks of R/fit_decline40.R (play=played, play=games, play=played year_min=2015 skip=2021,2022; docs/decline_sm.html, section 10.6).
+# checks of R/fit_decline40.R (play=played, play=games, play=played year_min=2015 skip=2021,2022; docs/S2_decline_after_40.html, section 10.6).
 # Estimates resting on fewer than min_n changes within two years of the age are dropped.
 # Output: plots/reves_sensitivity.png, intermediate/reves_sensitivity_{cohort,rate}.csv
-# Usage: Rscript R/plot_reves_sensitivity.R [min_n=100]   (after the fits, see docs/decline_sm.html, section 14)
+# Usage: Rscript R/plot_reves_sensitivity.R [min_n=100]   (after the fits, see docs/S2_decline_after_40.html, section 14)
 source("R/plot_common.R")
 min_n <- { a <- grep("^min_n=", commandArgs(TRUE), value = TRUE); if (length(a)) as.numeric(sub(".*=", "", a)) else 100 }
 smp <- c(main = "Main: 40-89, all ratings", allages = "All ages (5-89)", allagesc = "All ages, common year shocks", adults20 = "Ages 20-89",

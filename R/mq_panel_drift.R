@@ -5,7 +5,7 @@
 # Writes intermediate/mq_drift_years.csv   strength behind a fixed Elo, by year, relative to 2012
 #        intermediate/mq_drift.csv         drift per decade, and change in the yearly drift, for every check
 #
-# Model (docs/move_quality.html, section 8.1), one row per player and game, players aged 25 and over:
+# Model (docs/S4_move_quality.html, section 8.1), one row per player and game, players aged 25 and over:
 #   loss = year + own Elo + opponent's Elo (both with their squares) + age bands + colour
 # The opponent's loss is not included: it would remove part of a change shared by everyone. The year effects
 # are turned into Elo with the sum of the slopes of the two Elos, because a drift of the scale moves both players
