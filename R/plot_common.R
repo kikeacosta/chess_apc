@@ -26,14 +26,14 @@ fed_names <- c(ESP = "Spain", GER = "Germany", FRA = "France", RUS = "Russia", C
                IND = "India", BRA = "Brazil", ARG = "Argentina", TUR = "Turkey",
                Pooled = "All federations", ALL = "All federations")
 fed_label <- function(f) ifelse(f %in% names(fed_names), fed_names[f], f)
-# Write-ups on fewer countries (docs/decline_main.html, docs/decline_sm.html section 10): with the environment variable DECLINE_FEDS=ESP,FRA,...
+# Write-ups on fewer countries (docs/main_document.html, docs/S2_decline_after_40.html section 10): with the environment variable DECLINE_FEDS=ESP,FRA,...
 # the decline scripts use only those federations (keep_feds drops the others and "Pooled", which pools
 # every fitted federation), and PLOT_TAG=_reves is added to each saved plot name so the full set stays.
 decline_subset <- Sys.getenv("DECLINE_FEDS")
 if (nzchar(decline_subset)) decline_feds <- strsplit(decline_subset, ",")[[1]]
 keep_feds <- function(dt) if (nzchar(decline_subset) && "group" %in% names(dt)) dt[group %in% decline_feds] else dt
 plot_tag <- paste0(tc_tag, Sys.getenv("PLOT_TAG"))
-# Sensitivity analyses of the decline-after-40 scripts (docs/decline_sm.html, section 10), chosen with the
+# Sensitivity analyses of the decline-after-40 scripts (docs/S2_decline_after_40.html, section 10), chosen with the
 # environment variable DECLINE_SENS. It sets the default age range (age_min) and rating threshold (rmin),
 # and adds a suffix to every output (data/decline40_*, intermediate/, plots/), so the main analysis stays.
 #   allages   all ages, 5-89, with separate year shocks and controls under 20 (young = 20): the yearly shocks of

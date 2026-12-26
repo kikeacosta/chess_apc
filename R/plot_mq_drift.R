@@ -1,4 +1,4 @@
-# Strength behind a fixed Elo rating, by year, measured by the engine (docs/move_quality.html).
+# Strength behind a fixed Elo rating, by year, measured by the engine (docs/S4_move_quality.html).
 # Usage: Rscript R/plot_mq_drift.R          after R/mq_panel_drift.R
 # Reads intermediate/mq_drift_years.csv, intermediate/mq_drift.csv; writes plots/mq_drift.png
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })

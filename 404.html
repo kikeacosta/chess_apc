@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title>
+<!-- GitHub Pages shows this page for any address that does not exist. It sends the old addresses of docs/ to the documents that
+     replaced them, so links shared before the documents were renamed keep working. Sections keep their name unless listed here. -->
+<script>
+  var S1 = "S1_data_and_players.html", S4 = "S4_move_quality.html", S5 = "S5_whole_career.html";
+  var moved = {
+    "decline_main": {page: "main_document.html"},
+    "data_and_players": {page: S1},
+    "decline_sm": {page: "S2_decline_after_40.html"},
+    "rapid_blitz": {page: "S3_rapid_and_blitz.html"},
+    "move_quality": {page: S4},
+    "whole_career": {page: S5},
+    "apc": {page: S5},
+    "data": {page: S1, sections: {"overview": "key"}},
+    "descriptive": {page: S1, sections: {"methods": "repro"}},
+    "countries": {page: S1, sections: {"methods": "repro", "apc": S5 + "#countries"}},
+    "games": {page: S5, all: "games", sections: {"repro": "repro"}},
+    "move_quality_design": {page: S4, all: "design"}
+  };
+  var m = location.pathname.match(/^(.*\/docs\/)([a-z_]+)(\.html)?$/), to = m && moved.hasOwnProperty(m[2]) && moved[m[2]];
+  if (to) {
+    var sec = location.hash.slice(1), own = to.sections && to.sections.hasOwnProperty(sec) && to.sections[sec];
+    sec = own || to.all || sec;
+    location.replace(m[1] + (sec.indexOf("#") > 0 ? sec : to.page + (sec ? "#" + sec : "")));
+  }
+</script>
+</head>
+<body><p>This page does not exist. <a href="/chess_apc/docs/index.html">Go to the documents</a></p></body>
+</html>
