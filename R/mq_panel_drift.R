@@ -29,14 +29,15 @@ rd <- function(x) {
   d[]
 }
 
-fit <- function(d, y = "loss", age = TRUE, extra = NULL) {
+fit <- function(d, y = "loss", age = TRUE, extra = NULL, scale = NULL) {
   yr <- sort(unique(d$year)); e <- (d$elo - 2200) / 100; o <- (d$opp_elo - 2200) / 100; g <- d$age
   X <- cbind(1, e, o, e^2, o^2, d$white * 1, if (age) cbind(pmin(g, 40), pmin(pmax(g - 40, 0), 10), pmin(pmax(g - 50, 0), 10), pmin(pmax(g - 60, 0), 10), pmax(g - 70, 0)),
-             if (!is.null(extra)) scale(as.matrix(d[, ..extra]), scale = FALSE), outer(d$year, yr[-1], "==") * 1)
-  X <- X[, colSums(X != 0) > 0]                             # age bands nobody is in
+             if (!is.null(extra)) base::scale(as.matrix(d[, ..extra]), scale = FALSE), outer(d$year, yr[-1], "==") * 1)
+  X <- X[, c(TRUE, apply(X[, -1], 2, function(x) max(x) > min(x)))]     # terms that do not vary in this group
   B <- solve(crossprod(X)); b <- B %*% crossprod(X, d[[y]]); j <- ncol(X) - (length(yr) - 1) + seq_along(yr[-1])
   # slope at the mean Elo of the players
   k <- -(b[2] + b[3] + 2 * b[4] * mean(e) + 2 * b[5] * mean(o)) / 100
+  if (!is.null(scale)) k <- scale
   psi <- (X * as.vector(d[[y]] - X %*% b)) %*% B[, j]
   V <- crossprod(rowsum(psi, d$id)) + crossprod(rowsum(psi, d$game_id)) - crossprod(psi)
   list(year = yr, v = c(0, -b[j] / k), V = rbind(0, cbind(0, V / k^2)), scale = k, n = nrow(d), games = uniqueN(d$game_id), players = uniqueN(d$id))
@@ -59,6 +60,11 @@ add("Both players aged 25 to 39", d[age < 40 & opp_age >= 25 & opp_age < 40])
 add("Opponent aged 25 or more", d[opp_age >= 25])
 for (b in list(c(0, 2000), c(2000, 2200), c(2200, 2400), c(2400, 3000)))
   add(sprintf("Elo %d-%d", b[1], b[2] - 1), d[elo >= b[1] & elo < b[2]])
+# By age, on the same scale (the slopes of everyone): is the drift the same for all ages? The main reading of
+# the rating study (anchor40) needs its trend to be the same at 70 as in the 40s.
+ages <- list(c(25, 39), c(40, 49), c(50, 59), c(60, 69), c(70, 90))
+for (g in ages) add(sprintf("Aged %d-%d", g[1], g[2]), d[age >= g[1] & age <= g[2]], scale = f0$scale)
+for (g in ages) add(sprintf("Aged %d-%d, without 2020 and 2021", g[1], g[2]), d[age >= g[1] & age <= g[2] & !year %in% 2020:2021], scale = f0$scale)
 add("Without 2020 and 2021", d[!year %in% 2020:2021])
 add("Until 2023, before the reform", d[year <= 2023])
 add("Followed players (first part)", d[part == "sample"])
