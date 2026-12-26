@@ -1,4 +1,5 @@
-# Rated games and K-factor per player from every FIDE standard rating list, 2005-2026.
+# Rated games and K-factor per player from every FIDE rating list: standard 2005-2026, rapid and blitz
+# 2012-2026 (tc=rapid, tc=blitz).
 #
 # The main panel (R/build.R) uses one January list a year, which shows only the games of the last
 # rating period. Every list published in between is needed to know how many games stand behind a
@@ -9,6 +10,9 @@
 # R/download_fide.R fetches them: Januaries are read from raw/fide/, the rest from raw/fide_monthly/.
 # Lists stay zipped: each is extracted to a temporary folder, read and deleted (unzipped, all of them would
 # take about 9 GB). K is published only from late 2012; before that it is NA, not imputed.
+# Rapid and blitz: monthly from Jul 2012, all in raw/fide_monthly/ (rapid_monYYfrl.zip, blitz_monYYfrl.zip). The
+# panel is data/ratings_yearly_<tc>.parquet (R/build_rapid_blitz.R), parsed lists go to raw/fide_monthly/parsed_<tc>/
+# and the outputs get the suffix _<tc>. step=all leaves out the list-level table, which nothing uses; step=combine writes it.
 #
 # Timing. The list of date L carries the ratings after the rating period that ends at L, and `games` are
 # the games rated in that period. The change from the January list of year t-1 to that of year t is
@@ -29,23 +33,31 @@
 #     and, for year 2025 only, the 2024 reform (new scale from the list of 1 March 2024):
 #     games_pre_reform, games_post_reform, rating_feb24, rating_mar24 (new scale)
 #
-# Usage: Rscript R/build_fide_monthly.R [from=200501] [to=202612] [step=all|parse|combine|activity]
+#   rise_oct2022_<tc>.parquet      rapid and blitz only. On the list of 1 October 2022 FIDE moved every rapid or blitz
+#                                  rating more than 100 points below the player's standard rating up to exactly 100
+#                                  below (one-off change, FIDE document CM2-2022/29). One row per player moved:
+#                                  player_id, before (September 2022), standard (October 2022), rise
+#                                  = standard - 100 - before. undo_rise() in R/plot_common.R takes it out.
+#
+# Usage: Rscript R/build_fide_monthly.R [tc=standard|rapid|blitz] [from=200501] [to=202612] [step=all|parse|combine|activity|rise]
 #        [part=1/1] [raw=raw] [data=data]
 #   step=parse with part=1/2, part=2/2 parses in two processes; parsed lists are cached
 #   in raw/fide_monthly/parsed/, so later runs only parse new files.
 suppressPackageStartupMessages({ library(data.table); library(arrow) })
 source("R/parse_fide.R")
-opt <- list(from = "200501", to = "202612", step = "all", part = "1/1", raw = "raw", data = "data")
+opt <- list(tc = "standard", from = "200501", to = "202612", step = "all", part = "1/1", raw = "raw", data = "data")
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
-stopifnot(opt$step %in% c("all", "parse", "combine", "activity"))
-root <- file.path(opt$raw, "fide_monthly"); cache <- file.path(root, "parsed")
+stopifnot(opt$step %in% c("all", "parse", "combine", "activity", "rise"))
+stopifnot(opt$tc %in% c("standard", "rapid", "blitz")); fast <- opt$tc != "standard"; sfx <- if (fast) paste0("_", opt$tc) else ""
+root <- file.path(opt$raw, "fide_monthly"); cache <- file.path(root, paste0("parsed", sfx))
 dir.create(cache, showWarnings = FALSE, recursive = TRUE); dir.create(opt$data, showWarnings = FALSE)
 
 # Schedule -----------------------------------------------------------------------------------
 mon <- c("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
 sched <- CJ(y = 2005:2100, m = 1:12)[, ym := y * 100L + m][ym >= as.integer(opt$from) & ym <= as.integer(opt$to)]
 sched <- sched[(ym <= 200907 & m %in% c(1, 4, 7, 10)) | (ym >= 200909 & ym <= 201207 & m %% 2 == 1) | ym >= 201208]
-sched[, `:=`(name = paste0(fifelse(ym <= 201208, "", "standard_"), mon[m], sprintf("%02d", y %% 100L), "frl"),
+if (fast) sched <- sched[ym >= 201207]
+sched[, `:=`(name = paste0(if (fast) paste0(opt$tc, "_") else fifelse(ym <= 201208, "", "standard_"), mon[m], sprintf("%02d", y %% 100L), "frl"),
              list_date = as.IDate(sprintf("%d-%02d-01", y, m)))]
 sched[, zip := { a <- sprintf("%s/fide/%s.zip", opt$raw, name); fifelse(file.exists(a), a, sprintf("%s/%s.zip", root, name)) }]
 
@@ -73,8 +85,8 @@ if (opt$step %in% c("all", "parse")) {
 
 # Combine: one file, one row group per list, written list by list to keep memory low ---------------
 lists <- have[file.exists(parsed_path(ym))]
-out_games <- file.path(opt$data, "fide_monthly_games.parquet")
-if (opt$step %in% c("all", "combine")) {
+out_games <- file.path(opt$data, sprintf("fide_monthly_games%s.parquet", sfx))
+if (opt$step == "combine" || (opt$step == "all" && !fast)) {
   sch <- schema(fide_id = int32(), list_date = date32(), rating = int16(), games = int16(), k = int8(), inactive = bool())
   sink <- FileOutputStream$create(paste0(out_games, ".part"))
   w <- ParquetFileWriter$create(sch, sink, properties = ParquetWriterProperties$create(names(sch), compression = "zstd"))
@@ -87,7 +99,7 @@ if (opt$step %in% c("all", "combine")) {
 # Player x year ----------------------------------------------------------------------------------
 if (opt$step %in% c("all", "activity")) {
   # Panel players whose January ratings exist in both t-1 and t. "<id>~k" are earlier holders of a reused ID.
-  y <- as.data.table(read_parquet(file.path(opt$data, "ratings_yearly.parquet"), col_select = c("player_id", "year", "list_date", "rating")))
+  y <- as.data.table(read_parquet(file.path(opt$data, sprintf("ratings_yearly%s.parquet", sfx)), col_select = c("player_id", "year", "list_date", "rating")))
   y <- y[year >= 2005 & month(list_date) == 1 & !startsWith(player_id, "OB:")]
   y[, fide_id := as.integer(sub("~.*$", "", player_id))]
   setkey(y, player_id, year)
@@ -119,6 +131,17 @@ if (opt$step %in% c("all", "activity")) {
   act <- merge(act, expected, by = "year")
   first <- c("player_id", "fide_id", "year", "rating_prev", "rating", "lists", "lists_expected", "games", "lists_with_games", "k_mean", "k_last", "games_no_k")
   setcolorder(act, first); setkey(act, player_id, year)
-  write_parquet(act, file.path(opt$data, "player_year_activity.parquet"))
-  message(sprintf("data/player_year_activity.parquet: %s player-years, %d-%d", format(nrow(act), big.mark = ","), min(act$year), max(act$year)))
+  write_parquet(act, file.path(opt$data, sprintf("player_year_activity%s.parquet", sfx)))
+  message(sprintf("data/player_year_activity%s.parquet: %s player-years, %d-%d", sfx, format(nrow(act), big.mark = ","), min(act$year), max(act$year)))
+}
+
+# One-off change of October 2022 (rapid and blitz) -----------------------------------------------------
+if (fast && opt$step %in% c("all", "rise")) {
+  rd <- function(dir, ym) as.data.table(read_parquet(sprintf("%s/%s/%d.parquet", root, dir, ym)))
+  x <- merge(rd(basename(cache), 202209)[, .(fide_id, before = rating)], rd("parsed", 202210)[, .(fide_id, standard = rating)], by = "fide_id")
+  x <- merge(x[standard - before > 100], rd(basename(cache), 202210)[, .(fide_id, after = rating)], by = "fide_id")
+  stopifnot(x[, all(after >= standard - 100)])                                 # the rule holds for everyone
+  x <- x[, .(player_id = as.character(fide_id), before, standard, rise = standard - 100L - before)]
+  write_parquet(x, file.path(opt$data, sprintf("rise_oct2022%s.parquet", sfx)))
+  message(sprintf("data/rise_oct2022%s.parquet: %s players moved up, mean %.0f points", sfx, format(nrow(x), big.mark = ","), mean(x$rise)))
 }

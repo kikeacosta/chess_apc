@@ -3,7 +3,7 @@
 #   plots/tc_active.png  active players and mean Elo by year in the three rating systems
 #   plots/tc_pairs.png   same players: A mean annual change by age band; B how the decline differs per
 #                        decade of birth, relative to ages 40-49; C the fast - standard difference of B
-#                        under alternative samples
+#                        in the main sample and six checks
 #   plots/tc_gap.png     fast minus standard rating by age and birth decade (all and stable players)
 #   plots/tc_pools.png   whole pools: B again, basic model, controlling for first rating (the player
 #                        fixed-effect version is not drawn: over 13 years its intervals are too wide to use)
@@ -45,17 +45,17 @@ pB <- ggplot(eB, aes(age, value, colour = sys, fill = sys)) + zero + geom_ribbon
   geom_line(linewidth = 0.8) + facet_wrap(~factor(pair, unique(pair))) + colr +
   labs(title = "B. Extra annual change per decade of later birth, relative to ages 40-49", x = "Age", y = "Elo/yr per decade of birth")
 vs <- c(`Main sample` = "", `Mature pool: from 2016,\n3+ years in system` = "_from2016_ten3", `Both ratings moved` = "_played", `With 2021-22 lists` = "_covid",
-        `Pre-pandemic lists only` = "_to2020")
+        `Pre-pandemic lists only` = "_to2020", `Number of games\nas a control` = "_games", `10+ games a year\nin both systems` = "_regular10")
 eC <- rbindlist(lapply(names(vs), function(v) rd("effects", vs[[v]])[outcome == "diff" & quantity == "k_anchor40" & age %in% c(55, 65, 75)][, sample := v]))
 eC[, `:=`(sample = factor(sample, rev(names(vs))), sys = factor(nm[tc], nm))]
 pC <- ggplot(eC, aes(value, sample, colour = sys)) + geom_vline(xintercept = 0, colour = "grey60", linewidth = 0.3) +
   geom_pointrange(aes(xmin = lo, xmax = hi), position = position_dodge(width = 0.5), size = 0.35) + facet_wrap(~age, labeller = labeller(age = function(x) paste("Age", x))) + colr +
-  labs(title = "C. Fast minus standard, alternative samples", x = "Elo/yr per decade of birth", y = NULL) + theme(legend.position = "none")
-g <- pA / pB / pC + plot_layout(heights = c(1, 1, 0.9)) + plot_annotation(
+  labs(title = "C. Fast minus standard, main sample and six checks", x = "Elo/yr per decade of birth", y = NULL) + theme(legend.position = "none")
+g <- pA / pB / pC + plot_layout(heights = c(1, 1, 1.15)) + plot_annotation(
   title = "Relative to their 40s, later-born players lose more at old ages, above all in rapid and blitz",
-  subtitle = "Players active in both systems in consecutive January lists, 2013-2026 (2021-22 lists dropped). Below zero in B and C: later cohorts do worse.\nBands and bars: 95% player bootstrap.",
+  subtitle = "Players active in both systems in consecutive January lists, 2013-2026 (2021-22 lists dropped; October 2022 rise undone).\nBelow zero in B and C: later cohorts do worse. Bands and bars: 95% player bootstrap.",
   theme = theme(plot.title = element_text(face = "bold", size = 15)))
-save_plot(g, "tc_pairs.png", w = 11, h = 13)
+save_plot(g, "tc_pairs.png", w = 11, h = 13.8)
 
 # 3. Level gap between systems
 s <- P$standard; s <- merge(s, s[, .(player_id, year = year + 3, r3 = r)], by = c("player_id", "year"), all.x = TRUE)

@@ -20,6 +20,19 @@ load_tbl <- function(n) {
   if (n == "ratings_yearly" && nzchar(time_control)) x[year >= 2013] else x
 }
 
+# Rapid and blitz: on the list of 1 October 2022 FIDE moved every rating more than 100 points below the player's
+# standard rating up to exactly 100 below. undo_rise() takes those points away from the January lists of 2023 on, so
+# the change from January 2022 to January 2023 is measured without them and no other change is touched. For ANNUAL
+# CHANGES only: ratings keep moving afterwards, so a level years later is not simply that much too high. Call it after
+# undoing the 2024 reform. data/rise_oct2022_<tc>.parquet comes from R/build_fide_monthly.R.
+undo_rise <- function(y, tc = time_control, col = "rating") {
+  if (!tc %in% c("rapid", "blitz")) return(y)
+  z <- as.data.table(read_parquet(sprintf("data/rise_oct2022_%s.parquet", tc)))
+  k <- z$rise[match(y$player_id, z$player_id)]; i <- which(!is.na(k) & y$year >= 2023)
+  set(y, i, col, y[[col]][i] - k[i])
+  y[]
+}
+
 # Federations analysed in the decline-after-40 scripts (fit_decline40.R, plot_decline*.R) and their labels.
 decline_feds <- c("ESP", "GER", "FRA", "RUS", "CZE", "IND", "BRA", "ARG", "TUR")
 fed_names <- c(ESP = "Spain", GER = "Germany", FRA = "France", RUS = "Russia", CZE = "Czech Republic",

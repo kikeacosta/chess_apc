@@ -35,6 +35,7 @@ frow <- ceiling(length(feds) / 5)   # facet rows: up to five countries per row
 p <- active_panel()[!is.na(birth_year) & year >= opt$year_min - 1 & federation %in% feds,
                     .(player_id, federation, birth_year, year, rating = as.numeric(rating))]
 p[year >= 2025 & rating < 2000, rating := (rating - 800) / 0.6]
+p <- undo_rise(p)                      # rapid and blitz: without the one-off rise of October 2022
 setkey(p, player_id, year)
 p[, `:=`(prev = shift(rating), prev_year = shift(year)), by = player_id]
 d <- p[!is.na(prev) & prev_year == year - 1 & year >= opt$year_min + 1 & prev >= opt$rmin]
