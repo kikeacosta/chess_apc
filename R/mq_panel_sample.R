@@ -1,4 +1,4 @@
-# Move-quality panel: draw the games to evaluate (docs/move_quality_design.html).
+# Move-quality panel: draw the games to evaluate (docs/move_quality.html, appendix).
 #
 # Usage: Rscript R/mq_panel_sample.R [root=.] [budget=200000]
 # Writes data/move_quality_panel/

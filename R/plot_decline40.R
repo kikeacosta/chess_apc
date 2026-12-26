@@ -62,7 +62,7 @@ pD <- ggplot(ex, aes(grp, value, colour = when)) +
 fl <- fit[order(grp)]
 sub <- paste0(
   "Within-player annual change (Jan list to next Jan list, ", y0, "-2026, players active in both lists, 2024 reform boost undone) = g(age) + cohort x k(age) + women term ",
-  "+ country x year shocks with each country's mean and linear trend removed.\nBands: 95% player bootstrap", if (sens$age_min >= 40) " (clipped at -16 and +14 in B and C)", ". Grey dashed: all federations, for reference. ",
+  "+ country x year shocks with each country's mean and linear trend removed.\nBands: 95% player bootstrap", if (sens$age_min >= 40) " (clipped at -16 and +14 in B and C)", ". ", if (nrow(ref) > 0) "Grey dashed: all federations, for reference. ",
   "Players: ", paste(fl[, sprintf("%s %s", grp, comma(players))], collapse = ", "), ".\n",
   "Assumed throughout: no mean pool-wide rating inflation (an inflation of x Elo/yr would make every rate in A x Elo/yr more negative).\n",
   "B vs C: a linear trend in pool-wide drift is indistinguishable from a uniform shift of the cohort change. B assumes no trend; C assumes the 40-49 decline rate is the same for all cohorts. ",
