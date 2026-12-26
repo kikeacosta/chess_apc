@@ -1,5 +1,5 @@
 # Models of dropout and of entry into the lists, and what they do to the cohort change in the annual Elo change
-# after 40 (docs/decline_sm.html, section 12). The outcome model is that of R/fit_decline40.R (same basis, shocks and
+# after 40 (docs/decline_sm.html, section 11). The outcome model is that of R/fit_decline40.R (same basis, shocks and
 # controls, taken from that file); only the weights change.
 #
 # Dropout. At risk: active in the January list of t-1, aged 40-89. Observed (obs = 1): active also in the list of

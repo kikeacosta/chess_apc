@@ -279,7 +279,7 @@
 </tbody></table></div>
 <p>Cohort difference at 70, Elo/yr per decade of birth, beyond the reference ages. All rows control for rating and entry, except &ldquo;Entered at 2,000+&rdquo;. &ndash;: too few people at that age (France) or not calculated (all federations).</p>
 <figure><img src="../plots/reves_sensitivity.png" alt="Cohort change at 60 and 70 under each sample, by country"><figcaption><strong>Figure 7.</strong> Cohort difference at 60 and 70 under each sample, with and without the rating and entry controls. Negative = later cohorts decline faster.</figcaption></figure>
-<p>One estimate in Figure 7 shows later cohorts declining more slowly: Russia, all ages, with &ldquo;common year shocks&rdquo;. In that version adults inherit the good and bad years of the juniors, who are now most of the active players in Russia. That is why the check above gives juniors their own year shocks (<a href="decline_sm.html#allages">supplement, section 11.2</a>).</p>
+<p>One estimate in Figure 7 shows later cohorts declining more slowly: Russia, all ages, with &ldquo;common year shocks&rdquo;. In that version adults inherit the good and bad years of the juniors, who are now most of the active players in Russia. That is why the check above gives juniors their own year shocks (<a href="decline_sm.html#allages">supplement, section 10.2</a>).</p>
 </details>
 
 <h2 id="fast">8. Does it also hold in rapid and blitz?</h2>
@@ -315,21 +315,21 @@
   <li><strong>Drift of the Elo scale.</strong> No choice of sample can separate it from a cohort trend. The quality of the moves, scored by an engine at fixed ages, would give a yardstick outside Elo (<a href="move_quality_design.html">Move quality</a>).</li>
   <li><strong>Practice and K-factor.</strong> Games per year and the K-factor are now counted but not yet in the model. The K-factor after 40 rose around 2014&ndash;15, so ratings have reacted faster since then (<a href="decline_sm.html#artefacts">list of possible artefacts</a>).</li>
   <li><strong>Levels in the paper.</strong> If a figure of levels is shown, the one relative to the 40&ndash;49-year-olds of the same year, by age, is the least open to misreading (<a href="decline_sm.html#levels">supplement, Figure 3</a>).</li>
-  <li><strong>Country selection.</strong> The first version of the abstract had the United States instead of the Czech Republic. India, Brazil, Argentina and Turkey point the same way with less precision (<a href="decline_sm.html#model">supplement, section 5.3</a>).</li>
+  <li><strong>Country selection.</strong> The first version of the abstract had the United States instead of the Czech Republic. India, Brazil, Argentina and Turkey point the same way with less precision (<a href="decline_sm.html#small">supplement, Appendix A</a>).</li>
 </ul>
 
 <h2 id="repro">10. Where everything is, and reproducibility</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>In this document</th><th>Full explanation</th></tr></thead>
 <tbody>
-<tr><td>Rating levels (4.2)</td><td>Supplement: <a href="decline_sm.html#levels">section 4.1</a>, and <a href="decline_sm.html#weights-levels">12.3</a> with equal entry</td></tr>
+<tr><td>Rating levels (4.2)</td><td>Supplement: <a href="decline_sm.html#levels">section 4.1</a>, and <a href="decline_sm.html#weights-levels">11.3</a> with equal entry</td></tr>
 <tr><td>Model, measure and controls (4.3&ndash;4.5)</td><td>Supplement: <a href="decline_sm.html#methods">section 3</a></td></tr>
-<tr><td>Speed of decline (5)</td><td>Supplement: sections <a href="decline_sm.html#descriptive">4.2&ndash;4.4</a>, <a href="decline_sm.html#model">5.1</a>, <a href="decline_sm.html#dropout">8</a> and <a href="decline_sm.html#ownrate">9</a></td></tr>
-<tr><td>Cohort differences (6)</td><td>Supplement: sections <a href="decline_sm.html#model">5.2</a>, <a href="decline_sm.html#level">6</a> and <a href="decline_sm.html#selection">7</a>; nonlinear cohort effects in <a href="decline_sm.html#lexis">10</a></td></tr>
-<tr><td>Checks (7)</td><td>Supplement: sections <a href="decline_sm.html#selection">7.3</a>, <a href="decline_sm.html#sensitivity">11</a> and <a href="decline_sm.html#weights">12</a></td></tr>
+<tr><td>Speed of decline (5)</td><td>Supplement: sections <a href="decline_sm.html#descriptive">4.2&ndash;4.4</a>, <a href="decline_sm.html#model">5.1</a>, <a href="decline_sm.html#dropout">8</a> and <a href="decline_sm.html#further">9</a></td></tr>
+<tr><td>Cohort differences (6)</td><td>Supplement: sections <a href="decline_sm.html#model">5.2</a>, <a href="decline_sm.html#level">6</a> and <a href="decline_sm.html#selection">7</a>; nonlinear cohort effects in <a href="decline_sm.html#further">9</a></td></tr>
+<tr><td>Checks (7)</td><td>Supplement: sections <a href="decline_sm.html#selection">7.3</a>, <a href="decline_sm.html#sensitivity">10</a> and <a href="decline_sm.html#weights">11</a></td></tr>
 <tr><td>Rapid and blitz (8)</td><td>Rapid and blitz: sections <a href="rapid_blitz.html#decline">4</a>, <a href="rapid_blitz.html#cohort">6</a> and <a href="rapid_blitz.html#limits">8</a> (limits)</td></tr>
 </tbody></table></div>
-<p>Figures: <code>Rscript R/plot_reves_descriptive.R</code> (Figure 1); <code>DECLINE_FEDS=ESP,GER,FRA,RUS,CZE PLOT_TAG=_reves Rscript R/&lt;script&gt;.R</code> with <code>plot_decline_cohort_level</code> (Figure 3), <code>plot_decline_cohorts</code> (Figure 5) and <code>plot_decline40</code> (Figure 6); <code>Rscript R/plot_reves_sensitivity.R</code> (Figure 7). Figures 2 and 4 are drawn in this page; the values of Figure 4 come from <code>data/decline40_effects.csv</code> (all federations, drift0). The tables of sections 6 and 7 come from <code>data/decline40_effects{,_lag_entry,_r2000}.csv</code> and <code>intermediate/reves_{sensitivity_cohort,anchor,selmodel_effects}.csv</code>; the table of section 8 is quoted from <a href="rapid_blitz.html">Rapid and blitz</a>. The fits behind them are listed in <a href="decline_sm.html#repro">section 15 of the supplement</a>.</p>
+<p>Figures: <code>Rscript R/plot_reves_descriptive.R</code> (Figure 1); <code>DECLINE_FEDS=ESP,GER,FRA,RUS,CZE PLOT_TAG=_reves Rscript R/&lt;script&gt;.R</code> with <code>plot_decline_cohort_level</code> (Figure 3), <code>plot_decline_cohorts</code> (Figure 5) and <code>plot_decline40</code> (Figure 6); <code>Rscript R/plot_reves_sensitivity.R</code> (Figure 7). Figures 2 and 4 are drawn in this page; the values of Figure 4 come from <code>data/decline40_effects.csv</code> (all federations, drift0). The tables of sections 6 and 7 come from <code>data/decline40_effects{,_lag_entry,_r2000}.csv</code> and <code>intermediate/reves_{sensitivity_cohort,anchor,selmodel_effects}.csv</code>; the table of section 8 is quoted from <a href="rapid_blitz.html">Rapid and blitz</a>. The fits behind them are listed in <a href="decline_sm.html#repro">section 14 of the supplement</a>.</p>
 
 </main>
 </body>

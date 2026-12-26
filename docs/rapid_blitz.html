@@ -36,7 +36,7 @@
   <li><a href="#limits">Limits</a></li>
   <li><a href="#repro">Reproducibility</a></li>
 </ol>
-Appendices: <a href="#country">A. By country</a> &middot; <a href="#apc">B. The other models</a>
+Appendix: <a href="#country">By country</a>
 </nav>
 
 <h2 id="key">1. Key findings</h2>
@@ -290,12 +290,12 @@ Appendices: <a href="#country">A. By country</a> &middot; <a href="#apc">B. The 
 <tr><td><code>Rscript R/build_rapid_blitz.R tc=rapid download=TRUE</code> (and <code>tc=blitz</code>)</td><td><code>data/{ratings_yearly,players}_{rapid,blitz}.parquet</code></td></tr>
 <tr><td><code>Rscript R/fit_tc_pairs.R B=200</code>; also with <code>from=2016 tenure=3</code> (B=200), <code>played=1</code>, <code>covid=1</code>, <code>to=2020</code> (B=100)</td><td><code>data/tc_pairs_{effects,fit}*.csv</code></td></tr>
 <tr><td><code>Rscript R/fit_tc_level.R</code></td><td><code>intermediate/tc_level.csv</code></td></tr>
-<tr><td>With <code>TIME_CONTROL=standard|rapid|blitz</code>: <code>R/fit_decline40.R year_min=2013</code> (also <code>level=base</code>, <code>fe=1 pool_min=5000</code>; pooled B=60, countries B=100), <code>R/fit_apc_fe_spline.R year_min=2013 B=60</code>, <code>R/fit_apc_elo_spline.R year_min=2013 df_period=8 min_cohort_n=50 min_n=30 B=60</code>, <code>R/plot_decline_cohort_level.R year_min=2013</code>, <code>R/plot_decline_cohorts.R year_min=2013</code></td><td>same files as the standard analyses, with suffix <code>_standard13</code>, <code>_rapid</code> or <code>_blitz</code></td></tr>
+<tr><td>With <code>TIME_CONTROL=standard|rapid|blitz</code>: <code>R/fit_decline40.R year_min=2013</code> (also <code>level=base</code>; pooled B=60, countries B=100), <code>R/plot_decline_cohort_level.R year_min=2013</code>, <code>R/plot_decline_cohorts.R year_min=2013</code></td><td>same files as the standard analyses, with suffix <code>_standard13</code>, <code>_rapid</code> or <code>_blitz</code></td></tr>
 <tr><td><code>Rscript R/plot_tc_cohorts.R</code></td><td><code>plots/tc_cohort_{level,change}.png</code>, <code>intermediate/tc_cohort_{level,change}.csv</code></td></tr>
 <tr><td><code>Rscript R/plot_tc_compare.R</code></td><td><code>plots/tc_{active,pairs,gap,pools}.png</code></td></tr>
 </tbody></table></div>
 
-<h2 id="country">Appendix A. By country</h2>
+<h2 id="country">Appendix. By country</h2>
 <p>The graphs of <a href="#curves">section 5</a> for nine federations, whole pools. In rapid and blitz many cells are small, and Argentina and Turkey have very few, so no conclusion of this report rests on them.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Graph</th><th>Files</th></tr></thead>
@@ -311,21 +311,6 @@ Appendices: <a href="#country">A. By country</a> &middot; <a href="#apc">B. The 
 <figure><img src="../plots/decline_cohort_rate_rapid.png" alt="Mean annual rapid Elo change by age and birth decade, nine federations"><figcaption><strong>Figure A2.</strong> Rapid, annual change by age and birth decade, by country. Unlike Figure 3, the pandemic lists are included, as in the standard version.</figcaption></figure>
 <figure><img src="../plots/decline_cohort_level_blitz.png" alt="Mean blitz Elo by age and birth decade, nine federations"><figcaption><strong>Figure A3.</strong> Blitz, mean Elo by age and birth decade, by country.</figcaption></figure>
 <figure><img src="../plots/decline_cohort_rate_blitz.png" alt="Mean annual blitz Elo change by age and birth decade, nine federations"><figcaption><strong>Figure A4.</strong> Blitz, annual change by age and birth decade, by country.</figcaption></figure>
-
-<h2 id="apc">Appendix B. The other models</h2>
-<p>The models of the other reports, refitted to the three systems over 2013&ndash;2026. They use whole pools, so they describe each system and do not compare like with like. They are here for completeness; no conclusion above depends on them.</p>
-<ul>
-  <li><strong>APC</strong> (age-period-cohort) models split mean ratings into a part due to age, one due to calendar year and one due to birth year. The method is in <a href="apc.html">APC models</a>.</li>
-  <li><strong>Within-player age curves</strong> use only how each person changes over time, not differences between people.</li>
-  <li><strong>&ldquo;Peak&rdquo;</strong> is the age at which the curve is highest.</li>
-</ul>
-<p>Results:</p>
-<ul>
-  <li><strong>APC of players rated 2200+.</strong> Mean Elo peaks at 27 in rapid and blitz and 28 in standard (<a href="../plots/apc_elo_spline_total_floor2200_from2013_standard13.png">standard</a>, <a href="../plots/apc_elo_spline_total_floor2200_from2013_rapid.png">rapid</a>, <a href="../plots/apc_elo_spline_total_floor2200_from2013_blitz.png">blitz</a>).</li>
-  <li><strong>Within-player age curve, any rating.</strong> The peak is at 25 in rapid and blitz and 28 in standard. By 70, players are 468, 495 and 327 Elo below their level at 30. Differences in drift between the systems are included in these figures (<a href="../plots/apc_fe_total_standard13.png">standard</a>, <a href="../plots/apc_fe_total_rapid.png">rapid</a>, <a href="../plots/apc_fe_total_blitz.png">blitz</a>).</li>
-  <li><strong>By country.</strong> Decline model for <a href="../plots/decline40_model_standard13.png">standard</a>, <a href="../plots/decline40_model_rapid.png">rapid</a> and <a href="../plots/decline40_model_blitz.png">blitz</a>; mean levels by cohort for <a href="../plots/decline_cohort_level_rel_standard13.png">standard</a>, <a href="../plots/decline_cohort_level_rel_rapid.png">rapid</a> and <a href="../plots/decline_cohort_level_rel_blitz.png">blitz</a>. Argentina and Turkey have too few changes to fit in either fast system, and India in blitz.</li>
-  <li><strong>Player-specific rates.</strong> The fixed-effect version of the decline model was run but is not informative over 13 years: the pooled blitz estimate at 65 has an interval from &minus;148 to +22.</li>
-</ul>
 
 </main>
 </body>
