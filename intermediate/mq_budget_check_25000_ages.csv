@@ -1,0 +1,13 @@
+measure,band,gap_elo,se
+"loss, no limit per move",40-49,-3,3.7
+"loss, no limit per move",50-59,-3.5,3.5
+"loss, no limit per move",60-69,-14.3,3.8
+"loss, no limit per move",70+,1.3,5.6
+loss,40-49,-4.4,3.6
+loss,50-59,-5.2,3.4
+loss,60-69,-16.5,3.8
+loss,70+,-3.3,5.4
+"loss, adjusted for the opponent's",40-49,-2.8,2.7
+"loss, adjusted for the opponent's",50-59,-4.7,2.6
+"loss, adjusted for the opponent's",60-69,-11.5,2.8
+"loss, adjusted for the opponent's",70+,-4.9,4

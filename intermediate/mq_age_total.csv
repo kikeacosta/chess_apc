@@ -1,0 +1,11 @@
+measure,band,change,se
+Engine,25-39,1.38,0.22
+Engine,40s,-1.97,0.34
+Engine,50s,-2.23,0.37
+Engine,60s,-3.85,0.59
+Engine,70+,-9.65,0.98
+Rating,25-39,-3.18,0.13
+Rating,40s,-7.83,0.17
+Rating,50s,-8.94,0.17
+Rating,60s,-11.93,0.25
+Rating,70+,-14.87,0.41

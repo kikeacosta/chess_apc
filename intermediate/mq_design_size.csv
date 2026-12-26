@@ -1,0 +1,7 @@
+design,games,noise_age,noise_drift,players_25plus,decline_40s,decline_50s,decline_60s,decline_70s,accel_60s_40s,cohort_60s,cohort_70s,drift,drift_trend
+First design,2e+05,551,753,29451,3.09,2.69,3.14,4.5,3.24,9.36,11.21,9.22,4.75
+Fast evaluation,2e+05,466,952,29451,2.66,2.32,2.7,3.87,2.79,8.01,9.6,11.53,5.97
+Fast evaluation,4e+05,466,952,43247,1.86,1.73,2.15,3.31,2.32,6.56,8.21,8.3,4.38
+Fast evaluation,8e+05,466,952,50685,1.4,1.36,1.75,2.8,1.9,5.29,6.85,6.07,3.19
+Fast evaluation,1258332,466,952,54159,1.18,1.17,1.53,2.47,1.66,4.56,6,4.98,2.6
+"Fast evaluation, 15% noisier",1258332,535.9,1094.8,54159,1.31,1.3,1.71,2.78,1.85,5.14,6.79,5.65,2.97
