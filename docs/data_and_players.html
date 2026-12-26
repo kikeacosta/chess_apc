@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1. Data and players</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<h1>S1. Data and players: who is on the rating lists</h1>
+<div class="byline">Supplement 1 &middot; FIDE standard ratings, 1967&ndash;2026 &middot; draft of 26 December 2026</div>
+<div class="docs"><a href="index.html">Start</a><a href="decline_main.html">Main document</a><strong>S1 Data and players</strong><a href="decline_sm.html">S2 Decline after 40</a><a href="rapid_blitz.html">S3 Rapid and blitz</a><a href="move_quality.html">S4 Move quality</a><a href="whole_career.html">S5 Whole career</a></div>
+
+<div class="note" id="guide">
+<p><strong>What it answers.</strong> Who the rated players are, how that changed over sixty years and across countries, and how the data were built.</p>
+<p><strong>What the main document takes from it.</strong> The change in who plays, which is why it follows the same people from year to year and does not compare mean ratings.</p>
+<p><strong>What you can skip.</strong> Sections 2 and 3 are enough to follow the study. Sections 4 (the rest of the world) and 5 (maps by age and year) are context: no result depends on them. Sections 7 to 12 are for looking things up.</p>
+</div>
+
+<nav>
+<strong>Contents</strong>
+<ol>
+  <li><a href="#key">In short</a></li>
+  <li><a href="#population">Who is rated, and how that changed</a></li>
+  <li><a href="#five">The five study countries</a></li>
+  <li><a href="#world">The rest of the world</a></li>
+  <li><a href="#lexis">Age by year: Lexis surfaces</a></li>
+  <li><a href="#interpret">How to read these figures</a></li>
+  <li><a href="#sources">Sources and database</a></li>
+  <li><a href="#variables">Variables</a></li>
+  <li><a href="#samples">The sample of each analysis</a></li>
+  <li><a href="#challenges">Problems in the data</a></li>
+  <li><a href="#limitations">General limits</a></li>
+  <li><a href="#repro">Methods and reproducibility</a></li>
+</ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="key">1. In short</h2>
+<p>Three things to know before reading any result of the study:</p>
+<ol>
+  <li><strong>The lists opened to weaker players.</strong> Mean Elo fell from about 2,450 to 1,660 because of who was admitted, not because players became weaker (section 2).</li>
+  <li><strong>The study countries changed in different ways.</strong> Players grew older in Spain, Germany, France and the Czech Republic, and much younger in Russia (section 3).</li>
+  <li><strong>A rating is relative.</strong> It compares players with each other, so the whole scale can move (sections 10 and 11).</li>
+</ol>
+<details><summary>All the findings in detail</summary>
+<p><strong>The rated population</strong></p>
+<ul>
+  <li><strong>The rated population expanded downward.</strong> Active rated players grew from a few hundred in the late 1960s to over 200,000 in 2026, as FIDE lowered the rating floor from 2200 to 1000. Mean Elo fell from about 2,450 to 1,660 because weaker players were admitted, not because players became weaker.</li>
+  <li><strong>The 2200+ sample is a stable elite slice.</strong> Its mean Elo stayed between 2,300 and 2,365 after the 1960s. It peaked at about 14,000 active players in 2005&ndash;2008 and was about 8,000 in 2026, 3.9% of all active players.</li>
+  <li><strong>The sample has aged.</strong> Its median age rose from 32 in the 1970s to 37&ndash;38 since the 2010s, while the whole population became younger after the mid-2010s as juniors entered below the old floor.</li>
+  <li><strong>Few women at the top.</strong> Women are 9.4% of all active player-years but 3.5% of the 2200+ sample.</li>
+  <li><strong>Long careers at the top.</strong> A player in the sample is active a median of 8 years, against 3 in the whole population.</li>
+  <li><strong>Lexis surfaces show all three dimensions.</strong> On the whole population, floor changes dominate as vertical bands. Restricted to 2200+, cohort diagonals and an age ridge around 30 become visible.</li>
+</ul>
+<p><strong>Countries</strong></p>
+<ul>
+  <li><strong>Rated chess is concentrated in Europe and India.</strong> Spain (18,423), India (18,027), France (17,032) and Germany (13,716) have the most active players in 2026.</li>
+  <li><strong>Per head, Central Europe leads.</strong> Croatia, Slovakia, the Czech Republic and Serbia have 47&ndash;61 active players per 100,000 inhabitants; India, the USA and Brazil about 1.2&ndash;1.4, China 0.1.</li>
+  <li><strong>Mass and strength are different things.</strong> Germany has the most 2200+ players (906). India has fewer (310) but the most 2500+ players (44), with the USA (42).</li>
+  <li><strong>Federations have very different age profiles.</strong> The median active player is 16 in India and Russia, 21 in the USA, and 45&ndash;53 in Spain, the Czech Republic, Serbia and the Netherlands. A low mean Elo often reflects many young players, not weak chess.</li>
+  <li><strong>Those age profiles are recent, and they moved in opposite directions.</strong> Every ten years since 1996, Spain, Germany, France and the Czech Republic grew older (median 31&ndash;32 in 1996, 37&ndash;45 in 2026; over half aged 40+ by 2016), while India, Russia and Turkey grew younger (median 16&ndash;19 in 2026, with a majority under 20). Argentina stayed around 31&ndash;35 throughout; Brazil grew younger after 2006 (27 in 2026) (section 3.1).</li>
+  <li><strong>The top of each country moves differently.</strong> The 10th-best rating rose steadily in the USA and Spain. In Russia it peaked at about 2,710 in the 2010s and fell to about 2,600 after 2022.</li>
+</ul>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="population">2. Who is rated, and how that changed</h2>
+<div class="ask">
+<p><strong>Question.</strong> Who is on the FIDE lists, and is it the same kind of player over time?</p>
+<p><strong>How.</strong> Counts, mean Elo, age and sex of everyone active, next to those of the players rated 2200 or more.</p>
+<p><strong>Answer.</strong> No. The lists opened to much weaker players, so mean ratings fell without anyone playing worse. Above 2200 the picture is stable, but that group has aged.</p>
+</div>
+<p>The whole rated population and the 2200+ sample tell different stories. The population grew about 70-fold and its mean Elo fell by roughly 800 points as the floor dropped. The 2200+ sample peaked in size around 2005&ndash;2008, and its mean Elo stayed within 2,300&ndash;2,365 after the 1960s. The sample has also aged: its median age rose from 32 in the 1970s to 37&ndash;38 since the 2010s.</p>
+
+<h3>2.1 Summary by decade</h3>
+<p>Active player-years. "Players" counts distinct players active at least once in the decade. The 2020s cover 2020&ndash;2026.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th rowspan="2">Decade</th><th colspan="5">Whole active population</th><th colspan="5">2200+ analytic sample</th></tr>
+<tr><th class="num">Player-years</th><th class="num">Players</th><th class="num">Mean Elo</th><th class="num">Median age</th><th class="num">% women</th>
+    <th class="num">Player-years</th><th class="num">Players</th><th class="num">Mean Elo</th><th class="num">Median age</th><th class="num">% women</th></tr>
+</thead>
+<tbody>
+<tr><td>1960s</td><td class="num">544</td><td class="num">379</td><td class="num">2,456</td><td class="num">35</td><td class="num">0.2</td><td class="num">298</td><td class="num">298</td><td class="num">2,428</td><td class="num">33</td><td class="num">0.3</td></tr>
+<tr><td>1970s</td><td class="num">14,137</td><td class="num">3,258</td><td class="num">2,316</td><td class="num">32</td><td class="num">13.6</td><td class="num">10,431</td><td class="num">2,134</td><td class="num">2,363</td><td class="num">32</td><td class="num">2.3</td></tr>
+<tr><td>1980s</td><td class="num">49,628</td><td class="num">9,579</td><td class="num">2,268</td><td class="num">31</td><td class="num">13.9</td><td class="num">37,697</td><td class="num">6,863</td><td class="num">2,313</td><td class="num">31</td><td class="num">1.6</td></tr>
+<tr><td>1990s</td><td class="num">160,622</td><td class="num">35,201</td><td class="num">2,243</td><td class="num">32</td><td class="num">8.4</td><td class="num">102,647</td><td class="num">20,272</td><td class="num">2,304</td><td class="num">33</td><td class="num">2.6</td></tr>
+<tr><td>2000s</td><td class="num">442,934</td><td class="num">98,564</td><td class="num">2,116</td><td class="num">36</td><td class="num">7.0</td><td class="num">131,194</td><td class="num">23,902</td><td class="num">2,308</td><td class="num">36</td><td class="num">3.9</td></tr>
+<tr><td>2010s</td><td class="num">1,154,351</td><td class="num">304,519</td><td class="num">1,788</td><td class="num">36</td><td class="num">9.4</td><td class="num">105,304</td><td class="num">20,341</td><td class="num">2,322</td><td class="num">38</td><td class="num">4.2</td></tr>
+<tr><td>2020s</td><td class="num">1,244,044</td><td class="num">389,859</td><td class="num">1,664</td><td class="num">32</td><td class="num">10.2</td><td class="num">60,047</td><td class="num">14,034</td><td class="num">2,329</td><td class="num">37</td><td class="num">4.5</td></tr>
+<tr class="hl"><td>All years</td><td class="num">3,066,260</td><td class="num">549,682</td><td class="num">1,819</td><td class="num">&mdash;</td><td class="num">9.4</td><td class="num">447,618</td><td class="num">39,310</td><td class="num">2,315</td><td class="num">&mdash;</td><td class="num">3.5</td></tr>
+</tbody></table></div>
+<p>Two contrasts matter for the models:</p>
+<ul>
+  <li>Women were 13&ndash;14% of the population in the 1970s and 1980s, when women's lists had lower floors, but only 2&ndash;3% of the 2200+ sample. Models for women therefore rest on about 11,000 player-years and have wide uncertainty.</li>
+  <li>A player in the sample is observed for a median of 8 active years, against 3 in the whole population. These long careers are what make within-player change informative.</li>
+</ul>
+
+<h3>2.2 The rating floor and the share of the population that is 2200+</h3>
+<p>Active players on the first list of selected years. The lowest rating marks the effective floor. The 2200+ share falls from 100% in 1971 to 4% in 2026: the sample is a fixed elite slice inside a population that expanded downward.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Year</th><th class="num">Active players</th><th class="num">Lowest rating</th><th class="num">2200+ players</th><th class="num">% 2200+</th></tr></thead>
+<tbody>
+<tr><td>1971</td><td class="num">595</td><td class="num">2,200</td><td class="num">595</td><td class="num">100.0</td></tr>
+<tr><td>1980</td><td class="num">3,033</td><td class="num">1,800</td><td class="num">2,573</td><td class="num">84.8</td></tr>
+<tr><td>1990</td><td class="num">9,937</td><td class="num">2,005</td><td class="num">8,931</td><td class="num">89.9</td></tr>
+<tr><td>2000</td><td class="num">28,600</td><td class="num">&mdash;</td><td class="num">12,986</td><td class="num">45.4</td></tr>
+<tr><td>2002</td><td class="num">28,984</td><td class="num">2,001</td><td class="num">12,805</td><td class="num">44.2</td></tr>
+<tr><td>2010</td><td class="num">65,053</td><td class="num">&mdash;</td><td class="num">11,020</td><td class="num">16.9</td></tr>
+<tr><td>2013</td><td class="num">92,687</td><td class="num">1,006</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+<tr><td>2020</td><td class="num">173,542</td><td class="num">1,001</td><td class="num">9,710</td><td class="num">5.6</td></tr>
+<tr><td>2024</td><td class="num">174,450</td><td class="num">1,001</td><td class="num">7,991</td><td class="num">4.6</td></tr>
+<tr><td>2026</td><td class="num">211,925</td><td class="num">1,400</td><td class="num">8,175</td><td class="num">3.9</td></tr>
+</tbody></table></div>
+<p>In absolute numbers, active 2200+ players rose to about 14,000 in 2005&ndash;2008 and have fallen since, to about 8,000 in 2026.</p>
+
+<h3>2.3 Figures</h3>
+<figure><img loading="lazy" src="../plots/sample_vs_population.png" alt="Whole population vs 2200+ sample by year"><figcaption><strong>Figure 1.</strong> Whole active population (grey) vs the 2200+ analytic sample (blue), by year: active players, mean Elo, median age and share of women. The two series match until the early 1970s, when the floor was 2200, and then diverge. The population's mean Elo falls to about 1,600 and jumps in 2025 with the rating reform, while the sample's stays near 2,300. The population has become younger since the mid-2010s, as juniors entered below the old floor; the sample has not.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/elo_ridges.png" alt="Ridge plot of Elo distributions by year"><figcaption><strong>Figure 2.</strong> Elo distribution of active players in selected years. The left edge follows the floor; the part above 2200 is the analytic sample.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/active_years.png" alt="Distribution of active years per player"><figcaption><strong>Figure 3.</strong> Number of active years per player, with careers still active in 2026 marked as right-censored, and the cumulative distribution by sex.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/age_structures.png" alt="Age pyramids"><figcaption><strong>Figure 4.</strong> Age pyramids in proportions, men left and women right, every 5 years from 1980. Companion: <code>age_lines.png</code>, the share at each single-year age, one line per year.</figcaption></figure>
+<p>Further descriptives cover geography: world maps of mean Elo, players and players per 100,000 inhabitants in 2026 (<code>world_maps_2026.png</code>), and country profiles for USA, Russia/USSR, Spain and Catalonia (<code>region_*.png</code>, <code>regions_compare.png</code>).</p>
+
+<!-- ============================================================ -->
+<h2 id="five">3. The five study countries</h2>
+<div class="ask">
+<p><strong>Question.</strong> Who are the players of Spain, Germany, France, Russia and the Czech Republic, and how did their ages change?</p>
+<p><strong>How.</strong> Active players of each federation every ten years, with other federations for comparison.</p>
+<p><strong>Answer.</strong> In four of the five the players grew older. In Russia the lists filled with juniors: 68% were under 20 in 2026.</p>
+</div>
+<p>The main document shows the age groups of the five countries year by year (<a href="decline_main.html#data">main document, Figure 1</a>). Here is the longer view, from 1996.</p>
+<h3>3.1 Age structure, 1996&ndash;2026</h3>
+<div class="table-wrap"><table>
+<thead><tr><th rowspan="2">Active players with known age</th><th colspan="4">Median age</th><th colspan="4">Share under 20 / share 40+ (%)</th></tr>
+<tr><th class="num">1996</th><th class="num">2006</th><th class="num">2016</th><th class="num">2026</th><th class="num">1996</th><th class="num">2006</th><th class="num">2016</th><th class="num">2026</th></tr></thead>
+<tbody>
+<tr><td>Spain</td><td class="num">31</td><td class="num">35</td><td class="num">41</td><td class="num">45</td><td class="num">7 / 17</td><td class="num">12 / 39</td><td class="num">20 / 53</td><td class="num">22 / 55</td></tr>
+<tr><td>Germany</td><td class="num">32</td><td class="num">41</td><td class="num">49</td><td class="num">43</td><td class="num">4 / 22</td><td class="num">7 / 56</td><td class="num">13 / 65</td><td class="num">19 / 53</td></tr>
+<tr><td>France</td><td class="num">31</td><td class="num">35</td><td class="num">42</td><td class="num">37</td><td class="num">9 / 21</td><td class="num">13 / 37</td><td class="num">22 / 54</td><td class="num">27 / 47</td></tr>
+<tr><td>Russia (RUS only)</td><td class="num">33</td><td class="num">33</td><td class="num">18</td><td class="num">16</td><td class="num">13 / 34</td><td class="num">22 / 42</td><td class="num">52 / 31</td><td class="num">68 / 18</td></tr>
+<tr><td>Czech Republic</td><td class="num">31</td><td class="num">38</td><td class="num">45</td><td class="num">45</td><td class="num">9 / 28</td><td class="num">9 / 47</td><td class="num">16 / 60</td><td class="num">21 / 56</td></tr>
+<tr><td>India</td><td class="num">29</td><td class="num">24</td><td class="num">18</td><td class="num">16</td><td class="num">19 / 17</td><td class="num">37 / 18</td><td class="num">53 / 16</td><td class="num">63 / 13</td></tr>
+<tr><td>Brazil</td><td class="num">34</td><td class="num">35</td><td class="num">31</td><td class="num">27</td><td class="num">7 / 24</td><td class="num">13 / 40</td><td class="num">24 / 35</td><td class="num">33 / 32</td></tr>
+<tr><td>Argentina</td><td class="num">31</td><td class="num">33</td><td class="num">35</td><td class="num">33</td><td class="num">9 / 26</td><td class="num">24 / 32</td><td class="num">16 / 43</td><td class="num">27 / 39</td></tr>
+<tr><td>Turkey</td><td class="num">(31)</td><td class="num">26</td><td class="num">20</td><td class="num">19</td><td class="num">(7 / 26)</td><td class="num">23 / 22</td><td class="num">48 / 17</td><td class="num">54 / 15</td></tr>
+<tr><td>United States</td><td class="num">38</td><td class="num">38</td><td class="num">29</td><td class="num">21</td><td class="num">7 / 43</td><td class="num">14 / 47</td><td class="num">35 / 37</td><td class="num">46 / 25</td></tr>
+<tr><td>Colombia</td><td class="num">(34)</td><td class="num">33</td><td class="num">25</td><td class="num">23</td><td class="num">(5 / 20)</td><td class="num">18 / 37</td><td class="num">36 / 26</td><td class="num">41 / 27</td></tr>
+</tbody></table></div>
+<p>First list of each year, active players with a known birth year, by the federation on that year's list. In parentheses: fewer than 100 players (Turkey 54, Colombia 44 in 1996).</p>
+<ul>
+  <li><strong>Two opposite paths.</strong> In Spain, Germany, France and the Czech Republic the active players aged over twenty years: the median rose by 6&ndash;14 years between 1996 and 2026 and the 40+ share passed half by 2016, as the lists opened to adult club players. In India, Russia, Turkey and the USA the median fell to 16&ndash;21, and in the first three the under-20s became the majority (Russia 68%, India 63%, Turkey 54% in 2026; USA 46%): their growth came from juniors.</li>
+  <li><strong>The European federations got slightly younger again after 2016.</strong> Germany's median fell from 49 to 43 and France's from 42 to 37, as junior shares rose to 19&ndash;27%. Spain and the Czech Republic stayed at 45.</li>
+  <li><strong>Brazil and Argentina sit in between.</strong> Their medians stayed around 30&ndash;35 for three decades; Brazil drifted younger after 2006 (27 in 2026), Argentina kept a stable mix with about two fifths aged 40+.</li>
+  <li><strong>The pyramids show where each country's 40+ players come from.</strong> In Spain the 2026 pyramid has a broad bulge at 45&ndash;65, the cohorts that joined the lists as adults when the floor fell; in India the 40+ part is a thin tail under a large junior base. This is the background of the decline analysis: in India and Turkey, adults are a small minority playing against many fast-improving juniors.</li>
+</ul>
+<h3>3.2 Country profiles</h3>
+<p>Each profile shows active players by sex, the share of women, Elo distributions by year, Elo by age, the age structure every ten years, the shares of four age groups over time and the current top 15. There is one for every federation analysed in <a href="decline_sm.html">S2</a>, and for the United States, Colombia and Catalonia. Those of the five study countries are below; the rest are in <a href="#profiles">section 4.5</a>.</p>
+<p><strong>How to read the age structure.</strong> The third row has one pyramid per decade, from the first decade with at least 100 active players with a known age (men left, women right, 2-year age bins). Each pyramid is drawn as a share of that year's players, so its shape can be compared across years even when the federation grew a hundredfold; the label gives the count and the median age. The panel below it, "Age groups over time", follows the same shift year by year: under 20, 20&ndash;39, 40&ndash;59 and 60+.</p>
+<details><summary>Profiles of the five study countries (Figures 5 to 9)</summary>
+<figure><img loading="lazy" src="../plots/region_ESP.png" alt="Profile: Spain"><figcaption><strong>Figure 5.</strong> Spain.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/region_GER.png" alt="Profile: Germany"><figcaption><strong>Figure 6.</strong> Germany.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/region_FRA.png" alt="Profile: France"><figcaption><strong>Figure 7.</strong> France.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/region_RUS.png" alt="Profile: Russia and USSR"><figcaption><strong>Figure 8.</strong> Russia (USSR up to 1992).</figcaption></figure>
+<figure><img loading="lazy" src="../plots/region_CZE.png" alt="Profile: Czech Republic"><figcaption><strong>Figure 9.</strong> Czech Republic.</figcaption></figure>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="world">4. The rest of the world</h2>
+<p><small>Context. No result of the study depends on this section.</small></p>
+<div class="ask">
+<p><strong>Question.</strong> Where are the rated players of the world, and how strong and how old are they?</p>
+<p><strong>How.</strong> Active players by federation in 2026, and five regions followed over the years.</p>
+<p><strong>Answer.</strong> Mostly in Europe and India. A low mean rating often means many young players, not weak chess.</p>
+</div>
+<p>Active players on the first list of 2026, by federation. Per-capita figures use World Bank population.</p>
+
+<h3>4.1 Largest federations</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Federation</th><th class="num">Active players</th><th class="num">Per 100,000</th><th class="num">Mean Elo</th><th class="num">2200+</th><th class="num">2500+</th><th class="num">% women</th><th class="num">Median age</th></tr></thead>
+<tbody>
+<tr><td>Spain</td><td class="num">18,423</td><td class="num">37.3</td><td class="num">1,757</td><td class="num">525</td><td class="num">17</td><td class="num">5.2</td><td class="num">45</td></tr>
+<tr><td>India</td><td class="num">18,027</td><td class="num">1.2</td><td class="num">1,582</td><td class="num">310</td><td class="num">44</td><td class="num">13.2</td><td class="num">16</td></tr>
+<tr><td>France</td><td class="num">17,032</td><td class="num">24.8</td><td class="num">1,709</td><td class="num">386</td><td class="num">19</td><td class="num">7.5</td><td class="num">37</td></tr>
+<tr><td>Germany</td><td class="num">13,716</td><td class="num">16.4</td><td class="num">1,860</td><td class="num">906</td><td class="num">33</td><td class="num">8.0</td><td class="num">43</td></tr>
+<tr><td>Russia</td><td class="num">6,953</td><td class="num">4.8</td><td class="num">1,688</td><td class="num">311</td><td class="num">33</td><td class="num">20.4</td><td class="num">16</td></tr>
+<tr><td>Italy</td><td class="num">6,951</td><td class="num">11.8</td><td class="num">1,733</td><td class="num">142</td><td class="num">6</td><td class="num">5.3</td><td class="num">35</td></tr>
+<tr><td>Poland</td><td class="num">6,216</td><td class="num">17.1</td><td class="num">1,707</td><td class="num">264</td><td class="num">23</td><td class="num">13.1</td><td class="num">23</td></tr>
+<tr><td>Czech Republic</td><td class="num">5,822</td><td class="num">53.5</td><td class="num">1,831</td><td class="num">246</td><td class="num">9</td><td class="num">5.7</td><td class="num">45</td></tr>
+<tr><td>United States</td><td class="num">4,829</td><td class="num">1.4</td><td class="num">1,815</td><td class="num">300</td><td class="num">42</td><td class="num">8.6</td><td class="num">21</td></tr>
+<tr><td>Netherlands</td><td class="num">4,545</td><td class="num">25.1</td><td class="num">1,890</td><td class="num">266</td><td class="num">20</td><td class="num">3.4</td><td class="num">53</td></tr>
+<tr><td>Iran</td><td class="num">4,529</td><td class="num">4.9</td><td class="num">1,653</td><td class="num">81</td><td class="num">7</td><td class="num">11.4</td><td class="num">19</td></tr>
+<tr><td>Turkey</td><td class="num">3,580</td><td class="num">4.2</td><td class="num">1,690</td><td class="num">119</td><td class="num">9</td><td class="num">11.0</td><td class="num">19</td></tr>
+<tr><td>Hungary</td><td class="num">3,298</td><td class="num">34.7</td><td class="num">1,850</td><td class="num">256</td><td class="num">22</td><td class="num">8.1</td><td class="num">41</td></tr>
+<tr><td>Serbia</td><td class="num">3,068</td><td class="num">46.8</td><td class="num">1,905</td><td class="num">239</td><td class="num">9</td><td class="num">6.7</td><td class="num">51</td></tr>
+<tr><td>Slovakia</td><td class="num">3,067</td><td class="num">56.7</td><td class="num">1,787</td><td class="num">97</td><td class="num">4</td><td class="num">6.1</td><td class="num">45</td></tr>
+</tbody></table></div>
+<p>The 15 federations with the most active players. Per 100,000 inhabitants uses World Bank population (Germany as DEU, matching the GER federation).</p>
+
+<h3>4.2 Most players per head</h3>
+<p>Among federations with at least 500 active players: Croatia 61.1 per 100,000, Slovakia 56.7, Czech Republic 53.5, Serbia 46.8, Denmark 44.3, Spain 37.3, Norway 36.7, Hungary 34.7, Slovenia 33.9, Austria 32.9.</p>
+
+<figure><img loading="lazy" src="../plots/world_maps_2026.png" alt="World maps of mean Elo, active players and players per 100,000, 2026"><figcaption><strong>Figure 10.</strong> Active FIDE-rated players by country, 2026: mean Elo, number of players (log scale) and players per 100,000 inhabitants (log scale). Grey: no active players, or fewer than 10 for the mean. England, Scotland and Wales are shown as the UK; players under the neutral FIDE flag are not mapped.</figcaption></figure>
+
+<h3>4.3 Top 50 federations: all-time and active, counts and rates</h3>
+<p>Two populations are compared: every player who has ever held a FIDE standard rating (1967&ndash;2026, 554,009 players, by current federation) and the 211,211 active players on the January 2026 list (by federation on that list). Each is shown as a count and as a rate per million inhabitants, split by sex. The rate charts rank federations by the rate, use World Bank 2025 population, pool England, Scotland and Wales as GBR, and leave out countries under 1 million inhabitants (<code>R/plot_country_counts.R</code>).</p>
+<ul>
+  <li><strong>All-time counts favour long histories.</strong> India (53,528), Russia (45,102), Spain, France and Germany (35&ndash;39k) lead; Poland, sixth, has 16,712. The top 50 hold 87% of everyone ever rated.</li>
+  <li><strong>Among active players Russia drops.</strong> Spain (18,423) and India (18,027) lead, then France and Germany; Russia falls from second to fifth (6,953), level with Italy.</li>
+  <li><strong>Per head, the ranking is Central European in both populations.</strong> Croatia leads (1,215 ever rated and 611 active per million), followed by Serbia, the Czech Republic, Slovakia and Denmark; Spain is the highest large country (796 and 373). Russia ranks 31st all-time (314) and India is outside the top 50 on either measure.</li>
+  <li><strong>Women's share varies by federation.</strong> Russia, India, Sri Lanka, Georgia and Mongolia have visibly larger shares of women than their neighbours in the ranking.</li>
+</ul>
+<details><summary>Rankings of the top 50 federations (Figures 11 to 14)</summary>
+<figure><img loading="lazy" src="../plots/country_counts_all_top50.png" alt="Players ever rated, top 50 federations"><figcaption><strong>Figure 11.</strong> Players ever rated (1967&ndash;2026) by current federation, top 50, split by sex.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/country_rates_all_top50.png" alt="Players ever rated per million inhabitants, top 50 federations"><figcaption><strong>Figure 12.</strong> Players ever rated per million inhabitants (World Bank 2025), top 50 federations with at least 1 million inhabitants. Today's population is the denominator for every player ever rated, which favours federations with a long rating history.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/country_counts_active_top50.png" alt="Active players in January 2026, top 50 federations"><figcaption><strong>Figure 13.</strong> Active players on the January 2026 list by federation, top 50, split by sex.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/country_rates_active_top50.png" alt="Active players per million inhabitants, top 50 federations"><figcaption><strong>Figure 14.</strong> Active players on the January 2026 list per million inhabitants (World Bank 2025), top 50 federations with at least 1 million inhabitants.</figcaption></figure>
+</details>
+<h3 id="regions">4.4 Five regions over time</h3>
+<p>Russia (the USSR before 1992), the United States, Spain, Catalonia and Colombia, from the first list of each year. Catalonia is the set of FIDE players linked by ID to the Catalan Federation's own list, from 2004.</p>
+<figure><img loading="lazy" src="../plots/regions_compare.png" alt="Five regions compared"><figcaption><strong>Figure 15.</strong> Active players (log scale), median Elo, share of women, median age and the Elo of the 10th-best player, by region and year.</figcaption></figure>
+<ul>
+  <li><strong>Size.</strong> Russia had the most active players until the mid-2010s, when Spain overtook it. Spain grew from about 40 players in 1980 to over 18,000; the USA and Catalonia reached about 4,500.</li>
+  <li><strong>Median Elo</strong> falls in every region as the floor dropped, with the jump in 2025 from the rating reform. Regional differences in median Elo are small compared with that common decline.</li>
+  <li><strong>Women.</strong> The USSR had by far the highest share of women, up to 37% in the mid-1980s when women's lists had a lower floor, and Russia is still at about 20%. Colombia is at about 15%, the USA 9%, Spain and Catalonia about 5%.</li>
+  <li><strong>Age.</strong> The regions have diverged since about 2005. Catalonia's median age rose to 50 and Spain's to 45, so their growth came from adults. Russia's fell to 16 and the USA's to about 21, so their recent growth is juniors.</li>
+  <li><strong>The top.</strong> The 10th-best Russian was rated about 2,600 through the 1970s&ndash;80s, rose to about 2,710 in the 2010s and fell to about 2,600 after 2022. The USA rose steadily from about 2,460 to about 2,680, overtaking Russia in 2023. Spain rose from about 2,300 to about 2,600, Catalonia stays around 2,520&ndash;2,600, and Colombia rose from 2,250 to about 2,400.</li>
+</ul>
+<p>Russia's 2200+ players fell from 2,272 in 2000 to 311 in 2026. Part of the fall after 2022 is players moving to other federations or to the neutral FIDE flag, which had 126 active 2200+ players in 2026.</p>
+<h3 id="profiles">4.5 Other country profiles</h3>
+<p>How to read them is explained in section 3.2.</p>
+<details><summary>Profiles of the other federations (Figures 16 to 23)</summary>
+<figure><img loading="lazy" src="../plots/region_USA.png" alt="Profile: United States"><figcaption><strong>Figure 16.</strong> United States.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/region_CAT.png" alt="Profile: Catalonia"><figcaption><strong>Figure 17.</strong> Catalonia: FIDE players on that year's Catalan Federation list (2004+). Young players are under-linked, and most were flagged inactive in FIDE's 2015&ndash;16 lists, which shows as a dip.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/region_COL.png" alt="Profile: Colombia"><figcaption><strong>Figure 18.</strong> Colombia.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/region_IND.png" alt="Profile: India"><figcaption><strong>Figure 19.</strong> India.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/region_BRA.png" alt="Profile: Brazil"><figcaption><strong>Figure 20.</strong> Brazil.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/region_ARG.png" alt="Profile: Argentina"><figcaption><strong>Figure 21.</strong> Argentina.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/region_TUR.png" alt="Profile: Turkey"><figcaption><strong>Figure 22.</strong> Turkey.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/region_ALL.png" alt="Profile: all federations"><figcaption><strong>Figure 23.</strong> All federations, for reference.</figcaption></figure>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="lexis">5. Age by year: Lexis surfaces</h2>
+<p><small>Context. No result of the study depends on this section.</small></p>
+<div class="ask">
+<p><strong>Question.</strong> Do patterns follow age, calendar year or birth cohort?</p>
+<p><strong>How.</strong> Maps with one cell for each age and year.</p>
+<p><strong>Answer.</strong> On the whole population the changes of the rating floor hide everything else. Above 2200 all three directions can be seen, but a map alone cannot say which one is the cause.</p>
+</div>
+<details><summary>How the surfaces are made</summary>
+<p>A Lexis surface has one cell per single-year age &times; year. Vertical lines are periods, horizontal lines are ages, and 45&deg; diagonals are cohorts. A period effect therefore shows as a vertical band, a cohort effect as a diagonal streak, and an age effect as a horizontal gradient. Four surfaces are drawn for All, Women and Men:</p>
+<ul>
+  <li><strong>Player counts</strong> (<code>plot_lexis.R</code>): active players per cell, log scale.</li>
+  <li><strong>Change in player counts</strong> (<code>plot_lexis_change.R</code>): 100&middot;log(N<sub>a,t</sub>/N<sub>a,t&minus;1</sub>), with counts smoothed over 3 ages.</li>
+  <li><strong>Raw mean Elo</strong> (<code>plot_lexis_elo.R</code>): cell means, with the annual change at the same age, mean(a, t) &minus; mean(a, t&minus;1).</li>
+  <li><strong>Smoothed mean Elo</strong> (<code>plot_lexis_elo_smooth.R</code>): a 2-D Gaussian kernel over age and year (sd = 2 for each), weighted by players. The smoothed mean is K&middot;(sum of ratings) / K&middot;(count), so sparse cells borrow from their neighbours instead of dominating.</li>
+</ul>
+<p>Each script draws the whole population by default and the 2200+ sample with <code>floor=2200</code>. The whole-population surfaces blank cells with fewer than 20 players. The 2200+ surfaces use a minimum of 5, so that women's cells are not mostly blank, and a narrower colour scale for change (&plusmn;40 Elo raw, &plusmn;20 smoothed).</p>
+</details>
+<p>On the Lexis surfaces, vertical bands are period effects, diagonal streaks are cohort effects and horizontal gradients are age effects. On the whole population the floor changes dominate. Restricted to 2200+, all three directions become visible.</p>
+
+<h3>5.1 Whole active population</h3>
+<figure><img loading="lazy" src="../plots/lexis.png" alt="Lexis surface of player counts"><figcaption><strong>Figure 24.</strong> Active players by age and year, All / Women / Men, log colour scale; diagonals are birth cohorts. <code>lexis_change.png</code> shows the annual growth, with list artefacts marked.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/lexis_elo_smooth.png" alt="Smoothed Lexis surface of mean Elo, whole population"><figcaption><strong>Figure 25.</strong> Smoothed mean Elo by age and year (top) and its annual change (bottom), whole active population. The floor changes show as vertical bands that look like period effects, which is why the models use the 2200+ sample.</figcaption></figure>
+
+<h3>5.2 Players rated 2200+</h3>
+<figure><img loading="lazy" src="../plots/lexis_floor2200.png" alt="Lexis surface of player counts, 2200+"><figcaption><strong>Figure 26.</strong> Active 2200+ players by age and year (log scale). The sample is concentrated at ages 20&ndash;50 from the 1990s on. Large cohorts born in the 1960s&ndash;70s show as a bright band moving up the diagonal, and the mass shifts to older ages after 2010. Women's cells are sparse before the late 1980s.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/lexis_change_floor2200.png" alt="Change in 2200+ player counts"><figcaption><strong>Figure 27.</strong> Annual change in the number of 2200+ players at each age. Growth (blue) dominates until the late 1990s, and decline (red) at most ages after about 2005. Vertical bands in 1990, 2002, 2009 and 2022 hit all ages at once. These are list and activity-flag artefacts, and they remain even with the 2200 floor.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/lexis_elo_floor2200.png" alt="Raw Lexis surface of mean Elo, 2200+"><figcaption><strong>Figure 28.</strong> Raw mean Elo of 2200+ players by age and year (top) and its annual change at the same age (bottom). Means are highest in the early 1970s, when the lists held only the elite, and at ages around 25&ndash;40. The change surface is noisy, but its streaks run along the diagonals: cohort-like patterns.</figcaption></figure>
+<figure><img loading="lazy" src="../plots/lexis_elo_smooth_floor2200.png" alt="Smoothed Lexis surface of mean Elo, 2200+"><figcaption><strong>Figure 29.</strong> Smoothed mean Elo of 2200+ players (top) and its annual change (bottom). The surface has three features:
+<ul>
+  <li>Strong early-1970s cohorts declining as they age, shown as a red diagonal band in the change panel.</li>
+  <li>A ridge of higher Elo around age 30 in the 2010s&ndash;2020s.</li>
+  <li>Lower means for teenagers and players over 60.</li>
+</ul>
+These are the age, period and cohort patterns the APC models decompose.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="interpret">6. How to read these figures</h2>
+<p>The descriptives say <em>who</em> is rated and how that changed. On their own they say nothing reliable about how strong players are over time: Elo is relative to the pool, and the pool changed with the floor. The full guide for every analysis is in <a href="whole_career.html#interpret">S5, section 12</a>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Analysis</th><th>What it measures</th><th>What can be said</th><th>What cannot be said</th></tr></thead>
+<tbody>
+<tr><td><strong>Descriptives, whole population</strong> (section 2)</td>
+<td>Counts, mean Elo, age and sex of everyone on the lists</td>
+<td>How the rated population changed in size and make-up; when the floor changed; how long careers last.</td>
+<td>Anything about strength over time. The fall in mean Elo from about 2,450 to 1,660 reflects who was admitted to the lists, not players getting weaker.</td></tr>
+<tr><td><strong>Descriptives, 2200+ sample</strong> (section 2)</td>
+<td>The same summaries above a fixed threshold</td>
+<td>Who the strong players are, and how their number, age and sex mix changed under a consistent definition.</td>
+<td>Whether the elite got stronger. A stable mean above 2200 is compatible with a stronger or weaker top.</td></tr>
+<tr><td><strong>Lexis surfaces</strong> (section 5)</td>
+<td>Counts and mean Elo in each age &times; year cell</td>
+<td>Where patterns lie: vertical bands point to period, diagonals to cohort, horizontal gradients to age. They also show list artefacts.</td>
+<td>Which of the three causes a pattern. A diagonal streak looks like a cohort effect but can also arise from an age effect combined with a period effect. They are exploratory, not estimates.</td></tr>
+</tbody></table></div>
+<p>For countries:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What can be said</th><th>What cannot be said</th></tr></thead>
+<tbody>
+<tr><td>Where rated players are, how many there are per head, and how each federation's size, age and sex mix changed.</td>
+<td>Where chess is most popular. Only FIDE-rated players are counted, and the share of players who take a FIDE rating varies widely: some federations rate club players and juniors routinely, others only the strongest.</td></tr>
+<tr><td>How strong each country's top players are, through counts at 2200+ and 2500+ and the 10th-best rating.</td>
+<td>Which country plays the strongest chess on average. Mean and median Elo depend mostly on how far down the federation rates players and how young they are. India's low mean comes with the most 2500+ players.</td></tr>
+<tr><td>Changes over time inside one federation, read against the common floor changes (C6 in <a href="#challenges">section 10</a>).</td>
+<td>Country-level age, period or cohort effects from these descriptives. Those come only from the country APCs (<a href="whole_career.html#countries">S5, section 10</a>), and only for five federations.</td></tr>
+<tr><td>Federation of registration in each year.</td>
+<td>Residence or nationality. Players transfer between federations, and since 2022 many Russian and Belarusian players play under the FIDE flag. Federation splits (USSR, Yugoslavia, Czechoslovakia) break long series.</td></tr>
+</tbody></table></div>
+<p>Per-capita rates in section 4 use World Bank population.</p>
+
+<!-- ============================================================ -->
+<h2 id="sources">7. Sources and database</h2>
+<p>All analyses rest on one player-level panel of every FIDE standard rating from 1967 to 2026. That panel is built from OlimpBase's digitized lists (1967&ndash;2001), FIDE's official lists (2002&ndash;2026) and the current FIDE register (<code>R/build.R</code>).</p>
+<p>No single source covers 1967&ndash;2026. The database joins two rating-list series for the history and the FIDE register for player attributes. The population data serve as exposure in two of the models.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Source</th><th>Coverage</th><th class="num">Lists</th><th class="num">Observations</th><th>Content and format</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><strong>OlimpBase</strong> <code>Elo/data/elo1967-2001.zip</code> (<code>all.csv</code>)</td><td>Jun 1967 &ndash; Oct 2001</td><td class="num">63</td><td class="num">721,541</td>
+<td>Community digitization of FIDE's printed lists. Semicolon-separated text in Latin-1. Fields: list name, canonical name, list period, FIDE ID (from Jul 1990), birth date or year, title, federation, rating, games, flags (<code>w</code> woman, <code>i</code> inactive). 1&ndash;4 lists per year.</td>
+<td>Rating history before 2002; the only source with full birth dates for many players</td></tr>
+<tr><td><strong>FIDE rating lists</strong> <code>janYYfrl.zip</code> / <code>standard_janYYfrl.zip</code></td><td>Jan 2002 &ndash; Jan 2026</td><td class="num">25</td><td class="num">5,482,718</td>
+<td>Official standard lists from ratings.fide.com, one January list per year. Fixed-width text whose layout changed several times. A sex column appears only from 2013; before that, women carry a <code>w</code> flag.</td>
+<td>Rating history 2002&ndash;2026</td></tr>
+<tr><td><strong>FIDE rating lists, all</strong> <code>monYYfrl.zip</code>, <code>standard_</code>, <code>rapid_</code>, <code>blitz_monYYfrl.zip</code></td><td>Standard: Jan 2001 &ndash; Dec 2026; rapid and blitz: Jul 2012 &ndash; Dec 2026</td><td class="num">574</td><td class="num">&mdash;</td>
+<td>Every list FIDE serves. Standard lists are quarterly to Jul 2009, every two months to Jul 2012 and monthly from Aug 2012; rapid and blitz are monthly. Downloaded by <code>R/download_fide.R</code> to <code>raw/fide_monthly/</code>, kept zipped; inventory in <code>intermediate/fide_lists.csv</code>.</td>
+<td>Games per rating period, K-factors and changes within the year; rapid and blitz ratings</td></tr>
+<tr><td><strong>FIDE register</strong> <code>players_list.zip</code></td><td>Snapshot, Dec 2026</td><td class="num">1</td><td class="num">&mdash;</td>
+<td>Every registered player, rated or not: ID, name, sex, birth year, federation, titles, inactivity flag.</td>
+<td>Main source for sex, birth year, federation and title</td></tr>
+<tr><td><strong>UN World Population Prospects 2024</strong> (population.un.org/wpp)</td><td>1967&ndash;2026 (estimates to 2023, medium projection after)</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+<td>Population by country, single year of age (0&ndash;100+) and sex. Compacted by <code>R/prep_wpp.R</code> to <code>data/wpp_pop.parquet</code>.</td><td>Exposure for the rate and top-rank APC models</td></tr>
+<tr><td><strong>The Week in Chess</strong> (TWIC) <code>twicNNNNg.zip</code></td><td>Jun 2012 &ndash; 2026 (issues 920 on)</td><td class="num">756 issues</td><td class="num">3,651,593 games</td>
+<td>Weekly PGN files of master-level games, with both players' FIDE IDs, Elo at the event, result and event name. Built by <code>R/build_twic.R</code>.</td><td>Game-level analysis of results against rating (<a href="whole_career.html#games">S5, section 11</a>) and quality of the moves (<a href="move_quality.html">S4</a>)</td></tr>
+<tr><td>World Bank <code>SP.POP.TOTL</code></td><td>Latest year</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+<td>Country population, via the <code>WDI</code> package.</td><td>Players per 100,000 inhabitants (world maps only)</td></tr>
+<tr><td>Catalan Federation (escacs.cat)</td><td>2004 &ndash; 2026</td><td class="num">2&ndash;3/yr, monthly from Sep 2015</td><td class="num">&mdash;</td>
+<td>National Elo, a different scale: it correlates 0.95 with FIDE but sits about 250 points higher near FIDE 1400.</td><td>Regional descriptives only; not used in the models</td></tr>
+</tbody></table></div>
+
+<p>The built database (<code>data/</code>) holds 554,009 players and 6,218,307 list observations. Reduced to one rating per player per year, it has 5,823,208 player-years, of which 3,066,260 are active.</p>
+<ul>
+  <li><code>players</code>: one row per person, with ID, name, sex, birth date and year, federation, title, first and last year, and peak.</li>
+  <li><code>ratings_yearly</code>: the player &times; year panel used for all analysis.</li>
+  <li><code>ratings_all_lists</code>: every list observation.</li>
+  <li><code>age_period_elo</code>: Elo summaries for each age &times; year cell (<code>R/build_age_period.R</code>).</li>
+</ul>
+<p>Building this panel meant dealing with fourteen problems, among them missing IDs before 1990, ID reuse, frozen ratings of inactive players, the changing rating floor and a rating scale that is not fixed. Each is described with its handling in <a href="#challenges">section 10</a>. All documents refer to them as C1&ndash;C14.</p>
+
+<h3 id="activity">7.1 Games played and K-factor</h3>
+<p>One January list a year does not show how many games stand behind a year's rating change: its <code>games</code> field covers only the last rating period. <code>R/build_fide_monthly.R</code> therefore reads all 210 standard lists from January 2005 to December 2026 (quarterly to July 2009, every two months to July 2012, monthly since). It writes two tables that go with the panel and do not change it:</p>
+<ul>
+  <li><code>fide_monthly_games</code>: one row per rated player and list, with rating, games, K and inactivity flag (62,182,421 rows).</li>
+  <li><code>player_year_activity</code>: one row per annual change, for the 4,820,189 player-years from 2006 on with a January rating in both years. It gives the games of the 12 months, the lists with games and the mean K weighted by games. For the change from January 2024 to January 2025 it also splits the games at the reform of 1 March 2024 and gives the ratings of the February and March 2024 lists.</li>
+</ul>
+<p>K is printed only from September 2012; earlier values are left missing. The table shows players aged 40&ndash;89 who are active in both January lists.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Change between</th><th class="num">Players</th><th class="num">Mean games</th><th class="num">Without games</th><th class="num">Mean K</th></tr></thead>
+<tbody>
+<tr><td>Jan 2007 &ndash; Jan 2008</td><td class="num">23,097</td><td class="num">13.1</td><td class="num">19.4%</td><td class="num">&mdash;</td></tr>
+<tr><td>Jan 2009 &ndash; Jan 2010</td><td class="num">20,645</td><td class="num">18.5</td><td class="num">0.5%</td><td class="num">&mdash;</td></tr>
+<tr><td>Jan 2013 &ndash; Jan 2014</td><td class="num">36,231</td><td class="num">16.8</td><td class="num">0.1%</td><td class="num">15.6</td></tr>
+<tr><td>Jan 2015 &ndash; Jan 2016</td><td class="num">42,338</td><td class="num">16.7</td><td class="num">0.0%</td><td class="num">20.8</td></tr>
+<tr><td>Jan 2019 &ndash; Jan 2020</td><td class="num">58,414</td><td class="num">15.3</td><td class="num">0.0%</td><td class="num">20.9</td></tr>
+<tr><td>Jan 2020 &ndash; Jan 2021</td><td class="num">74,654</td><td class="num">4.5</td><td class="num">38.9%</td><td class="num">21.2</td></tr>
+<tr><td>Jan 2021 &ndash; Jan 2022</td><td class="num">59,616</td><td class="num">5.7</td><td class="num">34.7%</td><td class="num">20.5</td></tr>
+<tr><td>Jan 2025 &ndash; Jan 2026</td><td class="num">58,865</td><td class="num">14.3</td><td class="num">0.0%</td><td class="num">20.9</td></tr>
+
+</tbody></table></div>
+<p><strong>Checks</strong> (<code>R/check_fide_monthly.R</code>):</p>
+<ul>
+  <li>All 5,357,980 published January ratings, games and flags equal those of <code>ratings_yearly</code>. The 13,418 rows it has more are the filled ones (C14).</li>
+  <li>The number of games is present in every list, and K in every list since September 2012.</li>
+  <li>Ratings move without games in under 3% of cases per list to early 2024, with one exception (5.5% in January 2009). The March 2024 list, where the new scale starts, is the expected break: 85%.</li>
+  <li>From May 2024 that share is higher and irregular: 9% in that list, 2&ndash;3% in late 2024, and 10&ndash;12% of players without games from December 2025 to April 2026. Most of these changes are of 1&ndash;3 points in both directions, and their net effect on a year's change after 40 averages about zero. The lists do not say why.</li>
+</ul>
+<p><strong>What to keep in mind when using them:</strong></p>
+<ul>
+  <li><strong>Some lists leave out whole federations</strong>, which return in a later list. When a January is affected (among others Argentina in 2010 and 2013, Cuba in 2011, Ecuador in 2011, 2013 and 2014), its players have the filled rating of C14, so their annual changes are in the table: 22,075 rows start or end at a filled January. In those rows at least one of the two ratings comes from a list up to 6 months before or 7 months after January, so the games of the 12 months do not match the rating change exactly. To leave them out, use <code>filled_from</code> in <code>ratings_yearly</code>. With the fill, at most 0.2% of active players aged 40&ndash;89 miss a January and come back later (1.2% in 2010 and 2013 without it). A player who is not on every list of the year has <code>lists</code> below <code>lists_expected</code>, and the games may be too few: 9.7% of the rows for 2009&ndash;2010, mostly because of the November 2009 list, 3.4% for 2012&ndash;2013, 2.2% for 2010&ndash;2011 and at most 1.4% in any other year.</li>
+  <li><strong>&ldquo;Active&rdquo; has not always meant the same.</strong> From 2009 on, an active player has nearly always played in the last 12 months. Before 2009, and again in the pandemic years, about 20% and 35&ndash;39% of active players had no games, so their rating could not move.</li>
+  <li><strong>Ratings react faster since 2014&ndash;15.</strong> K after 40 rose from about 15.5 to 21 with no matching fall in games, so the same results move a rating about a third more than before.</li>
+  <li><strong>Among active players, games fall little with age</strong>: in 2025, 14.2 a year at 40&ndash;49 and 12.9 at 80&ndash;89. This describes those who keep playing, not those who stop.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="variables">8. Variables</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Variable</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td><strong>Elo</strong> (outcome)</td><td>FIDE standard rating on the first list of the year. Classical time control only; rapid and blitz are excluded.</td></tr>
+<tr><td><strong>Period</strong> <em>P</em></td><td>Calendar year of the list.</td></tr>
+<tr><td><strong>Age</strong> <em>A</em></td><td>Period &minus; birth year, the age reached during the year. Integer, one-year groups.</td></tr>
+<tr><td><strong>Cohort</strong> <em>C</em></td><td>Birth year, so C = P &minus; A exactly. This identity is the root of the identification problem.</td></tr>
+<tr><td><strong>Sex</strong></td><td>M / F (C9). The APC models are fitted separately for All, Women and Men; the games and decline analyses add a women-vs-men term.</td></tr>
+<tr><td><strong>Player</strong></td><td>Person identifier after linkage and splitting (C2&ndash;C3). It is the bootstrap unit in every model and the fixed effect in the within-player model.</td></tr>
+<tr><td><strong>Country</strong></td><td>ISO3 country of the player's federation in that year (<code>fed_iso3()</code>), used to weight the population exposure.</td></tr>
+<tr><td><strong>Exposure</strong> <em>E</em></td><td>Player-weighted population by single-year age, sex and year, from UN WPP 2024 (<a href="whole_career.html#models">S5, section 3.2</a>).</td></tr>
+<tr><td>Federation, title, games</td><td>Descriptive and regional analysis only.</td></tr>
+</tbody></table></div>
+
+<!-- ============================================================ -->
+<h2 id="samples">9. The sample of each analysis</h2>
+<p>Every analysis uses <em>active</em> player-years: the player is on that year's first list and not flagged inactive (C7). Each analysis then restricts the panel in its own way, to keep the rating floor (C6) from shaping the results:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Analysis</th><th>Sample</th><th class="num">Size</th><th>Why this restriction</th></tr></thead>
+<tbody>
+<tr><td>Descriptives (sections 2 and 5)</td><td>All active player-years, 1967&ndash;2026, side by side with the 2200+ panel</td><td class="num">3,066,260 player-years</td><td>To show the population itself, floor changes included</td></tr>
+<tr><td><a href="whole_career.html">S5</a>: APC models (mean-Elo, rate, top-rank)</td><td>2200+ panel, 1969&ndash;2026 (section 9.1)</td><td class="num">447,618 player-years, 39,310 players</td><td>The 2200 floor was in place throughout, so every year is truncated the same way</td></tr>
+<tr><td>S5: within-player model</td><td>All active players with &ge; 2 years, ages 8&ndash;85, 2005&ndash;2026</td><td class="num">2,510,407 player-years, 395,291 players</td><td>From 2005 the lists reach well below 2000, so careers are not cut by the floor</td></tr>
+<tr><td>S5: results of games</td><td>Classical over-the-board TWIC games, 2012&ndash;2026, both players with Elo and birth year</td><td class="num">1,879,189 games</td><td>Results against rating, independent of the lists</td></tr>
+<tr><td>Countries (sections 3 and 4; S5, section 10)</td><td>Active players by federation (2026 maps, regional series); 2200+ panel for the country APCs</td><td class="num">&mdash;</td><td>As for the descriptive and APC analyses</td></tr>
+<tr><td><a href="decline_main.html">Main document</a> and <a href="decline_sm.html">S2</a>: decline after 40</td><td>Annual changes of players active in two consecutive January lists, ages 40&ndash;89, 2005&ndash;2026</td><td class="num">873,034 changes, 142,830 players</td><td>Ages 40+ keep out fast-rising juniors; 2005+ for the same reason as the within-player model</td></tr>
+<tr><td><a href="rapid_blitz.html">S3</a>: rapid and blitz</td><td>Annual changes of players active in standard and in the faster system in two consecutive January lists, ages 40&ndash;85, 2013&ndash;2026</td><td class="num">Rapid: 97,144 pairs, 35,998 players; blitz: 54,410 and 21,745</td><td>The same people in both systems, so that who plays does not enter the comparison</td></tr>
+<tr><td><a href="move_quality.html">S4</a>: quality of the moves</td><td>Classical over-the-board TWIC games, 2012&ndash;2026, players aged 25&ndash;90, at least 10 scored moves on each side</td><td class="num">1,219,340 games, 53,624 players</td><td>Enough moves to judge each player; 25&ndash;39 serves as the reference</td></tr>
+</tbody></table></div>
+<p>From 2025, ratings below 2000 are converted back to the pre-reform scale in the analyses that use low ratings (within-player and decline after 40): R = (R&prime; &minus; 800)/0.6.</p>
+
+<h3>9.1 The 2200+ panel</h3>
+<p>The analytic sample is built from the active panel in six filters. Each step drops few player-years except the 2200 floor, which keeps 15% of active player-years and 7% of players.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th class="num">Player-years</th><th class="num">Players</th><th>Years</th></tr></thead>
+<tbody>
+<tr><td>All player-years in the database</td><td class="num">5,823,208</td><td class="num">554,009</td><td>1967&ndash;2026</td></tr>
+<tr><td>Active (on the year's first list, not flagged inactive)</td><td class="num">3,066,260</td><td class="num">549,682</td><td>1967&ndash;2026</td></tr>
+<tr><td>+ birth year known</td><td class="num">3,012,999</td><td class="num">537,530</td><td>1967&ndash;2026</td></tr>
+<tr><td>+ age 8&ndash;85</td><td class="num">3,004,006</td><td class="num">536,732</td><td>1967&ndash;2026</td></tr>
+<tr><td>+ rating &ge; 2200</td><td class="num">450,007</td><td class="num">39,676</td><td>1967&ndash;2026</td></tr>
+<tr><td>+ birth cohorts with &ge; 200 player-years (1921&ndash;2010)</td><td class="num">448,057</td><td class="num">39,321</td><td>1967&ndash;2026</td></tr>
+<tr class="hl"><td>+ years and ages with &ge; 100 player-years = <strong>analytic sample</strong></td><td class="num">447,618</td><td class="num">39,310</td><td>1969&ndash;2026</td></tr>
+</tbody></table></div>
+<p>The last two filters drop sparse edges of the Lexis surface: the 1967&ndash;68 lists, the oldest and youngest cohorts, and extreme ages. Those cells would otherwise be nearly unidentified. The final ages run from 11 to 81.</p>
+<ul>
+  <li>The same filters are applied separately to women (11,390 player-years, 1,207 players) and men (431,766 player-years, 37,562 players).</li>
+  <li>This is the sample of the mean-Elo APC.</li>
+  <li>The rate and top-rank APCs start in 1971, keep cohorts with &ge; 50 player-years, and need a country for each player-year.</li>
+  <li>The within-player model uses its own sample (<a href="whole_career.html#models">S5, section 3.4</a>).</li>
+  <li>The decline-after-40 analyses use their own sample of within-player annual changes of players aged 40&ndash;89 (<a href="decline_sm.html#methods">S2</a>).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="challenges">10. Problems in the data</h2>
+<p>Sixty years of rating lists were never designed to form a panel. The table lists each problem, its effect on an age&ndash;period&ndash;cohort analysis, and the step in the code that handles it.</p>
+<p>The two problems with the largest effect on the estimates are the changing rating floor (C6) and the fact that Elo is not a fixed scale (C10). The 2200+ restriction answers C6. Reporting only the identified quantities answers C10; for 2012&ndash;2026 the moves themselves now measure it (<a href="move_quality.html#drift">S4, section 8</a>).</p>
+
+<details><summary>The fourteen problems, C1 to C14, and how each is handled</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Challenge</th><th>Why it matters</th><th>How it is handled</th></tr></thead>
+<tbody>
+<tr><td>C1</td><td><strong>Heterogeneous formats.</strong> OlimpBase is delimited Latin-1 text. FIDE files are fixed-width, their column layout changed several times, and the 2002&ndash;2005 headers are misaligned with the data (2004 has no header at all).</td>
+<td>Parsing fixed-width files at the wrong offsets silently corrupts ratings, birth years and flags.</td>
+<td><code>R/parse_fide.R</code> finds column starts from each file's own header and pulls numbers out of a widened window. For 2002&ndash;2005 it parses each row with a regular expression instead. <code>R/check_fide.R</code> prints field coverage and rating range for every list.</td></tr>
+<tr><td>C2</td><td><strong>No IDs before July 1990.</strong> Pre-1990 lists identify players only by name. The January 1990 list uses an older, incompatible ID numbering.</td>
+<td>Without linkage there are no careers, so no within-player age trajectories.</td>
+<td>The January 1990 IDs are dropped. Rows are linked through OlimpBase's canonical name, and a player borrows a later FIDE ID when the canonical name maps to exactly one ID. The 5,486 players who never received an ID get a synthetic <code>OB:&lt;name&gt;</code> key.</td></tr>
+<tr><td>C3</td><td><strong>ID reuse.</strong> FIDE has reassigned some IDs: an ID held by a 1970s&ndash;90s player can belong to someone else in later lists, and this also happens inside FIDE's own lists.</td>
+<td>A reused ID splices two careers together, producing impossible ages and rating jumps.</td>
+<td>Three checks: (i) the OlimpBase and FIDE identities of an ID are compared, with a conflict being a different surname prefix and first initial, or birth years more than 2 years apart; (ii) any OlimpBase rating that would make the player younger than 8 is detached; (iii) each ID's history is walked in date order and split at birth-year jumps above 2 years or simultaneous name changes. This creates 4,778 split segments (<code>&lt;id&gt;~k</code>). The register record is ignored when it clearly belongs to a different person.</td></tr>
+<tr><td>C4</td><td><strong>Duplicate people.</strong> A player who received a new FIDE ID (for example after a federation change, as with Gelfand) appears twice.</td>
+<td>Careers are cut short, which slightly understates career length and adds spurious entries.</td>
+<td>Known limitation, not corrected. Such cases are rare among 2200+ players.</td></tr>
+<tr><td>C5</td><td><strong>Varying list frequency.</strong> 1&ndash;4 lists per year before 2002, and a single January list per year in the downloaded FIDE series. The lists in between are used for games and K (section 7.1) and to fill federations left out of a January list (C14).</td>
+<td>Mixing list months would put players at different points within a year and change the meaning of age.</td>
+<td>One rating per player-year: the <em>first</em> published list of the year (January from 1975; May or July before then).</td></tr>
+<tr><td>C6</td><td><strong>Changing rating floor.</strong> Only players above a minimum rating appear. The floor was 2200 in 1971 and fell step by step: about 2000 around 2001&ndash;2002, about 1600 in 2005, 1400 in 2007, 1200 in 2010 and 1000 in 2013. The 2024 reform raised it to 1400 (first visible in the January 2025 list) and adjusted low ratings upward. Women's lists had lower floors in the 1970s and 1980s.</td>
+<td>The single largest threat. Whole-population mean Elo falls from about 2,450 (1960s) to about 1,660 (2020s) mostly because weaker players were admitted, not because players got weaker. That composition change loads onto the period and cohort effects.</td>
+<td>The APC models use only ratings &ge; 2200, so every year is truncated at the same threshold. The within-player model and the decline-after-40 analyses start in 2005, when the lists reach well below 2000, and undo the 2024 adjustment.</td></tr>
+<tr><td>C7</td><td><strong>Inactive players keep frozen ratings.</strong> 47% of all player-years are flagged inactive. Kasparov, for example, is still listed at 2812.</td>
+<td>Frozen ratings would put strong old ratings into later periods and older ages.</td>
+<td>A player-year is <em>active</em> when the player is on that year's first list and not flagged inactive (<code>active_panel()</code> in <code>R/plot_common.R</code>). All analysis uses active player-years; one top-rank robustness variant includes inactive players.</td></tr>
+<tr><td>C8</td><td><strong>Birth year missing or inconsistent.</strong> Birth year is known for 97.8% of players; a full birth date only for 9.4%. Sources sometimes disagree.</td>
+<td>Age and cohort both come from birth year, so errors move observations along the Lexis diagonals.</td>
+<td>Precedence order: current register, then the player's modal historic value, then the year of the birth date. A birth date that contradicts the chosen year is dropped. Player-years with no birth year (1.7% of active player-years) are excluded.</td></tr>
+<tr><td>C9</td><td><strong>Sex coding.</strong> Before 2013 sex comes only from the <code>w</code> flag, so any unflagged player defaults to male.</td>
+<td>Separate models for women would misclassify some players, mainly among players no longer in the register.</td>
+<td>The current register's sex field overrides the flag whenever the player is still registered (96.9% of players).</td></tr>
+<tr><td>C10</td><td><strong>Elo is not a fixed scale.</strong> Ratings are relative to the pool, and the pool's level can drift through inflation or deflation, rule changes (K-factors, floors) and the 2024 adjustment.</td>
+<td>A linear period trend cannot be told apart from a change in the scale. This is part of why APC slopes are unidentified.</td>
+<td>The models report the linear period-plus-cohort trend only as an identified "drift". Period effects are read as deviations from a line, not as level changes.</td></tr>
+<tr><td>C11</td><td><strong>List artefacts.</strong> The January 2002 list was limited to 2000+; active flags dropped in 2009; COVID-19 caused a wave of inactivity in 2022; the 2024 reform changed low ratings. In 1974 the first list contains no women, so the share of women drops to zero for that year.</td>
+<td>One-year jumps in counts or means that reflect list rules, not chess.</td>
+<td>Flagged in the Lexis change plots (red bands). The 2200+ sample is not affected by the low-rating reforms. The splines smooth isolated breaks over neighbouring years.</td></tr>
+<tr><td>C12</td><td><strong>Selection by survival.</strong> Players enter when they reach the floor and leave when they stop playing or drop below it. Stronger players stay longer: the median is 8 active years in the 2200+ sample against 3 in the whole population.</td>
+<td>The mean Elo at older ages is computed over survivors, so age effects mix true ageing with selective attrition.</td>
+<td>The within-player model uses player fixed effects, so its age curve comes only from change inside careers; the APC age curves are read against it. The decline-after-40 analyses use within-player annual changes and test whether players decline faster before they stop.</td></tr>
+<tr><td>C13</td><td><strong>Federation history.</strong> Federations split or merged (the USSR in 1992, Yugoslavia, Czechoslovakia, Germany).</td>
+<td>Affects regional descriptives and the country weights of the population exposure.</td>
+<td>Federation at each list is kept. For the exposure, defunct federations map to their main successor (<code>fed_iso3()</code> in <code>R/apc_common.R</code>).</td></tr>
+<tr><td>C14</td><td><strong>Federations left out of some lists.</strong> Some published FIDE lists omit whole federations, whose players return in a later list: 194 gaps between 2002 and 2017.</td>
+<td>The January lists of 2003&ndash;2006 and 2008&ndash;2014 are affected. They have no player from Argentina in 2010 and 2013, Cuba in 2011 or Ecuador in 2011, 2013 and 2014. Without a correction, country results and year-to-year changes lose those players.</td>
+<td>The missing players are added to that January as they stand in the nearest list that has their federation, 1 to 7 months away: 14,048 player-years, 6,484 of them active, marked in the column <code>filled_from</code>. On federations whose January rating is known, the same step gives the exact rating in 79% of cases, a mean error of 0.01 points and a mean absolute error of 3.3 points (5.1 for active players). Gaps longer than two years (four small groups of 6 to 8 players) are not filled.</td></tr>
+</tbody></table></div>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="limitations">11. General limits</h2>
+<p>These limits apply to every analysis. Each supplement adds its own.</p>
+<ul>
+  <li><strong>Elo is relative.</strong> Ratings are measured against the pool of rated players, whose level can drift (C10). No analysis of the ratings alone can tell real change in strength over time from a shift in the rating scale. The moves scored by an engine give an outside measure for 2012&ndash;2026: the same Elo now stands for better play (<a href="move_quality.html#drift">S4, section 8</a>).</li>
+  <li><strong>Only rated, active players are observed.</strong> People who never played rated chess, or who stopped, are not seen. Statements about "players" mean FIDE-rated active players.</li>
+  <li><strong>Unhandled linkage errors</strong> (C4), and possible residual ID splicing, add noise to careers.</li>
+  <li><strong>Annual resolution.</strong> One list per year discards change within the year. The lists between Januaries are read for the number of games and the K-factor (section 7.1), used in the checks of <a href="decline_sm.html#practice">S2, section 10.6</a>, and to fill federations left out of a January list (C14).</li>
+  <li><strong>Federation</strong> is the federation of registration, not residence or nationality, and some analyses apply the current federation to the whole career (C13).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="repro">12. Methods and reproducibility</h2>
+<p>Run all scripts from the project root with R; the packages are listed in <code>README.md</code>. Raw files (about 5 GB) and built data (about 220 MB) are not in git. They are re-downloaded and rebuilt with the commands below. The commands for each analysis are in its own supplement.</p>
+<details><summary>How the figures of this supplement are made</summary>
+<p>All descriptives use active player-years (C7). The whole active population and the 2200+ sample are summarised side by side: by decade, by year, and against the rating floor.</p>
+<ul>
+  <li><strong>Population vs sample</strong> (<code>plot_sample_vs_population.R</code>): active players, mean Elo, median age and share of women per year. The sample here applies the core filters only: birth year known, age 8&ndash;85 and rating &ge; 2200.</li>
+  <li><strong>Distributions</strong>: Elo distributions by year (<code>plot_elo_ridges.R</code>), active years per player with right-censoring of current careers (<code>plot_active_years.R</code>), and age pyramids and single-age distributions (<code>plot_age_structures.R</code>, <code>plot_age_lines.R</code>).</li>
+  <li><strong>Geography</strong>: world maps and regional profiles (<code>plot_world_maps.R</code>, <code>plot_region.R</code>).</li>
+</ul>
+
+<p><strong>Countries.</strong> Country is the player's FIDE federation: the federation on each year's list for the maps and regional series.</p>
+<p><strong>The world in 2026.</strong> Active players on the first list of 2026 (C7), summarised by federation: counts, mean and median Elo, players at 2200+ and 2500+, the share of women and the median age (<code>R/plot_world_maps.R</code>). Players per 100,000 inhabitants use World Bank population (<code>SP.POP.TOTL</code>). On the maps, England, Scotland and Wales are shown as the United Kingdom, players under the neutral FIDE flag are not mapped, and mean Elo is shown only for federations with at least 10 active players.</p>
+<p><strong>Regions over time.</strong> For each region, the first list of every year gives active players by sex, the share of women, Elo distributions, Elo by age, age pyramids every ten years (as a share of each year's players, so that years of very different size compare), the shares of four age groups in every year, the median age and the 10th-best rating (<code>R/plot_region.R</code>). Russia includes the USSR before 1992. Catalonia is the set of FIDE players linked by FIDE ID to that year's Catalan Federation list, from 2004 (<code>R/build_catalan.R</code>).</p>
+</details>
+<details><summary>Commands: build the database</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>1. Build database</td><td><code>Rscript R/build.R</code> (&asymp; 7 min)</td><td><code>data/players</code>, <code>ratings_yearly</code>, <code>ratings_all_lists</code>, <code>ratings_wide</code></td></tr>
+<tr><td>2. Validate</td><td><code>Rscript R/validate.R</code>; <code>Rscript R/check_fide.R</code></td><td>Coverage summary, spot checks (Kasparov, Carlsen, J. Polgar, Nakamura)</td></tr>
+<tr><td>3. Age&ndash;period table</td><td><code>Rscript R/build_age_period.R</code></td><td><code>data/age_period_elo</code></td></tr>
+<tr><td>4. Population exposure</td><td><code>Rscript R/prep_wpp.R</code> (needs the two WPP 2024 single-age CSVs in <code>raw/wpp/</code>); <code>Rscript R/fetch_population.R</code> (World Bank, for the maps)</td><td><code>data/wpp_pop.parquet</code>, <code>raw/worldbank/population.csv</code></td></tr>
+<tr><td>5. Games database</td><td><code>Rscript R/build_twic.R</code> (downloads TWIC issues 920 on)</td><td><code>data/twic_games</code>, <code>data/twic_player_games</code></td></tr>
+<tr><td>6. Catalan lists</td><td><code>Rscript R/build_catalan.R</code></td><td><code>data/catalan_*</code></td></tr>
+<tr><td>7. Games played and K</td><td><code>Rscript R/build_fide_monthly.R</code> (after <code>R/download_fide.R</code>); <code>Rscript R/check_fide_monthly.R</code></td><td><code>data/fide_monthly_games.parquet</code>, <code>data/player_year_activity.parquet</code>, <code>intermediate/fide_monthly_coverage.csv</code>, <code>intermediate/activity_age_year.csv</code></td></tr>
+</tbody></table></div>
+</details>
+<details><summary>Commands: figures of this supplement</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>Population and sample</td><td><code>plot_sample_vs_population.R</code>, <code>plot_elo_ridges.R</code>, <code>plot_active_years.R</code>, <code>plot_age_structures.R</code>, <code>plot_age_lines.R</code></td><td><code>plots/*.png</code>, <code>intermediate/*.csv</code></td></tr>
+<tr><td>Lexis surfaces</td><td>Whole population: <code>plot_lexis.R</code>, <code>plot_lexis_change.R</code>, <code>plot_lexis_elo.R</code>, <code>plot_lexis_elo_smooth.R</code><br>2200+: <code>Rscript R/plot_lexis.R floor=2200</code><br><code>Rscript R/plot_lexis_change.R 3 5 floor=2200</code><br><code>Rscript R/plot_lexis_elo.R 5 floor=2200</code><br><code>Rscript R/plot_lexis_elo_smooth.R 2 2 5 floor=2200</code></td><td><code>lexis*.png</code>, <code>lexis*_floor2200.png</code></td></tr>
+<tr><td>Countries</td><td><code>Rscript R/plot_world_maps.R</code></td><td><code>plots/world_maps_2026.png</code></td></tr>
+<tr><td>Countries</td><td><code>Rscript R/plot_country_counts.R [top=50] [set=all|active] [rate=0|1] [min_pop=1]</code> (rates need <code>raw/worldbank/population.csv</code>)</td><td><code>plots/country_{counts,rates}_{all,active}_top50.png</code>, <code>intermediate/country_{counts,rates}_{all,active}_top50.csv</code></td></tr>
+<tr><td>Countries</td><td><code>Rscript R/plot_region.R USA RUS ESP CAT COL GER FRA CZE IND BRA ARG TUR ALL</code> (any FIDE federation code; <code>RUS</code> includes the USSR before 1992; <code>CAT</code> needs <code>R/build_catalan.R</code>)</td><td><code>plots/region_&lt;code&gt;.png</code>, <code>plots/regions_compare.png</code></td></tr>
+</tbody></table></div>
+</details>
+
+</main>
+</body>
+</html>
