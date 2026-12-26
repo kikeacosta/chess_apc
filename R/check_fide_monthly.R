@@ -9,18 +9,21 @@
 #   5. Mean games a year and K by age band and year, players aged 40+ active in both January lists.
 #
 # Output: intermediate/fide_monthly_coverage.csv (3), intermediate/activity_age_year.csv (5), printed summary.
-# Usage: Rscript R/check_fide_monthly.R [raw=raw] [data=data]
+# tc=rapid or tc=blitz checks those systems; the two files get the suffix _rapid or _blitz.
+# Usage: Rscript R/check_fide_monthly.R [tc=standard|rapid|blitz] [raw=raw] [data=data]
 suppressPackageStartupMessages({ library(data.table); library(arrow) })
 source("R/parse_fide.R")
-opt <- list(raw = "raw", data = "data")
+opt <- list(tc = "standard", raw = "raw", data = "data")
 for (x in commandArgs(TRUE)) opt[[sub("=.*", "", x)]] <- sub(".*=", "", x)
-cache <- file.path(opt$raw, "fide_monthly/parsed")
+stopifnot(opt$tc %in% c("standard", "rapid", "blitz")); fast <- opt$tc != "standard"; sfx <- if (fast) paste0("_", opt$tc) else ""
+cache <- file.path(opt$raw, paste0("fide_monthly/parsed", sfx))
 rd <- function(f, ...) as.data.table(read_parquet(f, ...))
 files <- list.files(cache, "^\\d{6}[.]parquet$", full.names = TRUE)
 ym <- as.integer(sub("[.]parquet$", "", basename(files)))
 
 # 1 ---------------------------------------------------------------------------------------------
-for (z in c("fide/jan05frl", "fide/jan07frl", "fide_monthly/aug12frl", "fide_monthly/standard_sep12frl")) {
+for (z in if (fast) sprintf("fide_monthly/%s_%s", opt$tc, c("aug12frl", "sep12frl", "jan17frl")) else
+          c("fide/jan05frl", "fide/jan07frl", "fide_monthly/aug12frl", "fide_monthly/standard_sep12frl")) {
   p <- file.path(opt$raw, paste0(z, ".zip")); if (!file.exists(p)) next
   txt <- unzip(p, exdir = tempdir()); txt <- grep("[.]txt$", txt, ignore.case = TRUE, value = TRUE)[1]
   a <- parse_fide_file(txt, basename(z))[, .(fide_id, rating, games, k, inactive)]
@@ -29,7 +32,7 @@ for (z in c("fide/jan05frl", "fide/jan07frl", "fide_monthly/aug12frl", "fide_mon
 }
 
 # 2 ---------------------------------------------------------------------------------------------
-y <- rd(file.path(opt$data, "ratings_yearly.parquet"), col_select = c("player_id", "year", "list_date", "rating", "games", "inactive"))
+y <- rd(file.path(opt$data, sprintf("ratings_yearly%s.parquet", sfx)), col_select = c("player_id", "year", "list_date", "rating", "games", "inactive"))
 y <- y[year >= 2005 & month(list_date) == 1 & !startsWith(player_id, "OB:")]
 y[, fide_id := as.integer(sub("~.*$", "", player_id))]
 jan <- rbindlist(lapply(files[ym %% 100 == 1], rd))[, year := year(list_date)]
@@ -55,7 +58,7 @@ cov <- rbindlist(lapply(files, function(f) {
   r
 }), fill = TRUE)
 num <- setdiff(names(cov), "list_date"); cov[, (num) := lapply(.SD, function(v) if (is.double(v)) round(v, 4) else v), .SDcols = num]
-fwrite(cov, "intermediate/fide_monthly_coverage.csv")
+fwrite(cov, sprintf("intermediate/fide_monthly_coverage%s.csv", sfx))
 cat("\nLists by year\n")
 print(cov[, .(lists = .N, rated = round(mean(rated)), games_known = min(games_known), k_known = round(mean(k_known), 2), million_games = round(sum(games) / 1e6, 2),
               changed_no_games = round(max(changed_no_games, na.rm = TRUE), 4), changed_with_games = round(min(changed_with_games, na.rm = TRUE), 3),
@@ -68,8 +71,8 @@ moved <- rbindlist(moved)[list_date != as.IDate("2024-03-01")]
 moved <- moved[, .(no_game_change = sum(ch)), by = .(fide_id, year = year(list_date) + (month(list_date) > 1L))]
 
 # 4 and 5 -----------------------------------------------------------------------------------------
-act <- rd(file.path(opt$data, "player_year_activity.parquet"))
-pl <- rd(file.path(opt$data, "players.parquet"), col_select = c("player_id", "birth_year"))
+act <- rd(file.path(opt$data, sprintf("player_year_activity%s.parquet", sfx)))
+pl <- rd(file.path(opt$data, sprintf("players%s.parquet", sfx)), col_select = c("player_id", "birth_year"))
 fl <- y[, .(player_id, year, inactive)]
 act <- merge(act, pl, by = "player_id")[!is.na(birth_year)]
 act <- merge(act, moved, by = c("fide_id", "year"), all.x = TRUE)[is.na(no_game_change), no_game_change := 0L]
@@ -85,7 +88,7 @@ print(act[, .(n = .N, no_games = round(mean(games == 0), 3), unchanged = round(m
               no_game_change = round(mean(no_game_change), 2), k_x_games = round(mean(k_mean * games, na.rm = TRUE))), keyby = year], digits = 4)
 tab <- act[, .(player_years = .N, games_mean = round(mean(games), 2), games_median = as.numeric(median(games)), games_if_any = round(mean(games[games > 0]), 2), no_games = round(mean(games == 0), 4),
                k_mean = round(sum(k_mean * games, na.rm = TRUE) / sum(games[!is.na(k_mean)]), 2)), keyby = .(year, band)]
-fwrite(tab, "intermediate/activity_age_year.csv")
+fwrite(tab, sprintf("intermediate/activity_age_year%s.csv", sfx))
 cat("\nMean games a year\n"); print(dcast(tab, year ~ band, value.var = "games_mean"))
 cat("\nMean games a year, players with at least one\n"); print(dcast(tab, year ~ band, value.var = "games_if_any"))
 cat("\nMean K, weighted by games\n"); print(dcast(tab[!is.na(k_mean)], year ~ band, value.var = "k_mean"))

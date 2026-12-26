@@ -114,7 +114,8 @@
 # anchor40 split. The trends differ a lot (anchor40: about +0.6 Elo/yr per decade in Spain, -8.3 in Russia), and
 # so does the mix of federations by age and cohort. With one trend for all, those differences go into k(a):
 # until 26 December 2026 the pooled cohort change at 70 was estimated in that way, about 0.8 too small.
-# Years 2006-2026 changes (lists 2005-2026); 2024 reform boost undone in 2025-26 lists.
+# Years 2006-2026 changes (lists 2005-2026); 2024 reform boost undone in 2025-26 lists, and in rapid and blitz the
+# one-off rise of October 2022 (undo_rise in R/plot_common.R).
 # Uncertainty: Poisson bootstrap over players (B replicates), 95% intervals.
 #
 # Output: data/decline40_effects.csv, data/decline40_fit.csv; plots via R/plot_decline40.R.
@@ -136,6 +137,7 @@ if (opt$fe == 1 && opt$level == "lag") stop("fe=1 is not combined with level=lag
 p <- active_panel()[!is.na(birth_year) & year >= opt$year_min & sex %in% c("M", "F"),
                     .(player_id, federation, sex, birth_year, year, rating = as.numeric(rating))]
 p[year >= 2025 & rating < 2000, rating := (rating - 800) / 0.6]
+p <- undo_rise(p)                      # rapid and blitz: without the one-off rise of October 2022
 setkey(p, player_id, year)
 p[, `:=`(prev = shift(rating), prev_year = shift(year), prev2 = shift(rating, 2), prev2_year = shift(year, 2), last_year = rep(max(year), .N)), by = player_id]
 d <- p[!is.na(prev) & prev_year == year - 1]
