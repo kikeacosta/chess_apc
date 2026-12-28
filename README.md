@@ -16,7 +16,7 @@ An age–period–cohort (APC) study of chess ratings. The project:
 | `data/` | the built database and model results (`.csv.gz` / `.parquet` / `.csv`, ≈220 MB) | no — rebuild with the scripts |
 | `intermediate/` | small CSV tables behind the descriptive plots (counts, Lexis matrices, age distributions) | yes |
 | `plots/` | figures (`.png`) | yes |
-| `docs/` | write-up as HTML pages, published at kikeacosta.github.io/chess_apc. The files have the names and the order of the site: `index.html` is the start page and `main_document.html` the main document, which develops the REVES 2027 abstract and only quotes results. Five numbered supplements explain them: `S1_data_and_players.html` (who is rated, countries, sources, samples, data problems), `S2_decline_after_40.html` (every method, result and check on standard ratings), `S3_rapid_and_blitz.html` (the same questions for the faster games), `S4_move_quality.html` (moves scored by an engine, with the sampling design as an appendix) and `S5_whole_career.html` (APC models of strong players, by country, and results of games against the rating). A changed result goes into its supplement first and then into the main document. `abstracts/` has the REVES abstracts | yes |
+| `docs/` | write-up as HTML pages, published at kikeacosta.github.io/chess_apc. The files have the names and the order of the site: `index.html` is the start page and `main_document.html` the main document, which develops the REVES 2027 abstract and only quotes results. Six numbered supplements explain them: `S1_data_and_players.html` (who is rated, countries, sources, samples, data problems), `S2_decline_after_40.html` (every method, result and check on standard ratings), `S3_rapid_and_blitz.html` (the same questions for the faster games), `S4_move_quality.html` (moves scored by an engine, with the sampling design as an appendix), `S5_whole_career.html` (APC models of strong players, by country, and results of games against the rating) and `S6_simulated_worlds.html` (what the Elo system and the model produce when the truth is known). A changed result goes into its supplement first and then into the main document. `abstracts/` has the REVES abstracts | yes |
 | `_docs_backup/` | the reports as they were before the reorganisation of 26 December 2026 (commit `5232b3a`), unchanged. For reference only: some numbers are out of date. Not published, because GitHub Pages leaves out folders that start with `_` | yes |
 
 ## Pipeline
@@ -149,6 +149,18 @@ Source: escacs.cat archive (`raw/fce/`): 2–3 lists/year 2004–2014, monthly f
 | `python py/mq_panel_outliers.py ROOT` | The 100 largest single-game losses, to look for errors in the source (`intermediate/mq_outliers.csv`) |
 | `Rscript R/mq_panel_nodes.R ROOT` | The same 2,400 games scored with 300 to 25,000 nodes per position (`intermediate/mq_nodes.csv`) |
 | `py/mq_lichess_index.py`, `R/mq_pilot_sample.R`, `py/mq_eval.py`, `R/mq_pilot_compare.R` | Pilot of 200 games: how much the engine budget changes the result |
+
+### Simulated Elo worlds
+Real careers (age, birth year, entry, games a year) with invented strength and results, to see what the Elo system and the decline model produce when the truth is known. The worlds are described at the top of `R/sim_elo_v1.R`. In a git worktree, whose `data/` may be out of date, add `data=<main checkout>/data` to `sim_elo_prep.R`, `sim_elo_validate.R` and `plot_sim_elo.R`.
+
+| Command | What it does |
+|---|---|
+| `Rscript R/sim_elo_prep.R` | Real careers and calibration targets (`data/sim_elo/careers.rds`, `intermediate/sim_elo_targets_age.csv`) |
+| `Rscript R/sim_elo_v1.R world=A,B,C,D seeds=1,2,3,4` (variants: `world=C without=juniors tag=nojun`, `world=C level=0.5 ageing=1.5 local=0.8 tag=combo`) | The worlds whose cohort difference is reported: ratings and strengths, about 95 MB per run (`data/sim_elo/sim_<world>_<seed>.rds`) |
+| `Rscript R/sim_elo.R step=calibrate`, then `world=C seeds=1,2 tag=new` | World C rebuilt to be closer to the real lists. It still fails some criteria, so its cohort difference is not used |
+| `Rscript R/sim_elo_fit.R name=A_1,A_1_th,...` | `R/fit_decline40.R` on each simulated panel, in its own folder; `_th` fits the true strength, `controls=each` separates the controls |
+| `Rscript R/sim_elo_validate.R name=C_1` | Whether a world behaves like the real lists, against criteria fixed beforehand (`intermediate/sim_elo_validation.csv`). `name=none` only prepares the real ratings, which the calibration needs |
+| `Rscript R/plot_sim_elo.R` | `sim_elo.png`, `intermediate/sim_elo_cohort.csv` (cohort difference by world), `sim_elo_controls.csv`, `sim_elo_sensitivity.csv`, `sim_elo_checks.csv` (yearly change and drift against the real ones), `sim_elo_sensitivity.png` (write-up in `docs/S6_simulated_worlds.html`) |
 
 ### Rapid and blitz
 Set the environment variable `TIME_CONTROL=rapid`, `blitz` or `standard` (standard ratings from 2013 only, for comparison) before `fit_decline40.R`, `plot_decline40.R`, `fit_apc_fe_spline.R`, `plot_apc_fe.R`, `fit_apc_elo_spline.R`, `plot_apc_models.R` `plot_decline_cohorts.R` or `plot_decline_cohort_level.R`; use `year_min=2013`. Outputs get the suffix `_rapid`, `_blitz` or `_standard13`. Unset, the scripts behave as before. Do not use it with the other scripts: their output names carry no suffix for tables.

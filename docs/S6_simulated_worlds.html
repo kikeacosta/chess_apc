@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S6. Simulated worlds</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<h1>S6. Simulated worlds: can the Elo system create a cohort difference by itself?</h1>
+<div class="byline">Supplement 6 &middot; real careers with invented strength and results, all federations together, 2005&ndash;2026 &middot; draft of 28 December 2026</div>
+<div class="docs"><a href="index.html">Start</a><a href="main_document.html">Main document</a><a href="S1_data_and_players.html">S1 Data and players</a><a href="S2_decline_after_40.html">S2 Decline after 40</a><a href="S3_rapid_and_blitz.html">S3 Rapid and blitz</a><a href="S4_move_quality.html">S4 Move quality</a><a href="S5_whole_career.html">S5 Whole career</a><strong>S6 Simulated worlds</strong></div>
+
+<div class="note" id="guide">
+<p><strong>What it answers.</strong> Whether the model can find a cohort difference at 70 in a world where there is none, and how large.</p>
+<p><strong>What it does not answer.</strong> How much of the real difference is false. For that a simulated world would have to behave like the real lists, and none does so well enough (section 6).</p>
+<p><strong>What you can skip.</strong> Section 1 gives the result. Section 3 explains how the worlds are built; sections 5 and 6 say how far they can be trusted.</p>
+</div>
+
+<nav>
+<strong>Contents</strong>
+<ol>
+  <li><a href="#key">Key findings</a></li>
+  <li><a href="#why">Why simulate</a></li>
+  <li><a href="#worlds">How the worlds are built</a></li>
+  <li><a href="#result">What the model finds without controls</a></li>
+  <li><a href="#controls">Why the results with controls cannot be judged</a></li>
+  <li><a href="#realism">Do the worlds behave like the real lists?</a></li>
+  <li><a href="#limits">Limits</a></li>
+  <li><a href="#repro">Reproducibility</a></li>
+</ol>
+</nav>
+
+<h2 id="key">1. Key findings</h2>
+<p>All figures are the cohort difference at 70: how many Elo a year more (negative) are lost for each decade of later birth, beyond the change at 40&ndash;49 (<a href="main_document.html#measure">main document, section 4.4</a>).</p>
+<ul>
+  <li><strong>The Elo system can create a false difference.</strong> In worlds where every generation ages alike, the model still finds later generations losing more. When it is given the true strengths instead of the ratings, it finds almost nothing (&minus;0.1 in world A, 0.3 in world C).</li>
+  <li><strong>Without controls, every false difference we have seen is smaller than the real one.</strong> The real one is &minus;3.6. The false ones are between 0.0 and &minus;1.0 when one assumption is changed at a time, and &minus;1.7 when three unfavourable ones are changed at once, almost half of the real one. This is the largest we have found, not a proven limit.</li>
+  <li><strong>With rating and entry controlled, the false part cannot be measured.</strong> The controls do not work in the simulated worlds as they do in the real lists (section 5). So these simulations neither support nor weaken the &minus;2.1 of the main document.</li>
+  <li><strong>A true difference is only partly recovered.</strong> When we put in one of &minus;3.6, the estimate without controls moves by about 2 (section 4).</li>
+  <li><strong>No world behaves like the real lists in everything.</strong> The best one meets 9 of 12 criteria fixed beforehand. Its cohort difference was therefore not looked at (section 6).</li>
+</ul>
+
+<h2 id="why">2. Why simulate</h2>
+<p>In the real lists we see ratings, not strength. If the loss at 70 has grown, we cannot look behind the ratings to see whether the players changed or the rating system did. In a simulated world we can, because we decide the truth ourselves.</p>
+<p>A rating follows strength with a delay, because it moves only when games are played. With a K-factor of 20, each game closes about 3% of the gap between a player's rating and strength. After ten games, some 25% of the gap is closed.</p>
+<div class="note">
+<p><strong>Example.</strong> Someone who loses 10 Elo of strength a year and plays ten games a year ends up with a rating about 35 points too high. Their rating then falls 10 a year too, but it started to fall later than their strength. If the number of games or the K-factor changes, the delay changes too, and the rating falls faster or more slowly for a while although the person ages as before.</p>
+</div>
+<p>Delays of this kind, and the points that improving juniors take from adults, differ by age and by year, so the model could read them as a cohort difference. We do not assume which of them matters: the rise of the K-factor, for example, does not by itself make the false difference larger (world B against A, section 4). The simulation measures what they produce together.</p>
+
+<h2 id="worlds">3. How the worlds are built</h2>
+<div class="ask">
+<p><strong>Question.</strong> What is real in these worlds, and what is invented?</p>
+<p><strong>How.</strong> The careers are real. Strength, results and ratings are simulated game by game.</p>
+<p><strong>Answer.</strong> Who plays, their ages, when they enter and at what rating are those of the FIDE lists. So the mix of ages and generations is the real one.</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th>Where it comes from</th></tr></thead>
+<tbody>
+<tr><td>Players, birth years, sex, federation</td><td>Real: everyone active in some January list of 2005&ndash;2026 (535,520 players)</td></tr>
+<tr><td>Year and rating of entry, active years</td><td>Real</td></tr>
+<tr><td>Games a year</td><td>Real, from every FIDE list (<a href="S1_data_and_players.html#activity">S1, section 7.1</a>); in world A, 10 for everyone</td></tr>
+<tr><td>Strength after 35</td><td>Set by us, <strong>the same for every generation</strong>: it falls 3.5 Elo a year at 45, 4.1 at 55, 6.0 at 65 and 11.5 at 75, as the moves show compared with younger adults (<a href="S4_move_quality.html#decline">S4, section 7</a>), plus a random step each year (standard deviation 15)</td></tr>
+<tr><td>Strength of the young</td><td>Tuned so that the ratings of under-25s, and of everyone in their first year on the lists, change as in the real ones</td></tr>
+<tr><td>Who meets whom</td><td>Every month, players of similar rating meet, whatever their country or age</td></tr>
+<tr><td>Results</td><td>Drawn at random from the two strengths, with the usual Elo formula and up to 35% of draws</td></tr>
+<tr><td>Ratings</td><td>Updated every month from the results, with the FIDE rules of each world</td></tr>
+</tbody></table></div>
+<p>There are four worlds. Each adds something to the one before:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>World</th><th>What it contains</th><th>True cohort difference</th></tr></thead>
+<tbody>
+<tr><td><strong>A. Constant rules</strong></td><td>K = 20 and 10 games a year for everyone. No one improves and no one enters underrated</td><td>None</td></tr>
+<tr><td><strong>B. Real games and K</strong></td><td>A, with the real games of each player and year and the real K-factor rules, which changed in July 2014</td><td>None</td></tr>
+<tr><td><strong>C. Plus juniors, floor and quitters</strong></td><td>B, with juniors who improve and enter underrated; players who fall below the rating floor leave; those who stop playing lose 5 Elo a year more in their last three years</td><td>None</td></tr>
+<tr><td><strong>D. With a true difference</strong></td><td>C, with later generations losing more: nothing up to 50, growing to 3.6 Elo a year per decade of birth from 70 on</td><td>&minus;3.6 at 70</td></tr>
+</tbody></table></div>
+<p>Each world was simulated four times with different random numbers. Section 4 also changes the assumptions of world C, with two simulations for each change. Each simulated panel was then given to the model of <a href="S2_decline_after_40.html#methods">S2, section 3</a> exactly as if it were the real lists. As a test of the procedure, the real ratings were put through it too: without controls they gave back the published &minus;3.6.</p>
+
+<h2 id="result">4. What the model finds without controls</h2>
+<div class="ask">
+<p><strong>Question.</strong> Does the model find a cohort difference where there is none, and does it find one that is there?</p>
+<p><strong>How.</strong> The model without controls, on each world and on the real ratings.</p>
+<p><strong>Answer.</strong> It finds a false one, smaller than the real estimate in every world tried. It finds a true one, but not all of it.</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Cohort difference at 70, no controls, Elo/yr per decade of birth</th><th class="num">Found in the ratings</th><th class="num">Found in the true strengths</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Real ratings [95% interval]</td><td class="num">&minus;3.6 [&minus;4.0, &minus;3.3]</td><td class="num">not known</td></tr>
+<tr><td colspan="3"><em>No true difference: anything found is false</em></td></tr>
+<tr><td>A. Constant rules</td><td class="num">&minus;0.9</td><td class="num">&minus;0.1</td></tr>
+<tr><td>B. Real games and K</td><td class="num">&minus;0.3</td><td class="num">&ndash;</td></tr>
+<tr><td>C. Plus juniors, floor and quitters</td><td class="num">&minus;0.4</td><td class="num">0.3</td></tr>
+<tr><td colspan="3"><em>True difference of &minus;3.6</em></td></tr>
+<tr><td>D. With a true difference</td><td class="num">&minus;2.3</td><td class="num">&minus;3.2</td></tr>
+</tbody></table></div>
+<p>Ratings: means of four simulations, with a standard deviation of 0.3 or less. True strengths: one simulation. &ndash;: not calculated.</p>
+<figure><img src="../plots/sim_elo.png" alt="Cohort difference by age found by the model without controls in the four simulated worlds and in the real ratings"><figcaption><strong>Figure 1.</strong> Cohort difference by age, without controls. A, B and C should lie on zero, and D on the dashed line. Bands: from the lowest to the highest of the four simulations; they show chance, not the uncertainty of our assumptions.</figcaption></figure>
+<ul>
+  <li><strong>The false difference comes from the ratings.</strong> With the true strengths the model is close to the truth in the three worlds where we tried it.</li>
+  <li><strong>Part of a true difference is lost.</strong> From C to D the estimate moves by 2.0, for a true 3.6. So a false difference cannot simply be subtracted from the real estimate to get the true one.</li>
+  <li><strong>After 75 the model should not be trusted for this.</strong> At 80, in world D, it finds &minus;0.8 of the &minus;3.6.</li>
+</ul>
+<h3 id="sensitivity">4.1 Does the false difference depend on our assumptions?</h3>
+<p>World C rests on choices nobody can check directly. Here they are changed one at a time, and then three at once, chosen because each of them made the false difference larger. None of these worlds has a true difference.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What changes in world C</th><th class="num">False difference at 70, no controls</th><th class="num">Distance from the real decline after 40</th></tr></thead>
+<tbody>
+<tr><td>Nothing (world C)</td><td class="num">&minus;0.4</td><td class="num">2.0</td></tr>
+<tr><td colspan="3"><em>One change at a time, from the largest false difference to the smallest</em></td></tr>
+<tr><td>Weaker players decline faster</td><td class="num">&minus;1.0</td><td class="num">2.3</td></tr>
+<tr><td>Juniors: 30% more improvement</td><td class="num">&minus;0.8</td><td class="num">5.7</td></tr>
+<tr><td>Ageing 50% faster</td><td class="num">&minus;0.8</td><td class="num">3.2</td></tr>
+<tr><td>80% of games within country</td><td class="num">&minus;0.7</td><td class="num">0.7</td></tr>
+<tr><td>Strength varies twice as much</td><td class="num">&minus;0.6</td><td class="num">1.9</td></tr>
+<tr><td>Opponents of more unequal rating</td><td class="num">&minus;0.6</td><td class="num">1.6</td></tr>
+<tr><td>Quitters lose nothing extra</td><td class="num">&minus;0.4</td><td class="num">1.9</td></tr>
+<tr><td>60% of games within age group</td><td class="num">&minus;0.4</td><td class="num">0.6</td></tr>
+<tr><td>Quitters lose 15 a year more</td><td class="num">&minus;0.4</td><td class="num">2.1</td></tr>
+<tr><td>No juniors</td><td class="num">&minus;0.3</td><td class="num">9.8</td></tr>
+<tr><td>Juniors: 30% less improvement</td><td class="num">&minus;0.2</td><td class="num">1.8</td></tr>
+<tr><td>No rating floor</td><td class="num">&minus;0.2</td><td class="num">2.3</td></tr>
+<tr><td>Ageing half as fast</td><td class="num">&minus;0.1</td><td class="num">1.6</td></tr>
+<tr><td>Stronger players decline faster</td><td class="num">0.0</td><td class="num">1.6</td></tr>
+<tr><td colspan="3"><em>Three changes at once</em></td></tr>
+<tr><td>Weaker players decline faster, ageing 50% faster and 80% of games within country</td><td class="num">&minus;1.7</td><td class="num">1.9</td></tr>
+<tr class="hl"><td>Real ratings</td><td class="num">&minus;3.6</td><td class="num"></td></tr>
+</tbody></table></div>
+<p>Means of two simulations (four for world C). Last column: mean distance, in Elo a year, between the simulated and the real yearly change in the 40s, 50s, 60s and 70+; the smaller, the more realistic in this respect.</p>
+<figure><img src="../plots/sim_elo_sensitivity.png" alt="False cohort difference at 70 without controls in each variant of world C, compared with the real estimate"><figcaption><strong>Figure 2.</strong> The same estimates. Lines: from the lower to the higher of the simulations. Black line and grey band: the real estimate and its 95% interval.</figcaption></figure>
+<ul>
+  <li><strong>One change at a time gives &minus;1.0 at most.</strong> Three at once give &minus;1.7 in both simulations, almost half of the real estimate. Those three are weaker players declining faster, ageing 50% faster and 80% of games within the country.</li>
+  <li><strong>That combination cannot be ruled out.</strong> We chose it to be unfavourable, and in it people of 70 and over lose 20.8 Elo a year, against 17.1 in the real lists. But over all ages after 40 it is as close to the real decline as world C, and it meets as many of the criteria of section 6 (5 of 12). So the figure of world C alone would give too good an impression.</li>
+  <li><strong>False differences add up.</strong> The three changes together give about the sum of what each adds to world C. Other combinations have not been tried and could give more.</li>
+</ul>
+
+<h2 id="controls">5. Why the results with controls cannot be judged</h2>
+<div class="ask">
+<p><strong>Question.</strong> The main document gives more weight to the result with rating and entry controlled, &minus;2.1. How much of that could be false?</p>
+<p><strong>How.</strong> We compare what the controls do in the simulated worlds and in the real lists.</p>
+<p><strong>Answer.</strong> These simulations cannot tell. The controls work differently in them.</p>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Cohort difference at 70</th><th class="num">No controls</th><th class="num">Rating and entry controlled</th><th>What the controls do</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Real ratings</td><td class="num">&minus;3.6</td><td class="num">&minus;2.1</td><td>Make it smaller by 1.6</td></tr>
+<tr><td>World C, no true difference</td><td class="num">&minus;0.4</td><td class="num">&minus;1.4</td><td>Make it larger by 1.0</td></tr>
+<tr><td>World C with three changes at once (section 4.1), no true difference</td><td class="num">&minus;1.7</td><td class="num">&minus;1.6</td><td>Make it smaller by 0.1</td></tr>
+<tr><td>World D, true difference of &minus;3.6</td><td class="num">&minus;2.3</td><td class="num">&minus;3.2</td><td>Make it larger by 0.9</td></tr>
+</tbody></table></div>
+<p>The controls describe how the yearly change depends on a player's rating and on how they entered the lists. In world C these relations are not the real ones:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Effect on the yearly change, Elo</th><th class="num">Real lists</th><th class="num">World C</th><th class="num">World C, rebuilt (section 6)</th></tr></thead>
+<tbody>
+<tr><td>Being rated 1200 instead of 1800</td><td class="num">+10.1</td><td class="num">&minus;3.1</td><td class="num">+7.9</td></tr>
+<tr><td>Having entered 1,000 points above the rating floor instead of 300</td><td class="num">&minus;3.0</td><td class="num">+13.1</td><td class="num">+11.3</td></tr>
+</tbody></table></div>
+<p>So the &minus;1.4 and &minus;1.6 of these worlds are <strong>not</strong> estimates of the false part of the real &minus;2.1, and we do not know whether the true value would be larger or smaller. Rebuilding world C corrected the effect of the rating, but not that of the entry.</p>
+
+<h2 id="realism">6. Do the worlds behave like the real lists?</h2>
+<div class="ask">
+<p><strong>Question.</strong> Is any of these worlds close enough to the real lists to measure the false difference?</p>
+<p><strong>How.</strong> Twelve criteria, fixed before looking at the cohort difference of the rebuilt world. World C was then rebuilt to come closer to the real lists.</p>
+<p><strong>Answer.</strong> No. The first world C meets 5 of the 12 and the rebuilt one 9.</p>
+</div>
+<p><strong>What was rebuilt.</strong> Weaker players lose less, and have good and bad years that do not last; both were tuned to the real players, in the same way for every generation. In the simulation, 60% of the games are inside the federation and 20% inside the age group (under 18 or not), as measured in the games of The Week in Chess. The K-factor of juniors now lasts until the year they turn 18, as in the real lists.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Criterion</th><th>Limit</th><th class="num">World C</th><th class="num">Rebuilt</th></tr></thead>
+<tbody>
+<tr><td colspan="4"><em>Tuned in the rebuilt world</em></td></tr>
+<tr><td>Yearly change under 25, distance from the real one</td><td>4 Elo</td><td class="num">0.4</td><td class="num">1.2</td></tr>
+<tr><td>Yearly change in the first year on the lists</td><td>4 Elo</td><td class="num">0.9</td><td class="num">0.9</td></tr>
+<tr><td>Yearly change after 40 by rating</td><td>2 Elo</td><td class="num"><strong>3.3 &#10007;</strong></td><td class="num">1.4</td></tr>
+<tr><td>Spread of the yearly changes, ratio to the real one</td><td>0.90 to 1.10</td><td class="num"><strong>0.898 &#10007;</strong></td><td class="num">1.01</td></tr>
+<tr><td>Correlation of one year's change with the next, difference from the real one</td><td>0.03</td><td class="num">0.02</td><td class="num">0.00</td></tr>
+<tr><td colspan="4"><em>Not tuned</em></td></tr>
+<tr><td>Yearly change after 40 by age</td><td>2 Elo</td><td class="num"><strong>2.01 &#10007;</strong></td><td class="num">1.1</td></tr>
+<tr><td>Effect of the rating in the model with controls</td><td>3 Elo</td><td class="num"><strong>4.6 &#10007;</strong></td><td class="num">1.4</td></tr>
+<tr><td>Effect of the entry rating in the model with controls</td><td>3 Elo</td><td class="num"><strong>5.8 &#10007;</strong></td><td class="num"><strong>4.9 &#10007;</strong></td></tr>
+<tr><td>Effect of the years on the lists in the model with controls</td><td>3 Elo</td><td class="num">0.9</td><td class="num">1.2</td></tr>
+<tr><td>Rise in strength at the same Elo, per decade</td><td>62 to 113</td><td class="num">89</td><td class="num"><strong>49 &#10007;</strong></td></tr>
+<tr><td>That rise is larger under 2000 than from 2400</td><td>above 0</td><td class="num"><strong>&minus;2 &#10007;</strong></td><td class="num">21</td></tr>
+<tr><td>That rise is not smaller at 60+ than at 25&ndash;39</td><td>0 or more</td><td class="num"><strong>&minus;9 &#10007;</strong></td><td class="num"><strong>&minus;6 &#10007;</strong></td></tr>
+</tbody></table></div>
+<p>&#10007;: outside the limit. World C: one simulation; rebuilt: means of two, which agree on every criterion. The rise in strength at the same Elo is the deflation of the scale, and its limits come from the engine (<a href="S4_move_quality.html#drift">S4, section 8</a>). It is weighted by rating like the engine's games.</p>
+<ul>
+  <li><strong>We did not look at the cohort difference of the rebuilt world.</strong> The rule was to use it only if it met every criterion. Choosing after seeing the result would have made the criteria worthless.</li>
+  <li><strong>We stopped after two rounds of rebuilding.</strong> Each one corrected some things and spoiled others. How far one year's change lasts into the next was tuned only in the second round, after the first had failed that criterion, so it is not an independent test. The limits were never changed.</li>
+  <li><strong>Where the deflation comes from is not settled.</strong> Without juniors, ratings in these worlds inflate; with them, they deflate. So improving juniors push in the right direction. But the most realistic world gives only about half of what the engine measures.</li>
+  <li><strong>The deflation by age matters for the main document.</strong> The moves suggest that it grows with age (<a href="S4_move_quality.html#drift">S4, section 8</a>), and in the simulated worlds it does not. The comparison with the 40&ndash;49s assumes that its trend is the same at every age.</li>
+</ul>
+
+<h2 id="limits">7. Limits</h2>
+<ul>
+  <li><strong>These are possible worlds, not the real one.</strong> They show what the Elo system can produce. They do not show what it did produce.</li>
+  <li><strong>The results without controls come from worlds that fail several criteria too.</strong> They are examples of what can happen, not a measure of the false part of the &minus;3.6.</li>
+  <li><strong>Few simulations and few combinations.</strong> Two for each change of assumptions, without tuning the juniors again, and one combination only.</li>
+  <li><strong>World D starts its cohort difference in 2005.</strong> Starting it earlier changes the estimate at 70 little: &minus;2.6 instead of &minus;2.4 in the same simulation.</li>
+  <li><strong>All federations together only.</strong> The figures here should not be applied to a single country.</li>
+  <li><strong>What is left out.</strong> The rating reform of 2024, games against unrated players, and the other checks of the main document, such as the weights or the comparison with the 45&ndash;54s.</li>
+</ul>
+
+<h2 id="repro">8. Reproducibility</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>Real careers and values to tune</td><td><code>Rscript R/sim_elo_prep.R</code></td><td><code>data/sim_elo/careers.rds</code>, <code>intermediate/sim_elo_targets_age.csv</code></td></tr>
+<tr><td>Worlds of sections 4 and 5</td><td><code>Rscript R/sim_elo_v1.R world=A,B,C,D seeds=1,2,3,4</code>; section 4.1 with <code>world=C</code>, <code>tag=</code> and one of <code>level=</code>, <code>juniors=</code>, <code>quit=</code>, <code>ageing=</code>, <code>step_sd=</code>, <code>spread=</code>, <code>agemix=</code>, <code>local=</code>, <code>without=</code>; the combination with <code>level=0.5 ageing=1.5 local=0.8 tag=combo</code>; world D with an earlier start (section 7) with <code>world=D early=1 tag=early</code></td><td><code>data/sim_elo/sim_&lt;world&gt;_&lt;seed&gt;.rds</code>; tuned values in <code>intermediate/sim_elo_calibration_v1.csv</code></td></tr>
+<tr><td>Rebuilt world C (section 6)</td><td><code>Rscript R/sim_elo_validate.R name=none</code>, <code>Rscript R/sim_elo.R step=calibrate</code>, <code>Rscript R/sim_elo.R world=C seeds=1,2 tag=new</code></td><td><code>intermediate/sim_elo_calibration.csv</code>, <code>intermediate/sim_elo_mixing.csv</code></td></tr>
+<tr><td>Decline model on each world</td><td><code>Rscript R/sim_elo_fit.R name=C_1,C_1_th</code> (<code>_th</code>: true strengths)</td><td><code>data/sim_elo/fit_&lt;name&gt;/</code></td></tr>
+<tr><td>Criteria (section 6)</td><td><code>Rscript R/sim_elo_validate.R name=C_1,Ccombo_1,Cnew_1,Cnew_2</code></td><td><code>intermediate/sim_elo_validation.csv</code></td></tr>
+<tr><td>Tables and figures</td><td><code>Rscript R/plot_sim_elo.R</code></td><td><code>intermediate/sim_elo_{cohort,sensitivity,checks,controls}.csv</code>, <code>plots/sim_elo.png</code>, <code>plots/sim_elo_sensitivity.png</code></td></tr>
+</tbody></table></div>
+<p>The scripts read the real ratings from <code>data/</code>. If the current ratings and fits are elsewhere, for example when working in a git worktree, add <code>data=&lt;folder&gt;</code> to <code>sim_elo_prep.R</code>, <code>sim_elo_validate.R</code> and <code>plot_sim_elo.R</code>. An outdated folder gives other real figures.</p>
+<p>The settings of every variant are explained at the top of <code>R/sim_elo_v1.R</code>.</p>
+
+</main>
+</body>
+</html>
