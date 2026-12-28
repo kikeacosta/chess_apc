@@ -10,7 +10,7 @@
 <main>
 
 <h1>Is cognitive ageing speeding up? Age decline and cohort differences in chess performance in five European countries</h1>
-<div class="byline">Main document, developing the REVES 2027 abstract &middot; Iñaki Permanyer and Enrique Acosta &middot; FIDE standard ratings, 2005&ndash;2026 &middot; Spain, Germany, France, Russia and the Czech Republic &middot; draft of 26 December 2026</div>
+<div class="byline">Main document, developing the REVES 2027 abstract &middot; Iñaki Permanyer and Enrique Acosta &middot; FIDE standard ratings, 2005&ndash;2026 &middot; Spain, Germany, France, Russia and the Czech Republic &middot; draft of 29 December 2026</div>
 <div class="docs"><a href="index.html">Start</a><strong>Main document</strong><a href="S1_data_and_players.html">S1 Data and players</a><a href="S2_decline_after_40.html">S2 Decline after 40</a><a href="S3_rapid_and_blitz.html">S3 Rapid and blitz</a><a href="S4_move_quality.html">S4 Move quality</a><a href="S5_whole_career.html">S5 Whole career</a><a href="S6_simulated_worlds.html">S6 Simulated worlds</a></div>
 
 <div class="note" id="guide">
@@ -21,6 +21,7 @@
   <li><a href="S3_rapid_and_blitz.html">S3. Rapid and blitz</a>: the same questions for the faster games.</li>
   <li><a href="S4_move_quality.html">S4. Move quality and age</a>: the moves of 1.26 million games scored by an engine.</li>
   <li><a href="S5_whole_career.html">S5. The whole career</a>: all ages and strong players since 1969. Background.</li>
+  <li><a href="S6_simulated_worlds.html">S6. Simulated worlds</a>: whether the Elo system can create a cohort difference by itself.</li>
 </ul>
 </div>
 
@@ -179,9 +180,11 @@
   <li><strong>It does not follow the same people from 45 to 70.</strong> The lists cover 21 years, so the people seen at 45 and at 70 are different generations.</li>
   <li><strong>The alternative is to assume no trend in drift at all.</strong> Then the full &minus;5.1 would be a cohort effect. The figures and S2 call this <strong>drift0</strong>, and the version with the 40s as comparison group <strong>anchor40</strong>. This document reports anchor40 and mentions drift0 where it changes the reading. Section 9 compares both with a drift measured outside the ratings.</li>
 </ul>
+<p><strong>Simulated worlds give partial support to the 40&ndash;49s as comparison group.</strong> In a world where all generations age alike and juniors enter underrated, this comparison leaves a false difference of &minus;0.4 at 70; assuming no trend in drift leaves &minus;1.9. In worlds without juniors the advantage disappears. The simulations also take for granted that generations did not differ in their 40s, so they cannot test that assumption (<a href="S6_simulated_worlds.html#reference">S6, section 4.2</a>).</p>
 <h3>4.5 Why controls are needed</h3>
 <p>The comparison above removes what affects all ages alike. It does not remove changes in <em>who</em> is 70 on the lists. In 2006 the active players aged 70&ndash;79 averaged 2,050 Elo; in 2025, 1,620. Weaker players and recent entrants gain or lose points at a different pace, so a change in the mix can look like a change in ageing.</p>
-<p>Each result is therefore given twice: <strong>without controls</strong>, as in the abstract, and <strong>with controls</strong> for the player's current rating, the years since first listing, the age at entry and how far above the minimum rating the player entered. The version with controls is the one we trust more, and the one tested in section 7 (<a href="S2_decline_after_40.html#selection">S2, section 7</a>).</p>
+<p>Each result is therefore given twice: <strong>without controls</strong>, as in the abstract, and <strong>with controls</strong> for the player's current rating, the years since first listing, the age at entry and how far above the minimum rating the player entered. Section 7 tests the version with controls, which gives the smaller difference at 70 (<a href="S2_decline_after_40.html#selection">S2, section 7</a>).</p>
+<p><strong>The two versions complement each other, and neither is the right one by construction.</strong> Without controls, the result includes changes in who plays. With controls, it depends on how well the controls describe those changes. We tried to check this with simulated players, but the controls do not work there as in the real lists, so the simulations neither support nor weaken the result with controls (<a href="S6_simulated_worlds.html#controls">S6, section 5</a>).</p>
 
 <h2 id="speed">5. Results (i): speed of decline</h2>
 <div class="ask">
@@ -235,11 +238,12 @@
 <tr><td rowspan="2">Rating and entry controlled</td><td class="num">60</td><td class="num">&minus;0.6<br>[&minus;1.7, 0.5]</td><td class="num"><strong>&minus;1.2</strong><br>[&minus;2.1, &minus;0.3]</td><td class="num">&minus;0.6<br>[&minus;2.1, 0.5]</td><td class="num">&minus;0.6<br>[&minus;2.1, 1.0]</td><td class="num">0.1<br>[&minus;1.3, 1.1]</td><td class="num"><strong>&minus;0.9</strong><br>[&minus;1.2, &minus;0.6]</td></tr>
 <tr><td class="num">70</td><td class="num"><strong>&minus;2.2</strong><br>[&minus;3.9, &minus;0.6]</td><td class="num"><strong>&minus;2.3</strong><br>[&minus;3.4, &minus;1.1]</td><td class="num">&minus;1.0<br>[&minus;3.0, 0.6]</td><td class="num">&minus;0.2<br>[&minus;2.5, 1.8]</td><td class="num">&minus;0.7<br>[&minus;2.5, 0.8]</td><td class="num"><strong>&minus;2.1</strong><br>[&minus;2.5, &minus;1.6]</td></tr>
 </tbody></table></div>
-<p>95% bootstrap intervals in brackets; bold: the interval excludes zero.</p>
+<p>95% bootstrap intervals in brackets; bold: the interval excludes zero. The intervals cover only the uncertainty of having these players and not others. They do not include any false difference created by the rating system.</p>
 <ul>
   <li><strong>Without controls, later cohorts decline faster at 70 in all five countries and in all federations together,</strong> by 2&ndash;4 Elo/yr per decade of birth. At 60 the difference is smaller: 2.0 against 3.6 in all federations together.</li>
-  <li><strong>With rating and entry controlled</strong> it stays at about 2 Elo/yr in Spain and Germany. In France, Russia and the Czech Republic it falls to 0.2&ndash;1.0 and is not distinguishable from zero. In all federations together it falls to 2.1 at 70 and to 0.9 at 60, both clear: the difference is already there at 60 and grows with age.</li>
+  <li><strong>With rating and entry controlled</strong> it stays at about 2 Elo/yr in Spain and Germany. In France, Russia and the Czech Republic it falls to 0.2&ndash;1.0 and is not distinguishable from zero. In all federations together it falls to 2.1 at 70 and to 0.9 at 60, and both intervals exclude zero.</li>
   <li><strong>If no drift is assumed (drift0), the change at 40&ndash;49 also counts as cohort.</strong> Without controls the difference at 70 is then larger in Germany (&minus;5.8), France (&minus;3.1), the Czech Republic (&minus;4.0), all federations together (&minus;5.1) and above all Russia (&minus;10.3), and a little smaller in Spain (&minus;2.6; <a href="S2_decline_after_40.html#model">table</a>).</li>
+  <li><strong>Could the Elo system alone create the difference?</strong> In simulated worlds where all generations age alike, the model without controls finds a false difference of up to &minus;1.7 at 70, against &minus;3.6 in the real ratings of all federations together. At 60 the margin is much smaller: up to &minus;1.4, against &minus;2.0. These are the largest false differences we have found, not a proven limit. With controls the false part cannot be measured, and single countries were not simulated (<a href="S6_simulated_worlds.html#result">S6, section 4</a>).</li>
 </ul>
 
 <h2 id="checks">7. Could the cohort result be something else?</h2>
@@ -375,19 +379,20 @@
 
 <h2 id="conclusions">11. Conclusions and open questions</h2>
 <p><strong>Question 1.</strong> Ratings fall faster and faster after 40, in every country and inside the same people. The play also gets worse with age compared with younger players. But ratings fall more than play, because everyone plays better than before at the same Elo: until about 70, a player's own moves hardly get worse (section 9).</p>
-<p><strong>Question 2.</strong> We find no evidence that recent cohorts age more slowly in this cognitively demanding domain. If anything, late-life decline has become faster. The loss has grown more at 70 than in the 40s: this is well supported in all federations together and in Germany, depends on the sample in Spain, and is within the noise in France, Russia and the Czech Republic once rating and entry are controlled. Reading it as a difference between generations assumes that the Elo scale drifts equally at every age (section 4.4). A statement such as &ldquo;each generation plays worse than the last&rdquo; is <em>not</em> supported.</p>
+<p><strong>Question 2.</strong> We find no evidence that recent cohorts age more slowly in this cognitively demanding domain. If anything, late-life decline has become faster. The loss has grown more at 70 than in the 40s: this is well supported in all federations together and in Germany, depends on the sample in Spain, and is within the noise in France, Russia and the Czech Republic once rating and entry are controlled. Without controls, the difference at 70 in all federations together is about twice the largest one that the Elo system created by itself in our simulations (section 6). Reading it as a difference between generations assumes that the Elo scale drifts equally at every age (section 4.4). A statement such as &ldquo;each generation plays worse than the last&rdquo; is <em>not</em> supported.</p>
 <p>Rapid and blitz ratings point the same way: there is no sign that later cohorts hold up better at older ages (section 8). Most studies with cognitive tests do not: there, later cohorts usually decline at the same pace or more slowly (section 10).</p>
 <p><strong>Limits.</strong></p>
 <ul>
   <li><strong>Who is studied.</strong> People who play rated chess, and only while they play. They are not a sample of the population, and women are few.</li>
   <li><strong>Twenty-one years.</strong> Nobody is seen from 45 to 70. Generations and calendar years overlap almost completely, so the comparison between ages carries the result.</li>
   <li><strong>What is measured.</strong> A rating compares players with each other. It is a proxy for one trained skill, not for cognition in general.</li>
+  <li><strong>The rating system itself.</strong> Elo can create a cohort difference where there is none. Our intervals do not include this error, and with rating and entry controlled we cannot say how large it is (<a href="S6_simulated_worlds.html">S6</a>).</li>
 </ul>
 <p><strong>Open questions for the paper:</strong></p>
 <ul>
   <li><strong>Which assumption to lead with.</strong> The abstract uses the 40&ndash;49s as the comparison group (anchor40). Russia's drift trend under it (&minus;8.3 Elo/yr per decade) makes its drift0 results hard to interpret, and its junior boom is a plausible source of deflation for adults.</li>
   <li><strong>Drift of the Elo scale.</strong> The moves show that it exists and that it is large (section 9). Three decisions follow: whether the paper speaks of loss of rating or of loss of strength; whether to report the measured drift next to anchor40; and whether to score more games with a larger engine budget, to compare its trend at 70 and in the 40s.</li>
-  <li><strong>What the abstract says.</strong> It states that later-born cohorts decline faster at 70 in all five countries. That is the estimate without controls. With rating and entry controlled it is clear only in Spain and Germany (and in all federations together), and the paper should say so.</li>
+  <li><strong>What the abstract says.</strong> It states that later-born cohorts decline faster at 70 in all five countries. That is the estimate without controls. With rating and entry controlled it is clear only in Spain and Germany (and in all federations together), and the paper should say so. The simulations cover only all federations together, so they do not back the statement country by country.</li>
   <li><strong>Levels in the paper.</strong> If a figure of levels is shown, the one relative to the 40&ndash;49-year-olds of the same year, by age, is the least open to misreading (<a href="S2_decline_after_40.html#levels">S2, Figure 3</a>).</li>
   <li><strong>How to present the cohort result.</strong> It goes against most studies with cognitive tests (section 10). The paper has to say so and offer reasons: the yardstick, the generations compared, and who plays chess.</li>
   <li><strong>Country selection.</strong> The first version of the abstract had the United States instead of the Czech Republic. India, Brazil, Argentina and Turkey point the same way with less precision (<a href="S2_decline_after_40.html#small">S2, Appendix A</a>).</li>
@@ -402,6 +407,7 @@
 <tr><td>Model, measure and controls (4.3&ndash;4.5)</td><td>S2: <a href="S2_decline_after_40.html#methods">section 3</a></td></tr>
 <tr><td>Speed of decline (5)</td><td>S2: sections <a href="S2_decline_after_40.html#descriptive">4.2&ndash;4.4</a>, <a href="S2_decline_after_40.html#model">5.1</a>, <a href="S2_decline_after_40.html#dropout">8</a> and <a href="S2_decline_after_40.html#further">9</a></td></tr>
 <tr><td>Cohort differences (6)</td><td>S2: sections <a href="S2_decline_after_40.html#model">5.2</a>, <a href="S2_decline_after_40.html#level">6</a> and <a href="S2_decline_after_40.html#selection">7</a>; nonlinear cohort effects in <a href="S2_decline_after_40.html#further">9</a></td></tr>
+<tr><td>Could the Elo system create the difference? (4.4, 4.5, 6)</td><td>S6: sections <a href="S6_simulated_worlds.html#result">4</a> and <a href="S6_simulated_worlds.html#controls">5</a></td></tr>
 <tr><td>Checks (7)</td><td>S2: sections <a href="S2_decline_after_40.html#selection">7.3</a>, <a href="S2_decline_after_40.html#sensitivity">10</a> and <a href="S2_decline_after_40.html#weights">11</a></td></tr>
 <tr><td>Rapid and blitz (8)</td><td>Rapid and blitz: sections <a href="S3_rapid_and_blitz.html#decline">4</a>, <a href="S3_rapid_and_blitz.html#cohort">6</a> and <a href="S3_rapid_and_blitz.html#limits">8</a> (limits)</td></tr>
 <tr><td>Quality of the moves (9)</td><td>Move quality and age: how a move is analysed in <a href="S4_move_quality.html#moves">section 5</a>, decline in <a href="S4_move_quality.html#decline">7</a>, drift in <a href="S4_move_quality.html#drift">8</a></td></tr>

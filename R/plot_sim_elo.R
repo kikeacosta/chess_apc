@@ -3,7 +3,7 @@
 # Reads  data/sim_elo/fit_<name>/data/decline40_effects{,_lag_entry}.csv, data/sim_elo/sim_<name>.rds
 # Writes intermediate/sim_elo_cohort.csv   cohort difference by age (relative to the 40-49s): every world, mean and spread between seeds
 #        intermediate/sim_elo_checks.csv   things not used to calibrate: yearly change of adults, and drift of the scale by Elo
-#        plots/sim_elo.png; with every variant of world C done, intermediate/sim_elo_sensitivity.csv and plots/sim_elo_sensitivity.png
+#        plots/sim_elo.png; with every variant of world C done, intermediate/sim_elo_sensitivity.csv, intermediate/sim_elo_reference.csv and plots/sim_elo_sensitivity.png
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) }); setDTthreads(2)
 real_dir <- sub("data=", "", c(grep("^data=", commandArgs(TRUE), value = TRUE), "data")[1])
 versions <- c("No controls" = "", "Rating and entry controlled" = "_lag_entry")
@@ -82,4 +82,13 @@ each <- rbindlist(lapply(names(w3), function(w) rbindlist(lapply(1:2, function(i
 if (uniqueN(each$controls) == length(vs)) {
   each <- rbind(each[, .(value = mean(value), low = min(value), high = max(value), seeds = .N), by = .(world, controls)], k70(real_dir)[, .(world = "Real ratings", controls, value, low = lo, high = hi)], fill = TRUE)
   num <- c("value", "low", "high"); each[, (num) := lapply(.SD, round, 2), .SDcols = num]; fwrite(each, "intermediate/sim_elo_controls.csv"); print(each)
+}
+
+# The two comparisons, at 60 and 70, without controls: with the 40-49s (anchor40) and assuming no trend in the scale (drift0) ----
+if (uniqueN(v$world) == length(sens)) {
+  both <- function(dir) fread(file.path(dir, "decline40_effects.csv"))[group == "Pooled" & model == "base" & quantity == "cohort_slope" & variant %in% c("anchor40", "drift0") & age %in% c(45, 60, 70), .(variant, age, value)]
+  b <- rbindlist(lapply(dirs[!grepl("_th$|Along|Cnew|early", dirs)], function(d) cbind(world = sub("fit_(.*)_[0-9]+$", "\\1", basename(d)), both(file.path(d, "data")))))
+  b <- rbind(b[, .(value = mean(value), seeds = .N), by = .(world, variant, age)], both(real_dir)[, .(world = "Real ratings", variant, age, value)], fill = TRUE)
+  b <- dcast(b, world + seeds ~ variant + age, value.var = "value"); num <- grep("_[0-9]+$", names(b), value = TRUE); b[, (num) := lapply(.SD, round, 2), .SDcols = num]
+  fwrite(b, "intermediate/sim_elo_reference.csv"); print(b)
 }
