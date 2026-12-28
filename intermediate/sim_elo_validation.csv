@@ -1,0 +1,73 @@
+world,criterion,value,meets
+C_1,1 young,0.361,TRUE
+C_1,1 first year,0.947,TRUE
+C_1,2 level,3.333,FALSE
+C_1,3 age,2.011,FALSE
+C_1,4 SD ratio,0.898,FALSE
+C_1,4 lag 1,0.018,TRUE
+C_1,5 level curve,4.616,FALSE
+C_1,5 gap curve,5.809,FALSE
+C_1,5 tenure curve,0.85,TRUE
+C_1,6 drift,88.832,TRUE
+C_1,7 under 2000 minus 2400+,-1.619,FALSE
+C_1,7 60+ minus 25-39,-9.085,FALSE
+Clocal_1,1 young,3.329,TRUE
+Clocal_1,1 first year,4.927,FALSE
+Clocal_1,2 level,2.682,FALSE
+Clocal_1,3 age,0.792,TRUE
+Clocal_1,4 SD ratio,0.895,FALSE
+Clocal_1,4 lag 1,0.014,TRUE
+Clocal_1,5 level curve,4.367,FALSE
+Clocal_1,5 gap curve,5.763,FALSE
+Clocal_1,5 tenure curve,0.73,TRUE
+Clocal_1,6 drift,82.718,TRUE
+Clocal_1,7 under 2000 minus 2400+,-14.196,FALSE
+Clocal_1,7 60+ minus 25-39,-16.407,FALSE
+Cnoisy_1,1 young,0.586,TRUE
+Cnoisy_1,1 first year,0.936,TRUE
+Cnoisy_1,2 level,3.067,FALSE
+Cnoisy_1,3 age,1.889,TRUE
+Cnoisy_1,4 SD ratio,0.938,TRUE
+Cnoisy_1,4 lag 1,0.085,FALSE
+Cnoisy_1,5 level curve,6.385,FALSE
+Cnoisy_1,5 gap curve,2.974,TRUE
+Cnoisy_1,5 tenure curve,3.842,FALSE
+Cnoisy_1,6 drift,90.71,TRUE
+Cnoisy_1,7 under 2000 minus 2400+,3.728,TRUE
+Cnoisy_1,7 60+ minus 25-39,-9.744,FALSE
+Cnew_1,1 young,1.782,TRUE
+Cnew_1,1 first year,0.913,TRUE
+Cnew_1,2 level,1.376,TRUE
+Cnew_1,3 age,1.112,TRUE
+Cnew_1,4 SD ratio,1.012,TRUE
+Cnew_1,4 lag 1,0,TRUE
+Cnew_1,5 level curve,1.436,TRUE
+Cnew_1,5 gap curve,4.835,FALSE
+Cnew_1,5 tenure curve,1.22,TRUE
+Cnew_1,6 drift,49.997,FALSE
+Cnew_1,7 under 2000 minus 2400+,17.353,TRUE
+Cnew_1,7 60+ minus 25-39,-6.776,FALSE
+Cnew_2,1 young,0.639,TRUE
+Cnew_2,1 first year,0.846,TRUE
+Cnew_2,2 level,1.371,TRUE
+Cnew_2,3 age,1.127,TRUE
+Cnew_2,4 SD ratio,1.01,TRUE
+Cnew_2,4 lag 1,0.001,TRUE
+Cnew_2,5 level curve,1.356,TRUE
+Cnew_2,5 gap curve,4.9,FALSE
+Cnew_2,5 tenure curve,1.145,TRUE
+Cnew_2,6 drift,47.93,FALSE
+Cnew_2,7 under 2000 minus 2400+,24.704,TRUE
+Cnew_2,7 60+ minus 25-39,-5.955,FALSE
+Ccombo_1,1 young,2.093,TRUE
+Ccombo_1,1 first year,4.021,FALSE
+Ccombo_1,2 level,3.136,FALSE
+Ccombo_1,3 age,1.871,TRUE
+Ccombo_1,4 SD ratio,0.901,TRUE
+Ccombo_1,4 lag 1,0.03,FALSE
+Ccombo_1,5 level curve,4.766,FALSE
+Ccombo_1,5 gap curve,5.399,FALSE
+Ccombo_1,5 tenure curve,1.485,TRUE
+Ccombo_1,6 drift,72.477,TRUE
+Ccombo_1,7 under 2000 minus 2400+,-26.449,FALSE
+Ccombo_1,7 60+ minus 25-39,-26.678,FALSE

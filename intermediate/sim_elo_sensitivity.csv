@@ -1,0 +1,17 @@
+world,No controls,Rating and entry controlled,what,misfit_40plus,drift_decade
+C,-0.357429580676127,-1.35726936755895,World C,2,107.6
+Cweakfast,-0.981963884023391,-1.16195633611921,Weaker players decline faster,2.3,104.1
+Cstrongfast,0.0151050162128703,-1.65639924810552,Stronger players decline faster,1.6,111
+Cjunlow,-0.226229288455122,-1.33222885011035,Juniors: 30% less improvement,1.8,60.9
+Cjunhigh,-0.779340478226361,-1.19487206654153,Juniors: 30% more improvement,5.7,155.5
+Cnojun,-0.267418057697265,-0.868425408999643,No juniors,9.8,-34.1
+Cquitzero,-0.448327596107123,-1.35502642327272,Quitters lose nothing extra,1.9,109
+Cquithigh,-0.355031674820769,-1.36131509361465,Quitters lose 15 a year more,2.1,105.4
+Cageslow,-0.105021507885419,-0.946048273289867,Ageing half as fast,1.6,122.3
+Cagefast,-0.765473088811253,-1.75146225674967,Ageing 50% faster,3.2,93.1
+Cmixwide,-0.566690831884069,-1.37628358329752,Opponents of more unequal rating,1.6,106.9
+Cagegroups,-0.369533693495522,-1.07094079462552,60% of games within age group,0.6,95.7
+Clocal,-0.736148649942426,-1.65544955041967,80% of games within country,0.7,95
+Cnoisy,-0.606755155279932,-0.663039507931682,Strength varies twice as much,1.9,108.7
+Cnofloor,-0.225064533440498,-1.32068946898716,No rating floor,2.3,110.5
+Ccombo,-1.73653920503746,-1.61888426058318,Three unfavourable changes at once,1.9,74.2
