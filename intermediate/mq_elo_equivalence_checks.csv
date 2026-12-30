@@ -1,0 +1,57 @@
+check,elo_start,start,year,elo
+Main,2000,1995,2020,1723.6
+Main,2000,1995,2026,1590.1
+Main,2200,1995,2020,2003.9
+Main,2200,1995,2026,1904.6
+Main,2400,1995,2020,2247.6
+Main,2400,1995,2026,2178.1
+Main,2600,1995,2020,2445.4
+Main,2600,1995,2026,2388.1
+Ratings at most 200 apart,2000,1995,2020,1717.3
+Ratings at most 200 apart,2000,1995,2026,1583
+Ratings at most 200 apart,2200,1995,2020,1998.2
+Ratings at most 200 apart,2200,1995,2026,1894.1
+Ratings at most 200 apart,2400,1995,2020,2249.5
+Ratings at most 200 apart,2400,1995,2026,2180.5
+Ratings at most 200 apart,2600,1995,2020,2440.8
+Ratings at most 200 apart,2600,1995,2026,2391.9
+Both players rated 2000 or more,2000,1995,2020,1733.2
+Both players rated 2000 or more,2000,1995,2026,1666.3
+Both players rated 2000 or more,2200,1995,2020,2004.1
+Both players rated 2000 or more,2200,1995,2026,1929.5
+Both players rated 2000 or more,2400,1995,2020,2255.2
+Both players rated 2000 or more,2400,1995,2026,2180.6
+Both players rated 2000 or more,2600,1995,2020,2442.1
+Both players rated 2000 or more,2600,1995,2026,2384.2
+Both players aged 25 to 39,2000,1995,2020,1800.8
+Both players aged 25 to 39,2000,1995,2026,1737
+Both players aged 25 to 39,2200,1995,2020,2065.1
+Both players aged 25 to 39,2200,1995,2026,2002
+Both players aged 25 to 39,2400,1995,2020,2275.9
+Both players aged 25 to 39,2400,1995,2026,2221.1
+Both players aged 25 to 39,2600,1995,2020,2438.8
+Both players aged 25 to 39,2600,1995,2026,2389.9
+Without probable transcription errors,2000,1995,2020,1727.8
+Without probable transcription errors,2000,1995,2026,1595.7
+Without probable transcription errors,2200,1995,2020,2013.9
+Without probable transcription errors,2200,1995,2026,1918.1
+Without probable transcription errors,2400,1995,2020,2260.6
+Without probable transcription errors,2400,1995,2026,2194.9
+Without probable transcription errors,2600,1995,2020,2465
+Without probable transcription errors,2600,1995,2026,2409.8
+Without 2020 and 2021,2000,1995,2026,1589.6
+Without 2020 and 2021,2200,1995,2026,1901.9
+Without 2020 and 2021,2400,1995,2026,2178
+Without 2020 and 2021,2600,1995,2026,2385.8
+"Only the earlier games, 1995-2014",2000,1995,2014,1822.6
+"Only the earlier games, 1995-2014",2200,1995,2014,2083.5
+"Only the earlier games, 1995-2014",2400,1995,2014,2306.5
+"Only the earlier games, 1995-2014",2600,1995,2014,2487.7
+"Only TWIC, 2012-2026",2000,2012,2020,1881.5
+"Only TWIC, 2012-2026",2000,2012,2026,1777.5
+"Only TWIC, 2012-2026",2200,2012,2020,2125
+"Only TWIC, 2012-2026",2200,2012,2026,2038.1
+"Only TWIC, 2012-2026",2400,2012,2020,2346.9
+"Only TWIC, 2012-2026",2400,2012,2026,2281.7
+"Only TWIC, 2012-2026",2600,2012,2020,2547.4
+"Only TWIC, 2012-2026",2600,2012,2026,2489.2
