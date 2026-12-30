@@ -436,7 +436,7 @@ Appendix: <a href="#design">How the study was designed</a>
 </ul>
 
 <h3 id="pnas">10.4 The measure of an earlier study, on its games and on ours</h3>
-<p>Strittmatter et al. (2020) judged the games of world champions and their opponents, 1890&ndash;2014, by the share of moves that match the engine's best. Their data and code are public. We ran their analysis again, and then used their measure and their equation on our games, which go beyond their age limit of 65.</p>
+<p>Strittmatter et al. (2020) judged the games of world champions and their opponents, 1890&ndash;2014, by the share of moves that match the engine's best. Their data and code are public. We ran their main analysis again, and then used their measure and their equation on our games, which go beyond their age limit of 65.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Change in the share of best moves of the same player, against ages 35&ndash;44 (percentage points)</th><th class="num">45&ndash;54</th><th class="num">55&ndash;65</th><th class="num">66&ndash;75</th><th class="num">76&ndash;90</th></tr></thead>
 <tbody>
@@ -455,6 +455,7 @@ Appendix: <a href="#design">How the study was designed</a>
 </ul>
 <details><summary>What we found when running their analysis again</summary>
 <ul>
+  <li><strong>What we repeated:</strong> the main analysis, with their main data file. We did not repeat the analyses that use their second file (<code>alternative_data.dta</code>).</li>
   <li><strong>The sample is identical:</strong> 24,379 games, 42,636 player-games and 841 players.</li>
   <li><strong>With their equation, the fall at 55&ndash;65 is significant.</strong> The article says that the decline after 45 is not statistically significant. With their data and full equation we get &minus;0.4 [&minus;1.0, 0.2] at 45&ndash;54 and &minus;1.4 [&minus;2.7, &minus;0.1] at 55&ndash;65. We have not seen the tables of their appendix, so we cannot say where the difference comes from.</li>
   <li><strong>The peak is flat.</strong> Their curve is highest at 39 in our run and at about 35 in the article, but it changes by only 0.2 points between 35 and 45.</li>
