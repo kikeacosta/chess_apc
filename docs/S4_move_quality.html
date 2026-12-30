@@ -51,7 +51,7 @@ Appendix: <a href="#design">How the study was designed</a>
 
 <h2 id="background">2. Background</h2>
 <p>Most studies of ageing in chess use ratings (Roring and Charness 2007; Vaci et al. 2015). A rating depends on the results against other rated players. If the whole pool changes, ratings can move without anyone playing better or worse.</p>
-<p>The alternative is to compare each move with the choice of a strong chess program. Guid and Bratko (2006) did this for world champions, and Regan and Haworth (2011) turned it into a rating based on moves. Strittmatter et al. (2020) used it for age: in more than 24,000 games played since 1890, performance rises until about 35&ndash;45, and then falls slowly. They describe the fall after 45 as not statistically significant. We ran their analysis again and applied it to our games (<a href="#pnas">section 10.4</a>). How our results compare with the other studies is in <a href="S2_decline_after_40.html#literature">S2, Appendix D</a>.</p>
+<p>The alternative is to compare each move with the choice of a strong chess program. Guid and Bratko (2006) did this for world champions, and Regan and Haworth (2011) turned it into a rating based on moves. Strittmatter et al. (2020) used it for age: in more than 24,000 games played since 1890, performance rises until about 35&ndash;45, and then falls slowly. The fall is not significant at 45&ndash;54, but it is at 55&ndash;65. We reproduced their analysis and applied it to our games (<a href="#pnas">section 10.4</a>). How our results compare with the other studies is in <a href="S2_decline_after_40.html#literature">S2, Appendix D</a>.</p>
 <p>This study differs in three ways. It follows ordinary tournament players and not only the elite, with many players over 60. It has far more games. And it measures the decline in moves and in ratings for the same players in the same games, so the two can be compared directly.</p>
 
 <h2 id="terms">3. Terms</h2>
@@ -436,7 +436,7 @@ Appendix: <a href="#design">How the study was designed</a>
 </ul>
 
 <h3 id="pnas">10.4 The measure of an earlier study, on its games and on ours</h3>
-<p>Strittmatter et al. (2020) judged the games of world champions and their opponents, 1890&ndash;2014, by the share of moves that match the engine's best. Their data and code are public. We ran their main analysis again, and then used their measure and their equation on our games, which go beyond their age limit of 65.</p>
+<p>Strittmatter et al. (2020) judged the games of world champions and their opponents, 1890&ndash;2014, by the share of moves that match the engine's best. Their data and code are public. We reproduced their main analysis, and then used their measure and their equation on our games, which go beyond their age limit of 65.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Change in the share of best moves of the same player, against ages 35&ndash;44 (percentage points)</th><th class="num">45&ndash;54</th><th class="num">55&ndash;65</th><th class="num">66&ndash;75</th><th class="num">76&ndash;90</th></tr></thead>
 <tbody>
@@ -453,12 +453,12 @@ Appendix: <a href="#design">How the study was designed</a>
   <li><strong>The choice of moves does not matter.</strong> They count every move from 10 to 100. With our choice, which leaves out opening theory and decided positions, the results are almost the same.</li>
   <li><strong>What this confirms, and what it does not.</strong> Their games are independent evidence that moves get worse only slowly until 65. After 65 the evidence is ours alone, and it comes from the same games and evaluations as section 7. Neither set of games says anything about differences between generations at 70.</li>
 </ul>
-<details><summary>What we found when running their analysis again</summary>
+<details><summary>What we found when reproducing their analysis</summary>
 <ul>
   <li><strong>What we repeated:</strong> the main analysis, with their main data file. We did not repeat the analyses that use their second file (<code>alternative_data.dta</code>).</li>
-  <li><strong>The sample is identical:</strong> 24,379 games, 42,636 player-games and 841 players.</li>
-  <li><strong>With their equation, the fall at 55&ndash;65 is significant.</strong> The article says that the decline after 45 is not statistically significant. With their data and full equation we get &minus;0.4 [&minus;1.0, 0.2] at 45&ndash;54 and &minus;1.4 [&minus;2.7, &minus;0.1] at 55&ndash;65. We have not seen the tables of their appendix, so we cannot say where the difference comes from.</li>
-  <li><strong>The peak is flat.</strong> Their curve is highest at 39 in our run and at about 35 in the article, but it changes by only 0.2 points between 35 and 45.</li>
+  <li><strong>The results are identical.</strong> The sample is the same: 24,379 games, 42,636 player-games and 841 players. We compared 97 coefficients of tables S1 to S4 of their appendix, with their standard errors, and all are equal after rounding. We did not compare the columns with interactions of tables S3 and S4, or the levels of each generation, which cannot be estimated next to an effect for each player.</li>
+  <li><strong>The fall at 55&ndash;65 is significant.</strong> The text of the article says that the decline after 45 is not statistically significant. In its table S1 that holds at 45&ndash;54 (&minus;0.40, SE 0.27) but not at 55&ndash;65 (&minus;1.40, SE 0.48). Their standard errors allow for the same game. Ours allow for the same player and are larger, and the result stays significant: &minus;1.4 [&minus;2.7, &minus;0.1].</li>
+  <li><strong>The peak is flat.</strong> The article places it at about 35. Their coefficients put it at 39, and the simple average by age is highest at 34. The curve changes by only 0.2 points between 35 and 45.</li>
   <li><strong>The size of the fall depends on how years are grouped.</strong> Inside a player, age and year advance together. From 45 to 65 the change is &minus;1.7 [&minus;3.4, 0.1] with their four periods and 0.2 [&minus;1.7, 2.1] with periods of ten years. The change of pace at 45 is about &minus;1.1 points per decade with every grouping, but its interval includes zero.</li>
   <li><strong>Generation or calendar time?</strong> The article gives more weight to generations. For the level of play, that depends on the groups. With theirs, the rise is 3.5 points between those born in 1905 and in 1985, and 4.8 between 1930 and 2010. With groups of 20 years it is 9.5 and &minus;0.8.</li>
   <li><strong>Later generations seem to improve faster when young.</strong> From 18 to 28 the rise is 3.2 points in those born before 1925 and 5.8 in those born from 1975. The difference is 2.6 [&minus;0.5, 5.7] with their equation and 2.9 [1.3, 4.4] with a simpler one.</li>
@@ -474,7 +474,7 @@ Appendix: <a href="#design">How the study was designed</a>
 <tr><td><strong>Done</strong></td><td>38,594 games at 25,000 nodes; 2,400 games at 300, 3,000 and 10,000</td><td>Correction and check of the small budget (section 9)</td></tr>
 <tr><td><strong>Done</strong></td><td>Rating drift, type of position, largest losses</td><td>Sections 8 and 10</td></tr>
 <tr><td><strong>Done</strong></td><td>Drift by age, for the study of the rating lists</td><td>What the two assumptions of that study are worth (section 8.5)</td></tr>
-<tr><td><strong>Done</strong></td><td>The analysis of Strittmatter et al. (2020) run again, and applied to our games</td><td>Comparison with an earlier study, and beyond its age limit (section 10.4)</td></tr>
+<tr><td><strong>Done</strong></td><td>The analysis of Strittmatter et al. (2020) reproduced, and applied to our games</td><td>Comparison with an earlier study, and beyond its age limit (section 10.4)</td></tr>
 <tr><td><strong>Proposed</strong></td><td>More games at 25,000 nodes</td><td>A more precise correction. It is now the main source of error in the comparison between engine and rating</td></tr>
 <tr><td><strong>Proposed</strong></td><td>2,400 games at 100,000 nodes (about 3 hours)</td><td>A firmer reference than the 200 games at 1 million nodes</td></tr>
 <tr><td><strong>Proposed</strong></td><td>Drift inside tournaments held every year</td><td>Whether a changing mix of tournaments explains part of the drift</td></tr>

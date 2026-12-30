@@ -3,7 +3,7 @@
 # Then the same equation with other period controls, to see how much the fall after 45 depends on them.
 #
 # Usage: Rscript R/pnas_strittmatter.R DATA_DIR [file=baseline_data_alliot.dta] [out=intermediate]
-# Writes OUT/pnas_strittmatter_{check,coef,periods,cohorts,fig4_rise,fig4_height}.csv
+# Writes OUT/pnas_strittmatter_{check,coef,periods,cohorts,fig4_rise,fig4_height,tables}.csv
 #
 # One row per player and game. share = % of moves 10-100 that are at least as good as the engine's choice.
 #   share = player + cubic age (or 10-year bands, 35-44 = reference) + 4 periods + white + moves + depth
@@ -26,6 +26,7 @@ g <- d[,.(share=mean(share,na.rm=TRUE),high_error=mean(high_error),log_mq=mean(l
           byear=byear[1],date=Date[1],white=as.numeric(color[1]=="White")),by=.(game_id=X,player)]
 rm(d); g[,c("year","month","day"):=lapply(tstrsplit(date,".",fixed=TRUE,keep=1:3),num)]
 g[,age:=year-byear]; g[byear==0,byear:=NA]; g[,total:=.N,by=player]
+g[,ngames:=as.numeric(frank(list(year,fcoalesce(month,99),fcoalesce(day,99)),ties.method="min")),by=player]   # previous games; unknown dates last, as in Stata
 n0 <- nrow(g); g <- g[nmove>=20&year>=1890&total>=5&!is.na(age)&(is.na(byear)|byear>=1836)&age>=12&age<=65&!is.na(share)]
 wcs <- c("Alekhine, Alexander","Anand, Viswanathan","Botvinnik, Mikhail","Capablanca, Jose Raul","Carlsen, Magnus","Euwe, Max","Fischer, Robert James",
   "Karpov, Anatoly","Kasimdzhanov, Rustam","Kasparov, Garry","Khalifman, Alexander","Kramnik, Vladimir","Lasker, Emanuel","Petrosian, Tigran V",
@@ -99,4 +100,25 @@ local({
   hh <- h[,.(mean_height=weighted.mean(at30,n),lowest_player=min(at30[n>=100]),highest_player=max(at30[n>=100]),players_100=sum(n>=100)),keyby=.(cohort=coh[k])]
   cat("\n5b. Height of each curve at 30: average player, and what it would be with another reference player (100+ games)\n"); print(cbind(hh[,1],round(hh[,2:5],1)))
   fwrite(r,file.path(out,"pnas_strittmatter_fig4_rise.csv")); fwrite(hh,file.path(out,"pnas_strittmatter_fig4_height.csv"))
+})
+
+# ---- Tables SI 1 to SI 4 of the appendix, coefficient by coefficient: published (standard error by game) and here
+# Left out: the cohort levels, which depend on the player left out, and the columns with interactions of SI 3 and SI 4.
+local({
+  z <- function(x) (x-mean(x))/sd(x); g[,`:=`(e1=z(ngames),lq=100*log_mq)]; g[,e2:=e1^2]; res <- list(); v <- list
+  P <- function(x) cbind(p49=x$year<1950,p80=x$year%between%c(1980,1999),p00=x$year>=2000)*1
+  cmp <- function(tab,col,f,pub) {k <- names(pub); d <- data.table(table=tab,column=col,term=k,published=sapply(pub,`[`,1),pub_se=sapply(pub,`[`,2),ours=unname(f$b[k]),our_se=unname(sqrt(diag(f$game))[k])); res[[length(res)+1]] <<- d}
+  smp <- list(all=rep(TRUE,nrow(g)),champ=g$wc,opp=!g$wc)
+  A <- list(all=v(age=c(1.67,.15),age2=c(-.36,.041),age3=c(.025,.0037),p49=c(1.24,.51),p80=c(-.54,.39),p00=c(.19,.59)),champ=v(age=c(1.68,.16),age2=c(-.36,.047),age3=c(.025,.0043),p49=c(1.12,.53),p80=c(-.45,.41),p00=c(.59,.61)),opp=v(age=c(1.44,.33),age2=c(-.29,.090),age3=c(.018,.0079),p49=c(1.48,.80),p80=c(-.78,.60),p00=c(-.60,.90)))
+  B <- list(all=v(a12_24=c(-3.01,.29),a25_34=c(-.75,.21),a45_54=c(-.40,.27),a55_65=c(-1.40,.48),p49=c(.41,.49),p80=c(.26,.38),p00=c(2.28,.55)),champ=v(a12_24=c(-3.29,.32),a25_34=c(-.94,.26),a45_54=c(-.48,.33),a55_65=c(-1.36,.56),p49=c(.13,.51),p80=c(.45,.40),p00=c(2.88,.58)),opp=v(a12_24=c(-2.20,.49),a25_34=c(-.47,.34),a45_54=c(-.45,.47),a55_65=c(-1.84,.85),p49=c(.98,.79),p80=c(-.14,.58),p00=c(1.02,.85)))
+  A2 <- list(all=v(age=c(1.74,.15),age2=c(-.37,.043),age3=c(.026,.0038),p49=c(-.58,.50),p80=c(-.45,.37),p00=c(-1.35,.54)),champ=v(age=c(1.91,.16),age2=c(-.42,.046),age3=c(.030,.0041),p49=c(-.25,.52),p80=c(-.82,.37),p00=c(-2.05,.55)),opp=v(age=c(1.25,.37),age2=c(-.24,.10),age3=c(.014,.0088),p49=c(-1.09,.91),p80=c(.093,.64),p00=c(-.13,.93)))
+  B2 <- list(all=v(a12_24=c(-3.43,.28),a25_34=c(-.76,.20),a45_54=c(-.23,.27),a55_65=c(-1.31,.50),p49=c(-1.35,.48),p80=c(.30,.35),p00=c(.62,.50)),champ=v(a12_24=c(-3.75,.31),a25_34=c(-.72,.23),a45_54=c(-.00038,.28),a55_65=c(-1.00,.57),p49=c(-1.29,.50),p80=c(.13,.35),p00=c(.32,.52)),opp=v(a12_24=c(-2.59,.52),a25_34=c(-.74,.35),a45_54=c(-.74,.54),a55_65=c(-2.04,.89),p49=c(-1.44,.88),p80=c(.56,.62),p00=c(1.09,.87)))
+  for(s in names(smp)) {x <- g[smp[[s]]]; cu <- cbind(cubic(x),P(x),ctl(x)); ba <- cbind(bands(x),P(x),ctl(x)); cmp("S1",paste(s,"cubic"),ols(x,cu),A[[s]]); cmp("S1",paste(s,"bands"),ols(x,ba),B[[s]]); cmp("S2",paste(s,"cubic"),ols(x,cu,"lq"),A2[[s]]); cmp("S2",paste(s,"bands"),ols(x,ba,"lq"),B2[[s]])}
+  E <- cbind(e1=g$e1,e2=g$e2); cmp("S3","1",ols(g,cbind(E,P(g),ctl(g))),v(e1=c(3.22,.19),e2=c(-1.09,.096),nmove=c(2.36,.087),depth=c(.56,.075)))
+  cmp("S3","2",ols(g,cbind(cubic(g),E,P(g),ctl(g))),v(age=c(1.63,.18),age2=c(-.36,.046),age3=c(.024,.0040),e1=c(.36,.34),e2=c(.076,.14),nmove=c(2.34,.087),depth=c(.54,.075)))
+  cmp("S4","1",ols(g,cbind(bands(g),E,P(g),ctl(g))),v(a12_24=c(-.29,.36),a25_34=c(.11,.23),a45_54=c(-.77,.29),a55_65=c(-1.65,.51),e1=c(3.04,.25),e2=c(-.90,.11),nmove=c(2.36,.087),depth=c(.55,.075)))
+  half <- function(p) {q <- abs(p); .5*10^-ifelse(q>=.1,2,ifelse(q>=.01,3,ifelse(q>=.001,4,5)))*1.0001}   # published with two or three digits
+  R <- rbindlist(res); R[,`:=`(same=abs(ours-published)<=half(published),same_se=abs(our_se-pub_se)<=half(pub_se))]
+  cat("\n6. Published tables: coefficients and standard errors that are equal after rounding\n"); print(R[,.(coefficients=.N,equal=sum(same),se_equal=sum(same_se)),by=table])
+  fwrite(R[,`:=`(ours=round(ours,5),our_se=round(our_se,5))],file.path(out,"pnas_strittmatter_tables.csv"))
 })
