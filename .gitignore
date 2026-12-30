@@ -2,6 +2,9 @@
 raw/
 data/
 
+# Papers and their replication data (copyright, large files)
+literature/
+
 # R / editor clutter
 .Rhistory
 .RData
