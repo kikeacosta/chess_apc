@@ -391,8 +391,8 @@ Appendix: <a href="#design">How the study was designed</a>
 <h2 id="checks">10. Other checks</h2>
 <div class="ask">
 <p><strong>Question.</strong> Do the results depend on who is included, on how loss is measured or on errors in the data?</p>
-<p><strong>How.</strong> The model is repeated changing one thing at a time. The measure of an earlier study is also applied to our games.</p>
-<p><strong>Answer.</strong> The shape holds in every version. The size depends most on the reference ages.</p>
+<p><strong>How.</strong> The model is repeated changing one thing at a time. The measure of an earlier study is also applied to our games, and each part of the game is studied separately.</p>
+<p><strong>Answer.</strong> The shape holds in every version. The size depends most on the reference ages. Age shows about equally in every part of the game.</p>
 </div>
 <h3>10.1 Who is counted, and when</h3>
 <div class="table-wrap"><table>
@@ -465,6 +465,27 @@ Appendix: <a href="#design">How the study was designed</a>
 </ul>
 </details>
 
+<h3 id="phase">10.5 In which part of the game does age show?</h3>
+<p>Strittmatter et al. (2020) also ask whether age weighs more in long games, as it would if older players tired sooner. They find no sign of it up to age 65. We fitted the model of section 6 to each part of the game separately, up to age 90.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Elo a year, relative to ages 25&ndash;39</th><th class="num">40s</th><th class="num">50s</th><th class="num">60s</th><th class="num">70+</th><th class="num">Total from 40 to 75, Elo</th></tr></thead>
+<tbody>
+<tr><td>Moves 10&ndash;20</td><td class="num">&minus;3.8 [&minus;4.7, &minus;2.9]</td><td class="num">&minus;4.2 [&minus;5.1, &minus;3.2]</td><td class="num">&minus;5.5 [&minus;6.8, &minus;4.1]</td><td class="num">&minus;11.9 [&minus;14.2, &minus;9.5]</td><td class="num">&minus;194 [&minus;217, &minus;170]</td></tr>
+<tr><td>Moves 21&ndash;30</td><td class="num">&minus;3.6 [&minus;4.7, &minus;2.4]</td><td class="num">&minus;4.5 [&minus;5.6, &minus;3.4]</td><td class="num">&minus;5.8 [&minus;7.4, &minus;4.1]</td><td class="num">&minus;9.8 [&minus;12.5, &minus;7.2]</td><td class="num">&minus;187 [&minus;216, &minus;158]</td></tr>
+<tr><td>Moves 31&ndash;40</td><td class="num">&minus;3.6 [&minus;5.1, &minus;2.1]</td><td class="num">&minus;3.2 [&minus;4.7, &minus;1.7]</td><td class="num">&minus;5.9 [&minus;8.0, &minus;3.7]</td><td class="num">&minus;10.2 [&minus;14.0, &minus;6.5]</td><td class="num">&minus;178 [&minus;216, &minus;139]</td></tr>
+<tr><td>Moves 41&ndash;60</td><td class="num">&minus;3.1 [&minus;4.8, &minus;1.4]</td><td class="num">&minus;3.8 [&minus;5.5, &minus;2.2]</td><td class="num">&minus;5.7 [&minus;8.2, &minus;3.3]</td><td class="num">&minus;14.2 [&minus;18.6, &minus;9.9]</td><td class="num">&minus;198 [&minus;241, &minus;154]</td></tr>
+<tr><td>Moves 61&ndash;100</td><td class="num">&minus;3.2 [&minus;6.8, 0.4]</td><td class="num">&minus;2.6 [&minus;6.5, 1.3]</td><td class="num">&minus;6.4 [&minus;12.8, &minus;0.1]</td><td class="num">&minus;6.3 [&minus;18.7, 6.1]</td><td class="num">&minus;154 [&minus;258, &minus;49]</td></tr>
+<tr class="hl"><td>Same games: moves 41&ndash;100 minus moves 10&ndash;30</td><td class="num">1.4 [&minus;0.9, 3.6]</td><td class="num">1.1 [&minus;1.3, 3.4]</td><td class="num">1.9 [&minus;1.6, 5.3]</td><td class="num">&minus;4.3 [&minus;10.6, 1.9]</td><td class="num">21 [&minus;39, 81]</td></tr>
+</tbody></table></div>
+<p><small>95% intervals in brackets. Moves count as in section 5.5, and each player needs at least 5 of them in the stretch. 100 Elo are worth a different number of points in each stretch, so each one has its own conversion into Elo. The last row uses 641,419 player-games where both players have 5 or more such moves in both parts; 20,217 are of players aged 70 or over.</small></p>
+<ul>
+  <li><strong>Age shows about equally in every part of the game.</strong> Decline also speeds up with age in each one, although from move 61 on there are too few games to be sure.</li>
+  <li><strong>Up to 69 there is no sign that older players fade late in the game.</strong> In the same games, the total decline from 40 to 75 is 21 Elo smaller in the late moves than in the early ones [39 larger, 81 smaller], out of about 200.</li>
+  <li><strong>From 70 it is less certain.</strong> The late moves seem to decline faster, but the interval includes zero. Only for serious errors does it leave zero out: &minus;10.7 [&minus;20.8, &minus;0.6]. That is one of many comparisons, so it can be chance.</li>
+  <li><strong>The result holds</strong> with the share of best moves, with the same type of position, with the years up to 2023, and with at least 10 moves in each part.</li>
+  <li><strong>What it cannot tell.</strong> There are no clock times, so tiredness and time trouble cannot be separated. The move number is only a rough guide to the phase of the game.</li>
+</ul>
+
 <h2 id="plan">11. Work done and proposed</h2>
 <p>Status on 30 December 2026. Nothing is running now.</p>
 <div class="table-wrap"><table>
@@ -475,6 +496,7 @@ Appendix: <a href="#design">How the study was designed</a>
 <tr><td><strong>Done</strong></td><td>Rating drift, type of position, largest losses</td><td>Sections 8 and 10</td></tr>
 <tr><td><strong>Done</strong></td><td>Drift by age, for the study of the rating lists</td><td>What the two assumptions of that study are worth (section 8.5)</td></tr>
 <tr><td><strong>Done</strong></td><td>The analysis of Strittmatter et al. (2020) reproduced, and applied to our games</td><td>Comparison with an earlier study, and beyond its age limit (section 10.4)</td></tr>
+<tr><td><strong>Done</strong></td><td>Decline by part of the game</td><td>Whether older players fade late in the game (section 10.5)</td></tr>
 <tr><td><strong>Proposed</strong></td><td>More games at 25,000 nodes</td><td>A more precise correction. It is now the main source of error in the comparison between engine and rating</td></tr>
 <tr><td><strong>Proposed</strong></td><td>2,400 games at 100,000 nodes (about 3 hours)</td><td>A firmer reference than the 200 games at 1 million nodes</td></tr>
 <tr><td><strong>Proposed</strong></td><td>Drift inside tournaments held every year</td><td>Whether a changing mix of tournaments explains part of the drift</td></tr>
@@ -505,6 +527,7 @@ Appendix: <a href="#design">How the study was designed</a>
 <tr><td>Figure 2</td><td><code>Rscript R/plot_mq_age.R</code></td><td><code>plots/mq_age.png</code></td></tr>
 <tr><td>The earlier study, on its own games (section 10.4)</td><td><code>Rscript R/pnas_strittmatter.R DATA_DIR</code>, with <code>baseline_data_alliot.dta</code> of their package in <code>DATA_DIR</code></td><td><code>intermediate/pnas_strittmatter_*.csv</code></td></tr>
 <tr><td>Its measure on our games (section 10.4)</td><td><code>Rscript R/pnas_share_build.R</code>, then <code>Rscript R/pnas_share_fit.R</code></td><td><code>intermediate/pnas_share_*.csv</code></td></tr>
+<tr><td>Decline by part of the game (section 10.5)</td><td><code>Rscript R/mq_phase_build.R</code>, then <code>Rscript R/mq_phase_fit.R . main</code> and <code>Rscript R/mq_phase_fit.R . checks</code></td><td><code>intermediate/mq_phase_*.csv</code></td></tr>
 <tr><td>Budgets from 300 to 25,000 nodes</td><td><code>python py/mq_panel_eval.py . 300 --first 2400</code> (also 3000 and 10000), <code>R/mq_panel_loss.R</code> for each, then <code>Rscript R/mq_panel_nodes.R</code></td><td><code>intermediate/mq_nodes.csv</code></td></tr>
 </tbody></table></div>
 <p>The code is at <a href="https://github.com/kikeacosta/chess_apc">github.com/kikeacosta/chess_apc</a>. It uses Stockfish 19, python-chess and R.</p>
