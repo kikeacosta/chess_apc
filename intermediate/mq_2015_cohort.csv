@@ -1,0 +1,79 @@
+controls,set,trend,cohort70,se,low,high
+none,main,"Version A, 2005-2026",-2.088,0.95,-3.9499,-0.2261
+none,main,"Version B, 2005-2026",0.6038,0.9557,-1.2693,2.477
+none,main,"Version B, 2005-2025",1.0823,1.0728,-1.0205,3.1851
+none,main,"Version A, 2005-2025",-1.3651,1.0287,-3.3812,0.6511
+none,main,"Lumbra alone, 2005-2025",1.1407,1.0819,-0.9798,3.2613
+none,main,"Lumbra alone, without 2020 and 2021",1.1162,0.9521,-0.75,2.9823
+none,main,"TWIC alone, 2012-2026",-1.1477,1.8653,-4.8037,2.5082
+none,main,"Without the new games, version A",-3.0656,0.7949,-4.6237,-1.5075
+none,main,Main,0.6038,0.9557,-1.2693,2.477
+none,check,"One source term, the same at every Elo",1.478,0.9547,-0.3931,3.3492
+none,check,Source term by Elo and age,0.5987,0.9622,-1.2872,2.4845
+none,check,Without probable transcription errors,0.9389,0.9254,-0.8749,2.7528
+none,check,Only games by FIDE ID,1.1687,0.868,-0.5326,2.8701
+none,check,Both players 2200 or more,-7.3349,1.4193,-10.1168,-4.5531
+none,check,Elo under 2200,-0.256,0.9141,-2.0476,1.5357
+none,check,Elo 2200 or more,-5.1407,1.1019,-7.3004,-2.9809
+none,check,Both players aged 25-39,0.2669,1.3585,-2.3957,2.9295
+none,check,Moves 31-100 only,0.927,1.0906,-1.2105,3.0644
+none,check,Share of serious errors,0.7471,1.1448,-1.4968,2.991
+none,check,A label for each origin within Lumbra,1.1264,0.8295,-0.4994,2.7522
+none,check,"Lumbra alone, a label for each origin",1.8334,0.8989,0.0717,3.5952
+none,check,Without 2020 and 2021,0.4637,0.8728,-1.247,2.1743
+none,check,Elo under 2000,0.298,1.0897,-1.8378,2.4338
+none,check,Without games from March 2024,0.9653,1.2583,-1.501,3.4317
+none,age,70+,2.7691,2.1651,-1.4744,7.0126
+none,age,"70+, without 2020 and 2021",2.5588,2.13,-1.6159,6.7335
+none,age,"70+, Lumbra alone",1.397,2.0273,-2.5764,5.3704
+none,age,40-49,-3.8743,1.163,-6.1539,-1.5948
+none,age,"40-49, without 2020 and 2021",-3.8452,1.2385,-6.2726,-1.4177
+none,age,"40-49, Lumbra alone",-2.1534,1.0296,-4.1714,-0.1354
+none,age,60-69,1.8978,1.4011,-0.8484,4.6439
+none,age,"60-69, without 2020 and 2021",1.6623,1.3969,-1.0756,4.4001
+none,age,"60-69, Lumbra alone",1.3349,1.5517,-1.7063,4.3762
+none,age,25-39,1.21,1.129,-1.0029,3.4229
+none,age,"25-39, without 2020 and 2021",1.1473,1.0329,-0.8771,3.1717
+none,age,"25-39, Lumbra alone",1.7738,1.2859,-0.7466,4.2942
+none,age,50-59,-1.7721,1.5059,-4.7236,1.1794
+none,age,"50-59, without 2020 and 2021",-2.0709,1.1722,-4.3684,0.2266
+none,age,"50-59, Lumbra alone",-1.961,1.7344,-5.3603,1.4384
+rating and entry,main,"Version A, 2005-2026",-2.2082,0.9675,-4.1044,-0.3119
+rating and entry,main,"Version B, 2005-2026",0.4837,0.9731,-1.4236,2.3909
+rating and entry,main,"Version B, 2005-2025",0.9622,1.0884,-1.1711,3.0954
+rating and entry,main,"Version A, 2005-2025",-1.4852,1.0448,-3.5331,0.5627
+rating and entry,main,"Lumbra alone, 2005-2025",1.0206,1.0973,-1.1302,3.1713
+rating and entry,main,"Lumbra alone, without 2020 and 2021",0.996,0.9696,-0.9044,2.8964
+rating and entry,main,"TWIC alone, 2012-2026",-1.2679,1.8743,-4.9414,2.4057
+rating and entry,main,"Without the new games, version A",-3.1858,0.8158,-4.7847,-1.5868
+rating and entry,main,Main,0.4837,0.9731,-1.4236,2.3909
+rating and entry,check,"One source term, the same at every Elo",1.3579,0.9721,-0.5474,3.2632
+rating and entry,check,Source term by Elo and age,0.4785,0.9794,-1.4412,2.3982
+rating and entry,check,Without probable transcription errors,0.8188,0.9434,-1.0302,2.6678
+rating and entry,check,Only games by FIDE ID,1.0486,0.8872,-0.6903,2.7874
+rating and entry,check,Both players 2200 or more,-7.4551,1.4311,-10.26,-4.6502
+rating and entry,check,Elo under 2200,-0.3761,0.9323,-2.2034,1.4512
+rating and entry,check,Elo 2200 or more,-5.2608,1.117,-7.4503,-3.0714
+rating and entry,check,Both players aged 25-39,0.1467,1.3708,-2.54,2.8335
+rating and entry,check,Moves 31-100 only,0.8068,1.1058,-1.3606,2.9742
+rating and entry,check,Share of serious errors,0.6269,1.1594,-1.6455,2.8994
+rating and entry,check,A label for each origin within Lumbra,1.0062,0.8495,-0.6588,2.6712
+rating and entry,check,"Lumbra alone, a label for each origin",1.7133,0.9174,-0.0847,3.5113
+rating and entry,check,Without 2020 and 2021,0.3435,0.8918,-1.4044,2.0915
+rating and entry,check,Elo under 2000,0.1779,1.105,-1.9879,2.3436
+rating and entry,check,Without games from March 2024,0.8452,1.2716,-1.6472,3.3375
+rating and entry,age,70+,2.6489,2.1728,-1.6098,6.9077
+rating and entry,age,"70+, without 2020 and 2021",2.4386,2.1378,-1.7515,6.6288
+rating and entry,age,"70+, Lumbra alone",1.2769,2.0355,-2.7128,5.2665
+rating and entry,age,40-49,-3.9945,1.1774,-6.3021,-1.6869
+rating and entry,age,"40-49, without 2020 and 2021",-3.9653,1.252,-6.4192,-1.5115
+rating and entry,age,"40-49, Lumbra alone",-2.2736,1.0458,-4.3233,-0.2238
+rating and entry,age,60-69,1.7776,1.413,-0.9919,4.5471
+rating and entry,age,"60-69, without 2020 and 2021",1.5421,1.4088,-1.2192,4.3034
+rating and entry,age,"60-69, Lumbra alone",1.2148,1.5624,-1.8476,4.2771
+rating and entry,age,25-39,1.0899,1.1438,-1.152,3.3317
+rating and entry,age,"25-39, without 2020 and 2021",1.0272,1.049,-1.0289,3.0832
+rating and entry,age,"25-39, Lumbra alone",1.6537,1.2989,-0.8922,4.1995
+rating and entry,age,50-59,-1.8923,1.517,-4.8655,1.081
+rating and entry,age,"50-59, without 2020 and 2021",-2.191,1.1864,-4.5164,0.1344
+rating and entry,age,"50-59, Lumbra alone",-2.0811,1.744,-5.4994,1.3371

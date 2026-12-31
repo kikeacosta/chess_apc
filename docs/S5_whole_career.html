@@ -14,7 +14,7 @@
 <main>
 
 <h1>S5. The whole career: age, period and cohort among strong players</h1>
-<div class="byline">Supplement 5 &middot; FIDE standard ratings, 1969&ndash;2026, mostly players rated 2200+ &middot; classical games, 2012&ndash;2026 &middot; draft of 26 December 2026</div>
+<div class="byline">Supplement 5 &middot; FIDE standard ratings, 1969&ndash;2026, mostly players rated 2200+ &middot; classical games, 2012&ndash;2026 &middot; draft of 31 December 2026</div>
 <div class="docs"><a href="index.html">Start</a><a href="main_document.html">Main document</a><a href="S1_data_and_players.html">S1 Data and players</a><a href="S2_decline_after_40.html">S2 Decline after 40</a><a href="S3_rapid_and_blitz.html">S3 Rapid and blitz</a><a href="S4_move_quality.html">S4 Move quality</a><strong>S5 Whole career</strong><a href="S6_simulated_worlds.html">S6 Simulated worlds</a></div>
 
 <div class="note" id="guide">
@@ -73,7 +73,7 @@
   <li>the <strong>detrended effects</strong> of age, period and cohort, meaning each one's deviations from a straight line (curvature, bumps, breaks);</li>
   <li>two <strong>slope combinations</strong>: the age slope minus the cohort slope, and the <strong>drift</strong>, the period slope plus the cohort slope.</li>
 </ol>
-<p>All APC models report only these quantities. A full decomposition would need one outside assumption, such as no linear period drift (treating Elo as a stable scale); given C10 (<a href="S1_data_and_players.html#challenges">S1, section 10</a>) that is debatable, so none is imposed. For 2012&ndash;2026 the moves show that the scale did shift (<a href="S4_move_quality.html#drift">S4, section 8</a>); these models start decades earlier and do not use that measure. Following Carstensen, the figures show the age effect on the outcome scale, \(\mu + a\,(\text{age} - \overline{\text{age}}) + f_A(\text{age})\), the period and cohort effects detrended, and the drift as one number per group.</p>
+<p>All APC models report only these quantities. A full decomposition would need one outside assumption, such as no linear period drift (treating Elo as a stable scale); given C10 (<a href="S1_data_and_players.html#challenges">S1, section 10</a>) that is debatable, so none is imposed. For 1995&ndash;2026 the moves show that the scale did shift (S4, sections <a href="S4_move_quality.html#drift">8</a> and <a href="S4_move_quality.html#earlier">11</a>); these models start decades earlier and do not use that measure. Following Carstensen, the figures show the age effect on the outcome scale, \(\mu + a\,(\text{age} - \overline{\text{age}}) + f_A(\text{age})\), the period and cohort effects detrended, and the drift as one number per group.</p>
 <p>The within-player model (section 3.4) faces the same problem in another form. Inside one career, age and year rise together, so only the sum of the linear age and period slopes is identified. It is placed in the age curve, which is equivalent to assuming no linear rating inflation over the window.</p>
 
 <!-- ============================================================ -->
@@ -471,7 +471,7 @@
 <p>Each analysis answers a different question, and none answers all of them. This guide covers the models; the descriptives and Lexis surfaces are covered in <a href="S1_data_and_players.html#interpret">S1, section 6</a>, the country models in section 10 and the games in section 11.9. Three rules apply to all of them:</p>
 <ol>
   <li><strong>Curvature is identified; straight-line trends are not.</strong> Bumps, peaks and breaks in the period and cohort effects are estimates. Their overall slope is not: it is absorbed into the drift, and the drift cannot be split into a period part and a cohort part.</li>
-  <li><strong>No result measures absolute playing strength over time.</strong> Elo is relative to the pool of players, so a rise or fall over the years can be real change in strength, a shift in the rating scale, or both. No analysis in this supplement can tell them apart. The moves scored by an engine do so in part, for 2012&ndash;2026 (<a href="S4_move_quality.html#drift">S4, section 8</a>).</li>
+  <li><strong>No result measures absolute playing strength over time.</strong> Elo is relative to the pool of players, so a rise or fall over the years can be real change in strength, a shift in the rating scale, or both. No analysis in this supplement can tell them apart. The moves scored by an engine do so in part, for 1995&ndash;2026 (S4, sections <a href="S4_move_quality.html#drift">8</a> and <a href="S4_move_quality.html#earlier">11</a>).</li>
   <li><strong>Every result describes rated, active players.</strong> People who never played rated chess, or who stopped, are not observed. Statements about "chess players" mean FIDE-rated active players, and for the APCs those rated 2200+.</li>
 </ol>
 
@@ -518,7 +518,7 @@
 <ul>
   <li>"Players today are X Elo stronger than players in 1975." This would need a fixed rating scale.</li>
   <li>"Cohort Y was the strongest generation." Only deviations from a linear cohort trend are identified, and the mean-Elo cohort effect also depends on how many players crossed 2200.</li>
-  <li>"Rating inflation explains the trend," or "There is no rating inflation." These models cannot separate the two. For 2012&ndash;2026 the moves point to deflation: the same Elo stands for better play (<a href="S4_move_quality.html#drift">S4, section 8</a>).</li>
+  <li>"Rating inflation explains the trend," or "There is no rating inflation." These models cannot separate the two. For 1995&ndash;2026 the moves point to deflation, much slower before 2005: the same Elo stands for better play (S4, sections <a href="S4_move_quality.html#drift">8</a> and <a href="S4_move_quality.html#earlier">11</a>).</li>
   <li>"A player loses N Elo per year after 40." This holds only as a range between the bounding curves, and only for players who keep playing.</li>
 </ul>
 

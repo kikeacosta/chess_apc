@@ -1,0 +1,31 @@
+games,measure,band,change,se
+1995-2004,Quality of the moves,25-39,4.8889,0.3572
+1995-2004,Quality of the moves,40s,2.5207,0.5173
+1995-2004,Quality of the moves,50s,2.4082,0.7751
+1995-2004,Quality of the moves,60s,-0.366,1.0883
+1995-2004,Quality of the moves,70+,0.1884,2.9016
+1995-2004,Rating,25-39,2.3135,0.143
+1995-2004,Rating,40s,-1.9796,0.1908
+1995-2004,Rating,50s,-2.9238,0.3054
+1995-2004,Rating,60s,-3.5762,0.4572
+1995-2004,Rating,70+,-6.4941,0.8421
+2005-2014,Quality of the moves,25-39,6.866,0.4607
+2005-2014,Quality of the moves,40s,3.3399,0.521
+2005-2014,Quality of the moves,50s,2.9002,0.6294
+2005-2014,Quality of the moves,60s,0.1423,0.8162
+2005-2014,Quality of the moves,70+,-5.9036,1.1821
+2005-2014,Rating,25-39,0.469,0.1257
+2005-2014,Rating,40s,-4.1409,0.1435
+2005-2014,Rating,50s,-6.7677,0.1834
+2005-2014,Rating,60s,-9.1094,0.2804
+2005-2014,Rating,70+,-11.0487,0.3521
+TWIC 2012-2026,Quality of the moves,25-39,4.5078,0.2361
+TWIC 2012-2026,Quality of the moves,40s,1.4907,0.3298
+TWIC 2012-2026,Quality of the moves,50s,1.2088,0.3529
+TWIC 2012-2026,Quality of the moves,60s,-0.1922,0.5413
+TWIC 2012-2026,Quality of the moves,70+,-5.5653,0.8916
+TWIC 2012-2026,Rating,25-39,-3.1759,0.1266
+TWIC 2012-2026,Rating,40s,-7.8262,0.1702
+TWIC 2012-2026,Rating,50s,-8.9376,0.173
+TWIC 2012-2026,Rating,60s,-11.9203,0.2465
+TWIC 2012-2026,Rating,70+,-14.8626,0.4078

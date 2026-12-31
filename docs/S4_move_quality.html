@@ -10,13 +10,13 @@
 <main>
 
 <h1>S4. Move quality and age</h1>
-<div class="byline">Supplement 4 &middot; Classical over-the-board games from The Week in Chess, 2012&ndash;2026, scored by an engine &middot; draft of 26 December 2026</div>
+<div class="byline">Supplement 4 &middot; Classical over-the-board games scored by an engine: The Week in Chess, 2012&ndash;2026, and Lumbra&rsquo;s Gigabase, 1995&ndash;2025 &middot; draft of 31 December 2026</div>
 <div class="docs"><a href="index.html">Start</a><a href="main_document.html">Main document</a><a href="S1_data_and_players.html">S1 Data and players</a><a href="S2_decline_after_40.html">S2 Decline after 40</a><a href="S3_rapid_and_blitz.html">S3 Rapid and blitz</a><strong>S4 Move quality</strong><a href="S5_whole_career.html">S5 Whole career</a><a href="S6_simulated_worlds.html">S6 Simulated worlds</a></div>
 
 <div class="note" id="guide">
 <p><strong>What it answers.</strong> Whether players really play worse as they age, or only lose rating, and whether the same Elo means the same over time.</p>
-<p><strong>What the main document takes from it.</strong> Section 9 of the main document: decline measured by the moves, and the drift of the Elo scale. <a href="S2_decline_after_40.html#measured">S2, section 3.4</a> uses the drift too.</p>
-<p><strong>What you can skip.</strong> Section 5 follows one game move by move and needs no chess. If you trust the measure, go from section 1 to sections 7 and 8. Sections 9 to 11 and the appendix are checks and design.</p>
+<p><strong>What the main document takes from it.</strong> Section 9 of the main document: decline measured by the moves, and the drift of the Elo scale. <a href="S2_decline_after_40.html#measured">S2, section 3.4</a> uses the drift too, and shows what it means for the comparison of generations.</p>
+<p><strong>What you can skip.</strong> Section 5 follows one game move by move and needs no chess. If you trust the measure, go from section 1 to sections 7 and 8. Sections 9 and 10 and the appendix are checks and design. Section 11 repeats the study with the games of another database, from 1995 on.</p>
 </div>
 
 <nav>
@@ -32,6 +32,7 @@
   <li><a href="#drift">Does Elo keep its meaning over time?</a></li>
   <li><a href="#nodes">Does the engine's budget matter?</a></li>
   <li><a href="#checks">Other checks</a></li>
+  <li><a href="#earlier">Games from another database, 1995&ndash;2025</a></li>
   <li><a href="#plan">Work done and proposed</a></li>
   <li><a href="#limits">Limits</a></li>
   <li><a href="#repro">Reproducibility</a></li>
@@ -47,6 +48,9 @@ Appendix: <a href="#design">How the study was designed</a>
   <li><strong>Ratings fall somewhat faster than move quality between 40 and 69.</strong> For the same players and games they fall by 4.9, 5.9, 8.8 and 11.9. The gap is 1 to 3 Elo a year. Part of it comes from the small engine budget, and after correcting for that it is no longer clear (<a href="#decline">section 7</a>).</li>
   <li><strong>The same Elo stands for better play than before.</strong> Players with a given Elo made better moves in 2026 than in 2012, by the equivalent of 105 [97, 113] Elo per decade (<a href="#drift">section 8</a>). It appears at every level of Elo and in every check.</li>
   <li><strong>In absolute terms, a player's own moves hardly get worse before 70.</strong> Everyone plays better every year, and that makes up for ageing. From 40 to 69 the yearly change is between +2 and &minus;2 Elo, depending on the age and on how moves are turned into Elo, while the rating falls by 8 to 12. From 70 the player's own moves get worse by 6 to 7 a year (<a href="#own">section 8.4</a>). So the rating lost before 70 is mostly falling behind others who improve.</li>
+  <li><strong>1.7 million other games, from 1995&ndash;2025, give the same decline with age:</strong> 3.2, 4.2, 6.3 and 11.8 Elo a year in the four age bands (<a href="#earlier">section 11</a>).</li>
+  <li><strong>The Elo scale moved more slowly before 2005:</strong> 34 [23, 45] per decade in 1995&ndash;2004, against 111 [102, 119] in 2005&ndash;2026.</li>
+  <li><strong>The moves cannot tell whether later generations decline faster at 70.</strong> The answer depends on how fast the drift is growing, and that depends on the level of the players and on the model (section 11.5).</li>
 </ul>
 
 <h2 id="background">2. Background</h2>
@@ -340,7 +344,7 @@ Appendix: <a href="#design">How the study was designed</a>
 </tbody></table></div>
 <p><small>95% intervals in brackets. The first column counts strength: positive means that ratings fell behind. The other two count ratings: negative means that they fall behind faster each decade. All ages use the same conversion into Elo.</small></p>
 <ul>
-  <li><strong>The drift seems to be speeding up,</strong> by 4.2 Elo a year per decade. anchor40 needs 1.4 for all federations together, which is inside the interval; drift0 needs 0, which is just outside. But without 2020 and 2021 the interval includes zero, and up to 2023 there is no sign of it (0.6, SE 3.5). This leans towards anchor40 and does not settle it.</li>
+  <li><strong>The drift seems to be speeding up,</strong> by 4.2 Elo a year per decade. anchor40 needs 1.4 for all federations together, which is inside the interval; drift0 needs 0, which is just outside. But without 2020 and 2021 the interval includes zero, and up to 2023 there is no sign of it (0.6, SE 3.5). This leans towards anchor40 and does not settle it. <a href="#earlier">Section 11.5</a> repeats this with the games since 2005: there the drift clearly speeds up for players in general, but not for those of 2200 or more.</li>
   <li><strong>The drift is larger at older ages:</strong> 128 per decade from 70 against 106 in the 40s. So part of the faster loss of rating at older ages, about 2 Elo a year, may come from the scale (SE 1.2).</li>
   <li><strong>Whether its trend is the same at 70 as in the 40s cannot be told.</strong> The difference is 4.2 Elo a year per decade, with an SE of 6.5. The cohort differences under study are of 1 to 4.</li>
 </ul>
@@ -385,7 +389,7 @@ Appendix: <a href="#design">How the study was designed</a>
 </ul>
 <p><small>Noise: how much one player-game varies around its expected value, in Elo. Information: precision per game for questions about age, against 25,000 nodes. The last column compares players of equal Elo and assumes the same yearly effect at all ages from 25; section 9.1 looks at each age band.</small></p>
 <h3>9.3 Against a very deep search</h3>
-<p>In the 200 games of the pilot, scored at 1 million nodes, the loss of a player in one game correlates 0.85 at 1,000 nodes and 0.94 at 25,000. Yearly decline looks 0.19 Elo smaller at 1,000 nodes (SE 0.61) and 0.46 larger at 25,000 (SE 0.41). Neither differs from zero, but 200 games are few. A larger check is proposed in <a href="#plan">section 11</a>.</p>
+<p>In the 200 games of the pilot, scored at 1 million nodes, the loss of a player in one game correlates 0.85 at 1,000 nodes and 0.94 at 25,000. Yearly decline looks 0.19 Elo smaller at 1,000 nodes (SE 0.61) and 0.46 larger at 25,000 (SE 0.41). Neither differs from zero, but 200 games are few. A larger check is proposed in <a href="#plan">section 12</a>.</p>
 <div class="note"><strong>What limits precision now.</strong> The error of the main result is 0.4 to 0.8 Elo a year. The correction for the budget rests on the 38,594 games scored at 25,000 nodes, and its own error is larger: 0.9 to 1.5 within players, 0.5 to 0.8 between players. Scoring more games at 25,000 nodes would reduce it.</div>
 
 <h2 id="checks">10. Other checks</h2>
@@ -435,8 +439,195 @@ Appendix: <a href="#design">How the study was designed</a>
   <li><strong>Short draws.</strong> Games under 20 moves are not in the sample. They are 9&ndash;10% of the games in every age group from 40 up and about 7% at 25&ndash;39, so they cannot explain the speed-up after 40.</li>
 </ul>
 
-<h2 id="plan">11. Work done and proposed</h2>
-<p>Status on 26 December 2026. Nothing is running now.</p>
+<h2 id="earlier">11. Games from another database, 1995&ndash;2025</h2>
+<div class="ask">
+<p><strong>Question.</strong> Do the results hold with other games and in earlier years? Is the Elo scale moving faster and faster?</p>
+<p><strong>How.</strong> 1.8 million games of 1995&ndash;2025 from another database are scored in the same way. The models are those of sections 6 and 8.</p>
+<p><strong>Answer.</strong> The decline with age is the same. The scale moves faster in every period for players in general, but not for those of 2200 or more. So the moves cannot tell whether later generations decline faster at 70.</p>
+</div>
+<div class="note"><strong>Which figures to quote.</strong> Sections 4 to 10 use only TWIC and give the main results for 2012&ndash;2026. This section adds the other games. For the trend of the drift, the main document and S2 use section 11.5.</div>
+<div class="note"><strong>How the result was read.</strong> The games of 1995&ndash;2014 came first. With them and TWIC, the moves seemed to support a faster decline at 70 in later generations. The games of 2015&ndash;2025 were added to test this. What would confirm it and what would not was written before the engine scored any of them (<code>intermediate/mq_lumbra_2015_rules.md</code>). They do not confirm it.</div>
+<h3>11.1 The games</h3>
+<p>Lumbra&rsquo;s Gigabase (n.d.) is a free collection of games from many sources. With the requirements of section 4.1, it has 1,962,674 games of 1995&ndash;2014 with a player aged 25 or more that are not in TWIC. Of these, 993,572 were drawn at random, up to 50,000 a year. From 2015&ndash;2025 all the 810,726 games are used. All were scored with 1,000 nodes.</p>
+<ul>
+  <li><strong>Who the players are.</strong> The age comes from the FIDE lists. A player is found there by the FIDE ID written in the game or, without one, by the exact name and a similar rating. Where both exist, they agree in 99.3% of the cases. The ID is present in 39&ndash;47% of the player-games until 2000, in 84&ndash;90% in 2001&ndash;2014 and in 89&ndash;97% from 2015.</li>
+  <li><strong>Only games over the board.</strong> The first filter looked at the name of the event, and some correspondence and online games passed it. In the first, engines are allowed. They were found by the site and removed: 14,734 games of 2015&ndash;2025, 4,810 of 1995&ndash;2014 and 11 of TWIC.</li>
+  <li><strong>Opening theory.</strong> Both databases use one new reference set, with the same number of games from every year from 1995 to 2026. With it, the TWIC results of section 7 change by 0.1 Elo a year or less.</li>
+  <li><strong>Quality.</strong> No position is missing. Series of errors that suggest a wrongly recorded move appear in 0.5&ndash;0.8% of the player-games of 1995&ndash;1997, 0.3&ndash;0.4% later and about 0.2% in TWIC.</li>
+  <li><strong>The level falls a lot.</strong> The mean Elo of the games in Lumbra goes from 2363 in 1995 to 1868 in 2025, because more and more small tournaments are recorded. In TWIC it goes from about 2280 to 2220. This matters in section 11.5.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th rowspan="2">Age at the game</th><th class="num" colspan="4">1995&ndash;2014</th><th class="num" colspan="4">2015&ndash;2025</th></tr>
+<tr><th class="num">Player-games</th><th class="num">Players</th><th class="num">Mean Elo</th><th class="num">Mean loss</th><th class="num">Player-games</th><th class="num">Players</th><th class="num">Mean Elo</th><th class="num">Mean loss</th></tr></thead>
+<tbody>
+<tr><td>25&ndash;39</td><td class="num">788,892</td><td class="num">35,759</td><td class="num">2305</td><td class="num">1.99</td><td class="num">389,112</td><td class="num">30,299</td><td class="num">2012</td><td class="num">2.20</td></tr>
+<tr><td>40&ndash;49</td><td class="num">367,532</td><td class="num">26,095</td><td class="num">2235</td><td class="num">2.10</td><td class="num">233,956</td><td class="num">19,888</td><td class="num">1970</td><td class="num">2.31</td></tr>
+<tr><td>50&ndash;59</td><td class="num">201,619</td><td class="num">17,899</td><td class="num">2161</td><td class="num">2.23</td><td class="num">246,931</td><td class="num">20,269</td><td class="num">1936</td><td class="num">2.38</td></tr>
+<tr><td>60&ndash;69</td><td class="num">119,283</td><td class="num">10,629</td><td class="num">2100</td><td class="num">2.34</td><td class="num">195,867</td><td class="num">15,276</td><td class="num">1866</td><td class="num">2.50</td></tr>
+<tr><td>70+</td><td class="num">51,157</td><td class="num">5,014</td><td class="num">2016</td><td class="num">2.52</td><td class="num">103,303</td><td class="num">7,458</td><td class="num">1800</td><td class="num">2.67</td></tr>
+</tbody></table></div>
+<p><small>Games in the model: 963,283 of 1995&ndash;2014 and 753,860 of 2015&ndash;2025. With TWIC: 2,948,731 games, 4,491,103 player-games and 123,675 players.</small></p>
+
+<h3>11.2 Can the two databases be joined?</h3>
+<p>Both have games from 2012 to 2025. Games already in TWIC were taken out of the other set, so the comparison is between different games. At the same Elo, opponent, age and year, players look 7 Elo stronger in TWIC [4, 10].</p>
+<ul>
+  <li><strong>For the decline of the same player, yes.</strong> The joint model gives each database its own level in every year.</li>
+  <li><strong>For the drift, with care.</strong> Whether the gap changes over the years depends on the model. If the effect of Elo on the moves is the same in all years, the gap goes from 21 in 2012 to &minus;13 in 2025: it falls by 26 per decade [18, 34]. If each year is fitted on its own, it goes from 2 to 19: it rises by 15 per decade [8, 21]. Both cannot be right. The likely reason is that the effect of Elo changes over the years, and the level of the players falls in one database and not in the other. So the joint model lets the gap change every year, and section 11.5 also gives the results with an effect of Elo that changes.</li>
+  <li><strong>For comparing old and young players of the same Elo, not from 70.</strong> Players of 70 or more play worse than those aged 25&ndash;39 with the same Elo, by 33 Elo in Lumbra in 1995&ndash;2014, 57 in Lumbra in 2015&ndash;2025 and 34 in TWIC. That comparison is not used here.</li>
+</ul>
+
+<h3>11.3 Decline with age</h3>
+<figure><img src="../plots/mq_early.png" alt="Left: strength of play at the same Elo rises slowly from 1995 to 2004 and faster afterwards, and in Lumbra faster than in TWIC from 2017. Right: yearly change with age is similar in three sets of games up to the 60s; from 70 it is larger in the games of Lumbra of 2015 to 2025"><figcaption><strong>Figure 4.</strong> A: quality of play at the same Elo in each database, fitted on its own, relative to 1995. TWIC is placed at the level of Lumbra in 2012&ndash;2014. B: yearly change with age in three sets of games (1,000 nodes). Lines are 95% intervals.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Elo a year, relative to ages 25&ndash;39</th><th class="num">40s</th><th class="num">50s</th><th class="num">60s</th><th class="num">70+</th></tr></thead>
+<tbody>
+<tr><td colspan="5"><em>Quality of the moves, 1,000 nodes</em></td></tr>
+<tr><td>Lumbra, 1995&ndash;2014</td><td class="num">&minus;3.7 [&minus;4.3, &minus;3.2]</td><td class="num">&minus;4.2 [&minus;4.9, &minus;3.6]</td><td class="num">&minus;6.2 [&minus;7.2, &minus;5.3]</td><td class="num">&minus;10.8 [&minus;12.4, &minus;9.3]</td></tr>
+<tr><td>Lumbra, 2015&ndash;2025</td><td class="num">&minus;2.7 [&minus;4.4, &minus;1.0]</td><td class="num">&minus;5.6 [&minus;7.0, &minus;4.1]</td><td class="num">&minus;8.1 [&minus;9.7, &minus;6.5]</td><td class="num">&minus;17.5 [&minus;19.7, &minus;15.4]</td></tr>
+<tr><td>TWIC, 2012&ndash;2026</td><td class="num">&minus;3.5 [&minus;4.2, &minus;2.8]</td><td class="num">&minus;4.1 [&minus;4.8, &minus;3.4]</td><td class="num">&minus;6.1 [&minus;7.1, &minus;5.0]</td><td class="num">&minus;11.6 [&minus;13.3, &minus;10.0]</td></tr>
+<tr class="hl"><td>Both, 1995&ndash;2026</td><td class="num">&minus;3.4 [&minus;3.8, &minus;3.0]</td><td class="num">&minus;4.5 [&minus;4.9, &minus;4.1]</td><td class="num">&minus;6.3 [&minus;6.9, &minus;5.7]</td><td class="num">&minus;11.9 [&minus;12.8, &minus;10.9]</td></tr>
+<tr><td colspan="5"><em>Quality of the moves, corrected to 25,000 nodes</em></td></tr>
+<tr><td>Lumbra, 1995&ndash;2014</td><td class="num">&minus;4.4 [&minus;6.5, &minus;2.3]</td><td class="num">&minus;5.1 [&minus;6.9, &minus;3.3]</td><td class="num">&minus;7.3 [&minus;9.5, &minus;5.0]</td><td class="num">&minus;9.7 [&minus;12.9, &minus;6.4]</td></tr>
+<tr><td>Lumbra, 2015&ndash;2025</td><td class="num">&minus;3.3 [&minus;6.0, &minus;0.7]</td><td class="num">&minus;6.4 [&minus;8.7, &minus;4.2]</td><td class="num">&minus;9.2 [&minus;11.7, &minus;6.6]</td><td class="num">&minus;16.4 [&minus;20.0, &minus;12.8]</td></tr>
+<tr><td>TWIC, 2012&ndash;2026</td><td class="num">&minus;4.2 [&minus;6.3, &minus;2.0]</td><td class="num">&minus;4.9 [&minus;6.8, &minus;3.1]</td><td class="num">&minus;7.1 [&minus;9.4, &minus;4.8]</td><td class="num">&minus;10.4 [&minus;13.8, &minus;7.1]</td></tr>
+<tr class="hl"><td>Both, 1995&ndash;2026</td><td class="num">&minus;4.1 [&minus;6.1, &minus;2.0]</td><td class="num">&minus;5.3 [&minus;7.1, &minus;3.6]</td><td class="num">&minus;7.3 [&minus;9.4, &minus;5.3]</td><td class="num">&minus;10.7 [&minus;13.7, &minus;7.7]</td></tr>
+<tr><td colspan="5"><em>Rating of the same players, same games</em></td></tr>
+<tr><td>Lumbra, 1995&ndash;2014</td><td class="num">&minus;4.6 [&minus;4.9, &minus;4.4]</td><td class="num">&minus;5.9 [&minus;6.2, &minus;5.6]</td><td class="num">&minus;7.2 [&minus;7.7, &minus;6.7]</td><td class="num">&minus;9.5 [&minus;10.3, &minus;8.8]</td></tr>
+<tr><td>Lumbra, 2015&ndash;2025</td><td class="num">&minus;5.6 [&minus;6.2, &minus;4.9]</td><td class="num">&minus;7.4 [&minus;8.0, &minus;6.8]</td><td class="num">&minus;10.8 [&minus;11.6, &minus;10.0]</td><td class="num">&minus;13.7 [&minus;14.8, &minus;12.5]</td></tr>
+<tr><td>TWIC, 2012&ndash;2026</td><td class="num">&minus;4.9 [&minus;5.3, &minus;4.4]</td><td class="num">&minus;5.9 [&minus;6.3, &minus;5.4]</td><td class="num">&minus;8.8 [&minus;9.3, &minus;8.2]</td><td class="num">&minus;11.9 [&minus;12.8, &minus;11.1]</td></tr>
+<tr class="hl"><td>Both, 1995&ndash;2026</td><td class="num">&minus;4.6 [&minus;4.8, &minus;4.4]</td><td class="num">&minus;5.8 [&minus;6.0, &minus;5.5]</td><td class="num">&minus;8.6 [&minus;8.9, &minus;8.2]</td><td class="num">&minus;11.1 [&minus;11.6, &minus;10.6]</td></tr>
+<tr><td>Corrected engine minus rating, both</td><td class="num">0.5 [&minus;1.5, 2.6]</td><td class="num">0.4 [&minus;1.3, 2.2]</td><td class="num">1.2 [&minus;0.9, 3.3]</td><td class="num">0.4 [&minus;2.6, 3.4]</td></tr>
+</tbody></table></div>
+<p><small>95% intervals in brackets. The correction is that of section 6.4. It was measured on TWIC games of 2012&ndash;2026 and is assumed to hold for the other games.</small></p>
+<ul>
+  <li><strong>The decline is repeated in both sets of new games.</strong> In the 40s and 50s, move quality falls by similar amounts in the three sets. In the 60s it falls by 6 a year in two of them and by 8 in the games of 2015&ndash;2025.</li>
+  <li><strong>From 70 it is faster in Lumbra in 2015&ndash;2025:</strong> 17.5 a year against 11 to 12 in the other two sets. The rating of those players also falls faster. Many of them play in small tournaments and have a lower Elo.</li>
+  <li><strong>After the correction for the budget, no gap between moves and rating is clear at any age.</strong> Before it, the rating falls faster than the moves by 1 to 2 a year between 40 and 69.</li>
+  <li><strong>The first decade says little about ages 70 and over.</strong> In 1995&ndash;2004 the figure there is &minus;4.5 [&minus;9.5, 0.5]: there are few games with players of that age.</li>
+</ul>
+<details>
+<summary>By period, and only with players found by FIDE ID</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Quality of the moves, 1,000 nodes</th><th class="num">40s</th><th class="num">50s</th><th class="num">60s</th><th class="num">70+</th></tr></thead>
+<tbody>
+<tr><td>Lumbra, 1995&ndash;2004</td><td class="num">&minus;2.7 [&minus;3.8, &minus;1.7]</td><td class="num">&minus;2.9 [&minus;4.4, &minus;1.5]</td><td class="num">&minus;5.7 [&minus;7.8, &minus;3.7]</td><td class="num">&minus;4.5 [&minus;9.5, 0.5]</td></tr>
+<tr><td>Lumbra, 2005&ndash;2014</td><td class="num">&minus;3.1 [&minus;4.4, &minus;1.9]</td><td class="num">&minus;3.9 [&minus;5.3, &minus;2.5]</td><td class="num">&minus;7.5 [&minus;9.2, &minus;5.7]</td><td class="num">&minus;12.6 [&minus;15.0, &minus;10.3]</td></tr>
+<tr><td>Lumbra, 1995&ndash;2011 (no year shared with TWIC)</td><td class="num">&minus;4.0 [&minus;4.6, &minus;3.4]</td><td class="num">&minus;4.4 [&minus;5.2, &minus;3.6]</td><td class="num">&minus;5.9 [&minus;7.0, &minus;4.8]</td><td class="num">&minus;10.5 [&minus;12.4, &minus;8.5]</td></tr>
+<tr><td>Lumbra, 1995&ndash;2025, found by FIDE ID</td><td class="num">&minus;2.9 [&minus;3.6, &minus;2.3]</td><td class="num">&minus;4.4 [&minus;5.0, &minus;3.8]</td><td class="num">&minus;6.6 [&minus;7.5, &minus;5.8]</td><td class="num">&minus;12.6 [&minus;13.8, &minus;11.4]</td></tr>
+</tbody></table></div>
+</details>
+
+<h3>11.4 Drift of the Elo scale since 1995</h3>
+<p>A given Elo stands for better play every decade, but not at a constant pace. With both databases it rose by 34 Elo in 1995&ndash;2004 [23, 45], by 72 per decade in 2005&ndash;2014 [55, 89] and by 133 in 2015&ndash;2026 [116, 149]. Over 2005&ndash;2026 the mean is 111 per decade [102, 119]. The table uses Lumbra alone, so no joining is needed.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Lumbra: rise in strength at the same Elo, Elo per decade</th><th class="num">1995&ndash;2004</th><th class="num">2005&ndash;2014</th><th class="num">2015&ndash;2025</th></tr></thead>
+<tbody>
+<tr class="hl"><td>All</td><td class="num">34 [23, 45]</td><td class="num">72 [55, 89]</td><td class="num">133 [113, 153]</td></tr>
+<tr><td>Both players 2200 or more</td><td class="num">31 [20, 41]</td><td class="num">91 [65, 116]</td><td class="num">63 [43, 83]</td></tr>
+<tr><td>Players already in the games by 2000</td><td class="num">43 [32, 54]</td><td class="num">78 [60, 95]</td><td class="num">97 [73, 121]</td></tr>
+<tr><td>Moves 31&ndash;100 only</td><td class="num">28 [10, 46]</td><td class="num">80 [61, 98]</td><td class="num">141 [126, 157]</td></tr>
+<tr><td>Without probable transcription errors</td><td class="num">21 [9, 33]</td><td class="num">70 [54, 87]</td><td class="num">134 [114, 154]</td></tr>
+<tr><td>Without games where one side loses 5 points or more</td><td class="num">19 [7, 31]</td><td class="num">72 [55, 90]</td><td class="num">121 [105, 137]</td></tr>
+<tr><td>Players found by FIDE ID</td><td class="num">7 [&minus;13, 27]</td><td class="num">70 [53, 87]</td><td class="num">135 [115, 156]</td></tr>
+<tr><td>Players found by name</td><td class="num">46 [30, 62]</td><td class="num">84 [60, 108]</td><td class="num">135 [107, 162]</td></tr>
+</tbody></table></div>
+<p><small>95% intervals in brackets, with the larger of the two errors of section 8.2.</small></p>
+<ul>
+  <li><strong>The rise is faster from 2005 than before in every row.</strong></li>
+  <li><strong>After 2015 it depends on the level.</strong> For everyone it speeds up again. When both players have 2200 or more it does not: 63 per decade, against 91 before. For players already in the games by 2000 the change is small.</li>
+  <li><strong>The size before 2005 is uncertain.</strong> It is between 19 and 46 in every row but one. Part of the reason is that the early years have more badly recorded games.</li>
+  <li><strong>The low figure for players found by FIDE ID in 1995&ndash;2004 comes from a change in the data.</strong> The ID appears in most games only from 2001, so the games with an ID are of another kind before and after that year.</li>
+  <li><strong>The budget makes the drift look somewhat larger.</strong> In the 37,002 TWIC games scored with both, it is 11 per decade smaller with 25,000 nodes [1, 22]. If that holds for all years, the rise in 2005&ndash;2026 is about 99 per decade [86, 113].</li>
+  <li><strong>These games do not say why it speeds up.</strong> Training with engines, new players who enter below their strength and changes in the rating rules or the time controls are all possible.</li>
+</ul>
+<p>As in section 8.3, the size depends on how loss is turned into Elo. With the effect of the player&rsquo;s own Elo alone, all these figures would be about 40% smaller.</p>
+
+<h3>11.5 Is the drift speeding up, and is it the same at every age?</h3>
+<p>Section 8.5 asks this for 2012&ndash;2026. With both databases it can be asked for 2005&ndash;2026, the years of the <a href="S2_decline_after_40.html#measured">study of the rating lists</a>. That study compares generations, and what it finds at 70 depends on the trend of the drift, that is, on how much faster ratings fall behind each decade. Three values help to read the results, in Elo a year per decade:</p>
+<ul>
+  <li><strong>0:</strong> what drift0 assumes.</li>
+  <li><strong>&minus;1.4, or &minus;3.1 with rating and entry controlled:</strong> what anchor40 needs.</li>
+  <li><strong>About &minus;5:</strong> with this trend, no difference between generations would be left at 70. The faster losses of the later ones would come only from the scale.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>2005&ndash;2026</th><th class="num">Rise per decade</th><th class="num">Trend of the drift</th><th class="num">Generations at 70</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Main model</td><td class="num">111 [102, 119]</td><td class="num">&minus;5.7 [&minus;7.5, &minus;3.8]</td><td class="num">0.5 [&minus;1.4, 2.4]</td></tr>
+<tr><td>Lumbra alone</td><td class="num">109 [100, 119]</td><td class="num">&minus;6.2 [&minus;8.3, &minus;4.1]</td><td class="num">1.0 [&minus;1.1, 3.2]</td></tr>
+<tr><td>At 2200 Elo</td><td class="num">98 [92, 103]</td><td class="num">&minus;1.0 [&minus;3.0, 1.0]</td><td class="num">&minus;4.2 [&minus;6.2, &minus;2.1]</td></tr>
+<tr><td>At 2000 Elo</td><td class="num">118 [111, 124]</td><td class="num">&minus;3.1 [&minus;5.1, &minus;1.1]</td><td class="num">&minus;2.1 [&minus;4.1, 0.0]</td></tr>
+<tr><td>At 1800 Elo</td><td class="num">137 [129, 146]</td><td class="num">&minus;5.2 [&minus;7.2, &minus;3.2]</td><td class="num">0.0 [&minus;2.0, 2.1]</td></tr>
+</tbody></table></div>
+<p><small>Rise: gain in strength at the same rating, in Elo. The other two columns are in Elo a year per decade. Trend: change in the yearly drift; negative means that ratings fall behind faster each decade. Generations at 70: how the yearly change at 70 differs per decade of later birth, with rating and entry controlled and the trend taken from the moves; negative means that later generations decline faster. The main model and Lumbra alone (to 2025) take everyone together, with the same effect of Elo on the moves in all years. In the last three rows that effect may change over the years, and the results are read at one level. 95% intervals in brackets; in the last column they add the error of both studies.</small></p>
+<ul>
+  <li><strong>The moves cannot settle whether later generations decline faster at 70.</strong> With the main model the difference is 0.5 [&minus;1.4, 2.4], and with Lumbra alone 1.0 [&minus;1.1, 3.2]. Neither excludes zero, so by the rules fixed beforehand the support seen with fewer games (&minus;3.6 [&minus;5.3, &minus;2.0]) is lost. The moves do not show the opposite either.</li>
+  <li><strong>For everyone together the drift is speeding up.</strong> The trend is &minus;5.7 [&minus;7.5, &minus;3.8], and zero is outside the interval in every check below except the two with players of 2200 or more. So drift0 does not hold for these players as a whole.</li>
+  <li><strong>But the trend depends strongly on the level.</strong> It is about zero for players of 2200 or more and about &minus;5 for those under 2200. This decides the answer about generations: at 2200 later ones would decline faster, at 1800 there would be no difference. Players of 70 or more have a mean Elo of 1905 in these games, between the two.</li>
+  <li><strong>TWIC alone does not show this.</strong> There, the trend does not get stronger at lower levels (&minus;1.9, &minus;0.2 and 1.5 at 2200, 2000 and 1800), but the standard errors are large, 1.7 to 2.0.</li>
+</ul>
+<p>The three rows by level were added after seeing the results, because the two ways of measuring the gap in section 11.2 disagreed. They do not replace the main result. They show how much it depends on the model.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Age</th><th class="num">Rise per decade</th><th class="num">Trend of the drift</th><th class="num">Without 2020&ndash;21</th><th class="num">Lumbra alone</th></tr></thead>
+<tbody>
+<tr><td>25&ndash;39</td><td class="num">97 [87, 107]</td><td class="num">&minus;6.3 [&minus;8.5, &minus;4.1]</td><td class="num">&minus;6.2 [&minus;8.2, &minus;4.2]</td><td class="num">&minus;6.8 [&minus;9.3, &minus;4.3]</td></tr>
+<tr><td>40&ndash;49</td><td class="num">100 [92, 108]</td><td class="num">&minus;1.2 [&minus;3.4, 1.1]</td><td class="num">&minus;1.2 [&minus;3.6, 1.2]</td><td class="num">&minus;2.9 [&minus;4.9, &minus;0.9]</td></tr>
+<tr><td>50&ndash;59</td><td class="num">119 [110, 128]</td><td class="num">&minus;3.3 [&minus;6.2, &minus;0.3]</td><td class="num">&minus;3.0 [&minus;5.3, &minus;0.7]</td><td class="num">&minus;3.1 [&minus;6.5, 0.3]</td></tr>
+<tr><td>60&ndash;69</td><td class="num">126 [115, 137]</td><td class="num">&minus;7.0 [&minus;9.7, &minus;4.2]</td><td class="num">&minus;6.7 [&minus;9.4, &minus;4.0]</td><td class="num">&minus;6.4 [&minus;9.4, &minus;3.4]</td></tr>
+<tr><td>70+</td><td class="num">157 [141, 172]</td><td class="num">&minus;7.8 [&minus;12.1, &minus;3.6]</td><td class="num">&minus;7.6 [&minus;11.8, &minus;3.4]</td><td class="num">&minus;6.5 [&minus;10.4, &minus;2.5]</td></tr>
+<tr class="hl"><td>Everyone</td><td class="num">111 [102, 119]</td><td class="num">&minus;5.7 [&minus;7.5, &minus;3.8]</td><td class="num">&minus;5.5 [&minus;7.2, &minus;3.8]</td><td class="num">&minus;6.2 [&minus;8.3, &minus;4.1]</td></tr>
+</tbody></table></div>
+<p><small>Units, signs and intervals as in the previous table.</small></p>
+<ul>
+  <li><strong>The trend does not look the same at every age.</strong> From 70 it is stronger than in the 40s, by &minus;6.6 [&minus;11.4, &minus;1.8]. With Lumbra alone the difference is &minus;3.6 [&minus;8.0, 0.9], which does not exclude zero. Anchor40 assumes that there is none. Part of it may come from the level, since older players have a lower Elo.</li>
+  <li><strong>The drift is larger at older ages,</strong> as in section 8.5: 157 per decade from 70 and 100 in the 40s, a difference of 5.7 Elo a year [4.0, 7.4].</li>
+</ul>
+<details>
+<summary>Trend of the drift, 2005&ndash;2026: all checks</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th class="num">Trend of the drift</th><th class="num">Generations at 70</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Main result: the gap between databases is free in every year</td><td class="num">&minus;5.7 [&minus;7.5, &minus;3.8]</td><td class="num">0.5 [&minus;1.4, 2.4]</td></tr>
+<tr><td>One gap by Elo for all the years</td><td class="num">&minus;3.0 [&minus;4.8, &minus;1.1]</td><td class="num">&minus;2.2 [&minus;4.1, &minus;0.3]</td></tr>
+<tr><td>The gap changes every year and is the same at every Elo</td><td class="num">&minus;6.5 [&minus;8.4, &minus;4.7]</td><td class="num">1.4 [&minus;0.5, 3.3]</td></tr>
+<tr><td>The gap also depends on age</td><td class="num">&minus;5.7 [&minus;7.5, &minus;3.8]</td><td class="num">0.5 [&minus;1.4, 2.4]</td></tr>
+<tr><td>Lumbra alone, 2005&ndash;2025</td><td class="num">&minus;6.2 [&minus;8.3, &minus;4.1]</td><td class="num">1.0 [&minus;1.1, 3.2]</td></tr>
+<tr><td>TWIC alone, 2012&ndash;2026</td><td class="num">&minus;3.9 [&minus;7.6, &minus;0.3]</td><td class="num">&minus;1.3 [&minus;4.9, 2.4]</td></tr>
+<tr><td>A label for each source of the games in Lumbra</td><td class="num">&minus;6.2 [&minus;7.8, &minus;4.6]</td><td class="num">1.0 [&minus;0.7, 2.7]</td></tr>
+<tr><td>Without 2020 and 2021</td><td class="num">&minus;5.5 [&minus;7.2, &minus;3.8]</td><td class="num">0.3 [&minus;1.4, 2.1]</td></tr>
+<tr><td>Without games from March 2024 on (rating reform)</td><td class="num">&minus;6.0 [&minus;8.5, &minus;3.6]</td><td class="num">0.8 [&minus;1.6, 3.3]</td></tr>
+<tr><td>Without probable transcription errors</td><td class="num">&minus;6.0 [&minus;7.8, &minus;4.2]</td><td class="num">0.8 [&minus;1.0, 2.7]</td></tr>
+<tr><td>Both players found by FIDE ID</td><td class="num">&minus;6.2 [&minus;7.9, &minus;4.5]</td><td class="num">1.0 [&minus;0.7, 2.8]</td></tr>
+<tr><td>Both players 2200 or more</td><td class="num">2.3 [&minus;0.5, 5.0]</td><td class="num">&minus;7.5 [&minus;10.3, &minus;4.7]</td></tr>
+<tr><td>Player 2200 or more</td><td class="num">0.1 [&minus;2.1, 2.2]</td><td class="num">&minus;5.3 [&minus;7.5, &minus;3.1]</td></tr>
+<tr><td>Player under 2200</td><td class="num">&minus;4.8 [&minus;6.6, &minus;3.0]</td><td class="num">&minus;0.4 [&minus;2.2, 1.5]</td></tr>
+<tr><td>Player under 2000</td><td class="num">&minus;5.4 [&minus;7.5, &minus;3.2]</td><td class="num">0.2 [&minus;2.0, 2.3]</td></tr>
+<tr><td>Both players aged 25&ndash;39</td><td class="num">&minus;5.3 [&minus;8.0, &minus;2.7]</td><td class="num">0.1 [&minus;2.5, 2.8]</td></tr>
+<tr><td>Moves 31&ndash;100 only</td><td class="num">&minus;6.0 [&minus;8.1, &minus;3.9]</td><td class="num">0.8 [&minus;1.4, 3.0]</td></tr>
+<tr><td>Share of serious errors</td><td class="num">&minus;5.8 [&minus;8.0, &minus;3.6]</td><td class="num">0.6 [&minus;1.6, 2.9]</td></tr>
+</tbody></table></div>
+<p><small>Elo a year per decade, as above; the last column has rating and entry controlled. By the rules, the main model is the one with a gap that is free in every year, because the gap changes over time. The difference between generations excludes zero in three of the other rows: one gap for all the years, and the two with 2200 or more. With the correspondence and online games still in, the difference between generations was &minus;2.1 [&minus;5.0, 0.8] in the main model and &minus;1.0 [&minus;4.3, 2.2] with Lumbra alone: the same conclusion. In the 37,002 games scored with both budgets, the trend does not depend on the budget (difference 0.4, SE 2.8).</small></p>
+</details>
+
+<h3>11.6 The same player over time</h3>
+<p>This repeats section 8.4 for each decade, with Lumbra alone. The opponents&rsquo; Elo is put on one scale with the drift of each year.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Elo a year, same player, no reference group</th><th class="num">25&ndash;39</th><th class="num">40s</th><th class="num">50s</th><th class="num">60s</th><th class="num">70+</th></tr></thead>
+<tbody>
+<tr><td colspan="6"><em>1995&ndash;2004</em></td></tr>
+<tr><td>Rating</td><td class="num">2.3 [2.0, 2.6]</td><td class="num">&minus;2.0 [&minus;2.4, &minus;1.6]</td><td class="num">&minus;2.9 [&minus;3.5, &minus;2.3]</td><td class="num">&minus;3.6 [&minus;4.5, &minus;2.7]</td><td class="num">&minus;6.4 [&minus;8.1, &minus;4.8]</td></tr>
+<tr class="hl"><td>Quality of the moves</td><td class="num">4.8 [4.1, 5.6]</td><td class="num">2.5 [1.5, 3.5]</td><td class="num">2.3 [0.8, 3.9]</td><td class="num">&minus;0.3 [&minus;2.5, 1.8]</td><td class="num">0.1 [&minus;5.5, 5.7]</td></tr>
+<tr><td colspan="6"><em>2005&ndash;2014</em></td></tr>
+<tr><td>Rating</td><td class="num">0.9 [0.6, 1.1]</td><td class="num">&minus;4.1 [&minus;4.4, &minus;3.8]</td><td class="num">&minus;6.9 [&minus;7.3, &minus;6.6]</td><td class="num">&minus;8.7 [&minus;9.2, &minus;8.1]</td><td class="num">&minus;10.6 [&minus;11.3, &minus;9.9]</td></tr>
+<tr class="hl"><td>Quality of the moves</td><td class="num">5.6 [4.6, 6.6]</td><td class="num">3.1 [1.9, 4.2]</td><td class="num">2.2 [0.8, 3.7]</td><td class="num">&minus;0.6 [&minus;2.5, 1.2]</td><td class="num">&minus;6.5 [&minus;9.2, &minus;3.9]</td></tr>
+<tr><td colspan="6"><em>2015&ndash;2025</em></td></tr>
+<tr><td>Rating</td><td class="num">&minus;2.9 [&minus;3.2, &minus;2.5]</td><td class="num">&minus;8.3 [&minus;8.8, &minus;7.8]</td><td class="num">&minus;10.2 [&minus;10.6, &minus;9.7]</td><td class="num">&minus;13.6 [&minus;14.3, &minus;13.0]</td><td class="num">&minus;16.3 [&minus;17.4, &minus;15.3]</td></tr>
+<tr class="hl"><td>Quality of the moves</td><td class="num">6.0 [4.9, 7.2]</td><td class="num">3.5 [2.0, 5.0]</td><td class="num">0.9 [&minus;0.4, 2.3]</td><td class="num">&minus;1.1 [&minus;2.7, 0.5]</td><td class="num">&minus;10.8 [&minus;13.1, &minus;8.6]</td></tr>
+</tbody></table></div>
+<p><small>95% intervals in brackets, which include the error of the drift.</small></p>
+<p><strong>In every period, a player&rsquo;s own moves do not clearly get worse before 70.</strong> What changes is the rating: in the 40s it fell by 2 a year in 1995&ndash;2004, 4 in 2005&ndash;2014 and 8 in 2015&ndash;2025. As the scale moves faster, the same play costs more rating. From 70 the moves do get worse, by 7 a year in 2005&ndash;2014 and 11 in 2015&ndash;2025.</p>
+
+<h2 id="plan">12. Work done and proposed</h2>
+<p>Status on 31 December 2026. Nothing is running now.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Status</th><th>Work</th><th>What it adds</th></tr></thead>
 <tbody>
@@ -444,23 +635,27 @@ Appendix: <a href="#design">How the study was designed</a>
 <tr><td><strong>Done</strong></td><td>38,594 games at 25,000 nodes; 2,400 games at 300, 3,000 and 10,000</td><td>Correction and check of the small budget (section 9)</td></tr>
 <tr><td><strong>Done</strong></td><td>Rating drift, type of position, largest losses</td><td>Sections 8 and 10</td></tr>
 <tr><td><strong>Done</strong></td><td>Drift by age, for the study of the rating lists</td><td>What the two assumptions of that study are worth (section 8.5)</td></tr>
-<tr><td><strong>Proposed</strong></td><td>More games at 25,000 nodes</td><td>A more precise correction. It is now the main source of error in the comparison between engine and rating</td></tr>
+<tr><td><strong>Done</strong></td><td>1,804,298 games of another database, 1995&ndash;2025, at 1,000 nodes</td><td>Decline and drift with other games and earlier years (section 11)</td></tr>
+<tr><td><strong>Proposed</strong></td><td>More games at 25,000 nodes, some of them from before 2012</td><td>A more precise correction, also checked in the early years. It is now the main source of error in the comparison between engine and rating</td></tr>
+<tr><td><strong>Proposed</strong></td><td>Decline by generation with the games of 1995&ndash;2026</td><td>With 32 years, more than 1,400 players are seen both by 45 and at 65 or more. Whether that is enough to compare generations has not been studied</td></tr>
 <tr><td><strong>Proposed</strong></td><td>2,400 games at 100,000 nodes (about 3 hours)</td><td>A firmer reference than the 200 games at 1 million nodes</td></tr>
 <tr><td><strong>Proposed</strong></td><td>Drift inside tournaments held every year</td><td>Whether a changing mix of tournaments explains part of the drift</td></tr>
 </tbody></table></div>
 <p>&ldquo;Proposed&rdquo; means not yet decided.</p>
 
-<h2 id="limits">12. Limits</h2>
+<h2 id="limits">13. Limits</h2>
 <ul>
   <li><strong>Drift has a clear direction but an uncertain size.</strong> It depends on how loss is converted into Elo, and on the tournaments in the source.</li>
-  <li><strong>Cohorts.</strong> Whether recent generations decline faster cannot be answered with 14 years of games, even with all the games.</li>
+  <li><strong>Cohorts.</strong> Whether recent generations decline faster cannot be answered with 14 years of games, even with all the games. The 32 years of section 11 have not been used for this yet.</li>
   <li><strong>Ageing and change over time cannot be fully separated.</strong> The results of section 7 are relative to ages 25&ndash;39. Those of section 8.4 have no reference, but mix the two.</li>
+  <li><strong>The games of section 11 come from another database.</strong> Its mix of tournaments differs from that of TWIC and changes over the years, towards players of lower Elo. Until 2000 more than half of the players are found by name.</li>
+  <li><strong>The trend of the drift depends on the model.</strong> It changes with the level of the players, and with whether the effect of Elo on the moves may change over the years (section 11.5).</li>
   <li><strong>Who is in the data.</strong> TWIC covers tournaments and not club play, and women are only 3 to 5% of the player-games from 50 up, so sexes cannot be compared.</li>
   <li><strong>The expected-score curve</strong> comes from online games. It sets how much each error weighs, not which moves are errors.</li>
   <li><strong>The engine is not a human opponent.</strong> A move that sets practical problems can count as a loss.</li>
 </ul>
 
-<h2 id="repro">13. Reproducibility</h2>
+<h2 id="repro">14. Reproducibility</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Step</th><th>Command</th><th>Output</th></tr></thead>
 <tbody>
@@ -472,6 +667,9 @@ Appendix: <a href="#design">How the study was designed</a>
 <tr><td>Rating drift and Figure 3</td><td><code>Rscript R/mq_panel_drift.R</code>, <code>Rscript R/plot_mq_drift.R</code></td><td><code>intermediate/mq_drift.csv</code>, <code>mq_drift_years.csv</code>, <code>plots/mq_drift.png</code></td></tr>
 <tr><td>The 100 largest losses</td><td><code>python py/mq_panel_outliers.py .</code></td><td><code>intermediate/mq_outliers.csv</code></td></tr>
 <tr><td>Figure 2</td><td><code>Rscript R/plot_mq_age.R</code></td><td><code>plots/mq_age.png</code></td></tr>
+<tr><td>Other database: tags, players and sample</td><td><code>py/lumbra_headers.sh</code>, <code>Rscript R/lumbra_link.R</code>, <code>Rscript R/mq_lumbra_sample.R</code>, <code>Rscript R/mq_lumbra_sample_2015.R</code></td><td><code>sample.csv.gz</code> in <code>data/move_quality_lumbra/</code> and <code>data/move_quality_lumbra_2015/</code></td></tr>
+<tr><td>Other database: moves, engine, opening theory, loss (the files say how to call them for 2015&ndash;2025)</td><td><code>python py/mq_lumbra_games.py</code>, <code>python py/mq_panel_eval.py . 1000 --folder move_quality_lumbra</code>, <code>python py/mq_lumbra_theory.py . 1</code>, <code>Rscript R/mq_lumbra_loss.R . lumbra</code> (also <code>twic</code>)</td><td><code>loss_lumbra.csv.gz</code>, <code>loss_lumbra15.csv.gz</code>, <code>loss_twic.csv.gz</code></td></tr>
+<tr><td>Section 11 and Figure 4</td><td><code>Rscript R/mq_lumbra_review_2015.R . PART B</code> for each part, <code>Rscript R/plot_mq_early.R</code></td><td><code>intermediate/mq_2015_*.csv</code>, <code>plots/mq_early.png</code>. Rules fixed beforehand: <code>intermediate/mq_lumbra_2015_rules.md</code></td></tr>
 <tr><td>Budgets from 300 to 25,000 nodes</td><td><code>python py/mq_panel_eval.py . 300 --first 2400</code> (also 3000 and 10000), <code>R/mq_panel_loss.R</code> for each, then <code>Rscript R/mq_panel_nodes.R</code></td><td><code>intermediate/mq_nodes.csv</code></td></tr>
 </tbody></table></div>
 <p>The code is at <a href="https://github.com/kikeacosta/chess_apc">github.com/kikeacosta/chess_apc</a>. It uses Stockfish 19, python-chess and R.</p>
@@ -483,6 +681,7 @@ Appendix: <a href="#design">How the study was designed</a>
   <li>FIDE (2024). <a href="https://www.fide.com/new-fide-rating-and-title-regulations-come-into-effect/">New FIDE rating and title regulations come into effect</a>.</li>
   <li>Guid, M., &amp; Bratko, I. (2006). Computer analysis of world chess champions. <em>ICGA Journal</em>, 29(2), 65&ndash;73. <a href="https://doi.org/10.3233/ICG-2006-29203">doi:10.3233/ICG-2006-29203</a></li>
   <li>Lichess (n.d.). <a href="https://lichess.org/page/accuracy">Lichess accuracy metric</a>. Source of the expected-score curve.</li>
+  <li>Lumbra&rsquo;s Gigabase (n.d.). <a href="https://lumbrasgigabase.com/en/download-area-en/">lumbrasgigabase.com</a>. Source of the games of section 11. Licence CC BY-NC 4.0.</li>
   <li>Regan, K. W., &amp; Haworth, G. M. (2011). <a href="https://ojs.aaai.org/index.php/AAAI/article/view/7951">Intrinsic chess ratings</a>. <em>Proceedings of the 25th AAAI Conference on Artificial Intelligence</em>, 834&ndash;839.</li>
   <li>Roring, R. W., &amp; Charness, N. (2007). A multilevel model analysis of expertise in chess across the life span. <em>Psychology and Aging</em>, 22(2), 291&ndash;299. <a href="https://doi.org/10.1037/0882-7974.22.2.291">doi:10.1037/0882-7974.22.2.291</a></li>
   <li>Stockfish developers (2026). <a href="https://stockfishchess.org/blog/2026/stockfish-19/">Stockfish 19</a>.</li>

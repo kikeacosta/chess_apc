@@ -10,7 +10,7 @@
 <main>
 
 <h1>S1. Data and players: who is on the rating lists</h1>
-<div class="byline">Supplement 1 &middot; FIDE standard ratings, 1967&ndash;2026 &middot; draft of 26 December 2026</div>
+<div class="byline">Supplement 1 &middot; FIDE standard ratings, 1967&ndash;2026 &middot; draft of 31 December 2026</div>
 <div class="docs"><a href="index.html">Start</a><a href="main_document.html">Main document</a><strong>S1 Data and players</strong><a href="S2_decline_after_40.html">S2 Decline after 40</a><a href="S3_rapid_and_blitz.html">S3 Rapid and blitz</a><a href="S4_move_quality.html">S4 Move quality</a><a href="S5_whole_career.html">S5 Whole career</a><a href="S6_simulated_worlds.html">S6 Simulated worlds</a></div>
 
 <div class="note" id="guide">
@@ -336,6 +336,8 @@ These are the age, period and cohort patterns the APC models decompose.</figcapt
 <td>Population by country, single year of age (0&ndash;100+) and sex. Compacted by <code>R/prep_wpp.R</code> to <code>data/wpp_pop.parquet</code>.</td><td>Exposure for the rate and top-rank APC models</td></tr>
 <tr><td><strong>The Week in Chess</strong> (TWIC) <code>twicNNNNg.zip</code></td><td>Jun 2012 &ndash; 2026 (issues 920 on)</td><td class="num">756 issues</td><td class="num">3,651,593 games</td>
 <td>Weekly PGN files of master-level games, with both players' FIDE IDs, Elo at the event, result and event name. Built by <code>R/build_twic.R</code>.</td><td>Game-level analysis of results against rating (<a href="S5_whole_career.html#games">S5, section 11</a>) and quality of the moves (<a href="S4_move_quality.html">S4</a>)</td></tr>
+<tr><td><strong>Lumbra&rsquo;s Gigabase</strong>, over-the-board files (lumbrasgigabase.com; licence CC BY-NC 4.0)</td><td>1990 &ndash; 2025 (1995 on is used)</td><td class="num">7 files</td><td class="num">11,939,874 games</td>
+<td>Games gathered from many sources. The FIDE ID is often missing, above all until 2000; those players are found by exact name and rating. Some correspondence and online games are mixed in and are taken out. Built by <code>R/lumbra_link.R</code>, <code>R/mq_lumbra_sample.R</code> and <code>R/mq_lumbra_sample_2015.R</code>.</td><td>Quality of the moves with other games and before TWIC starts (<a href="S4_move_quality.html#earlier">S4, section 11</a>)</td></tr>
 <tr><td>World Bank <code>SP.POP.TOTL</code></td><td>Latest year</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
 <td>Country population, via the <code>WDI</code> package.</td><td>Players per 100,000 inhabitants (world maps only)</td></tr>
 <tr><td>Catalan Federation (escacs.cat)</td><td>2004 &ndash; 2026</td><td class="num">2&ndash;3/yr, monthly from Sep 2015</td><td class="num">&mdash;</td>
@@ -417,6 +419,7 @@ These are the age, period and cohort patterns the APC models decompose.</figcapt
 <tr><td><a href="main_document.html">Main document</a> and <a href="S2_decline_after_40.html">S2</a>: decline after 40</td><td>Annual changes of players active in two consecutive January lists, ages 40&ndash;89, 2005&ndash;2026</td><td class="num">873,034 changes, 142,830 players</td><td>Ages 40+ keep out fast-rising juniors; 2005+ for the same reason as the within-player model</td></tr>
 <tr><td><a href="S3_rapid_and_blitz.html">S3</a>: rapid and blitz</td><td>Annual changes of players active in standard and in the faster system in two consecutive January lists, ages 40&ndash;85, 2013&ndash;2026</td><td class="num">Rapid: 97,144 pairs, 35,998 players; blitz: 54,410 and 21,745</td><td>The same people in both systems, so that who plays does not enter the comparison</td></tr>
 <tr><td><a href="S4_move_quality.html">S4</a>: quality of the moves</td><td>Classical over-the-board TWIC games, 2012&ndash;2026, players aged 25&ndash;90, at least 10 scored moves on each side</td><td class="num">1,219,340 games, 53,624 players</td><td>Enough moves to judge each player; 25&ndash;39 serves as the reference</td></tr>
+<tr><td>S4, section 11: games from another database</td><td>Games of Lumbra&rsquo;s Gigabase, 1995&ndash;2025, that are not in TWIC, with the same requirements; until 2014, up to 50,000 a year at random</td><td class="num">1,717,143 games, 113,539 players</td><td>To repeat the study with other games, and to measure the drift since 1995</td></tr>
 </tbody></table></div>
 <p>From 2025, ratings below 2000 are converted back to the pre-reform scale in the analyses that use low ratings (within-player and decline after 40): R = (R&prime; &minus; 800)/0.6.</p>
 
@@ -446,7 +449,7 @@ These are the age, period and cohort patterns the APC models decompose.</figcapt
 <!-- ============================================================ -->
 <h2 id="challenges">10. Problems in the data</h2>
 <p>Sixty years of rating lists were never designed to form a panel. The table lists each problem, its effect on an age&ndash;period&ndash;cohort analysis, and the step in the code that handles it.</p>
-<p>The two problems with the largest effect on the estimates are the changing rating floor (C6) and the fact that Elo is not a fixed scale (C10). The 2200+ restriction answers C6. Reporting only the identified quantities answers C10; for 2012&ndash;2026 the moves themselves now measure it (<a href="S4_move_quality.html#drift">S4, section 8</a>).</p>
+<p>The two problems with the largest effect on the estimates are the changing rating floor (C6) and the fact that Elo is not a fixed scale (C10). The 2200+ restriction answers C6. Reporting only the identified quantities answers C10; for 1995&ndash;2026 the moves themselves now measure it (S4, sections <a href="S4_move_quality.html#drift">8</a> and <a href="S4_move_quality.html#earlier">11</a>).</p>
 
 <details><summary>The fourteen problems, C1 to C14, and how each is handled</summary>
 <div class="table-wrap"><table>
@@ -501,7 +504,7 @@ These are the age, period and cohort patterns the APC models decompose.</figcapt
 <h2 id="limitations">11. General limits</h2>
 <p>These limits apply to every analysis. Each supplement adds its own.</p>
 <ul>
-  <li><strong>Elo is relative.</strong> Ratings are measured against the pool of rated players, whose level can drift (C10). No analysis of the ratings alone can tell real change in strength over time from a shift in the rating scale. The moves scored by an engine give an outside measure for 2012&ndash;2026: the same Elo now stands for better play (<a href="S4_move_quality.html#drift">S4, section 8</a>).</li>
+  <li><strong>Elo is relative.</strong> Ratings are measured against the pool of rated players, whose level can drift (C10). No analysis of the ratings alone can tell real change in strength over time from a shift in the rating scale. The moves scored by an engine give an outside measure for 1995&ndash;2026: the same Elo now stands for better play (S4, sections <a href="S4_move_quality.html#drift">8</a> and <a href="S4_move_quality.html#earlier">11</a>).</li>
   <li><strong>Only rated, active players are observed.</strong> People who never played rated chess, or who stopped, are not seen. Statements about "players" mean FIDE-rated active players.</li>
   <li><strong>Unhandled linkage errors</strong> (C4), and possible residual ID splicing, add noise to careers.</li>
   <li><strong>Annual resolution.</strong> One list per year discards change within the year. The lists between Januaries are read for the number of games and the K-factor (section 7.1), used in the checks of <a href="S2_decline_after_40.html#practice">S2, section 10.6</a>, and to fill federations left out of a January list (C14).</li>
