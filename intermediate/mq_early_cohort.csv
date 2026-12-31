@@ -1,0 +1,29 @@
+controls,trend,cohort70,se,low,high
+none,Main,-3.5273,0.8227,-5.1397,-1.9149
+none,"One source term, the same at every Elo",-1.6252,0.7879,-3.1695,-0.0809
+none,Source term by Elo and age,-3.5578,0.8216,-5.1682,-1.9475
+none,Without probable transcription errors,-3.5442,0.8247,-5.1606,-1.9278
+none,"Earlier games to 2014, TWIC from 2012, only games by FIDE ID",-3.3939,0.6201,-4.6093,-2.1784
+none,Both players 2200 or more,-4.2368,1.1087,-6.4099,-2.0637
+none,Elo under 2200,-3.9117,0.8562,-5.5899,-2.2335
+none,Elo 2200 or more,-2.6874,0.8381,-4.3301,-1.0448
+none,Both players aged 25-39,-1.8673,1.0356,-3.8971,0.1624
+none,Moves 31-100 only,-3.5687,0.9043,-5.341,-1.7963
+none,Share of serious errors,-4.4066,0.9824,-6.332,-2.4811
+none,70+ 2005-2026,-5.2692,2.0041,-9.1973,-1.3411
+none,70+ 2005-2026 without 2020 and 2021,-5.2112,2.0579,-9.2446,-1.1778
+none,Everyone 2005-2026 without 2020 and 2021,-3.7724,0.7586,-5.2593,-2.2855
+rating and entry,Main,-3.6475,0.8428,-5.2994,-1.9956
+rating and entry,"One source term, the same at every Elo",-1.7453,0.8089,-3.3308,-0.1598
+rating and entry,Source term by Elo and age,-3.678,0.8418,-5.3279,-2.0281
+rating and entry,Without probable transcription errors,-3.6644,0.8448,-5.3202,-2.0086
+rating and entry,"Earlier games to 2014, TWIC from 2012, only games by FIDE ID",-3.514,0.6466,-4.7814,-2.2466
+rating and entry,Both players 2200 or more,-4.3569,1.1238,-6.5595,-2.1543
+rating and entry,Elo under 2200,-4.0318,0.8756,-5.748,-2.3156
+rating and entry,Elo 2200 or more,-2.8076,0.8579,-4.489,-1.1261
+rating and entry,Both players aged 25-39,-1.9875,1.0517,-4.0488,0.0738
+rating and entry,Moves 31-100 only,-3.6888,0.9226,-5.4972,-1.8804
+rating and entry,Share of serious errors,-4.5267,0.9993,-6.4854,-2.568
+rating and entry,70+ 2005-2026,-5.3894,2.0125,-9.3339,-1.4448
+rating and entry,70+ 2005-2026 without 2020 and 2021,-5.3314,2.066,-9.3807,-1.282
+rating and entry,Everyone 2005-2026 without 2020 and 2021,-3.8925,0.7804,-5.4222,-2.3628

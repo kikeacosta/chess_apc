@@ -102,7 +102,8 @@ if __name__ == "__main__":
     ap.add_argument("root", type=Path); ap.add_argument("nodes", type=int, nargs="?", default=1000)
     ap.add_argument("--workers", type=int, default=6); ap.add_argument("--first", type=int, default=10**9)
     ap.add_argument("--max-hours", type=float, default=1e6)
-    a = ap.parse_args(); d = a.root / "data/move_quality_panel"
+    ap.add_argument("--folder", default="move_quality_panel")   # move_quality_lumbra for the games before TWIC
+    a = ap.parse_args(); d = a.root / "data" / a.folder
     out = d / f"evals_{a.nodes}_back"; out.mkdir(exist_ok=True); (out / "STOP").unlink(missing_ok=True)
     src = [f for f in sorted((d / "moves").glob("batch_*.csv.gz")) if (int(f.name[6:11]) - 1) * SIZE < a.first]
     todo = [f for f in src if not (out / f.name).exists()]

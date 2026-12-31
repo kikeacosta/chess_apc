@@ -1,0 +1,57 @@
+model,year,gap,se
+"equal Elo, opponent, age, colour",2012,20.7788,4.751
+"equal Elo, opponent, age, colour",2013,19.054,4.5884
+"equal Elo, opponent, age, colour",2014,16.2657,4.6142
+"equal Elo, opponent, age, colour",2015,15.3221,3.8226
+"equal Elo, opponent, age, colour",2016,19.1489,3.7513
+"equal Elo, opponent, age, colour",2017,14.6478,3.7752
+"equal Elo, opponent, age, colour",2018,5.4969,3.7638
+"equal Elo, opponent, age, colour",2019,1.8982,4.0253
+"equal Elo, opponent, age, colour",2020,-5.994,7.0514
+"equal Elo, opponent, age, colour",2021,9.277,7.0451
+"equal Elo, opponent, age, colour",2022,3.0469,5.1591
+"equal Elo, opponent, age, colour",2023,1.6828,4.9107
+"equal Elo, opponent, age, colour",2024,-19.47,4.3664
+"equal Elo, opponent, age, colour",2025,-12.7122,4.5468
+also a gap by Elo,2012,16.2635,4.7753
+also a gap by Elo,2013,11.9453,4.6329
+also a gap by Elo,2014,8.4058,4.6687
+also a gap by Elo,2015,6.8896,3.9037
+also a gap by Elo,2016,10.1266,3.8204
+also a gap by Elo,2017,4.7136,3.8879
+also a gap by Elo,2018,-4.7311,3.8943
+also a gap by Elo,2019,-8.5768,4.1711
+also a gap by Elo,2020,-15.9431,7.1359
+also a gap by Elo,2021,-0.9538,7.1886
+also a gap by Elo,2022,-8.1227,5.3483
+also a gap by Elo,2023,-10.8723,5.0897
+also a gap by Elo,2024,-32.2976,4.5272
+also a gap by Elo,2025,-24.8908,4.6738
+without 2020 and 2021,2012,20.7788,4.751
+without 2020 and 2021,2013,19.054,4.5884
+without 2020 and 2021,2014,16.2657,4.6142
+without 2020 and 2021,2015,15.3221,3.8226
+without 2020 and 2021,2016,19.1489,3.7513
+without 2020 and 2021,2017,14.6478,3.7752
+without 2020 and 2021,2018,5.4969,3.7638
+without 2020 and 2021,2019,1.8982,4.0253
+without 2020 and 2021,2020,-5.994,7.0514
+without 2020 and 2021,2021,9.277,7.0451
+without 2020 and 2021,2022,3.0469,5.1591
+without 2020 and 2021,2023,1.6828,4.9107
+without 2020 and 2021,2024,-19.47,4.3664
+without 2020 and 2021,2025,-12.7122,4.5468
+same player with himself,2012,-4.9071,4.9135
+same player with himself,2013,-14.3957,4.7761
+same player with himself,2014,-26.1412,4.8007
+same player with himself,2015,-17.9782,3.8602
+same player with himself,2016,-18.5992,3.7608
+same player with himself,2017,-15.5021,3.7552
+same player with himself,2018,-12.9742,3.7441
+same player with himself,2019,-12.0983,3.9173
+same player with himself,2020,-7.5758,6.999
+same player with himself,2021,-0.9939,6.5607
+same player with himself,2022,3.9168,4.8009
+same player with himself,2023,-1.417,4.8338
+same player with himself,2024,-2.5307,4.3293
+same player with himself,2025,-1.7649,4.5193

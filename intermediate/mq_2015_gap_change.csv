@@ -1,0 +1,5 @@
+model,mean_gap,change_per_decade,se_sample,se_years,p,n
+"equal Elo, opponent, age, colour",6.3174,-26.1803,3.5027,4.1314,0,3083497
+also a gap by Elo,-3.4317,-31.2414,3.554,4.1167,0,3083497
+without 2020 and 2021,6.3174,-26.7113,3.4467,3.7409,0,3083497
+same player with himself,-9.4972,14.5017,3.3304,4.2057,0.0048,2501401

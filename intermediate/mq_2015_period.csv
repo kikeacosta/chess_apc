@@ -1,0 +1,30 @@
+check,years,per_decade,se
+"Both, version B",1995-2004,33.9127,5.4897
+"Both, version B",2005-2014,71.5853,8.6343
+"Both, version B",2015-2026,132.6142,8.5089
+"Both, version B",2005-2026,110.5224,4.4303
+"Both, version B",1995-2026,79.8687,4.5357
+All,1995-2004,34.1955,5.5189
+All,2005-2014,71.804,8.7212
+All,2015-2025,132.7633,10.2823
+Both players 2200 or more,1995-2004,30.714,5.3015
+Both players 2200 or more,2005-2014,90.7029,13.0507
+Both players 2200 or more,2015-2025,62.7325,10.2608
+Players already in the games by 2000,1995-2004,42.934,5.6085
+Players already in the games by 2000,2005-2014,77.5316,9.0955
+Players already in the games by 2000,2015-2025,96.6736,12.2026
+Moves 31-100 only,1995-2004,27.8352,9.1924
+Moves 31-100 only,2005-2014,79.6768,9.3489
+Moves 31-100 only,2015-2025,141.2942,7.8251
+Without probable transcription errors,1995-2004,21.098,5.9445
+Without probable transcription errors,2005-2014,70.2782,8.5282
+Without probable transcription errors,2015-2025,133.9686,10.2237
+Without games where one side loses 5 points or more,1995-2004,19.2949,6.174
+Without games where one side loses 5 points or more,2005-2014,72.4187,9.1044
+Without games where one side loses 5 points or more,2015-2025,120.9175,8.3761
+Players found by FIDE ID,1995-2004,7.1154,10.0432
+Players found by FIDE ID,2005-2014,69.8913,8.6578
+Players found by FIDE ID,2015-2025,135.4978,10.2494
+Players found by name,1995-2004,45.7506,8.1541
+Players found by name,2005-2014,83.9095,12.3696
+Players found by name,2015-2025,134.9108,14.059

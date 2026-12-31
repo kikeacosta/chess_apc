@@ -1,0 +1,12 @@
+check,change,se,per_decade,se_drift
+Main,-1.5296,0.8121,95.8286,2.4389
+"One source term, the same at every Elo",-3.4317,0.7769,95.9292,3.0492
+Source term by Elo and age,-1.499,0.8111,95.6293,2.4286
+Without probable transcription errors,-1.5126,0.8142,94.1535,2.4399
+"Earlier games to 2014, TWIC from 2012, only games by FIDE ID",-1.663,0.6061,97.3447,2.6505
+Both players 2200 or more,-0.8201,1.1009,86.8913,3.5382
+Elo under 2200,-1.1452,0.8461,125.0378,3.03
+Elo 2200 or more,-2.3695,0.8277,72.8223,3.0614
+Both players aged 25-39,-3.1895,1.0272,72.319,5.1556
+Moves 31-100 only,-1.4882,0.8947,87.095,4.3937
+Share of serious errors,-0.6503,0.9736,91.4905,2.7153
