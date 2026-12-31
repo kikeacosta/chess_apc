@@ -1,24 +1,25 @@
 # Elo ratings that stand for the same quality of play in different years, 1995-2026.
 #
-# Usage: Rscript R/mq_elo_equivalence.R ROOT PART     PART = main | checks (they can run at the same time)
-# Reads  data/move_quality_lumbra/review.parquet   one row per player and game, 1995-2026, two databases
-#        (made by R/mq_lumbra_review.R ROOT prep; ratings under 2000 since March 2024 are on the scale before FIDE's reform)
+# Usage: Rscript R/mq_elo_equivalence.R ROOT PART     PART = main | checks1 | checks2 | checks3 (two at a time in 16 GB), then join
+# Reads  data/move_quality_lumbra_2015/review.parquet   one row per player and game, 1995-2026, two databases, without
+#        correspondence and online games (made by R/mq_lumbra_review_2015.R ROOT prep; ratings under 2000 since March 2024 are on the scale before FIDE's reform)
 # Writes intermediate/mq_elo_equivalence.csv        for each rating of 1995 and each year, the rating with the same loss per move
 #        intermediate/mq_elo_equivalence_checks.csv the same for 2020 and the last year, with other samples and models
 #        intermediate/mq_elo_equivalence_raw.csv    mean loss by Elo and period, no model, games between similar ratings
 #
 # Loss per move = curve in own Elo + curve in opponent's Elo + year + (both curves may change smoothly with time)
-#                 + database (also depending on both Elos) + age bands + colour.
+#                 + database (a gap free in every year 2012-2025, also depending on both Elos) + age bands + colour.
+# 2026, only in TWIC, takes the gap of 2025, as in the main model of docs/S4_move_quality.html, section 11.5.
 # Two players rated E in 1995 are matched with two players rated E' in year t when the model gives the same loss. Unlike
 # R/mq_panel_drift.R, the drift may differ by level, and no single "loss per Elo point" is needed.
 # `elo` uses a smooth curve over the years, `elo_year` the effect of each single year. Intervals: 1000 draws from the
 # estimates, with errors clustered by player and by game, plus the scatter of the single years around the curve.
 suppressPackageStartupMessages({ library(data.table); library(arrow); library(splines) }); setDTthreads(4)
 a <- commandArgs(trailingOnly = TRUE); root <- if (length(a) >= 1) a[1] else "."; todo <- if (length(a) >= 2) a[2] else "main"
-d <- as.data.table(read_parquet(file.path(root, "data/move_quality_lumbra/review.parquet"),
+if (todo != "join") d <- as.data.table(read_parquet(file.path(root, "data/move_quality_lumbra_2015/review.parquet"),
                                 col_select = c("year", "white", "elo", "age", "opp_elo", "opp_age", "loss", "run", "tw", "g", "p")))
-for (v in c("white", "loss")) set(d, j = v, value = as.numeric(d[[v]]))
-cat(nrow(d), "player-games,", uniqueN(d$g), "games,", uniqueN(d$p), "players\n")
+if (todo != "join") for (v in c("white", "loss")) set(d, j = v, value = as.numeric(d[[v]]))
+if (todo != "join") cat(nrow(d), "player-games,", uniqueN(d$g), "games,", uniqueN(d$p), "players\n")
 
 # ---- least squares with one effect per year, in pieces of whole games; covariance clustered by player and by game.
 # The year columns are never built: their products are sums by year. The result is that of ordinary least squares.
@@ -55,15 +56,17 @@ cross <- function(A, B) do.call(cbind, lapply(seq_len(ncol(A)), function(j) A[, 
 
 at <- function(f, x) { u <- unique(x); f(u)[match(x, u), , drop = FALSE] }              # curves evaluated once per different rating
 
-equivalence <- function(d, levels, draws = 1000) {
+equivalence <- function(d, levels, draws = 1000, free = TRUE) {      # free: the gap between databases may change every year
   yr <- sort(unique(d$year)); y0 <- yr[1]; two <- uniqueN(d$tw) > 1
   kn <- c(2005, 2015); kn <- kn[kn > y0 + 3 & kn < max(yr) - 3]; if (!length(kn)) kn <- median(yr)
   Tm <- { f <- function(t) unclass(ns(t, knots = kn, Boundary.knots = range(yr)))[, , drop = FALSE]; function(t) sweep(f(t), 2, f(y0)) }
+  shared <- if (two) intersect(unique(d$year[d$tw == 1]), unique(d$year[d$tw == 0])); shared <- if (free) sort(shared)   # years with both databases
+  gap <- function(x) if (is.null(shared)) x$tw else x$tw * outer(pmin(x$year, max(shared)), shared, `==`)
   tab <- Tm(yr); band <- c(TRUE, max(d$age) > c(40, 50, 60, 70))                       # age bands with players in them
   # columns that depend on the two ratings and the year: evaluated on the data, and on two equal ratings
   part <- function(e, o, year) { a <- at(L2, e); b <- at(L2, o); cbind(at(L, e), at(L, o), cross(tab[match(year, yr), , drop = FALSE], cbind(a, b))) }
   X <- function(x) cbind(part(x$elo, x$opp_elo, x$year), x$white - 0.5, sweep(ages(x$age), 2, ages(35))[, band, drop = FALSE],
-                         if (two) x$tw * cbind(1, at(L2, x$elo), at(L2, x$opp_elo)))
+                         if (two) cbind(gap(x), x$tw * cbind(at(L2, x$elo), at(L2, x$opp_elo))))
   f <- ols(d, X, yr, draws > 0); ny <- length(yr); iy <- 1:ny; ip <- ny + seq_len(ncol(part(2200, 2200, y0)))
   # year effects -> smooth curve, and scatter around it
   S <- cbind(1, tab); H <- S %*% solve(crossprod(S), t(S))
@@ -88,7 +91,7 @@ if (todo == "main") {
 # ---- no model: mean loss by level and period, ratings at most 100 apart
 w <- d[abs(elo - opp_elo) <= 100, .(loss = round(mean(loss), 3), player_games = .N),
        keyby = .(period = cut(year, c(1994, 1999, 2004, 2009, 2014, 2019, 2026), labels = c("1995-1999", "2000-2004", "2005-2009", "2010-2014", "2015-2019", "2020-2026")),
-                 source = fifelse(tw == 1, "TWIC", "earlier"), elo = floor((elo + opp_elo) / 200) * 100)][elo %between% c(1600, 2700)]
+                 source = fifelse(tw == 1, "TWIC", "Lumbra"), elo = floor((elo + opp_elo) / 200) * 100)][elo %between% c(1600, 2700)]
 fwrite(w, "intermediate/mq_elo_equivalence_raw.csv"); print(dcast(w, elo ~ period + source, value.var = "loss"))
 # ---- the model
 lev <- seq(2000, 2600, 100)
@@ -101,15 +104,15 @@ print(r[year %in% c(2020, 2026), .(elo_start, year, elo = round(elo), low = roun
 }
 
 # ---- checks: estimates only
-if (todo == "checks") {
-ck <- function(m, x) { z <- equivalence(x, seq(2000, 2600, 200), 0); z <- z[year %in% c(2020, max(year))]; cat(m, "|", z[, paste(elo_start, year, round(elo))], sep = "  ", "\n"); z[, .(check = m, elo_start, start, year, elo)] }
-k <- rbind(ck("Main", d),
-           ck("Ratings at most 200 apart", d[abs(elo - opp_elo) <= 200]),
-           ck("Both players rated 2000 or more", d[elo >= 2000 & opp_elo >= 2000]),
-           ck("Both players aged 25 to 39", d[age < 40 & opp_age >= 25 & opp_age < 40]),
-           ck("Without probable transcription errors", d[run < 6]),
-           ck("Without 2020 and 2021", d[!year %in% 2020:2021]),
-           ck("Only the earlier games, 1995-2014", d[tw == 0]),
-           ck("Only TWIC, 2012-2026", d[tw == 1]))
-fwrite(k[, elo := round(elo, 1)], "intermediate/mq_elo_equivalence_checks.csv")
-}
+ck <- function(m, x, ...) { z <- equivalence(x, seq(2000, 2600, 200), 0, ...); z <- z[year %in% c(2020, max(year))]; cat(m, "|", z[, paste(elo_start, year, round(elo))], sep = "  ", "\n"); z[, .(check = m, elo_start, start, year, elo)] }
+part_file <- function(i) file.path(root, "data/move_quality_lumbra_2015/results", paste0("elo_equivalence_", i, ".csv"))
+if (todo == "checks1") fwrite(rbind(ck("Main", d),
+                                    ck("One gap between the databases for all the years", d, free = FALSE),
+                                    ck("Ratings at most 200 apart", d[abs(elo - opp_elo) <= 200])), part_file(1))
+if (todo == "checks2") fwrite(rbind(ck("Both players rated 2000 or more", d[elo >= 2000 & opp_elo >= 2000]),
+                                    ck("Both players aged 25 to 39", d[age < 40 & opp_age >= 25 & opp_age < 40]),
+                                    ck("Without probable transcription errors", d[run < 6])), part_file(2))
+if (todo == "checks3") fwrite(rbind(ck("Without 2020 and 2021", d[!year %in% 2020:2021]),
+                                    ck("Only Lumbra, 1995-2025", d[tw == 0]),
+                                    ck("Only TWIC, 2012-2026", d[tw == 1])), part_file(3))
+if (todo == "join") fwrite(rbindlist(lapply(1:3, function(i) fread(part_file(i))))[, elo := round(elo, 1)], "intermediate/mq_elo_equivalence_checks.csv")
