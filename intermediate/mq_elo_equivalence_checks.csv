@@ -1,0 +1,69 @@
+check,elo_start,start,year,elo
+Main,2000,1995,2020,1746.9
+Main,2000,1995,2026,1628.4
+Main,2200,1995,2020,2024.7
+Main,2200,1995,2026,1939.1
+Main,2400,1995,2020,2256.8
+Main,2400,1995,2026,2200.9
+Main,2600,1995,2020,2444.4
+Main,2600,1995,2026,2401.9
+One gap between the databases for all the years,2000,1995,2020,1746.9
+One gap between the databases for all the years,2000,1995,2026,1625.8
+One gap between the databases for all the years,2200,1995,2020,2022.6
+One gap between the databases for all the years,2200,1995,2026,1931.5
+One gap between the databases for all the years,2400,1995,2020,2253.9
+One gap between the databases for all the years,2400,1995,2026,2190.3
+One gap between the databases for all the years,2600,1995,2020,2442.2
+One gap between the databases for all the years,2600,1995,2026,2391.1
+Ratings at most 200 apart,2000,1995,2020,1742.5
+Ratings at most 200 apart,2000,1995,2026,1626
+Ratings at most 200 apart,2200,1995,2020,2022.5
+Ratings at most 200 apart,2200,1995,2026,1939.6
+Ratings at most 200 apart,2400,1995,2020,2255.7
+Ratings at most 200 apart,2400,1995,2026,2205.6
+Ratings at most 200 apart,2600,1995,2020,2442.1
+Ratings at most 200 apart,2600,1995,2026,2408.5
+Both players rated 2000 or more,2000,1995,2020,1794.6
+Both players rated 2000 or more,2000,1995,2026,1756
+Both players rated 2000 or more,2200,1995,2020,2025.7
+Both players rated 2000 or more,2200,1995,2026,1974.6
+Both players rated 2000 or more,2400,1995,2020,2265.4
+Both players rated 2000 or more,2400,1995,2026,2212.3
+Both players rated 2000 or more,2600,1995,2020,2443
+Both players rated 2000 or more,2600,1995,2026,2404.5
+Both players aged 25 to 39,2000,1995,2020,1765.4
+Both players aged 25 to 39,2000,1995,2026,1641.1
+Both players aged 25 to 39,2200,1995,2020,2056.9
+Both players aged 25 to 39,2200,1995,2026,1967
+Both players aged 25 to 39,2400,1995,2020,2271.9
+Both players aged 25 to 39,2400,1995,2026,2213.4
+Both players aged 25 to 39,2600,1995,2020,2432.9
+Both players aged 25 to 39,2600,1995,2026,2386.9
+Without probable transcription errors,2000,1995,2020,1749.7
+Without probable transcription errors,2000,1995,2026,1629.4
+Without probable transcription errors,2200,1995,2020,2033.2
+Without probable transcription errors,2200,1995,2026,1948.4
+Without probable transcription errors,2400,1995,2020,2268.2
+Without probable transcription errors,2400,1995,2026,2213.5
+Without probable transcription errors,2600,1995,2020,2460.2
+Without probable transcription errors,2600,1995,2026,2417.9
+Without 2020 and 2021,2000,1995,2026,1628.1
+Without 2020 and 2021,2200,1995,2026,1936.7
+Without 2020 and 2021,2400,1995,2026,2200.3
+Without 2020 and 2021,2600,1995,2026,2400.9
+"Only Lumbra, 1995-2025",2000,1995,2020,1741.9
+"Only Lumbra, 1995-2025",2000,1995,2025,1642
+"Only Lumbra, 1995-2025",2200,1995,2020,2024
+"Only Lumbra, 1995-2025",2200,1995,2025,1953.9
+"Only Lumbra, 1995-2025",2400,1995,2020,2257.7
+"Only Lumbra, 1995-2025",2400,1995,2025,2212.5
+"Only Lumbra, 1995-2025",2600,1995,2020,2438.4
+"Only Lumbra, 1995-2025",2600,1995,2025,2399.2
+"Only TWIC, 2012-2026",2000,2012,2020,1881.4
+"Only TWIC, 2012-2026",2000,2012,2026,1777.3
+"Only TWIC, 2012-2026",2200,2012,2020,2124.7
+"Only TWIC, 2012-2026",2200,2012,2026,2037.5
+"Only TWIC, 2012-2026",2400,2012,2020,2346.7
+"Only TWIC, 2012-2026",2400,2012,2026,2281.3
+"Only TWIC, 2012-2026",2600,2012,2020,2547.4
+"Only TWIC, 2012-2026",2600,2012,2026,2489.3
