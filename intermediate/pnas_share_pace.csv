@@ -1,0 +1,45 @@
+sample,version,quantity,estimate,se,low,high,elo_per_year
+all players,1 their equation,slope 35-45,-0.074,0.075,-0.221,0.072,-0.39
+all players,1 their equation,slope 45-65,-0.358,0.057,-0.47,-0.246,-1.89
+all players,1 their equation,slope 65+,-0.813,0.135,-1.078,-0.548,-4.29
+all players,1 their equation,bend at 45,-0.283,0.1,-0.479,-0.088,-1.5
+all players,1 their equation,bend at 65,-0.455,0.152,-0.753,-0.157,-2.4
+all players,"2 + opponent, listed Elo",slope 35-45,-0.884,0.072,-1.026,-0.743,-4.67
+all players,"2 + opponent, listed Elo",slope 45-65,-1.494,0.055,-1.602,-1.387,-7.89
+all players,"2 + opponent, listed Elo",slope 65+,-2.353,0.134,-2.616,-2.091,-12.43
+all players,"2 + opponent, listed Elo",bend at 45,-0.61,0.096,-0.798,-0.422,-3.22
+all players,"2 + opponent, listed Elo",bend at 65,-0.859,0.149,-1.151,-0.567,-4.54
+all players,"3 + opponent, drift",slope 35-45,0.381,0.072,0.24,0.523,2.01
+all players,"3 + opponent, drift",slope 45-65,-0.229,0.055,-0.336,-0.121,-1.21
+all players,"3 + opponent, drift",slope 65+,-1.088,0.134,-1.35,-0.826,-5.74
+all players,"3 + opponent, drift",bend at 45,-0.61,0.096,-0.798,-0.422,-3.22
+all players,"3 + opponent, drift",bend at 65,-0.859,0.149,-1.151,-0.567,-4.54
+all players,"4 + opponent, low drift",slope 35-45,-0.136,0.072,-0.278,0.005,-0.72
+all players,"4 + opponent, low drift",slope 45-65,-0.746,0.055,-0.854,-0.639,-3.94
+all players,"4 + opponent, low drift",slope 65+,-1.605,0.134,-1.867,-1.343,-8.48
+all players,"4 + opponent, low drift",bend at 45,-0.61,0.096,-0.798,-0.422,-3.22
+all players,"4 + opponent, low drift",bend at 65,-0.859,0.149,-1.151,-0.567,-4.54
+all players,"8 as 3, one effect per year",bend at 45,-0.607,0.096,-0.795,-0.419,-3.21
+all players,"8 as 3, one effect per year",bend at 65,-0.86,0.149,-1.153,-0.568,-4.54
+reached 2500,1 their equation,slope 35-45,-0.374,0.128,-0.626,-0.123,-2.11
+reached 2500,1 their equation,slope 45-65,-0.193,0.129,-0.446,0.06,-1.09
+reached 2500,1 their equation,slope 65+,-1.148,0.558,-2.241,-0.054,-6.48
+reached 2500,1 their equation,bend at 45,0.182,0.191,-0.193,0.556,1.02
+reached 2500,1 their equation,bend at 65,-0.955,0.579,-2.089,0.179,-5.39
+reached 2500,"2 + opponent, listed Elo",slope 35-45,-1.185,0.123,-1.426,-0.944,-6.69
+reached 2500,"2 + opponent, listed Elo",slope 45-65,-1.247,0.121,-1.485,-1.01,-7.04
+reached 2500,"2 + opponent, listed Elo",slope 65+,-2.744,0.562,-3.845,-1.643,-15.48
+reached 2500,"2 + opponent, listed Elo",bend at 45,-0.062,0.18,-0.416,0.292,-0.35
+reached 2500,"2 + opponent, listed Elo",bend at 65,-1.497,0.58,-2.634,-0.36,-8.45
+reached 2500,"3 + opponent, drift",slope 35-45,0.147,0.123,-0.093,0.388,0.83
+reached 2500,"3 + opponent, drift",slope 45-65,0.085,0.12,-0.149,0.32,0.48
+reached 2500,"3 + opponent, drift",slope 65+,-1.411,0.562,-2.513,-0.31,-7.96
+reached 2500,"3 + opponent, drift",bend at 45,-0.062,0.18,-0.416,0.292,-0.35
+reached 2500,"3 + opponent, drift",bend at 65,-1.497,0.58,-2.634,-0.36,-8.45
+reached 2500,"4 + opponent, low drift",slope 35-45,-0.398,0.123,-0.638,-0.157,-2.24
+reached 2500,"4 + opponent, low drift",slope 45-65,-0.46,0.12,-0.695,-0.224,-2.59
+reached 2500,"4 + opponent, low drift",slope 65+,-1.957,0.562,-3.058,-0.855,-11.04
+reached 2500,"4 + opponent, low drift",bend at 45,-0.062,0.18,-0.416,0.292,-0.35
+reached 2500,"4 + opponent, low drift",bend at 65,-1.497,0.58,-2.634,-0.36,-8.45
+reached 2500,"8 as 3, one effect per year",bend at 45,-0.06,0.181,-0.414,0.295,-0.34
+reached 2500,"8 as 3, one effect per year",bend at 65,-1.474,0.577,-2.604,-0.344,-8.32
