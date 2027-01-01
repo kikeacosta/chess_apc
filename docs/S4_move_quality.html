@@ -10,7 +10,7 @@
 <main>
 
 <h1>S4. Move quality and age</h1>
-<div class="byline">Supplement 4 &middot; Classical over-the-board games scored by an engine: The Week in Chess, 2012&ndash;2026, and Lumbra&rsquo;s Gigabase, 1995&ndash;2025 &middot; draft of 31 December 2026</div>
+<div class="byline">Supplement 4 &middot; Classical over-the-board games scored by an engine: The Week in Chess, 2012&ndash;2026, and Lumbra&rsquo;s Gigabase, 1995&ndash;2025 &middot; draft of 1 January 2027</div>
 <div class="docs"><a href="index.html">Start</a><a href="main_document.html">Main document</a><a href="S1_data_and_players.html">S1 Data and players</a><a href="S2_decline_after_40.html">S2 Decline after 40</a><a href="S3_rapid_and_blitz.html">S3 Rapid and blitz</a><strong>S4 Move quality</strong><a href="S5_whole_career.html">S5 Whole career</a><a href="S6_simulated_worlds.html">S6 Simulated worlds</a></div>
 
 <div class="note" id="guide">
@@ -50,7 +50,7 @@ Appendix: <a href="#design">How the study was designed</a>
   <li><strong>In absolute terms, a player's own moves hardly get worse before 70.</strong> Everyone plays better every year, and that makes up for ageing. From 40 to 69 the yearly change is between +2 and &minus;2 Elo, depending on the age and on how moves are turned into Elo, while the rating falls by 8 to 12. From 70 the player's own moves get worse by 6 to 7 a year (<a href="#own">section 8.4</a>). So the rating lost before 70 is mostly falling behind others who improve.</li>
   <li><strong>1.7 million other games, from 1995&ndash;2025, give the same decline with age:</strong> 3.2, 4.2, 6.3 and 11.8 Elo a year in the four age bands (<a href="#earlier">section 11</a>).</li>
   <li><strong>The Elo scale moved more slowly before 2005:</strong> 34 [23, 45] per decade in 1995&ndash;2004, against 111 [102, 119] in 2005&ndash;2026.</li>
-  <li><strong>The moves cannot tell whether later generations decline faster at 70.</strong> The answer depends on how fast the drift is growing, and that depends on the level of the players and on the model (section 11.5).</li>
+  <li><strong>The moves cannot tell whether later generations decline faster at 70.</strong> The answer depends on how fast the drift is growing, and that depends on the level of the players and on the model (section 11.5). Following two generations through the same ages does not settle it either (section 11.7).</li>
 </ul>
 
 <h2 id="background">2. Background</h2>
@@ -455,7 +455,7 @@ Appendix: <a href="#design">How the study was designed</a>
   <li><strong>From 65, decline speeds up.</strong> The pace gets worse by 0.9 points per decade of age [0.6, 1.2], or 4.5 Elo a year. This change of pace does not depend on the size of the drift, and it stays the same with one effect per year. Without the opponent's Elo it is smaller, 0.5 [0.2, 0.8]. It also appears in players who reached 2500, less precisely.</li>
   <li><strong>The total decline does depend on the drift and on the opponent.</strong> Players meet weaker opponents as they age, and the best move is easier to find against them. The last two rows of the table show how much the drift matters. The intervals do not include that doubt.</li>
   <li><strong>The choice of moves does not matter.</strong> They count every move from 10 to 100. With our choice, which leaves out opening theory and decided positions, the results are almost the same.</li>
-  <li><strong>What this confirms, and what it does not.</strong> Their games are independent evidence that moves get worse only slowly until 65. After 65 the evidence is ours alone, and it comes from the same games and evaluations as section 7. Neither set of games says anything about differences between generations at 70.</li>
+  <li><strong>What this confirms, and what it does not.</strong> Their games are independent evidence that moves get worse only slowly until 65. After 65 the evidence is ours alone, and it comes from the same games and evaluations as section 7. Neither set of games says anything about differences between generations at 70; section 11.7 uses this measure for that, with more years.</li>
 </ul>
 <details><summary>What we found when reproducing their analysis</summary>
 <ul>
@@ -592,6 +592,21 @@ Appendix: <a href="#design">How the study was designed</a>
   <li><strong>These games do not say why it speeds up.</strong> Training with engines, new players who enter below their strength and changes in the rating rules or the time controls are all possible.</li>
 </ul>
 <p>As in section 8.3, the size depends on how loss is turned into Elo. With the effect of the player&rsquo;s own Elo alone, all these figures would be about 40% smaller.</p>
+<p><strong>The same, seen as ratings.</strong> Which Elo stands today for the play of a given Elo in 1995? Figure 5 answers with a model in which the drift may differ by level and the effect of Elo may change over the years.</p>
+<figure><img src="../plots/mq_elo_equivalence.png" alt="Four lines that start in 1995 at 2000, 2200, 2400 and 2600 Elo and fall until 2026 to 1628, 1939, 2201 and 2402: the Elo with the same quality of play"><figcaption><strong>Figure 5.</strong> Each blue line joins the ratings with the same loss per move, in games between two players of equal Elo. Dashed: the Elo of 1995, if the scale had not moved. Points: each year on its own. Bands: 95% intervals. Blue is on the scale before FIDE&rsquo;s reform of March 2024, which raised the ratings under 2000; orange is the published Elo after it. Both databases, players aged 25 to 90, age held constant.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Elo in 1995</th><th class="num">Same play in 2005</th><th class="num">2015</th><th class="num">2026</th><th class="num">2026, published Elo</th></tr></thead>
+<tbody>
+<tr><td>2000</td><td class="num">1934</td><td class="num">1824</td><td class="num">1628 [1592, 1666]</td><td class="num">1777</td></tr>
+<tr><td>2200</td><td class="num">2159</td><td class="num">2080</td><td class="num">1939 [1921, 1960]</td><td class="num">1964</td></tr>
+<tr><td>2400</td><td class="num">2374</td><td class="num">2298</td><td class="num">2201 [2182, 2222]</td><td class="num">2201</td></tr>
+<tr><td>2600</td><td class="num">2582</td><td class="num">2484</td><td class="num">2402 [2379, 2425]</td><td class="num">2402</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>The same play gets a lower Elo at every level.</strong> The play of a 2200 in 1995 corresponds to about 1940 in 2026, or 1964 in the published ratings. This also holds in each database on its own.</li>
+  <li><strong>The fall is largest at the lowest level,</strong> but the line from 2000 is the least certain. Few players had less than 2000 in 1995, so its later part rests on the shape of the model. Across the checks that reach 2026 with both databases, it ends between 1626 and 1756. The other three lines move by 36 Elo or less.</li>
+  <li><strong>The bands leave out the doubt about the conversion.</strong> With the other one the falls would be about 40% smaller, as said above.</li>
+</ul>
 
 <h3>11.5 Is the drift speeding up, and is it the same at every age?</h3>
 <p>Section 8.5 asks this for 2012&ndash;2026. With both databases it can be asked for 2005&ndash;2026, the years of the <a href="S2_decline_after_40.html#measured">study of the rating lists</a>. That study compares generations, and what it finds at 70 depends on the trend of the drift, that is, on how much faster ratings fall behind each decade. Three values help to read the results, in Elo a year per decade:</p>
@@ -677,8 +692,56 @@ Appendix: <a href="#design">How the study was designed</a>
 <p><small>95% intervals in brackets, which include the error of the drift.</small></p>
 <p><strong>In every period, a player&rsquo;s own moves do not clearly get worse before 70.</strong> What changes is the rating: in the 40s it fell by 2 a year in 1995&ndash;2004, 4 in 2005&ndash;2014 and 8 in 2015&ndash;2025. As the scale moves faster, the same play costs more rating. From 70 the moves do get worse, by 7 a year in 2005&ndash;2014 and 11 in 2015&ndash;2025.</p>
 
+<h3 id="generations">11.7 Two generations at the same ages</h3>
+<p>Section 11.5 asks about generations through the drift of the scale. With 32 years of games the question can also be asked directly. Take two generations ten years apart. For ages 70&ndash;80, they are the players who turned 70 in 1995&ndash;2004 and those who turned 70 in 2005&ndash;2014. Did the moves of the later ones get worse faster between those ages?</p>
+<ul>
+  <li><strong>Measure.</strong> The share of moves equal to the engine&rsquo;s choice, as in section 10.4, always within the same player. It is given in Elo: 1.8 percentage points are worth 100 Elo between players.</li>
+  <li><strong>The problem.</strong> The later generation lives each age ten years later. So its change also contains whatever changed for everyone in those years.</li>
+  <li><strong>The comparison used.</strong> The years are the same for every age range. So the difference found at 40&ndash;50 is subtracted from the others. This assumes that change over time was the same at every age, like anchor40 in S2, and section 11.5 puts that in doubt.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Ages</th><th class="num">Earlier generation</th><th class="num">Later generation</th><th class="num">Later minus earlier</th><th class="num">Beyond the difference at 40&ndash;50</th></tr></thead>
+<tbody>
+<tr><td colspan="5"><em>Opponent&rsquo;s Elo not corrected for drift</em></td></tr>
+<tr><td>40&ndash;50</td><td class="num">&minus;31 [&minus;42, &minus;20]</td><td class="num">&minus;52 [&minus;63, &minus;42]</td><td class="num">&minus;22 [&minus;37, &minus;6]</td><td class="num">&ndash;</td></tr>
+<tr><td>50&ndash;60</td><td class="num">&minus;53 [&minus;69, &minus;36]</td><td class="num">&minus;73 [&minus;84, &minus;61]</td><td class="num">&minus;20 [&minus;40, 0]</td><td class="num">1 [&minus;23, 26]</td></tr>
+<tr><td>60&ndash;70</td><td class="num">&minus;78 [&minus;101, &minus;56]</td><td class="num">&minus;91 [&minus;106, &minus;76]</td><td class="num">&minus;13 [&minus;40, 14]</td><td class="num">9 [&minus;22, 40]</td></tr>
+<tr class="hl"><td>70&ndash;80</td><td class="num">&minus;74 [&minus;116, &minus;33]</td><td class="num">&minus;129 [&minus;151, &minus;107]</td><td class="num">&minus;54 [&minus;101, &minus;7]</td><td class="num">&minus;33 [&minus;82, 17]</td></tr>
+<tr><td colspan="5"><em>Opponent&rsquo;s Elo corrected for drift</em></td></tr>
+<tr><td>40&ndash;50</td><td class="num">&minus;6 [&minus;17, 4]</td><td class="num">10 [0, 20]</td><td class="num">17 [2, 32]</td><td class="num">&ndash;</td></tr>
+<tr><td>50&ndash;60</td><td class="num">&minus;29 [&minus;46, &minus;13]</td><td class="num">&minus;12 [&minus;23, &minus;1]</td><td class="num">17 [&minus;3, 37]</td><td class="num">1 [&minus;24, 25]</td></tr>
+<tr><td>60&ndash;70</td><td class="num">&minus;57 [&minus;79, &minus;35]</td><td class="num">&minus;37 [&minus;52, &minus;22]</td><td class="num">20 [&minus;7, 47]</td><td class="num">3 [&minus;27, 34]</td></tr>
+<tr class="hl"><td>70&ndash;80</td><td class="num">&minus;54 [&minus;95, &minus;13]</td><td class="num">&minus;79 [&minus;101, &minus;57]</td><td class="num">&minus;25 [&minus;72, 21]</td><td class="num">&minus;42 [&minus;91, 7]</td></tr>
+</tbody></table></div>
+<p><small>Change in the quality of the moves over ten years of age, in Elo; negative means worse play. 95% intervals in brackets. At 70&ndash;80 there are 902 players in the earlier generation and 3,139 in the later one. In simulated data with known differences between generations, the method finds them.</small></p>
+<ul>
+  <li><strong>At 70&ndash;80 the later generation seems to get worse faster, but this is not clear.</strong> Beyond the difference at 40&ndash;50 it loses 33 Elo more in ten years [&minus;82, 17]. The sign is the same in the 11 versions below, and zero is inside the interval in all of them.</li>
+  <li><strong>The simple difference should not be quoted.</strong> It is &minus;54 [&minus;101, &minus;7] as it stands, and &minus;25 [&minus;72, 21] once the opponents&rsquo; Elo is corrected for drift. The last column changes much less.</li>
+  <li><strong>At 50&ndash;60 and 60&ndash;70 there is no sign of it</strong> beyond the difference at 40&ndash;50.</li>
+  <li><strong>The precision is not enough.</strong> The result at 70&ndash;80 is about 3 Elo a year more, give or take 5. The rating lists give about 2 more at 70, with rating and entry controlled (<a href="S2_decline_after_40.html">S2, section 7</a>). The moves are compatible with that and with no difference.</li>
+</ul>
+<details>
+<summary>All versions</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Later minus earlier, Elo over ten years of age</th><th class="num">60&ndash;70, beyond 40&ndash;50</th><th class="num">70&ndash;80, simple difference</th><th class="num">70&ndash;80, beyond 40&ndash;50</th></tr></thead>
+<tbody>
+<tr class="hl"><td>Main: opponent&rsquo;s Elo not corrected for drift</td><td class="num">9 [&minus;22, 40]</td><td class="num">&minus;54 [&minus;101, &minus;7]</td><td class="num">&minus;33 [&minus;82, 17]</td></tr>
+<tr><td>Opponent&rsquo;s Elo corrected for drift</td><td class="num">3 [&minus;27, 34]</td><td class="num">&minus;25 [&minus;72, 21]</td><td class="num">&minus;42 [&minus;91, 7]</td></tr>
+<tr><td>Without the opponent&rsquo;s Elo, as in the earlier study</td><td class="num">&minus;5 [&minus;37, 26]</td><td class="num">&minus;41 [&minus;88, 5]</td><td class="num">&minus;40 [&minus;89, 9]</td></tr>
+<tr><td>One gap between databases for all the years</td><td class="num">17 [&minus;12, 46]</td><td class="num">&minus;51 [&minus;97, &minus;6]</td><td class="num">&minus;26 [&minus;74, 21]</td></tr>
+<tr><td>No difference between databases</td><td class="num">19 [&minus;11, 48]</td><td class="num">&minus;50 [&minus;95, &minus;4]</td><td class="num">&minus;25 [&minus;72, 23]</td></tr>
+<tr><td>Lumbra alone</td><td class="num">12 [&minus;22, 45]</td><td class="num">&minus;50 [&minus;101, 0]</td><td class="num">&minus;24 [&minus;77, 30]</td></tr>
+<tr><td>Players found by FIDE ID</td><td class="num">16 [&minus;19, 51]</td><td class="num">&minus;38 [&minus;89, 13]</td><td class="num">&minus;16 [&minus;70, 38]</td></tr>
+<tr><td>Without probable transcription errors</td><td class="num">9 [&minus;21, 40]</td><td class="num">&minus;50 [&minus;97, &minus;4]</td><td class="num">&minus;30 [&minus;79, 19]</td></tr>
+<tr><td>Player 2200 or more</td><td class="num">23 [&minus;30, 76]</td><td class="num">&minus;59 [&minus;169, 51]</td><td class="num">&minus;30 [&minus;143, 82]</td></tr>
+<tr><td>Player under 2200</td><td class="num">27 [&minus;17, 70]</td><td class="num">&minus;37 [&minus;94, 19]</td><td class="num">&minus;17 [&minus;79, 45]</td></tr>
+<tr><td>Loss per move instead of share of best moves</td><td class="num">&minus;12 [&minus;37, 14]</td><td class="num">&minus;41 [&minus;81, &minus;2]</td><td class="num">&minus;41 [&minus;82, 0]</td></tr>
+</tbody></table></div>
+<p><small>Units and intervals as in the previous table. The versions share most of their games, so their agreement is not independent evidence.</small></p>
+</details>
+
 <h2 id="plan">12. Work done and proposed</h2>
-<p>Status on 31 December 2026. Nothing is running now.</p>
+<p>Status on 1 January 2027. Nothing is running now.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Status</th><th>Work</th><th>What it adds</th></tr></thead>
 <tbody>
@@ -689,8 +752,8 @@ Appendix: <a href="#design">How the study was designed</a>
 <tr><td><strong>Done</strong></td><td>The analysis of Strittmatter et al. (2020) reproduced, and applied to our games</td><td>Comparison with an earlier study, and beyond its age limit (section 10.4)</td></tr>
 <tr><td><strong>Done</strong></td><td>Decline by part of the game</td><td>Whether older players fade late in the game (section 10.5)</td></tr>
 <tr><td><strong>Done</strong></td><td>1,804,298 games of another database, 1995&ndash;2025, at 1,000 nodes</td><td>Decline and drift with other games and earlier years (section 11)</td></tr>
+<tr><td><strong>Done</strong></td><td>Two generations at the same ages, 1995&ndash;2026</td><td>A direct comparison of generations, not precise enough to settle the question (section 11.7)</td></tr>
 <tr><td><strong>Proposed</strong></td><td>More games at 25,000 nodes, some of them from before 2012</td><td>A more precise correction, also checked in the early years. It is now the main source of error in the comparison between engine and rating</td></tr>
-<tr><td><strong>Proposed</strong></td><td>Decline by generation with the games of 1995&ndash;2026</td><td>With 32 years, more than 1,400 players are seen both by 45 and at 65 or more. Whether that is enough to compare generations has not been studied</td></tr>
 <tr><td><strong>Proposed</strong></td><td>2,400 games at 100,000 nodes (about 3 hours)</td><td>A firmer reference than the 200 games at 1 million nodes</td></tr>
 <tr><td><strong>Proposed</strong></td><td>Drift inside tournaments held every year</td><td>Whether a changing mix of tournaments explains part of the drift</td></tr>
 </tbody></table></div>
@@ -699,7 +762,7 @@ Appendix: <a href="#design">How the study was designed</a>
 <h2 id="limits">13. Limits</h2>
 <ul>
   <li><strong>Drift has a clear direction but an uncertain size.</strong> It depends on how loss is converted into Elo, and on the tournaments in the source.</li>
-  <li><strong>Cohorts.</strong> Whether recent generations decline faster cannot be answered with 14 years of games, even with all the games. The 32 years of section 11 have not been used for this yet.</li>
+  <li><strong>Cohorts.</strong> Whether recent generations decline faster cannot be answered with 14 years of games, even with all the games. The 32 years of section 11 are not enough either (section 11.7).</li>
   <li><strong>Ageing and change over time cannot be fully separated.</strong> The results of section 7 are relative to ages 25&ndash;39. Those of section 8.4 have no reference, but mix the two.</li>
   <li><strong>The games of section 11 come from another database.</strong> Its mix of tournaments differs from that of TWIC and changes over the years, towards players of lower Elo. Until 2000 more than half of the players are found by name.</li>
   <li><strong>The trend of the drift depends on the model.</strong> It changes with the level of the players, and with whether the effect of Elo on the moves may change over the years (section 11.5).</li>
@@ -726,6 +789,8 @@ Appendix: <a href="#design">How the study was designed</a>
 <tr><td>Other database: tags, players and sample</td><td><code>py/lumbra_headers.sh</code>, <code>Rscript R/lumbra_link.R</code>, <code>Rscript R/mq_lumbra_sample.R</code>, <code>Rscript R/mq_lumbra_sample_2015.R</code></td><td><code>sample.csv.gz</code> in <code>data/move_quality_lumbra/</code> and <code>data/move_quality_lumbra_2015/</code></td></tr>
 <tr><td>Other database: moves, engine, opening theory, loss (the files say how to call them for 2015&ndash;2025)</td><td><code>python py/mq_lumbra_games.py</code>, <code>python py/mq_panel_eval.py . 1000 --folder move_quality_lumbra</code>, <code>python py/mq_lumbra_theory.py . 1</code>, <code>Rscript R/mq_lumbra_loss.R . lumbra</code> (also <code>twic</code>)</td><td><code>loss_lumbra.csv.gz</code>, <code>loss_lumbra15.csv.gz</code>, <code>loss_twic.csv.gz</code></td></tr>
 <tr><td>Section 11 and Figure 4</td><td><code>Rscript R/mq_lumbra_review_2015.R . PART B</code> for each part, <code>Rscript R/plot_mq_early.R</code></td><td><code>intermediate/mq_2015_*.csv</code>, <code>plots/mq_early.png</code>. Rules fixed beforehand: <code>intermediate/mq_lumbra_2015_rules.md</code></td></tr>
+<tr><td>Ratings with the same quality of play and Figure 5 (section 11.4)</td><td><code>Rscript R/mq_elo_equivalence.R . PART</code> with <code>main</code>, <code>checks1</code>, <code>checks2</code>, <code>checks3</code> and then <code>join</code>; <code>Rscript R/plot_mq_elo_equivalence.R</code></td><td><code>intermediate/mq_elo_equivalence*.csv</code>, <code>plots/mq_elo_equivalence.png</code></td></tr>
+<tr><td>Two generations at the same ages (section 11.7)</td><td><code>Rscript R/pnas_cohorts.R . PART</code> with <code>prep</code>, <code>fit1</code>, <code>fit2</code> and then <code>fit</code>; <code>test</code> for the simulated data</td><td><code>intermediate/pnas_cohorts.csv</code></td></tr>
 <tr><td>Budgets from 300 to 25,000 nodes</td><td><code>python py/mq_panel_eval.py . 300 --first 2400</code> (also 3000 and 10000), <code>R/mq_panel_loss.R</code> for each, then <code>Rscript R/mq_panel_nodes.R</code></td><td><code>intermediate/mq_nodes.csv</code></td></tr>
 </tbody></table></div>
 <p>The code is at <a href="https://github.com/kikeacosta/chess_apc">github.com/kikeacosta/chess_apc</a>. It uses Stockfish 19, python-chess and R.</p>
